@@ -115,6 +115,24 @@ def main():
           marker:localStorage.getItem('mj.seedVerses') })""")
         print('② 표시 지우고 다시 열기:', json.dumps(again, ensure_ascii=False))
         pg2.close()
+
+        # ── ③ 앱에서 지운 본문은 다시 심겨도 되살아나지 않는지
+        pg3 = ctx.new_page()
+        pg3.on('pageerror', lambda e: errs.append(('pageerror3', str(e)[:300])))
+        pg3.goto(url, wait_until='load')
+        pg3.wait_for_function('window.__mjBooted===true', timeout=20000)
+        pg3.evaluate("""() => {
+          const D=App.D; const v=D.verses.find(x=>x.date==='2026-12-25');
+          D.verses=D.verses.filter(x=>x.id!==v.id);
+          D.removedVerses=[v.id]; App.save();
+          localStorage.removeItem('mj.seedVerses');   // 달이 바뀌어 다시 심는 상황
+        }""")
+        pg3.reload(wait_until='load')
+        pg3.wait_for_function('window.__mjBooted===true', timeout=20000)
+        pg3.wait_for_timeout(600)
+        gone = pg3.evaluate("() => ({n:App.D.verses.length, back:!!App.D.verses.find(v=>v.date==='2026-12-25'), removed:App.D.removedVerses})")
+        print('③ 지운 본문:', json.dumps(gone, ensure_ascii=False))
+        pg3.close()
         b.close()
     httpd.shutdown()
     print('오류/경고/4xx:', json.dumps(errs, ensure_ascii=False))
