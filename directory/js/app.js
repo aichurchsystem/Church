@@ -58,6 +58,7 @@ function showView(name) {
 
 function showPage(name) {
   state.page = name;
+  document.body.dataset.page = name;
   Object.entries(pages).forEach(([key, node]) => { if (node) node.hidden = key !== name; });
   window.scrollTo(0, 0);
 }
@@ -1127,7 +1128,8 @@ async function boot() {
     showEnter('인명부 자료를 읽지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
   }
 
-  if ('serviceWorker' in navigator) {
+  // 회원용 단일 파일(오프라인)이나 file:// 로 열었을 때는 서비스 워커를 등록하지 않는다.
+  if ('serviceWorker' in navigator && !window.__DIRECTORY_SEED__ && location.protocol !== 'file:') {
     try {
       await navigator.serviceWorker.register(new URL('../sw.js', import.meta.url), { scope: '../' });
     } catch (err) {

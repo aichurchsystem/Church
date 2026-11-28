@@ -526,6 +526,71 @@ export class LocalStorageAdapter {
   }
 }
 
+/* ── 오프라인 단일 파일(시드) ───────────────────────
+ * 회원에게 보내는 단일 HTML 안에는 `window.__DIRECTORY_SEED__`(조직·명단·교회)가
+ * 들어 있다. 그 값이 있으면 자료 파일을 요청하지 않고 그 자료로만 화면을 그린다.
+ * 관리자 자격증명·세션은 넣지 않으므로 관리자 화면은 열리지 않는다(읽기 전용).
+ */
+
+export class SeedStorage {
+  constructor(seed) {
+    this.seed = seed || {};
+    this.orgId = this.seed.orgId || 'offline-directory';
+  }
+
+  async ready() { /* 준비할 것이 없다 */ }
+
+  async resolveCode() {
+    return {
+      orgId: this.orgId,
+      org: { ...(this.seed.org || {}) },
+      members: (this.seed.members || []).slice()
+    };
+  }
+
+  async getOrg() {
+    return { ...(this.seed.org || {}) };
+  }
+
+  async listMembers() {
+    return (this.seed.members || []).slice();
+  }
+
+  async listChurches() {
+    return (this.seed.churches || []).slice();
+  }
+
+  async getMember(orgId, id) {
+    return (this.seed.members || []).find((m) => m.id === id) || null;
+  }
+
+  async getMeta() {
+    const members = this.seed.members || [];
+    return {
+      updatedAt: this.seed.updatedAt || null,
+      source: 'offline',
+      count: members.length,
+      stamp: `${members.length}:${members.reduce((sum, m) => sum + (Number(m.updatedAt) || 0), 0)}`
+    };
+  }
+
+  async getCredential() { return null; }
+  async getSession() { return null; }
+  async refreshFromFile() { return null; }
+
+  async fileOrg() {
+    return {
+      org: this.seed.org || null,
+      members: this.seed.members || [],
+      churches: this.seed.churches || []
+    };
+  }
+
+  savedOrgCode() { return this.orgId; }
+  rememberOrg() { /* 이 기기에 저장할 것이 없다 */ }
+  forgetOrg() { /* 이 기기에 저장할 것이 없다 */ }
+}
+
 /* ── 어댑터 교체 지점 ─────────────────────────────── */
 
 let adapter = null;
@@ -535,7 +600,10 @@ export function setAdapter(next) {
 }
 
 export function storage() {
-  if (!adapter) adapter = new LocalStorageAdapter();
+  if (!adapter) {
+    const seed = typeof window !== 'undefined' ? window.__DIRECTORY_SEED__ : null;
+    adapter = seed ? new SeedStorage(seed) : new LocalStorageAdapter();
+  }
   return adapter;
 }
 

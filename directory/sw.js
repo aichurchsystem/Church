@@ -3,7 +3,7 @@
  * 앱 껍데기와 자료 파일을 미리 담아 두고, 사진은 따로 담아 두었다가 나중에 오래된 것부터 지운다.
  */
 
-const VERSION = 'directory-v5';
+const VERSION = 'directory-v6';
 const PHOTO_CACHE = 'directory-photos-v1';
 const PHOTO_LIMIT = 400;
 
@@ -25,6 +25,10 @@ const SHELL = [
   './assets/emblem-white.png',
   './assets/emblem-navy.png',
   './assets/emblem-color.png',
+  './assets/fonts/fonts.css',
+  './assets/fonts/pretendard-subset.woff2',
+  './assets/fonts/noto-serif-kr-600.woff2',
+  './assets/fonts/noto-serif-kr-700.woff2',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png'
