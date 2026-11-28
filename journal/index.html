@@ -21,6 +21,18 @@
 <link rel="stylesheet" href="styles.css?v=20261129b">
 <link rel="stylesheet" href="workout.css?v=20261127k">
 <script>window.APP_VERSION='20261129c';</script>
+<script>
+/* ── 설치 신호를 가장 먼저 받아 둔다 ────────────────────────────────
+   크롬이 "이 앱은 홈 화면에 깔 수 있다"고 알려 주는 순간(beforeinstallprompt)은
+   아주 이르게 올 수 있어, 화면 스크립트보다 먼저 여기서 잡아 둔다.
+   실제 버튼 표시·동작은 install.js 가 맡는다. */
+window.__mjBIP=null;window.__mjInstalled=false;
+window.addEventListener('beforeinstallprompt',function(e){
+  try{e.preventDefault()}catch(err){}
+  window.__mjBIP=e;document.documentElement.classList.add('caninstall');
+});
+window.addEventListener('appinstalled',function(){window.__mjInstalled=true});
+</script>
 </head>
 <body>
 <header class="topbar">
@@ -103,6 +115,7 @@
 <script src="view-report.js?v=20261127k"></script>
 <script src="view-workout.js?v=20261127k"></script>
 <script src="view-admin.js?v=20261127k"></script>
+<script src="install.js?v=20261129d"></script>
 <script>
 /* ── 서비스워커 ──────────────────────────────────────────────
    새 버전이 준비되면 한 번만 새로고침하고, sw.js 자체는 늘 새로 확인한다. */
@@ -113,7 +126,7 @@
     if(reloaded)return;reloaded=true;location.reload();
   });
   try{
-    navigator.serviceWorker.register('sw.js?v=20261129c',{updateViaCache:'none'}).then(function(r){
+    navigator.serviceWorker.register('sw.js?v=20261129d',{updateViaCache:'none'}).then(function(r){
       try{r.update()}catch(e){}
     }).catch(function(){});
   }catch(e){}
