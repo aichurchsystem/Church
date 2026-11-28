@@ -22,6 +22,17 @@
     if(window.navigator.standalone===true)return true;
     return false;
   }
+  /* 앱 창으로 열렸을 때, 그것이 '목회일지' 앱인지 가린다.
+     목회일지는 start_url 에 ?src=pwa2 를 달고 열리므로 그 표식으로 알아본다.
+     (같은 사이트의 운동일지 앱 창에 이 화면이 열리면 표식이 없어 '다른 앱'으로 구분된다) */
+  var LAUNCH_KEY='mj.launchedOwnApp';
+  function isOwnApp(){
+    if(!standalone())return false;
+    try{
+      if(/[?&]src=pwa2\b/.test(location.search)){sessionStorage.setItem(LAUNCH_KEY,'1');return true;}
+      return sessionStorage.getItem(LAUNCH_KEY)==='1';
+    }catch(e){return true;}
+  }
   function inAppName(){
     var s=ua(),n='';
     if(/KAKAOTALK/i.test(s))n='카톡';
@@ -116,7 +127,7 @@
   function setBtn(show){
     var b=$('btnInstall');
     if(!b)return;
-    if(standalone()){b.hidden=true;return;}
+    if(isOwnApp()){b.hidden=true;return;}
     b.hidden=!show;
   }
   function deferred(){return window.__mjBIP||null;}
@@ -155,11 +166,14 @@
   /* 크롬 메뉴 안내(설치 신호가 없을 때) */
   function menuGuide(){
     var ios=isIOS();
-    var body='<p class="ib-lead">설치 버튼이 안 뜨면 <b>크롬 메뉴</b>에서 직접 깔 수 있습니다.</p>'
+    var other=standalone();     /* 다른 앱 창에 열린 경우에는 주소부터 크롬으로 옮겨야 한다 */
+    var body='<p class="ib-lead">'+(other
+        ? '지금 창은 <b>목회일지 앱이 아닙니다</b>. 주소를 크롬에서 열어 설치해 주세요.'
+        : '설치 버튼이 안 뜨면 <b>크롬 메뉴</b>에서 직접 깔 수 있습니다.')+'</p>'
       +'<div class="ib-steps">'
-      +'<div class="ib-step"><span class="n">1</span><span class="t">'+(ios
-        ? '아래쪽 <b>공유</b> 단추를 누릅니다.'
-        : '크롬 <b>오른쪽 위 점 세 개</b>를 누릅니다.')+'</span></div>'
+      +'<div class="ib-step"><span class="n">1</span><span class="t">'+(other
+        ? '아래 <b>주소 복사</b>를 누른 뒤 크롬 주소창에 붙여 넣습니다.'
+        : (ios ? '아래쪽 <b>공유</b> 단추를 누릅니다.' : '크롬 <b>오른쪽 위 점 세 개</b>를 누릅니다.'))+'</span></div>'
       +'<div class="ib-step"><span class="n">2</span><span class="t">'+(ios
         ? '<b>홈 화면에 추가</b>를 고릅니다.'
         : '<b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 고릅니다.')+'</span></div>'
@@ -239,7 +253,7 @@
 
   /* ── 표지 화면용 설치 단추 ── */
   function drawFab(){
-    if($('ibFab')||standalone())return;
+    if($('ibFab')||isOwnApp())return;
     var f=document.createElement('button');
     f.type='button';f.id='ibFab';
     f.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
@@ -253,7 +267,7 @@
 
   /* ── 설치 버튼 동작 ── */
   function installClick(){
-    if(standalone()){toast('이미 앱으로 열려 있습니다.');return;}
+    if(isOwnApp()){toast('이미 앱으로 열려 있습니다.');return;}
     var name=inAppName();
     if(name){appGuide(name);return;}
     var e=deferred();
@@ -276,8 +290,8 @@
   function boot(){
     css();
     var name=inAppName();
-    if(standalone())document.body.classList.add('ib-standalone');
-    if(name&&!standalone())drawBar(name);
+    if(isOwnApp())document.body.classList.add('ib-standalone');
+    if(name&&!isOwnApp())drawBar(name);
     drawFab();
     setBtn(true);
     var b=$('btnInstall');
@@ -298,7 +312,7 @@
   }
 
   window.mjInstall={
-    standalone:standalone,inAppName:inAppName,menuGuide:menuGuide,
+    standalone:standalone,isOwnApp:isOwnApp,inAppName:inAppName,menuGuide:menuGuide,
     appGuide:appGuide,openChrome:openChrome,hideAll:hideAll
   };
 

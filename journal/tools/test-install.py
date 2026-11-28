@@ -131,17 +131,27 @@ with sync_playwright() as p:
     out.append({'tag': 'localstorage-kept', 'console_errors': errs3,
                 'keep': pg3.evaluate("() => localStorage.getItem('mj.keepTest')")})
 
-    # ④ standalone 모드 → 단추 감춤 (헤드리스에는 진짜 앱 창이 없어 matchMedia 를 대신 흔든다)
-    ctx_sa = b.new_context(viewport={'width': 430, 'height': 940}, device_scale_factor=2, user_agent=UA_CHROME)
-    ctx_sa.add_init_script("""const _mm=window.matchMedia.bind(window);
+    # ④ standalone 모드 — (a) 목회일지 앱으로 열린 경우 → 단추 감춤
+    #     (b) 같은 사이트의 다른 앱(운동일지) 창에 열린 경우 → 설치 길을 남긴다
+    MM = """const _mm=window.matchMedia.bind(window);
       window.matchMedia=function(q){ if(String(q).indexOf('display-mode: standalone')>=0){
         return {matches:true, media:q, addEventListener:function(){}, removeEventListener:function(){}, addListener:function(){}, removeListener:function(){}}; }
-        return _mm(q); };""")
-    pg4, errs4 = open_page(ctx_sa)
-    pg4.wait_for_timeout(600)
-    out.append({'tag': 'standalone', 'console_errors': errs4, 'page': pg4.evaluate(STATE_JS)})
-    pg4.screenshot(path=f'{SHOTS}/install-5-standalone.png')
-    ctx_sa.close()
+        return _mm(q); };"""
+    for tag, url in (('standalone-own', URL + 'index.html?src=pwa2'), ('standalone-other-app', URL)):
+        ctx_sa = b.new_context(viewport={'width': 430, 'height': 940}, device_scale_factor=2, user_agent=UA_CHROME)
+        ctx_sa.add_init_script(MM)
+        pg4, errs4 = open_page(ctx_sa, url)
+        pg4.wait_for_timeout(600)
+        r4 = {'tag': tag, 'console_errors': errs4, 'url': pg4.url, 'page': pg4.evaluate(STATE_JS)}
+        pg4.screenshot(path=f'{SHOTS}/install-5-{tag}.png')
+        if tag == 'standalone-other-app':
+            pg4.click('#ibFab')
+            pg4.wait_for_timeout(400)
+            r4['guide'] = pg4.evaluate("""() => { const sc=document.getElementById('scrim');
+              return {on:sc.classList.contains('on'), text:(sc.innerText||'').split(String.fromCharCode(10)).join(' | ').slice(0,300)}; }""")
+            pg4.screenshot(path=f'{SHOTS}/install-5-other-app-guide.png')
+        out.append(r4)
+        ctx_sa.close()
 
     # ⑤ 카카오톡 안 브라우저 — 한 줄 띠 · 크롬으로 열기 · 설치 버튼 안내
     ctx_k = b.new_context(viewport={'width': 430, 'height': 940}, device_scale_factor=2, user_agent=UA_KAKAO)
