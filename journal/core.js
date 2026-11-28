@@ -4,7 +4,7 @@ const KEY='mj.v1';
 const App={};
 window.App=App;
 /* 빌드 표시 — index.html의 <meta name="app-version"> 값과 다르면 옛 화면이므로 한 번 새로 연다 */
-App.VERSION='20261129a';
+App.VERSION='20261129b';
 /* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
 const SEED_VER_V='20261129a';
 
@@ -125,7 +125,7 @@ App.ledger=function(s){return String(s||'').replace(/[^0-9-]/g,'')};
 function blank(){
   return {
     v:1,
-    journal:[], tasks:[], verses:[], people:[], records:[],
+    journal:[], tasks:[], verses:[], people:[], records:[], removedVerses:[],
     events:(window.SEED_EVENTS||[]).map(e=>Object.assign({},e)),
     notes:[], sermons:[],
     vehicles:[{id:'v1',name:'카니발',model:'기아 카니발 4세대 하이브리드',color:'검은색',roof:true,
@@ -160,10 +160,11 @@ App.load=function(){
     var _vv='';try{_vv=localStorage.getItem('mj.seedVerses')||''}catch(e){}
     if(_vv!==SEED_VER_V){
       if(!Array.isArray(D.verses))D.verses=[];
-      var _haveV={},_addedV=0;
+      var _haveV={},_goneV={},_addedV=0;
       D.verses.forEach(function(v){if(v&&v.date)_haveV[v.date]=1});
+      (Array.isArray(D.removedVerses)?D.removedVerses:[]).forEach(function(id){_goneV[id]=1});
       window.SEED_VERSES.forEach(function(v){
-        if(v&&v.date&&!_haveV[v.date]){D.verses.push(Object.assign({},v));_haveV[v.date]=1;_addedV++}
+        if(v&&v.date&&!_haveV[v.date]&&!_goneV[v.id]){D.verses.push(Object.assign({},v));_haveV[v.date]=1;_addedV++}
       });
       try{localStorage.setItem('mj.seedVerses',SEED_VER_V)}catch(e){}
       if(_addedV)try{App.save()}catch(e){console.warn(e)}

@@ -394,6 +394,10 @@ function verseEdit(id){
     App.save();App.closeSheet();App.render();
   };
   document.querySelector('[data-del]').onclick=async()=>{
-    if(await App.ask('이 본문을 지울까요?','삭제')){D.verses=D.verses.filter(x=>x.id!==id);App.save();App.closeSheet();App.render()}
+    if(await App.ask('이 본문을 지울까요?','삭제')){
+      D.verses=D.verses.filter(x=>x.id!==id);
+      /* 지운 항목은 따로 적어 두어, 달이 바뀌어 초기 목록을 다시 심어도 되살아나지 않게 한다 */
+      if(/^vqt_/.test(id)){D.removedVerses=Array.isArray(D.removedVerses)?D.removedVerses:[];if(!D.removedVerses.includes(id))D.removedVerses.push(id)}
+      App.save();App.closeSheet();App.render()}
   };
 }
