@@ -2053,3 +2053,99 @@ body:not(.is-cover) .nav-back{display:grid}
   .rp-dnav .rp-day{flex:1;justify-content:center;min-height:34px}
   .rp-nav{width:34px;height:34px;font-size:16px}
 }
+
+/* ── 메인 차량 다이어리 (2026-11-29 목사님 지시: 홈에 한 달 치 차량 달력을 넣고,
+      날짜를 누르면 그날 차량 일지가 펼쳐지게) ── */
+.cd{display:block;padding:8px 10px 9px;border-radius:16px;
+  border:1px solid rgba(240,168,107,.26);
+  background:
+    radial-gradient(320px 150px at 102% -34%, rgba(240,168,107,.17), transparent 70%),
+    linear-gradient(158deg,#18222e,#101823 82%);
+  box-shadow:0 10px 24px rgba(0,0,0,.32)}
+.cd-h{display:flex;align-items:center;gap:6px;min-height:26px}
+.cd-k{flex:1;min-width:0;display:flex;align-items:center;gap:5px;
+  font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#f3ba86;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd-k svg{width:15px;height:15px;flex:0 0 auto;display:block;color:#f0a86b}
+.cd-nav{flex:0 0 auto;display:flex;align-items:center;gap:1px}
+.cd-nb{width:26px;height:26px;border-radius:8px;border:0;background:none;
+  display:grid;place-items:center;color:var(--ink-3);font-size:15px;line-height:1}
+.cd-nb:active{background:rgba(255,255,255,.09);color:var(--amber-2)}
+.cd-m{min-width:76px;text-align:center;font-size:12.5px;font-weight:750;
+  letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.cd-td{height:24px;margin-left:3px;padding:0 8px;border-radius:8px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.05);
+  color:var(--ink-2);font-size:11px;font-weight:700;white-space:nowrap}
+.cd-td:active{background:rgba(232,176,75,.18);color:var(--amber-2)}
+.cd-sum{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11px;
+  color:var(--ink-3);line-height:1.35;min-width:0}
+.cd-sum .sm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd-sum .sm b{color:#f0cd8a;font-weight:750}
+.cd-sum .sm i{font-style:normal;color:#4e5d73;margin:0 3px}
+.cd-sum .km{flex:0 0 auto;font-weight:700;color:#8fa4c0;letter-spacing:-.02em}
+
+.cd-wd{display:grid;grid-template-columns:repeat(7,1fr);margin-top:6px;padding-bottom:2px;
+  border-bottom:1px solid var(--line)}
+.cd-wd i{text-align:center;font-style:normal;font-size:10.5px;font-weight:700;color:var(--ink-3)}
+.cd-wd i:first-child{color:#e08b8b}
+.cd-wd i:last-child{color:#8ba8db}
+.cd-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:3px}
+.cd-d{position:relative;display:flex;flex-direction:column;align-items:center;
+  min-height:44px;padding:3px 1px 2px;border-radius:9px;border:1px solid transparent;
+  background:rgba(255,255,255,.035);color:var(--ink-2);transition:.12s}
+.cd-d:active{transform:scale(.96)}
+.cd-d.blank{background:none;border:0;pointer-events:none}
+.cd-d .dn{font-style:normal;font-size:11.5px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.cd-d.sun .dn{color:#e08b8b}
+.cd-d.sat .dn{color:#8ba8db}
+.cd-d.has{background:rgba(240,168,107,.10);border-color:rgba(240,168,107,.26)}
+.cd-d.has .dn{color:#ffd9b0}
+.cd-d.today{background:linear-gradient(150deg,rgba(232,176,75,.22),rgba(232,176,75,.06));
+  border-color:rgba(232,176,75,.42)}
+.cd-d.today .dn{color:#2a1d07;background:linear-gradient(150deg,#f3c976,#dc9f33);
+  min-width:17px;height:17px;border-radius:6px;display:grid;place-items:center;
+  font-size:11px;box-shadow:0 2px 6px rgba(220,159,51,.34)}
+.cd-d.sel{box-shadow:inset 0 0 0 1.5px rgba(232,176,75,.8);background:rgba(232,176,75,.17)}
+.cd-dots{display:flex;gap:2px;margin-top:2px;height:5px;align-items:center}
+.cd-dots i{width:5px;height:5px;border-radius:99px;display:block}
+.cd-amt{font-style:normal;font-size:8.5px;font-weight:750;line-height:1.15;
+  color:#f0c193;letter-spacing:-.03em;margin-top:1px}
+
+.cd-panel{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+.cd-ph{display:flex;align-items:center;gap:6px;min-width:0}
+.cd-ph b{font-size:12.5px;font-weight:750;letter-spacing:-.02em;white-space:nowrap}
+.cd-ph .n{flex:1;min-width:0;font-size:11px;color:var(--ink-3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd-add{flex:0 0 auto;height:24px;padding:0 8px;border-radius:8px;
+  border:1px solid rgba(240,168,107,.42);background:rgba(240,168,107,.12);
+  color:#f5c39c;font-size:11px;font-weight:750}
+.cd-add:active{background:rgba(240,168,107,.24)}
+.cd-quiet{margin:5px 1px 1px;font-size:11.5px;color:var(--ink-3);line-height:1.45}
+.cd-rows{display:flex;flex-direction:column;gap:4px;margin-top:5px}
+.cd-row{display:flex;align-items:center;gap:7px;width:100%;padding:6px 8px;border-radius:10px;
+  border:1px solid var(--line);border-left:2.5px solid var(--c,#9aa8bd);
+  background:rgba(255,255,255,.045);text-align:left}
+.cd-row:active{background:rgba(255,255,255,.09)}
+.cd-row .gi{flex:0 0 17px;font-size:13px;line-height:1;text-align:center;font-style:normal}
+.cd-row .m{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.cd-row .m b{font-size:12.5px;font-weight:700;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd-row .m i{font-style:normal;font-size:10.5px;color:var(--ink-3);line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cd-row .v{flex:0 0 auto;font-size:13px;font-weight:750;color:var(--amber-2);letter-spacing:-.02em}
+.cd-row .v small{font-size:10px;font-weight:600;color:var(--ink-3);margin-left:1px}
+.cd-body{display:block}
+@media(min-width:880px){
+  /* PC·태블릿: 달력과 그날 기록을 좌우로 — 넓은 화면에서 칸이 납작해지지 않게 */
+  .cd-body{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0 16px;align-items:start}
+  .cd-body .cd-panel{margin-top:0;padding-top:2px;border-top:0;
+    border-left:1px solid var(--line);padding-left:14px}
+  .cd-d{min-height:56px}
+  .cd-wd i{font-size:11px}
+  .cd-amt{font-size:9.5px}
+}
+@media(max-width:360px){
+  .cd-m{min-width:66px;font-size:12px}
+  .cd-d{min-height:42px}
+  .cd-amt{font-size:8px}
+}

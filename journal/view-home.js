@@ -143,9 +143,16 @@ function mnHeroHTML(){
   +'</div>';
 }
 
+/* 차량 다이어리 — 홈 인사 띠 아래 한 덩어리 (2026-11-29 목사님 지시)
+   이 블록 하나가 실패해도 홈 타일은 그대로 그려진다. */
+function mnDiaryHTML(){
+  try{return (App.carDiaryHTML&&App.carDiaryHTML())||''}catch(e){console.warn('[home] 차량 다이어리',e);return ''}
+}
+
 function mnShellHTML(){
   return '<div class="mnhome">'
     + mnHeroHTML()
+    + mnDiaryHTML()
     +'<div class="mntiles">'
       + mnReportHTML()
       + MN_TILES.map(mnTileHTML).join('')

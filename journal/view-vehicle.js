@@ -192,13 +192,14 @@ function vehicleEdit(id){
       insurance:document.getElementById('cIns').value,
       inspection:document.getElementById('cInsp').value,
       tire:document.getElementById('cTire').value,roof});
-    App.save();App.closeSheet();renderVehicle();App.toast('차량 정보를 저장했습니다');
+    App.save();App.closeSheet();renderVehicle();if(App.carDiaryRefresh)App.carDiaryRefresh();App.toast('차량 정보를 저장했습니다');
   };
 }
 
-function carExpenseEdit(id,defType){
+/* defDate: 다이어리(홈)에서 날짜를 골라 '이 날 기록 추가'로 들어올 때 그 날짜 (2026-11-29) */
+function carExpenseEdit(id,defType,defDate){
   const D=App.D, v=App.car();
-  const e=id?D.carExpenses.find(x=>x.id===id):{id:'',vehicleId:v.id,date:App.todayKey(),type:defType||'fuel',amount:'',mileage:'',place:'',liters:'',unit:'',note:''};
+  const e=id?D.carExpenses.find(x=>x.id===id):{id:'',vehicleId:v.id,date:defDate||App.todayKey(),type:defType||'fuel',amount:'',mileage:'',place:'',liters:'',unit:'',note:''};
   if(!e)return;
   App.sheet({
     title:id?'차량 기록 수정':'차량 기록 추가',
@@ -239,10 +240,10 @@ function carExpenseEdit(id,defType){
       note:document.getElementById('cvNote').value.trim()};
     if(id)Object.assign(e,rec);else D.carExpenses.push(Object.assign({id:App.uid('c')},rec));
     if(rec.mileage&&(+rec.mileage>+v.mileage||!v.mileage))v.mileage=rec.mileage;
-    App.save();App.closeSheet();renderVehicle();App.toast('저장했습니다');
+    App.save();App.closeSheet();renderVehicle();if(App.carDiaryRefresh)App.carDiaryRefresh();App.toast('저장했습니다');
   };
   const del=document.querySelector('[data-del]');
   if(del)del.onclick=async()=>{
-    if(await App.ask('이 차량 기록을 지울까요?','삭제')){D.carExpenses=D.carExpenses.filter(x=>x.id!==id);App.save();App.closeSheet();renderVehicle()}
+    if(await App.ask('이 차량 기록을 지울까요?','삭제')){D.carExpenses=D.carExpenses.filter(x=>x.id!==id);App.save();App.closeSheet();renderVehicle();if(App.carDiaryRefresh)App.carDiaryRefresh()}
   };
 }
