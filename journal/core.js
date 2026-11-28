@@ -4,7 +4,7 @@ const KEY='mj.v1';
 const App={};
 window.App=App;
 /* 빌드 표시 — index.html의 <meta name="app-version"> 값과 다르면 옛 화면이므로 한 번 새로 연다 */
-App.VERSION='20261129b';
+App.VERSION='20261129c';
 /* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
 const SEED_VER_V='20261129b';
 
@@ -151,6 +151,18 @@ App.load=function(){
     if(!D.restaurants.length||_sv!=='20261126h2'){
       try{App.foodSeed()}catch(e){console.warn(e)}
       try{localStorage.setItem('mj.seedVer','20261126h2')}catch(e){}
+    }
+  }
+  if(window.SEED_RESTAURANTS&&window.SEED_RESTAURANTS.length){
+    /* 2026-11-29 명함 4장 — 이미 심은 기기는 위 표시(mj.seedVer) 때문에 다시 심지 않으므로
+       이 묶음만 따로 표시를 두고, 이름이 같은 카드가 없는 곳만 더한다.
+       (목사님이 앱에서 고치거나 지운 카드는 되살리지 않는다) */
+    var _rv2='';try{_rv2=localStorage.getItem('mj.seedRestaurants2')||''}catch(e){}
+    if(_rv2!==SEED_CARDS_V){
+      try{
+        App.foodSeed('card20261129');
+        try{localStorage.setItem('mj.seedRestaurants2',SEED_CARDS_V)}catch(e){}
+      }catch(e){console.warn(e)}
     }
   }
   if(window.SEED_VERSES&&window.SEED_VERSES.length){

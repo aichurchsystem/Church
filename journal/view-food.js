@@ -16,18 +16,24 @@ App.foodMapUrl=function(r){
   if(r.mapUrl)return r.mapUrl;
   return 'https://map.naver.com/p/search/'+encodeURIComponent([r.name,r.address||r.region].filter(Boolean).join(' '));
 };
-App.foodSeed=function(){
+App.foodSeed=function(batch){
   if(!window.SEED_RESTAURANTS||!window.SEED_RESTAURANTS.length)return 0;
   let n=0;
+  const norm=s=>String(s||'').replace(/\s+/g,'').trim();
   window.SEED_RESTAURANTS.forEach(s=>{
+    /* batch 를 넘기면 그 묶음만 더한다(이름이 같은 카드가 이미 있으면 건너뛴다) */
+    if(batch&&s.seedBatch!==batch)return;
     const key=(s.name||'').trim()+'|'+(s.address||'').trim();
-    if(App.D.restaurants.some(r=>(r.name||'').trim()+'|'+(r.address||'').trim()===key))return;
+    const dup=batch?App.D.restaurants.some(r=>norm(r.name)===norm(s.name))
+      :App.D.restaurants.some(r=>(r.name||'').trim()+'|'+(r.address||'').trim()===key);
+    if(dup)return;
     App.D.restaurants.push({
       id:App.uid('f'),name:s.name||'',alias:s.alias||'',type:s.type||s.kind||'식당',region:s.region||'',address:s.address||'',
       menu:s.menu||'',price:s.price||'',hours:s.hours||'',rating:+s.rating||0,
       reviews:s.reviews||'',phone:s.phone||'',mapUrl:s.mapUrl||'',website:s.website||'',note:s.note||'',
       pick:!!s.pick,visited:s.visited===true,
-      photo:'',photoType:'',visits:(Array.isArray(s.visited)?s.visited:[]).filter(Boolean).map(d=>({id:App.uid('fv'),date:d,memo:''}))
+      photo:s.photo||'',photoType:s.photoType||'',
+      visits:(Array.isArray(s.visited)?s.visited:[]).filter(Boolean).map(d=>({id:App.uid('fv'),date:d,memo:''}))
     });
     n++;
   });
