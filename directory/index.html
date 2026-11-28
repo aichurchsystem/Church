@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B3556">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="노회 인명부 — 노회 회원 전용 자료">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>노회 인명부</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ══════════ 노회 코드 입력 ══════════ -->
+<section id="view-enter" class="auth-screen" hidden>
+  <div class="auth-card">
+    <div class="auth-emblem"><img src="assets/emblem-navy.png" alt="대한예수교장로회(백석) 로고" aria-hidden="true"></div>
+    <h1 class="auth-title">노회 인명부</h1>
+    <p class="auth-sub">발급받은 노회 코드를 입력하면<br>해당 노회의 인명부가 열립니다.</p>
+    <form id="enter-form" novalidate>
+      <label class="sr-only" for="org-code">노회 코드</label>
+      <input id="org-code" class="field" type="text" inputmode="latin" autocomplete="off"
+             autocapitalize="off" spellcheck="false" maxlength="32" placeholder="노회 코드 (8자 이상)">
+      <p class="form-error" id="enter-error" hidden></p>
+      <button type="submit" class="btn-primary" id="enter-submit" disabled>인명부 열기</button>
+    </form>
+    <p class="auth-foot">코드를 모르시면 노회 관리자에게 문의해 주세요.<br>이 인명부는 노회 회원 전용 자료입니다.</p>
+    <p class="auth-dev">앱개발자: <span id="enter-dev">박재용</span></p>
+  </div>
+</section>
+
+<!-- ══════════ 인명부 ══════════ -->
+<div id="view-directory" hidden>
+
+  <!-- ── 표지(메인) ───────────────────────────────── -->
+  <section id="page-cover" class="page cover-page" aria-label="표지">
+    <div class="cover-head" id="cover-plate">
+      <div class="cover-seal">
+        <img class="cover-emblem" id="cover-emblem" src="assets/emblem-white.png" alt="교단 로고">
+      </div>
+      <p class="cover-denom" id="cover-denom">대한예수교장로회(백석)</p>
+      <h1 class="cover-title" id="cover-title">노회 인명부</h1>
+      <p class="cover-subtitle" id="cover-subtitle" hidden></p>
+      <p class="cover-term" id="cover-term"></p>
+    </div>
+
+    <!-- 단체 사진 — 어둡게 덮지 않고 환하게, 사진 위에 글자 없음 -->
+    <figure class="cover-photo" id="cover-photo" hidden>
+      <img id="cover-photo-img" src="" alt="노회 단체 사진">
+    </figure>
+
+    <div id="offline-note" class="offline-note" hidden>오프라인 상태입니다. 인명부는 정상적으로 사용할 수 있습니다.</div>
+
+    <!-- 노회 임원 — 표지에서 가장 먼저 눈에 들어오는 명단 -->
+    <section class="card cover-officers" id="cover-officers-card" aria-labelledby="cover-officers-title">
+      <h2 class="card-title" id="cover-officers-title">노회 임원</h2>
+      <ul class="officers-grid cover-officers-grid" id="cover-officers-list"></ul>
+    </section>
+
+    <!-- 통계 -->
+    <div class="cover-stats" id="cover-stats-card">
+      <ul class="cover-facts" id="cover-facts"></ul>
+    </div>
+
+    <div class="cover-search-card">
+      <form class="cover-search" id="cover-search" role="search" novalidate>
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path>
+        </svg>
+        <label class="sr-only" for="q">회원 검색</label>
+        <input id="q" type="search" placeholder="이름을 검색해 주세요" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="q-clear" id="q-clear" aria-label="검색어 지우기" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+        <button type="submit" class="cover-go" id="cover-go">찾기</button>
+      </form>
+      <p class="cover-hint" id="cover-hint">이름을 검색해 주세요 · 초성(예: ㅂㅅ)과 부분 일치도 찾습니다</p>
+      <p class="cover-privacy" id="cover-privacy">명단은 검색한 분만 보입니다.</p>
+    </div>
+
+    <button type="button" class="cover-more" id="cover-officers">
+      <span>노회 임원·교육 명단 전체 보기</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </button>
+
+    <div class="install-note" id="cover-install" hidden>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"></path><path d="M8 11l4 4 4-4"></path><rect x="5" y="18" width="14" height="3" rx="1.5"></rect></svg>
+      <span id="cover-install-text"></span>
+    </div>
+
+    <p class="browser-note" id="cover-appnote" hidden></p>
+
+    <footer class="foot">
+      <img class="foot-seal" id="foot-seal" src="assets/emblem-color.png" alt="" aria-hidden="true">
+      <p class="foot-title" id="foot-contact-title">인명부 관리 및 수정 문의</p>
+      <p class="foot-line">관리자: <span id="foot-admin">서기 박재용목사</span> · <a id="foot-tel" href="tel:">-</a></p>
+      <p class="foot-dev" id="foot-dev">앱개발자: 박재용</p>
+      <p class="foot-copy" id="foot-copy"></p>
+    </footer>
+  </section>
+
+  <!-- ── 검색 결과 ─────────────────────────────────── -->
+  <section id="page-results" class="page results-page" aria-label="검색 결과" hidden>
+    <header class="result-head">
+      <button type="button" class="result-back" id="results-back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+        <span>표지</span>
+      </button>
+      <div class="search-box compact result-search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path>
+        </svg>
+        <label class="sr-only" for="q-result">회원 검색</label>
+        <input id="q-result" type="search" placeholder="이름으로 찾기" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="q-clear" id="q-result-clear" aria-label="검색어 지우기" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="filters" aria-label="검색 조건">
+      <div class="chip-row">
+        <span class="chip-label">시찰</span>
+        <div class="chips" id="chips-sachal" role="group" aria-label="시찰 필터"></div>
+      </div>
+      <div class="chip-row">
+        <span class="chip-label">직분</span>
+        <div class="chips" id="chips-rank" role="group" aria-label="직분 필터"></div>
+      </div>
+      <div class="chip-row" id="position-row" hidden>
+        <span class="chip-label">직책</span>
+        <div class="chips" id="chips-position" role="group" aria-label="직책 필터"></div>
+      </div>
+      <p class="hint">초성 검색 가능 (예: ㄱㅅㅁ) · 띄어쓰기 무관 · 영문 대소문자 무관</p>
+    </section>
+
+    <div class="result-bar">
+      <p class="result-summary" id="result-summary">검색 결과 <b>0</b>명</p>
+      <label class="sort-wrap">
+        <span>정렬</span>
+        <select id="sort">
+          <option value="name">이름 가나다</option>
+          <option value="sachal">시찰별 묶기</option>
+          <option value="joined">노회 전입 순</option>
+          <option value="rank">직분 순</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="member-list" class="member-grid" role="list"></div>
+
+    <div id="member-empty" class="empty card" hidden>
+      <p class="empty-title">일치하는 사람이 없습니다.</p>
+      <p class="empty-sub">이름의 일부나 초성(예: ㄱㅅㅁ)으로 다시 검색해 보세요.</p>
+      <button type="button" class="btn-ghost" id="empty-reset">검색어 지우기</button>
+    </div>
+
+    <p class="result-tip">검색을 지우면 표지로 돌아갑니다. 명단 전체는 표시되지 않습니다.</p>
+  </section>
+
+  <!-- ── 노회 임원·교육 ────────────────────────────── -->
+  <section id="page-org" class="page org-page" aria-label="노회 임원과 교육 명단" hidden>
+    <header class="result-head">
+      <button type="button" class="result-back" id="org-back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+        <span>표지</span>
+      </button>
+      <p class="org-head-title" id="org-head-title">노회 임원</p>
+    </header>
+
+    <section class="card officers" id="officers-card" hidden>
+      <h2 class="card-title" id="officers-title">노회 임원</h2>
+      <ul class="officers-grid" id="officers"></ul>
+    </section>
+
+    <section class="card officers" id="education-card" hidden>
+      <h2 class="card-title" id="education-title">교육국</h2>
+      <ul class="officers-grid" id="education"></ul>
+    </section>
+
+    <p class="result-tip" id="org-empty" hidden>등록된 임원·교육 명단이 없습니다. 관리자 화면의 [문구·임원]에서 넣을 수 있습니다.</p>
+  </section>
+
+  <div class="privacy-bar">
+    <p id="privacy-text">본 인명부는 노회 회원 전용 자료입니다. 개인정보의 무단 복제 및 외부 배포를 금합니다.</p>
+    <button type="button" class="privacy-admin" id="open-admin">관리자</button>
+  </div>
+</div>
+
+<!-- ══════════ 관리자 ══════════ -->
+<section id="view-admin" class="screen" hidden>
+  <!-- 로그인 -->
+  <div class="auth-screen admin-auth" id="admin-login">
+    <div class="auth-card">
+      <div class="lock-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.2"></rect><path d="M8.5 10V7.5a3.5 3.5 0 017 0V10"></path></svg>
+      </div>
+      <h1 class="auth-title sm">관리자 로그인</h1>
+      <p class="auth-sub">인명부 관리자만 접근할 수 있습니다.</p>
+      <form id="login-form" novalidate>
+        <label class="sr-only" for="login-id">아이디</label>
+        <input id="login-id" class="field" type="text" autocomplete="username" placeholder="아이디" spellcheck="false">
+        <label class="sr-only" for="login-pw">비밀번호</label>
+        <input id="login-pw" class="field" type="password" autocomplete="current-password" placeholder="비밀번호">
+        <p class="form-error" id="login-error" hidden></p>
+        <button type="submit" class="btn-primary" id="login-submit" disabled>로그인</button>
+      </form>
+      <button type="button" class="link-btn" id="login-forgot">비밀번호를 잊으셨습니까?</button>
+      <button type="button" class="link-btn" id="login-back">인명부로 돌아가기</button>
+    </div>
+  </div>
+
+  <!-- 첫 관리자 등록 -->
+  <div class="auth-screen admin-auth" id="admin-setup" hidden>
+    <div class="auth-card">
+      <div class="lock-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.2"></rect><path d="M8.5 10V7.5a3.5 3.5 0 017 0V10"></path></svg>
+      </div>
+      <h1 class="auth-title sm">관리자 계정 만들기</h1>
+      <p class="auth-sub">이 노회에 아직 관리자 계정이 없습니다.<br>설정 코드와 함께 첫 관리자 계정을 만듭니다.</p>
+      <form id="setup-form" novalidate>
+        <input id="setup-code" class="field" type="text" placeholder="관리자 설정 코드" autocomplete="off" spellcheck="false">
+        <input id="setup-id" class="field" type="text" placeholder="관리자 아이디" autocomplete="off" spellcheck="false">
+        <input id="setup-pw" class="field" type="password" placeholder="비밀번호 (8자 이상)" autocomplete="new-password">
+        <input id="setup-pw2" class="field" type="password" placeholder="비밀번호 확인" autocomplete="new-password">
+        <p class="form-error" id="setup-error" hidden></p>
+        <button type="submit" class="btn-primary" id="setup-submit">계정 만들기</button>
+      </form>
+      <button type="button" class="link-btn" id="setup-back">인명부로 돌아가기</button>
+    </div>
+  </div>
+
+  <!-- 비밀번호 재설정(설정 코드) -->
+  <div class="auth-screen admin-auth" id="admin-reset" hidden>
+    <div class="auth-card">
+      <div class="lock-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.2"></rect><path d="M8.5 10V7.5a3.5 3.5 0 017 0V10"></path></svg>
+      </div>
+      <h1 class="auth-title sm">비밀번호 재설정</h1>
+      <p class="auth-sub">노회 관리자 설정 코드를 넣으면<br>새 비밀번호로 바꿀 수 있습니다.</p>
+      <form id="reset-form" novalidate>
+        <input id="reset-code" class="field" type="text" placeholder="관리자 설정 코드" autocomplete="off" spellcheck="false">
+        <input id="reset-pw" class="field" type="password" placeholder="새 비밀번호 (8자 이상)" autocomplete="new-password">
+        <input id="reset-pw2" class="field" type="password" placeholder="새 비밀번호 확인" autocomplete="new-password">
+        <p class="form-error" id="reset-error" hidden></p>
+        <button type="submit" class="btn-primary" id="reset-submit">비밀번호 바꾸기</button>
+      </form>
+      <button type="button" class="link-btn" id="reset-back">로그인으로 돌아가기</button>
+    </div>
+  </div>
+
+  <!-- 관리자 패널 -->
+  <div id="admin-panel" hidden>
+    <div class="page">
+      <header class="admin-head">
+        <div class="admin-head-main">
+          <p class="admin-org" id="admin-org">노회 · 회기</p>
+          <h1 class="admin-title">인명부 관리</h1>
+          <p class="admin-meta" id="admin-meta">회원 0명</p>
+        </div>
+        <div class="admin-head-actions">
+          <button type="button" class="btn-ghost sm" id="admin-to-directory">표지 보기</button>
+          <button type="button" class="btn-ghost sm" id="admin-logout">로그아웃</button>
+        </div>
+      </header>
+
+      <p class="admin-warn" id="admin-default-pw" hidden>지금은 처음 받은 기본 비밀번호입니다. [기본 설정]에서 새 비밀번호로 바꿔 주세요.</p>
+      <p class="store-note" id="admin-store-note" hidden></p>
+
+      <nav class="tabs" role="tablist" aria-label="관리자 메뉴">
+        <button type="button" class="tab is-on" role="tab" aria-selected="true" data-tab="members">인명 관리</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="excel">엑셀 등록</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="churches">교회 관리</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="texts">문구·임원</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="data">자료 관리</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="settings">기본 설정</button>
+      </nav>
+
+      <!-- ── 인명 관리 ── -->
+      <section class="tab-panel" id="tab-members">
+        <div class="panel-bar">
+          <div class="search-box compact">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+            <label class="sr-only" for="admin-q">관리자 회원 검색</label>
+            <input id="admin-q" type="search" placeholder="이름 또는 시찰 검색" autocomplete="off">
+          </div>
+          <button type="button" class="btn-primary sm" id="admin-add">신규 인명 등록</button>
+        </div>
+
+        <div class="admin-filters">
+          <label class="mini-select"><span>직분</span>
+            <select id="filter-rank"><option value="">직분 전체</option></select>
+          </label>
+          <label class="mini-select"><span>교회</span>
+            <select id="filter-church"><option value="">교회 전체</option></select>
+          </label>
+          <label class="mini-select"><span>노회직책</span>
+            <select id="filter-position"><option value="">노회직책 전체</option></select>
+          </label>
+          <button type="button" class="link-btn" id="filter-reset">조건 지우기</button>
+        </div>
+
+        <p class="panel-note" id="admin-sample-note" hidden>지금은 예시 데이터입니다. <b>엑셀 등록</b>에서 실제 명단을 올리면 한 번에 바뀝니다.</p>
+        <p class="admin-count" id="admin-count">이름순 · 0명</p>
+        <p class="panel-note dim" id="admin-quality" hidden></p>
+        <div class="admin-list" id="admin-list"></div>
+        <p class="admin-empty" id="admin-empty" hidden></p>
+      </section>
+
+      <!-- ── 엑셀 등록 ── -->
+      <section class="tab-panel" id="tab-excel" hidden>
+        <div class="card">
+          <h2 class="card-title">1. 인명부 등록 양식 내려받기</h2>
+          <p class="panel-note">양식은 <b>이름·시찰·직분·교회직책·소속교회·휴대전화·유선전화·생년월일·회원 구분·전도사합격일·강도사합격일·목사임직일·노회전입일·학교·학위·주소·노회직책·기타·정보동의</b> 19항목입니다. 3번째 줄의 '홍길동' 예시는 등록되지 않습니다.</p>
+          <div class="row-btns">
+            <button type="button" class="btn-primary sm" id="template-xlsx">엑셀 양식 내려받기</button>
+            <button type="button" class="btn-ghost sm" id="template-csv">CSV 양식 내려받기</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">2. 작성한 양식 올리기</h2>
+          <label class="file-drop">
+            <input type="file" id="excel-file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+            <span id="excel-file-label">엑셀(.xlsx) 또는 CSV 파일 고르기</span>
+          </label>
+          <p class="panel-note dim">이미 있는 분(같은 이름+전화번호)은 빈 칸만 채워 갱신하고, 없는 교회는 교회 관리에 자동으로 등록됩니다.</p>
+          <p class="form-error" id="excel-error" hidden></p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">표 붙여넣기</h2>
+          <p class="panel-note">엑셀에서 표를 복사해(Ctrl+C) 아래에 붙여넣으면 파일 없이도 읽습니다.</p>
+          <label class="sr-only" for="paste-area">붙여넣을 표</label>
+          <textarea id="paste-area" class="field area" rows="4" placeholder="이름&#9;시찰&#9;직분&#9;교회직책&#9;소속교회&#9;휴대전화"></textarea>
+          <div class="row-btns">
+            <button type="button" class="btn-primary sm" id="paste-preview">미리보기</button>
+            <button type="button" class="btn-ghost sm" id="paste-clear">지우기</button>
+          </div>
+        </div>
+
+        <div class="card" id="excel-result" hidden>
+          <h2 class="card-title">3. 올린 내용 확인</h2>
+          <p class="panel-note" id="excel-summary"></p>
+          <div class="excel-issues" id="excel-issues" hidden></div>
+          <div class="table-scroll">
+            <table class="preview-table" id="excel-table"></table>
+          </div>
+          <div class="row-btns">
+            <button type="button" class="btn-primary sm" id="excel-apply">등록하기</button>
+            <button type="button" class="btn-ghost sm" id="excel-cancel">취소</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 교회 관리 ── -->
+      <section class="tab-panel" id="tab-churches" hidden>
+        <div class="panel-bar">
+          <div class="search-box compact">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+            <label class="sr-only" for="church-q">교회 검색</label>
+            <input id="church-q" type="search" placeholder="교회 이름·담임·시찰 검색" autocomplete="off">
+          </div>
+          <button type="button" class="btn-primary sm" id="church-add">교회 등록</button>
+        </div>
+        <p class="admin-count" id="church-count">교회 0곳</p>
+        <div class="admin-list" id="church-list"></div>
+        <p class="admin-empty" id="church-empty" hidden>등록된 교회가 없습니다. [교회 등록]으로 하나씩 넣어 주세요.</p>
+      </section>
+
+      <!-- ── 문구·임원 ── -->
+      <section class="tab-panel" id="tab-texts" hidden>
+        <form class="card" id="texts-form" novalidate>
+          <h2 class="card-title">표지·화면 문구</h2>
+          <p class="panel-note">여기서 고친 글자가 표지·검색 화면·하단 안내에 그대로 나옵니다. 다른 노회에 넘길 때도 이 칸만 바꾸면 됩니다.</p>
+          <div class="form-grid">
+            <label class="fld"><span>교단 명칭</span><input id="txt-denomination" class="field" type="text" placeholder="대한예수교장로회(백석)" autocomplete="off"></label>
+            <label class="fld"><span>노회·단체 명칭</span><input id="txt-presbytery" class="field" type="text" placeholder="서울강동노회" autocomplete="off"></label>
+            <label class="fld"><span>표지 제목</span><input id="txt-title" class="field" type="text" placeholder="서울강동노회 인명부" autocomplete="off"></label>
+            <label class="fld"><span>표지 부제</span><input id="txt-subtitle" class="field" type="text" placeholder="예: 회원 수첩" autocomplete="off"></label>
+            <label class="fld"><span>회기</span><input id="txt-term" class="field" type="text" placeholder="제88회기" autocomplete="off"></label>
+            <label class="fld"><span>기준일</span><input id="txt-asof" class="field" type="text" placeholder="2026년 10월 기준" autocomplete="off"></label>
+            <label class="fld wide"><span>검색 안내문</span><input id="txt-searchhint" class="field" type="text" placeholder="이름을 검색해 주세요 · 초성(예: ㅂㅅ)과 부분 일치도 찾습니다" autocomplete="off"></label>
+            <label class="fld wide"><span>표지 개인정보 안내문</span><input id="txt-coverlead" class="field" type="text" placeholder="명단은 검색한 분만 보입니다." autocomplete="off"></label>
+            <label class="fld wide"><span>하단 개인정보 안내문</span><textarea id="txt-notice" class="field area" rows="2" placeholder="본 인명부는 노회 회원 전용 자료입니다."></textarea></label>
+            <label class="fld"><span>하단 문의 제목</span><input id="txt-contactnote" class="field" type="text" placeholder="인명부 관리 및 수정 문의" autocomplete="off"></label>
+            <label class="fld"><span>관리자 표시 이름</span><input id="txt-adminlabel" class="field" type="text" placeholder="서기 박재용목사" autocomplete="off"></label>
+            <label class="fld"><span>관리자 연락처</span><input id="txt-adminphone" class="field" type="tel" placeholder="010-0000-0000" autocomplete="off"></label>
+            <label class="fld"><span>저작권 문구</span><input id="txt-copyright" class="field" type="text" placeholder="© 2026 서울강동노회" autocomplete="off"></label>
+            <label class="fld"><span>앱 개발자 표시</span><input id="txt-developer" class="field" type="text" placeholder="박재용" autocomplete="off"></label>
+          </div>
+
+          <h2 class="card-title officers-title" id="officers-edit-title">노회 임원 명단</h2>
+          <p class="panel-note">직책과 이름을 넣고, 순서는 ↑ ↓ 로 바꿉니다. 표지의 [노회 임원·교육 명단] 화면에 나옵니다.</p>
+          <div class="list-editor" id="officers-editor"></div>
+          <div class="row-btns">
+            <button type="button" class="btn-ghost sm" id="officers-add">+ 임원 한 줄 추가</button>
+          </div>
+
+          <h2 class="card-title officers-title">교육 명단</h2>
+          <p class="panel-note">교육국·교육위원회처럼 따로 보여 줄 명단입니다. 제목과 줄을 바꿀 수 있습니다.</p>
+          <label class="fld wide"><span>교육 명단 제목</span><input id="txt-edutitle" class="field" type="text" placeholder="교육국" autocomplete="off"></label>
+          <div class="list-editor" id="education-editor"></div>
+          <div class="row-btns">
+            <button type="button" class="btn-ghost sm" id="education-add">+ 교육 한 줄 추가</button>
+          </div>
+
+          <p class="form-error" id="texts-error" hidden></p>
+          <div class="row-btns">
+            <button type="submit" class="btn-primary sm">문구 저장</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ── 자료 관리 ── -->
+      <section class="tab-panel" id="tab-data" hidden>
+        <div class="card">
+          <h2 class="card-title">전체 자료 오류 검사</h2>
+          <p class="panel-note">시찰·교회·연락처가 비었거나 전화번호 형식이 틀린 곳, 동의하지 않은 분, 같은 이름을 찾아냅니다.</p>
+          <div class="row-btns"><button type="button" class="btn-primary sm" id="check-run">오류 검사하기</button></div>
+          <div class="check-result" id="check-result" hidden>
+            <p class="check-summary" id="check-summary"></p>
+            <div class="check-groups" id="check-groups"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">회원에게 보내기 · 배포 링크</h2>
+          <p class="panel-note">회원이 휴대폰으로 인명부를 설치해 쓰도록 <b>받기 주소</b>를 만들어 보냅니다. 링크를 받은 회원은 앱을 열어 자료를 받고 바탕화면에 설치합니다.</p>
+          <div class="inline-field">
+            <label class="sr-only" for="publish-code">배포 암호</label>
+            <input id="publish-code" class="field" type="text" placeholder="배포 암호" autocomplete="off" spellcheck="false">
+            <button type="button" class="btn-primary sm" id="publish-build">배포 링크 만들기</button>
+          </div>
+          <div class="publish-box" id="publish-result" hidden>
+            <p class="publish-text" id="publish-text"></p>
+            <div class="link-box"><code id="publish-link">-</code></div>
+            <div class="row-btns">
+              <button type="button" class="btn-ghost sm" id="publish-copy">링크 복사</button>
+              <button type="button" class="btn-ghost sm" id="publish-share">보내기(공유)</button>
+            </div>
+            <p class="panel-note dim">자료를 고치면 링크를 새로 만들지 않아도, 회원이 앱을 열 때 최신 자료를 다시 받습니다. 인쇄물·QR에는 이 주소를 쓰면 됩니다.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">오프라인 파일 만들기</h2>
+          <p class="panel-note">인터넷이 없는 곳에 USB·메신저 파일로 전달할 때 씁니다. 파일 하나에 명단·사진·화면이 모두 들어 있고, 받은 사람은 크롬이나 엣지로 열면 됩니다. 관리자 로그인 정보는 들어가지 않습니다.</p>
+          <div class="row-btns">
+            <button type="button" class="btn-primary sm" id="offline-build">회원용 오프라인 파일 만들기</button>
+            <button type="button" class="btn-ghost sm" id="release-json">배포본 JSON 만들기</button>
+          </div>
+          <p class="panel-note dim" id="offline-note-text">만들기 시작하면 파일 크기와 진행 상태가 여기에 나옵니다.</p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">백업 · 복원</h2>
+          <p class="panel-note">명단과 교회, 기본 설정을 파일 하나로 저장합니다. 암호를 넣으면 암호화되어 저장되고, 비우면 평범한 JSON으로 저장됩니다.</p>
+          <div class="inline-field">
+            <label class="sr-only" for="backup-password">백업 암호</label>
+            <input id="backup-password" class="field" type="password" placeholder="백업 암호 (권장)" autocomplete="new-password">
+            <button type="button" class="btn-primary sm" id="backup-build">백업 파일 만들기</button>
+          </div>
+          <label class="file-drop small">
+            <input type="file" id="backup-file" accept=".json,.gdbak,application/json">
+            <span id="backup-file-label">백업 파일로 복원</span>
+          </label>
+          <p class="panel-note dim" id="backup-note">복원하면 지금 자료를 모두 지우고 백업 내용으로 바꿉니다. 관리자 계정과 글자 크기는 그대로 둡니다.</p>
+          <div class="row-btns"><button type="button" class="link-btn" id="reset-local">이 기기의 수정을 지우고 자료 파일의 명단으로 되돌리기</button></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">CSV 내보내기</h2>
+          <p class="panel-note">엑셀에서 바로 열립니다. 사진은 빠지고 21개 항목이 나옵니다.</p>
+          <div class="row-btns"><button type="button" class="btn-primary sm" id="export-csv">CSV 내려받기</button></div>
+          <p class="panel-note dim" id="meta-note"></p>
+        </div>
+
+        <div class="card danger-card">
+          <h2 class="card-title">전체 자료 삭제</h2>
+          <p class="panel-note">삭제 전에 위의 백업 파일 만들기로 자료를 저장해 두세요. 관리자 계정과 기본 설정은 남습니다. 계속하려면 아래에 <b>삭제</b>라고 입력하세요.</p>
+          <div class="inline-field">
+            <label class="sr-only" for="danger-word">삭제 확인</label>
+            <input id="danger-word" class="field" type="text" placeholder="삭제 입력" autocomplete="off">
+            <button type="button" class="btn-danger sm" id="delete-all" disabled>전체 자료 삭제하기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 기본 설정 ── -->
+      <section class="tab-panel" id="tab-settings" hidden>
+        <form class="card" id="brand-form" novalidate>
+          <h2 class="card-title">인명부 정보</h2>
+          <div class="form-grid">
+            <label class="fld"><span>교단 명칭</span><input id="brand-denomination" class="field" type="text" placeholder="대한예수교장로회(백석)" autocomplete="off"></label>
+            <label class="fld"><span>노회 명칭</span><input id="brand-presbytery" class="field" type="text" placeholder="서울강동노회" autocomplete="off"></label>
+            <label class="fld"><span>회기</span><input id="brand-term" class="field" type="text" placeholder="제88회기" autocomplete="off"></label>
+            <label class="fld"><span>발행 연월</span><input id="brand-asof" class="field" type="text" placeholder="2026년 10월 기준" autocomplete="off"></label>
+            <label class="fld wide"><span>인명부 제목</span><input id="brand-title" class="field" type="text" placeholder="서울강동노회 인명부" autocomplete="off"></label>
+          </div>
+
+          <div class="media-pickers">
+            <div class="logo-picker">
+              <div class="logo-preview" id="logo-preview"><img id="logo-preview-img" alt="로고 미리보기" hidden></div>
+              <div class="logo-actions">
+                <span class="fld-label">노회 로고</span>
+                <label class="file-drop inline">
+                  <input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+                  <span>로고 파일 넣기</span>
+                </label>
+                <button type="button" class="link-btn" id="logo-reset">기본 로고로 되돌리기</button>
+                <p class="panel-note">정사각형 PNG나 SVG를 권합니다. 512×512 이상이면 설치 아이콘으로도 좋습니다.</p>
+              </div>
+            </div>
+
+            <div class="logo-picker">
+              <div class="photo-preview" id="hero-preview"><img id="hero-preview-img" alt="단체 사진 미리보기" hidden></div>
+              <div class="logo-actions">
+                <span class="fld-label">단체 사진 (표지 배경)</span>
+                <label class="file-drop inline">
+                  <input type="file" id="hero-file" accept="image/png,image/jpeg,image/webp">
+                  <span>사진 넣기</span>
+                </label>
+                <button type="button" class="link-btn" id="hero-reset">사진 지우기</button>
+                <p class="panel-note">가로로 긴 사진이 잘 어울립니다. 표지 배경에 테두리 없이 깔립니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="card-title officers-title">하단 안내문 · 관리자 연락처</h2>
+          <label class="fld wide"><span>하단 안내문</span><textarea id="brand-notice" class="field area" rows="2" placeholder="본 인명부는 노회 회원 전용 자료입니다."></textarea></label>
+          <div class="form-grid">
+            <label class="fld"><span>관리자 이름</span><input id="brand-adminlabel" class="field" type="text" placeholder="서기 박재용목사" autocomplete="off"></label>
+            <label class="fld"><span>관리자 연락처</span><input id="brand-adminphone" class="field" type="tel" placeholder="010-0000-0000" autocomplete="off"></label>
+            <label class="fld"><span>앱 개발자 표시</span><input id="brand-developer" class="field" type="text" placeholder="박재용" autocomplete="off"></label>
+            <div class="fld"><span>글자 크기</span>
+              <div class="seg" id="font-size" role="group" aria-label="글자 크기">
+                <button type="button" data-size="보통" class="is-on">보통</button>
+                <button type="button" data-size="크게">크게</button>
+                <button type="button" data-size="아주 크게">아주 크게</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="form-error" id="brand-error" hidden></p>
+          <div class="row-btns">
+            <button type="submit" class="btn-primary sm">설정 저장</button>
+            <button type="button" class="btn-ghost sm" id="brand-reset">기본 설정으로 되돌리기</button>
+          </div>
+        </form>
+
+        <div class="card">
+          <h2 class="card-title">관리자 아이디·비밀번호</h2>
+          <form id="cred-form" novalidate>
+            <div class="form-grid">
+              <label class="fld"><span>새 아이디</span><input id="cred-id" class="field" type="text" autocomplete="off" spellcheck="false"></label>
+              <label class="fld"><span>현재 비밀번호</span><input id="cred-current" class="field" type="password" autocomplete="current-password"></label>
+              <label class="fld"><span>새 비밀번호 (8자 이상)</span><input id="cred-new" class="field" type="password" autocomplete="new-password"></label>
+              <label class="fld"><span>새 비밀번호 확인</span><input id="cred-new2" class="field" type="password" autocomplete="new-password"></label>
+            </div>
+            <p class="form-error" id="cred-error" hidden></p>
+            <div class="row-btns"><button type="submit" class="btn-primary sm">계정 바꾸기</button></div>
+            <p class="panel-note dim">비밀번호를 잊으면 로그인 화면의 [비밀번호를 잊으셨습니까?]에서 설정 코드로 다시 정할 수 있습니다.</p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">이 기기의 노회 코드</h2>
+          <p class="panel-note">다른 노회 자료와 섞이지 않도록, 이 기기에는 이 노회 코드의 명단만 저장됩니다.</p>
+          <div class="code-row">
+            <code id="tenant-code">-</code>
+            <button type="button" class="btn-ghost sm" id="copy-code">복사</button>
+          </div>
+          <p class="panel-note dim">이 코드는 노회를 구분하는 열쇠입니다. 외부에 공개하지 말고 노회원에게만 나눠 주세요.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 회원 상세 ══════════ -->
+<div id="detail-layer" class="layer" hidden>
+  <div class="sheet sheet-detail" role="dialog" aria-modal="true" aria-labelledby="detail-name">
+    <button type="button" class="sheet-close" id="detail-close" aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+    <div class="detail-hero" id="detail-hero">
+      <div class="detail-bg" id="detail-bg"></div>
+      <div class="detail-veil"></div>
+      <button type="button" class="medallion" id="detail-avatar" aria-label="사진 크게 보기">·</button>
+      <h2 class="detail-name" id="detail-name">이름</h2>
+      <p class="detail-sub" id="detail-sub"></p>
+      <div class="font-btns" role="group" aria-label="글자 크기">
+        <button type="button" data-size="보통" class="is-on">가</button>
+        <button type="button" data-size="크게" aria-label="크게">가+</button>
+        <button type="button" data-size="아주 크게" aria-label="아주 크게">가++</button>
+      </div>
+    </div>
+    <div class="detail-actions">
+      <a class="act act-primary" id="detail-call" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h3l1.6 4-2 1.4a11 11 0 005.5 5.5l1.4-2 4 1.6v3a2 2 0 01-2.2 2A16.5 16.5 0 014.5 6.2 2 2 0 016.5 4z"></path></svg>
+        <span>전화하기</span>
+      </a>
+      <a class="act" id="detail-sms" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>
+        <span>문자</span>
+      </a>
+      <button type="button" class="act" id="detail-image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v9"></path><path d="M8.5 10.5L12 14l3.5-3.5"></path><rect x="4.5" y="17.5" width="15" height="2.6" rx="1.3"></rect></svg>
+        <span>이미지 저장</span>
+      </button>
+    </div>
+    <dl class="info-list" id="detail-info"></dl>
+    <figure class="church-photo" id="detail-church-photo" hidden>
+      <img id="detail-church-img" src="" alt="소속교회 사진">
+      <figcaption id="detail-church-cap">소속교회</figcaption>
+    </figure>
+    <div class="sheet-foot" id="detail-admin-actions" hidden>
+      <button type="button" class="btn-ghost" id="detail-edit">수정</button>
+      <button type="button" class="btn-danger" id="detail-del">삭제</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 저장할 이미지 미리보기 ══════════ -->
+<div id="save-layer" class="layer" hidden>
+  <div class="sheet sheet-save" role="dialog" aria-modal="true" aria-labelledby="save-title">
+    <div class="form-head">
+      <h2 id="save-title">인명부 이미지</h2>
+      <button type="button" class="sheet-close inline" id="save-close" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <p class="save-guide" id="save-guide"></p>
+    <div class="save-preview"><img id="save-preview-img" alt="저장할 인명부 이미지"></div>
+    <div class="sheet-foot">
+      <button type="button" class="btn-ghost" id="save-close2">닫기</button>
+      <a class="btn-primary" id="save-download" download>내려받기</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 사진 크게 보기 ══════════ -->
+<div id="photo-layer" class="layer photo-layer" hidden>
+  <img id="photo-zoom-img" src="" alt="">
+</div>
+
+<!-- ══════════ 인명 등록·수정 ══════════ -->
+<div id="form-layer" class="layer" hidden>
+  <div class="sheet sheet-form" role="dialog" aria-modal="true" aria-labelledby="form-title">
+    <div class="form-head">
+      <h2 id="form-title">신규 인명 등록</h2>
+      <button type="button" class="sheet-close inline" id="form-close" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <form id="member-form" novalidate>
+      <div class="media-row">
+        <div class="media-item">
+          <div class="media-thumb" id="form-photo-preview"><span class="media-initial" id="form-photo-initial">·</span><img id="form-photo-img" alt="" hidden></div>
+          <label class="file-drop inline tiny">
+            <input type="file" id="form-photo-file" accept="image/jpeg,image/png,image/webp">
+            <span>사진 올리기</span>
+          </label>
+          <button type="button" class="link-btn" id="form-photo-clear">사진 지우기</button>
+          <p class="media-note">세로 사진 권장 · 큰 사진은 720px로 줄여 저장</p>
+        </div>
+        <div class="media-item wide">
+          <div class="media-thumb banner" id="form-bg-preview"><img id="form-bg-img" alt="" hidden><span class="media-initial" id="form-bg-none">배경 없음 (기본 남색)</span></div>
+          <label class="file-drop inline tiny">
+            <input type="file" id="form-bg-file" accept="image/jpeg,image/png,image/webp">
+            <span>배경 올리기</span>
+          </label>
+          <button type="button" class="link-btn" id="form-bg-clear">배경 지우기</button>
+          <p class="media-note">가로로 긴 사진 · 큰 사진은 1600px로 줄여 저장</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="fld"><span>이름 <b class="req">*</b></span><input name="name" class="field" required autocomplete="off"></label>
+        <label class="fld"><span>시찰</span><input name="sachal" class="field" list="dl-sachal" autocomplete="off"></label>
+        <label class="fld"><span>닉네임 · 별칭</span><input name="nickname" class="field" autocomplete="off"></label>
+        <label class="fld"><span>현재 직분</span>
+          <select name="rank" class="field">
+            <option value="">선택</option>
+            <option>목사</option>
+            <option>강도사</option>
+            <option>전도사</option>
+            <option>장로</option>
+            <option>선교사</option>
+            <option>권사</option>
+            <option>집사</option>
+            <option>기타</option>
+          </select>
+        </label>
+        <label class="fld"><span>교회 내 직책</span><input name="churchRole" class="field" list="dl-churchrole" autocomplete="off" placeholder="담임목사, 부목사"></label>
+        <label class="fld"><span>소속교회</span><input name="church" class="field" list="dl-church" autocomplete="off" placeholder="교회 이름 입력 (없으면 자동 등록)"></label>
+        <label class="fld"><span>휴대전화번호</span><input name="mobile" class="field" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000"></label>
+        <label class="fld"><span>유선전화</span><input name="phone" class="field" type="tel" inputmode="tel" autocomplete="off" placeholder="02-000-0000"></label>
+        <label class="fld"><span>생년월일</span><input name="birth" class="field" type="date"></label>
+        <label class="fld"><span>회원 구분</span><input name="status" class="field" list="dl-status" autocomplete="off" placeholder="정회원"></label>
+        <label class="fld"><span>노회 직분·직책</span><input name="position" class="field" list="dl-position" autocomplete="off" placeholder="노회장, 서기"></label>
+        <label class="fld"><span>전도사고시 합격일</span><input name="evangelistExamDate" class="field" type="date"></label>
+        <label class="fld"><span>강도사고시 합격일</span><input name="licentiateExamDate" class="field" type="date"></label>
+        <label class="fld"><span>목사안수일</span><input name="ordinationDate" class="field" type="date"></label>
+        <label class="fld"><span>교단 가입일</span><input name="denominationJoinDate" class="field" type="date"></label>
+        <label class="fld"><span>노회 전입일</span><input name="joinedDate" class="field" type="date"></label>
+        <label class="fld"><span>학교</span><input name="school" class="field" list="dl-school" autocomplete="off" placeholder="백석신학대학원"></label>
+        <label class="fld"><span>학위</span><input name="degree" class="field" list="dl-degree" autocomplete="off" placeholder="목회학석사"></label>
+        <label class="fld wide"><span>주소</span><input name="address" class="field" autocomplete="off"></label>
+        <label class="fld wide"><span>기타</span><textarea name="note" class="field area" rows="2" placeholder="비고"></textarea></label>
+        <label class="fld wide consent-row"><span>개인정보 수집 및 인명부 게재에 동의함</span>
+          <span class="consent-check"><input type="checkbox" name="consent"> 동의한 분만 배포본에 포함됩니다</span>
+        </label>
+      </div>
+      <datalist id="dl-sachal"></datalist>
+      <datalist id="dl-church"></datalist>
+      <datalist id="dl-churchrole"></datalist>
+      <datalist id="dl-status">
+        <option value="정회원"></option>
+        <option value="준회원"></option>
+        <option value="은퇴"></option>
+        <option value="휴직"></option>
+        <option value="이명"></option>
+      </datalist>
+      <datalist id="dl-position"></datalist>
+      <datalist id="dl-school"></datalist>
+      <datalist id="dl-degree"></datalist>
+      <p class="form-error" id="form-error" hidden></p>
+      <div class="sheet-foot">
+        <button type="button" class="btn-ghost" id="form-cancel">취소</button>
+        <button type="submit" class="btn-primary" id="form-save">등록하기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════ 교회 등록·수정 ══════════ -->
+<div id="church-layer" class="layer" hidden>
+  <div class="sheet sheet-form narrow" role="dialog" aria-modal="true" aria-labelledby="church-title">
+    <div class="form-head">
+      <h2 id="church-title">교회 등록</h2>
+      <button type="button" class="sheet-close inline" id="church-close" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <form id="church-form" novalidate>
+      <div class="media-row church-media">
+        <div class="media-item wide">
+          <div class="media-thumb banner church-thumb" id="church-photo-preview"><img id="church-photo-img" alt="" hidden><span class="media-initial" id="church-photo-none">교회 사진 없음</span></div>
+          <label class="file-drop inline tiny">
+            <input type="file" id="church-photo-file" accept="image/jpeg,image/png,image/webp">
+            <span>교회 사진 올리기</span>
+          </label>
+          <button type="button" class="link-btn" id="church-photo-clear">사진 지우기</button>
+          <p class="media-note">가로로 긴 사진 · 큰 사진은 1600px로 줄여 저장</p>
+        </div>
+      </div>
+      <div class="form-grid">
+        <label class="fld wide"><span>교회명 <b class="req">*</b></span><input name="name" class="field" required autocomplete="off"></label>
+        <label class="fld"><span>시찰</span><input name="sachal" class="field" list="dl-sachal" autocomplete="off"></label>
+        <label class="fld"><span>교회 상태</span>
+          <select name="status" class="field">
+            <option>정상</option><option>미조직</option><option>휴식</option><option>해산</option>
+          </select>
+        </label>
+        <label class="fld"><span>담임목사</span><input name="seniorPastor" class="field" autocomplete="off"></label>
+        <label class="fld"><span>대표전화</span><input name="phone" class="field" type="tel" autocomplete="off"></label>
+        <label class="fld wide"><span>교회 주소</span><input name="address" class="field" autocomplete="off"></label>
+        <label class="fld wide"><span>홈페이지</span><input name="homepage" class="field" autocomplete="off" placeholder="https://"></label>
+        <label class="fld wide"><span>비고</span><input name="note" class="field" autocomplete="off"></label>
+      </div>
+      <p class="form-error" id="church-error" hidden></p>
+      <div class="sheet-foot">
+        <button type="button" class="btn-ghost" id="church-cancel">닫기</button>
+        <button type="submit" class="btn-primary" id="church-save">저장하기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════ 복원 암호 ══════════ -->
+<div id="pass-layer" class="layer" hidden>
+  <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="pass-title">
+    <h2 id="pass-title">백업 암호 입력</h2>
+    <p>암호로 잠긴 백업 파일입니다. 백업할 때 정한 암호를 넣어 주세요.</p>
+    <input id="pass-input" class="field" type="password" autocomplete="off" placeholder="백업 암호">
+    <p class="form-error" id="pass-error" hidden></p>
+    <div class="sheet-foot">
+      <button type="button" class="btn-ghost" id="pass-cancel">취소</button>
+      <button type="button" class="btn-primary" id="pass-ok">열기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 확인 ══════════ -->
+<div id="confirm-layer" class="layer" hidden>
+  <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">확인</h2>
+    <p id="confirm-message"></p>
+    <div class="sheet-foot">
+      <button type="button" class="btn-ghost" id="confirm-cancel">취소</button>
+      <button type="button" class="btn-danger" id="confirm-ok">확인</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

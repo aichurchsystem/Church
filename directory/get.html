@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B3556">
+<meta name="format-detection" content="telephone=no">
+<title>노회 인명부 받기</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .get-card { max-width: 460px; }
+  .get-state { min-height: 54px; }
+  .get-big { margin: 4px 0 0; font-size: 17px; font-weight: 700; color: var(--navy-800); line-height: 1.55; }
+  .get-small { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .get-actions { display: grid; gap: 8px; margin-top: 16px; }
+  .get-actions .btn-primary, .get-actions .btn-ghost { width: 100%; min-height: 48px; }
+  .get-help { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; text-align: left; }
+  .get-help summary { cursor: pointer; font-size: 12.5px; color: var(--navy-700); font-weight: 650; list-style: none; }
+  .get-help summary::-webkit-details-marker { display: none; }
+  .get-help ol { margin: 8px 0 0; padding-left: 18px; font-size: 12px; color: var(--muted); line-height: 1.8; }
+  .get-kakao { margin-top: 12px; padding: 11px 13px; border-radius: 12px; border: 1px solid #EBD3C6; background: #FBF3EC; font-size: 12.5px; line-height: 1.7; color: #6E5140; }
+  .spin { width: 34px; height: 34px; margin: 0 auto; border-radius: 50%; border: 3px solid rgba(35, 66, 104, .18); border-top-color: var(--navy-700); animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<section class="auth-screen" id="get-screen">
+  <div class="auth-card get-card">
+    <div class="auth-emblem"><img src="assets/emblem-navy.png" alt="" aria-hidden="true"></div>
+    <p class="auth-title sm" id="get-org">노회 인명부</p>
+    <div class="get-state" id="get-state">
+      <div class="spin" aria-hidden="true"></div>
+      <p class="get-small" id="get-progress">최신 인명부를 받는 중입니다…</p>
+    </div>
+
+    <div class="get-actions" id="get-actions" hidden>
+      <button type="button" class="btn-primary" id="install-btn">바탕화면에 설치하기</button>
+      <a class="btn-ghost" id="open-directory" href="index.html">인명부 열기</a>
+    </div>
+
+    <div class="get-kakao" id="kakao-note" hidden></div>
+
+    <details class="get-help">
+      <summary>아이콘이 안 보여요</summary>
+      <ol>
+        <li><b>안드로이드(크롬)</b> — 오른쪽 위 ⋮ 를 누르고 [앱 설치] 또는 [홈 화면에 추가]를 고릅니다.</li>
+        <li><b>아이폰(사파리)</b> — 아래 공유 단추를 누르고 [홈 화면에 추가]를 고릅니다.</li>
+        <li>설치 뒤에는 홈 화면의 인명부 아이콘으로 열면 됩니다. 인터넷이 없어도 열립니다.</li>
+      </ol>
+    </details>
+
+    <p class="auth-foot" id="get-foot">이 인명부는 노회 회원 전용 자료입니다.<br>링크를 받지 않은 사람에게는 열리지 않습니다.</p>
+    <p class="auth-dev">앱개발자: <span id="get-dev">박재용</span></p>
+  </div>
+</section>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script type="module">
+  import { storage, isValidTenantId } from './js/storage.js';
+
+  const $ = (sel) => document.querySelector(sel);
+  const params = new URLSearchParams(location.search);
+  const code = (params.get('org') || '').trim().toLowerCase();
+  let deferredPrompt = null;
+
+  function showToast(message) {
+    const node = $('#toast');
+    if (!node) return;
+    node.textContent = message;
+    node.hidden = false;
+    requestAnimationFrame(() => node.classList.add('is-on'));
+    setTimeout(() => { node.classList.remove('is-on'); setTimeout(() => { node.hidden = true; }, 220); }, 2400);
+  }
+
+  function fail() {
+    $('#get-state').innerHTML =
+      '<p class="get-big">인명부를 받지 못했습니다.</p>' +
+      '<p class="get-small">인터넷 연결을 확인하시거나, 관리자에게 새 링크를 요청해 주세요.</p>';
+    $('#get-actions').hidden = false;
+    $('#install-btn').hidden = true;
+    $('#open-directory').href = 'index.html';
+    $('#open-directory').textContent = '인명부 열기 (노회 코드 입력)';
+  }
+
+  async function load() {
+    if (!isValidTenantId(code)) { fail(); return; }
+    let resolved = null;
+    try {
+      await storage().ready();
+      resolved = await storage().resolveCode(code);
+      if (!resolved) { fail(); return; }
+      const file = await storage().fileOrg(resolved.orgId);
+      const count = file ? (file.members || []).length : resolved.members.length;
+
+      // 회원 기기에 남겨 두어, 다음부터는 인명부가 바로 열리게 한다.
+      storage().rememberOrg(code);
+      localStorage.setItem('directory:lastRelease', new Date().toISOString());
+
+      const org = resolved.org;
+      $('#get-org').textContent = `${org.presbytery || '노회'} 인명부`;
+      $('#get-dev').textContent = org.developer || '박재용';
+      $('#get-state').innerHTML =
+        `<p class="get-big">${count}명의 최신 인명부를 받았습니다.</p>` +
+        '<p class="get-small">바탕화면에 설치하면 다음부터는 아이콘으로 바로 열립니다. 인터넷이 없어도 열립니다.</p>';
+      $('#get-actions').hidden = false;
+      $('#open-directory').href = `index.html?org=${encodeURIComponent(code)}`;
+      $('#get-foot').innerHTML = `${org.privacyNote || '이 인명부는 노회 회원 전용 자료입니다.'}`;
+    } catch (err) {
+      console.error(err);
+      fail();
+    }
+  }
+
+  // 카카오톡·인스타그램 같은 앱 안에서 열렸는지 확인한다.
+  const ua = navigator.userAgent;
+  const inApp = /KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER\(inapp/i.test(ua);
+  if (inApp) {
+    const note = $('#kakao-note');
+    note.hidden = false;
+    const isAndroid = /Android/i.test(ua);
+    note.innerHTML =
+      '<b>지금은 카카오톡 안에서 열려 있어 설치할 수 없습니다.</b><br>' +
+      (isAndroid
+        ? '오른쪽 위 ⋯ 를 누르고 [다른 브라우저로 열기]를 골라 크롬에서 연 뒤 설치해 주세요.'
+        : '오른쪽 위 ⋯ 를 누르고 [Safari로 열기]를 골라 사파리에서 연 뒤 설치해 주세요.') +
+      (isAndroid ? '<br><a id="chrome-open" href="#">인터넷(크롬)에서 열기</a>' : '');
+    const chrome = $('#chrome-open');
+    if (chrome) {
+      chrome.href = `intent://${location.host}${location.pathname}${location.search}#Intent;scheme=https;package=com.android.chrome;end`;
+      chrome.style.color = 'var(--navy-700)';
+    }
+  }
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+  });
+
+  $('#install-btn').addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const result = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      if (result && result.outcome === 'accepted') {
+        showToast('설치를 요청했습니다. 홈 화면을 확인해 주세요.');
+      } else {
+        showToast('설치를 취소했습니다. 위의 [아이콘이 안 보여요]를 참고해 주세요.');
+      }
+      return;
+    }
+    showToast('설치 창이 뜨지 않으면 위의 [아이콘이 안 보여요]를 참고해 주세요.');
+  });
+
+  load();
+
+  if ('serviceWorker' in navigator) {
+    try { await navigator.serviceWorker.register('sw.js'); } catch (err) { console.warn('서비스 워커 등록 실패', err); }
+  }
+</script>
+</body>
+</html>
