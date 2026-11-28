@@ -302,10 +302,10 @@
       hideAll();
       toast('설치했습니다. 바탕화면의 목회일지 아이콘으로 열 수 있습니다.');
     });
-    /* 앱으로 열린 상태로 바뀌면 버튼을 감춘다 */
+    /* 앱으로 열린 상태로 바뀌면 단추를 감춘다 */
     try{
       var mq=matchMedia('(display-mode: standalone)');
-      var onchg=function(){setBtn(!mq.matches);};
+      var onchg=function(){ if(mq.matches)hideAll(); else setBtn(true); };
       if(mq.addEventListener)mq.addEventListener('change',onchg);
       else if(mq.addListener)mq.addListener(onchg);
     }catch(e){}
