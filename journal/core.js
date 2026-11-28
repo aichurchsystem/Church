@@ -4,7 +4,9 @@ const KEY='mj.v1';
 const App={};
 window.App=App;
 /* 빌드 표시 — index.html의 <meta name="app-version"> 값과 다르면 옛 화면이므로 한 번 새로 연다 */
-App.VERSION='20261127f';
+App.VERSION='20261129a';
+/* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
+const SEED_VER_V='20261129a';
 
 /* 일정 시간·남은 시간 — 메인과 캘린더가 함께 쓴다 */
 function mnTime(start){
@@ -149,6 +151,22 @@ App.load=function(){
     if(!D.restaurants.length||_sv!=='20261126h2'){
       try{App.foodSeed()}catch(e){console.warn(e)}
       try{localStorage.setItem('mj.seedVer','20261126h2')}catch(e){}
+    }
+  }
+  if(window.SEED_VERSES&&window.SEED_VERSES.length){
+    /* 새벽 예배 본문(매일성경 12월분) — 한 번만 심는다.
+       기기에 있는 본문은 지우지도 고치지도 않고, 같은 날짜가 이미 있으면 건너뛴다
+       (목사님이 앱에서 고치거나 지운 본문이 저절로 되살아나지 않게). */
+    var _vv='';try{_vv=localStorage.getItem('mj.seedVerses')||''}catch(e){}
+    if(_vv!==SEED_VER_V){
+      if(!Array.isArray(D.verses))D.verses=[];
+      var _haveV={},_addedV=0;
+      D.verses.forEach(function(v){if(v&&v.date)_haveV[v.date]=1});
+      window.SEED_VERSES.forEach(function(v){
+        if(v&&v.date&&!_haveV[v.date]){D.verses.push(Object.assign({},v));_haveV[v.date]=1;_addedV++}
+      });
+      try{localStorage.setItem('mj.seedVerses',SEED_VER_V)}catch(e){}
+      if(_addedV)try{App.save()}catch(e){console.warn(e)}
     }
   }
   return D;

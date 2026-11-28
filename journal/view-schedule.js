@@ -38,6 +38,16 @@ function renderSchedule(){
   const ddv=App.dateObj(dk);
   const dayTitle=`${ddv.getMonth()+1}월 ${ddv.getDate()}일 (${App.DW[ddv.getDay()]}) 일정`;
 
+  /* 새벽 예배 본문 — 오늘부터 앞으로의 본문을 먼저, 지난 본문은 그 아래로 쌓는다 (2026-11-29)
+     달력·12월분이 31건이라 다섯 줄만 보이면 뒤가 가려져서 「더 보기」로 펼 수 있게 한다. */
+  const vAll=(D.verses||[]).slice();
+  const vToday=vAll.find(v=>v.date===today);
+  const vList=vAll.filter(v=>v.date>=today).sort((a,b)=>a.date.localeCompare(b.date))
+    .concat(vAll.filter(v=>v.date<today).sort((a,b)=>b.date.localeCompare(a.date)));
+  const vShowAll=!!D.ui.schVAll;
+  const vShown=vShowAll?vList:vList.slice(0,6);
+  const vRest=vList.length-vShown.length;
+
   /* 앞으로의 일정 — 날짜별로 묶는다 */
   const all=(D.events||[]).filter(e=>{
     const d=App.evDate(e);
@@ -123,13 +133,16 @@ function renderSchedule(){
     </div>
 
     <div class="card sch-verses">
-      <div class="card-h"><h2>새벽 예배 본문</h2><span class="hint">${(D.verses||[]).length}건</span></div>
+      <div class="card-h"><h2>새벽 예배 본문</h2><span class="hint">${vAll.length}건${vToday?' · 오늘':''}</span></div>
       <div class="card-b">
-        ${(D.verses||[]).length?`<div class="dawn-grid">${D.verses.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6).map(v=>`
-          <div class="verse" data-vid="${v.id}">
-            <div class="dt"><b>${App.dateObj(v.date).getDate()}</b><span>${App.dateObj(v.date).getMonth()+1}월 ${App.DW[App.dow(v.date)]}</span></div>
-            <div class="bd"><div class="p">${App.esc(v.passage)}</div>${v.note?`<div class="n">${App.nl(v.note)}</div>`:''}</div>
-          </div>`).join('')}</div>`:`<div class="empty small">아직 새벽예배 본문이 없습니다.<span>아래에 날짜와 본문을 적어 두면 여기 쌓입니다.</span></div>`}
+        ${vAll.length?`<div class="dawn-grid${vShowAll?' big':''}">${vShown.map(v=>{
+          const vd=App.dateObj(v.date);
+          return `<div class="verse ${v.date<today?'past':''} ${v.date===today?'on':''}" data-vid="${v.id}">
+            <div class="dt"><b>${vd.getDate()}</b><span>${vd.getMonth()+1}월 ${App.DW[App.dow(v.date)]}</span></div>
+            <div class="bd"><div class="p">${App.esc(v.passage)}${v.date===today?'<i class="vnow">오늘</i>':''}</div>${v.note?`<div class="n">${App.nl(v.note)}</div>`:''}</div>
+          </div>`}).join('')}</div>`:`<div class="empty small">아직 새벽예배 본문이 없습니다.<span>아래에 날짜와 본문을 적어 두면 여기 쌓입니다.</span></div>`}
+        ${vRest>0?`<button class="btn ghost sch-vmore" type="button" data-vshow="1">${vRest}건 더 보기</button>`
+          :(vShowAll&&vList.length>6?`<button class="btn ghost sch-vmore" type="button" data-vshow="0">접기</button>`:'')}
         <div class="inline-form">
           <input class="date" type="date" id="vDate" value="${today}">
           <input id="vPassage" placeholder="본문  예) 빌립보서 4:4-9">
@@ -306,6 +319,9 @@ function bindScheduleVerses(el,today){
     App.save();App.render();App.toast('본문을 기록했습니다');
   };
   el.querySelectorAll('.verse').forEach(n=>n.onclick=()=>verseEdit(n.dataset.vid));
+  el.querySelectorAll('[data-vshow]').forEach(b=>b.onclick=()=>{
+    D.ui.schVAll=b.dataset.vshow==='1';App.save();App.render();
+  });
 }
 
 function moveTask(id,dir){

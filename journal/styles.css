@@ -258,6 +258,18 @@ a{color:var(--amber-2)}
 .verse .bd{min-width:0;flex:1}
 .verse .p{font-size:15px;font-weight:700;color:var(--amber-2);letter-spacing:-.01em;word-break:keep-all}
 .verse .n{font-size:13px;color:var(--ink-2);margin-top:2px;word-break:keep-all;white-space:pre-wrap}
+/* 오늘 본문은 한눈에, 지난 본문은 한 단계 죽여서 (2026-11-29 새벽예배 본문 전체 채우기) */
+.verse.on{border-color:rgba(232,176,75,.5);background:linear-gradient(140deg,rgba(232,176,75,.16),rgba(255,255,255,.02))}
+.verse.past{opacity:.62}
+.verse .p .vnow{
+  display:inline-block;margin-left:7px;padding:1px 6px;border-radius:99px;vertical-align:2px;
+  font-size:10.5px;font-weight:800;font-style:normal;letter-spacing:.02em;
+  color:#141008;background:var(--amber);
+}
+.dawn-grid.big{max-height:min(58vh,520px);overflow-y:auto;padding-right:3px;-webkit-overflow-scrolling:touch}
+.dawn-grid.big::-webkit-scrollbar{width:5px}
+.dawn-grid.big::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:9px}
+.sch-vmore{width:100%;margin:8px 0 2px}
 
 .task{
   display:flex;align-items:flex-start;gap:10px;padding:11px 10px;border-radius:12px;
