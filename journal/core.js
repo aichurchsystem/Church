@@ -6,7 +6,7 @@ window.App=App;
 /* 빌드 표시 — index.html의 <meta name="app-version"> 값과 다르면 옛 화면이므로 한 번 새로 연다 */
 App.VERSION='20261129b';
 /* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
-const SEED_VER_V='20261129a';
+const SEED_VER_V='20261129b';
 
 /* 일정 시간·남은 시간 — 메인과 캘린더가 함께 쓴다 */
 function mnTime(start){
@@ -160,11 +160,14 @@ App.load=function(){
     var _vv='';try{_vv=localStorage.getItem('mj.seedVerses')||''}catch(e){}
     if(_vv!==SEED_VER_V){
       if(!Array.isArray(D.verses))D.verses=[];
-      var _haveV={},_goneV={},_addedV=0;
-      D.verses.forEach(function(v){if(v&&v.date)_haveV[v.date]=1});
+      var _haveV={},_goneV={},_byV={},_addedV=0;
+      D.verses.forEach(function(v){if(v&&v.date){_haveV[v.date]=1;_byV[v.date]=v}});
       (Array.isArray(D.removedVerses)?D.removedVerses:[]).forEach(function(id){_goneV[id]=1});
       window.SEED_VERSES.forEach(function(v){
-        if(v&&v.date&&!_haveV[v.date]&&!_goneV[v.id]){D.verses.push(Object.assign({},v));_haveV[v.date]=1;_addedV++}
+        if(!v||!v.date)return;
+        if(!_haveV[v.date]&&!_goneV[v.id]){D.verses.push(Object.assign({},v));_haveV[v.date]=1;_addedV++}
+        /* 날짜는 그대로 두고, 묵상(note)이 비어 있을 때만 채운다 — 목사님이 고친 묵상은 덮지 않는다 */
+        else if(_haveV[v.date]&&v.note&&!String((_byV[v.date]||{}).note||'').trim()){_byV[v.date].note=v.note;_addedV++}
       });
       try{localStorage.setItem('mj.seedVerses',SEED_VER_V)}catch(e){}
       if(_addedV)try{App.save()}catch(e){console.warn(e)}
