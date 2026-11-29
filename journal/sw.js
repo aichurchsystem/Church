@@ -1,4 +1,6 @@
 /* 목회 일지 서비스워커 — 앱 셸 캐시 + 새 버전 자동 반영
+   2026-11-30 08:5x 달력 머리의 교단 주제 띠와 그 성경 구절을 빼고(시드 meta.theme 삭제),
+     메인 인사 띠에 목사님 사진(assets/pastor-photo.jpg)을 되살림: V=20261130d, CACHE=mj-v50
    2026-11-30 07:xx 목회다이어리를 메인(홈)으로, 차량 다이어리는 차량관리 안으로 옮기고
      월간 달력의 요일 밀림(getDay 앞칸 계산)을 고침: V=20261130c, CACHE=mj-v49
    2026-11-30 「목회다이어리」 다시 만듦 — 월간 교회력·의전색·매일성서정과(seed-church-calendar.js)와
@@ -17,8 +19,8 @@
    2026-11-27 13:2x 차량 정보 링크(?car=) 채우기 추가: V=20261127L, CACHE=mj-v26
    2026-11-26: 네비게이션·앱 셸은 HTTP 캐시를 건너뛰고 늘 새로 받는다.
    (옛 화면이 남거나 304가 섞여 빈 화면이 되던 문제를 막는다) */
-const V='20261130c';
-const CACHE='mj-v49';
+const V='20261130d';
+const CACHE='mj-v50';
 /* 성경 본문(개역한글 4.4MB)은 따로 담는다 — 이 덩어리가 실패해도 앱 화면 캐시는 그대로 남는다 */
 const BIBLE_CACHE='mj-bible-v1';
 const BIBLE_FILES=['./assets/bible/krv.json'];
@@ -35,7 +37,7 @@ const FILES=['./','./index.html','./styles.css?v='+V,'./core.js?v='+V,
   './view-workout.js?v='+V,'./workout.css?v='+V,'./mjauto.js?v='+V,
   './view-admin.js?v='+V,
   './manifest.json','./calendar.json',
-  './assets/carnival.jpg','./assets/cover-stand.jpg','./assets/cover-desk.jpg','./assets/journal-mark.png',
+  './assets/carnival.jpg','./assets/cover-stand.jpg','./assets/cover-desk.jpg','./assets/journal-mark.png','./assets/pastor-photo.jpg',
   './assets/sermon-notes-cover.webp',
   './icons/icon-192.png','./icons/icon-512.png','./icons/maskable-192.png','./icons/maskable-512.png',
   './icons/apple-180.png','./icons/favicon-32.png','./icons/sermon-book.webp',

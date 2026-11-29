@@ -146,13 +146,19 @@ function mnPastHTML(){
 }
 
 function mnHeroHTML(){
+  /* 인사 띠 — 목사님 사진 + 인사말 (2026-11-30 목사님 지시 "메인에 내사진이 사라졌어")
+     표지 사진(assets/cover-desk.jpg)에서 얼굴을 잘라 둔 assets/pastor-photo.jpg 를 작은 둥근 사각에 담아
+     띠 높이는 늘리지 않는다. */
   return '<div class="mnh">'
-    +'<div class="mnh-top">'
-      +'<div class="mnh-kicker">'+App.esc(App.tx('home.kicker','글로벌비전교회 · 목회 일지'))+'</div>'
-      +'<button class="mnh-sync" type="button" data-action="gcal-sync" title="구글 캘린더 연동"><i></i><span id="mnhSync">연동</span></button>'
+    +'<img class="mnh-ph" src="assets/pastor-photo.jpg" alt="박재용 목사" width="68" height="68" fetchpriority="high">'
+    +'<div class="mnh-tx">'
+      +'<div class="mnh-top">'
+        +'<div class="mnh-kicker">'+App.esc(App.tx('home.kicker','글로벌비전교회 · 목회 일지'))+'</div>'
+        +'<button class="mnh-sync" type="button" data-action="gcal-sync" title="구글 캘린더 연동"><i></i><span id="mnhSync">연동</span></button>'
+      +'</div>'
+      +'<h2 class="mnh-hello" id="mnhHello">목사님, 오늘도 평안하시지요</h2>'
+      +'<div class="mnh-now" id="mnhNow"><span class="lb">오늘</span><span class="tx">일정을 확인하고 있습니다</span></div>'
     +'</div>'
-    +'<h2 class="mnh-hello" id="mnhHello">목사님, 오늘도 평안하시지요</h2>'
-    +'<div class="mnh-now" id="mnhNow"><span class="lb">오늘</span><span class="tx">일정을 확인하고 있습니다</span></div>'
   +'</div>';
 }
 

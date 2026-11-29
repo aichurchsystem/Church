@@ -167,12 +167,8 @@ function pcdState(h){
   return {m:D.ui[h.month],sel:D.ui[h.date]||''};
 }
 function pcdMonthName(m){ return `${+m.slice(0,4)}년 ${+m.slice(5,7)}월` }
-function pcdTheme(){
-  const t=(window.CHURCH_CAL&&window.CHURCH_CAL.meta&&window.CHURCH_CAL.meta.theme)||null;
-  if(!t)return '';
-  return `<div class="pcd-theme"><span>${App.esc(t.name)}</span>
-    <b>${App.esc(t.text)}</b><i>${App.esc(t.verse)}</i></div>`;
-}
+/* 교단 주제 띠는 두지 않는다 — 2026-11-30 목사님 지시("우리 교단 것이 아니니 다이어리에서 다 빼줘").
+   달력 머리는 달 이동·일정/절기/기념일 수·의전색 범례만 남긴다. */
 /* 홈은 좁으니 이 달에 실제로 쓰인 색만 (onlyUsed) 한 줄로 */
 function pcdLegend(monthCols,onlyUsed){
   const used={};
@@ -232,7 +228,6 @@ function pcdHTML(h){
         <button class="btn sm ghost pcd-today" type="button" data-action="cal-today">오늘</button>
         <span class="pcd-sync">${syncLine()}</span>
       </div>
-      ${pcdTheme()}
       <div class="pcd-sub">
         <span>일정 <b>${monthEv}</b>건</span><span>절기 <b>${nSeason}</b></span><span>기념일 <b>${nMark}</b></span>
       </div>

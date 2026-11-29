@@ -1357,7 +1357,7 @@ body:not(.is-home) .home-back{display:inline-flex}
 @supports not (height:100svh){.mnhome{min-height:calc(100vh - 92px)}}
 
 /* ── 위쪽 인사 띠 ── */
-.mnh{position:relative;display:block;
+.mnh{position:relative;display:flex;align-items:center;gap:11px;
   padding:10px 13px 11px;border-radius:16px;
   border:1px solid rgba(232,176,75,.24);
   background:
@@ -1371,6 +1371,11 @@ body:not(.is-home) .home-back{display:inline-flex}
   -webkit-mask-image:linear-gradient(180deg,#000,transparent 78%);
   mask-image:linear-gradient(180deg,#000,transparent 78%)}
 .mnh-tx{position:relative;z-index:2;min-width:0;flex:1}
+/* 목사님 사진 — 표지와 같은 사진을 작은 둥근 사각에 (2026-11-30) */
+.mnh-ph{position:relative;z-index:2;flex:0 0 auto;width:62px;height:62px;border-radius:17px;
+  object-fit:cover;object-position:50% 46%;background:#0d141d;
+  border:1px solid rgba(232,176,75,.46);
+  box-shadow:0 8px 18px rgba(0,0,0,.46),0 0 0 3px rgba(232,176,75,.09)}
 .mnh-top{position:relative;z-index:2;display:flex;align-items:center;gap:8px}
 .mnh-kicker{flex:1;min-width:0;font-size:12.5px;font-weight:800;color:#c9a25a;letter-spacing:.01em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1465,6 +1470,7 @@ body:not(.is-home) .home-back{display:inline-flex}
   .mt-ico{width:50px;height:50px;border-radius:15px}
   .mt-ico svg{width:26px;height:26px}
   .mnh-hello{font-size:21px}
+  .mnh-ph{width:72px;height:72px;border-radius:19px}
   .mtile-feature .mt-ico{width:46px;height:46px;border-radius:14px}
   .mtile-feature .mt-ico svg{width:24px;height:24px}
   .mtile-feature b{font-size:19px}
@@ -1483,6 +1489,7 @@ body:not(.is-home) .home-back{display:inline-flex}
   .mnh{padding:8px 11px}
   .mnh-kicker{font-size:11.5px}
   .mnh-hello{font-size:16.5px}
+  .mnh-ph{width:48px;height:48px;border-radius:13px}
   .mnh-now{margin-top:4px;font-size:12px}
   .mntiles{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);
     gap:7px}
@@ -2301,7 +2308,7 @@ body:not(.is-cover) .nav-back{display:grid}
    ══════════════════════════════════════════════════════════════════ */
 .pcd{display:flex;flex-direction:column;gap:10px}
 
-/* ── 머리: 달 이동 · 총회 주제 · 범례 ── */
+/* ── 머리: 달 이동 · 일정/절기/기념일 수 · 범례 ── */
 .pcd-top{position:relative;border-radius:16px;padding:11px 12px 10px;
   border:1px solid rgba(232,176,75,.24);
   background:linear-gradient(158deg,rgba(232,176,75,.13),rgba(80,120,200,.05) 55%,rgba(255,255,255,.02));
@@ -2318,11 +2325,6 @@ body:not(.is-cover) .nav-back{display:grid}
 .pcd-sync{display:none}
 @media(min-width:700px){.pcd-sync{display:inline-flex;margin-left:8px}}
 .pcd-sync .sync-chip{font-size:11px}
-
-.pcd-theme{margin-top:8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;
-  font-size:11.5px;color:var(--ink-3);font-weight:600}
-.pcd-theme b{font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--amber-2)}
-.pcd-theme i{font-style:normal;font-size:11px;color:#7b8aa0}
 
 .pcd-sub{display:flex;gap:11px;margin-top:5px;font-size:11.5px;color:var(--ink-3);font-weight:600}
 .pcd-sub b{color:var(--ink);font-weight:800}
