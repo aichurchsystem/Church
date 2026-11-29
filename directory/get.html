@@ -104,6 +104,8 @@
     const openLink = $('#open-directory');
     $('#install-btn').hidden = true;
     $('#ios-steps').hidden = true;
+    const help = document.querySelector('.get-help');
+    if (help) help.hidden = true;
     $('#get-actions').hidden = false;
     openLink.textContent = '노회 코드 직접 입력하기';
     openLink.href = 'index.html';
