@@ -166,7 +166,7 @@
     if(f){
       line=(title?'<em class="tt">'+esc(title)+'</em>':'')+sub;
     }else{
-      line='<span class="ph">'+(v.date<t?'기록이 없습니다':sl.note)+'</span>';
+      line='<span class="ph">'+(v.date<t?'기록이 없습니다':'눌러서 제목·본문 넣기')+'</span>';
     }
     return '<div class="sj-row'+(f?' has':'')+(v.date<t?' past':'')+(v.date===t?' now':'')+'" style="--c:'+sl.color+'">'
       +'<button class="sj-b" type="button" data-action="sj-open" data-date="'+v.date+'" data-slot="'+sl.id+'"'
