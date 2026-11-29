@@ -1,6 +1,15 @@
-/* 캘린더 — 월간 / 주간 타임라인 / 강의 목록, 구글 캘린더 자동 연동 */
+/* 목회다이어리 — 한 달을 한눈에: 교회력 절기·의전색·매일성서정과 + 구글 캘린더 일정
+   ────────────────────────────────────────────────────────────────────────────
+   2026-11-30 목사님 지시로 「목회다이어리」를 다시 만든다.
+   · 의전색·절기·매일성서정과는 PCK 총회 국내선교부 「2027년 교회력과 매일성서정과에 따른
+     총회 목회달력」 PDF(2026년 12월 ~ 2027년 12월)에서 그대로 뽑아 seed-church-calendar.js 에 담았다.
+   · 구글 캘린더 일정은 App.D.events(calendar.json 자동 동기화)를 그대로 읽어 날짜 칸에 올린다.
+     기간이 있는 일정(예: 11/30~12/2 영성대회)은 기간 안의 모든 날에 표시한다.
+   · 읽기 전용 — 구글 캘린더 자체는 건드리지 않는다. */
+
 let calOpen=null;
 
+/* ── 날짜·일정 도우미 (다른 화면도 같이 쓴다) ───────────────────────── */
 function calView(){return App.D.ui.calTab||'month'}
 function calSelected(){return App.D.ui.calDate||App.todayKey()}
 function eventsOn(dk){
@@ -22,11 +31,6 @@ function eventEnd(e){
   return hhmm(a+d);
 }
 function catBadge(e){const c=App.calCat(e);return `<span class="kbadge" style="--c:${c.color}">${c.name}</span>`}
-function nextEventAfterNow(){
-  const now=new Date();
-  return App.D.events.filter(e=>timed(e)&&new Date(e.start.replace(' ','T'))>now)
-    .sort((a,b)=>a.start.localeCompare(b.start))[0]||null;
-}
 function syncLine(){
   const s=window.GCal&&window.GCal.state;
   if(!s||(!s.last&&!s.err))return `<span class="sync-chip">구글 캘린더 연결 중…</span>`;
@@ -36,222 +40,328 @@ function syncLine(){
   return `<span class="sync-chip ok" title="구글 캘린더에서 ${s.count}건을 받았습니다">자동 연동 ${t}</span>`;
 }
 
+/* ── 교회력 데이터 ─────────────────────────────────────────────── */
+const PC_COLOR={
+  purple :{bar:'#6A1493', soft:'#b98ae0', name:'보라',      note:'대림절·사순절 — 준비와 참회'},
+  white  :{bar:'#EFEAD9', soft:'#e8ddc2', name:'흰색',      note:'성탄절·부활절·주현절 — 순결·거룩·기쁨'},
+  green  :{bar:'#166833', soft:'#63c48d', name:'녹색',      note:'성령강림절 후 — 생명과 성장'},
+  red    :{bar:'#A11912', soft:'#f0837a', name:'붉은색',    note:'성령강림절 — 성령의 역동성'},
+  crimson:{bar:'#9C1C29', soft:'#e88a99', name:'검붉은색',  note:'종려주일·고난주간 — 그리스도의 고난'},
+  black  :{bar:'#151515', soft:'#98a2b3', name:'검은색',    note:'성금요일 — 애도 (교회력 색상은 아닙니다)'}
+};
+const PC_ORDER=['purple','white','green','red','crimson','black'];
+
+/* 절기 이름으로 그 뜻을 찾는다 (PDF 2~3쪽 설명을 줄인 것) */
+const PC_SEASON_INFO=[
+  ['대림절','그리스도의 오심을 기다리며 준비하는 절기입니다. 사순절의 어두운 보라와 달리 기다림의 설레임을 담은 밝은 보라색을 씁니다.'],
+  ['성탄절 후','성탄절기입니다. 예수 그리스도의 탄생을 이어서 기념하며 흰색을 씁니다.'],
+  ['성탄절','하나님의 아들이며 세상의 구세주이신 예수 그리스도의 탄생을 축하하는 날입니다. 흰색은 탄생의 기쁨을 뜻합니다.'],
+  ['주현절','1월 6일. 예수님의 신적인 능력과 정체성이 드러난 것을 기념합니다. 흰색은 그리스도의 신적 권위와 기쁨을 나타냅니다.'],
+  ['주님수세','예수님의 세례를 주일에 기념하며 세례의 중요성을 다시 강조하는 날입니다. 흰색은 순결을 뜻합니다.'],
+  ['재의수요일','사순절의 시작입니다. 참회로 시작되는 수요일이며, 이때부터 짙고 어두운 보라색을 씁니다.'],
+  ['종려','사순절 여섯째 주일로 고난주일이라고도 부릅니다. 이날부터 고난주간이 시작됩니다. 보라색을 권장하며 교회의 결정에 따라 붉은색을 쓸 수 있습니다.'],
+  ['사순절','예수 그리스도의 고난과 죽음을 생각하는 주일을 제외한 40일의 절기입니다. 주된 정서는 참회이며 짙고 어두운 보라색을 씁니다.'],
+  ['성금요일','사순절의 절정입니다. 주님의 죽음을 애도하는 뜻으로 달력에는 검은색으로 표시하며, 교회력의 색상은 아닙니다.'],
+  ['부활절','부활하신 그리스도의 승리를 50일 동안 경축하는 절기입니다. 흰색은 부활 승리의 기쁨을 뜻합니다.'],
+  ['부활주일','죽음을 이기신 그리스도의 부활을 기념하는 교회력의 가장 중요한 경축일입니다. 흰색을 씁니다.'],
+  ['주님승천','부활절에서 40일째 되는 날입니다. 예수 그리스도께서 하늘로 승천하신 날로 승리와 즐거움의 날입니다.'],
+  ['성령강림','부활절 후 50일째 되는 날입니다. 약속하신 성령이 임하신 날이며, 성령의 역동성을 표현하는 밝고 기운찬 붉은색을 씁니다.'],
+  ['삼위일체','성령강림주일 다음에 오는 주일입니다. 삼위일체 신학에 근거한 경축일이며 흰색을 씁니다.'],
+  ['산상변모','예수님의 산상 변모를 기념하는 주일입니다. 흰색을 씁니다.'],
+  ['왕이신그리스도','교회력의 가장 마지막 주일입니다. 다시 오실 예수 그리스도에 대한 기독론을 담은 날이며 흰색을 씁니다.'],
+  ['성령강림절후','성령강림절 후 비절기기간입니다. 교육과 목회와 선교로 교회가 성장하는 시기이며, 성장을 상징하는 녹색을 씁니다.']
+];
+function pcInfo(s){
+  if(!s)return null;
+  for(const [k,v] of PC_SEASON_INFO){ if(s.indexOf(k)>=0) return {key:k,text:v} }
+  return null;
+}
+function pcDay(dk){
+  try{ return (window.CHURCH_CAL&&window.CHURCH_CAL.days&&window.CHURCH_CAL.days[dk])||null }catch(e){ return null }
+}
+function pcColors(d){
+  const c=(d&&d.c)||[];
+  return c.filter(k=>PC_COLOR[k]);
+}
+function pcColorNames(d){
+  return pcColors(d).map(k=>PC_COLOR[k].name).join(' + ');
+}
+
+/* 기간이 있는 일정 — 구글 종일 일정의 끝(end)은 '다음 날'이라 하루 뺀다 */
+function evRange(e){
+  const s=e.start||''; if(!s) return null;
+  const from=s.slice(0,10);
+  const endStr=e.end||s;
+  let to=endStr.slice(0,10)||from;
+  const allDay=(s.length<=10)||!!e.allDay;
+  if(allDay){
+    if(to>from)to=App.addDays(to,-1);
+  }else{
+    const t=endStr.slice(11,16);
+    if(to>from&&(!t||t==='00:00'))to=App.addDays(to,-1);
+  }
+  if(to<from)to=from;
+  return {from,to};
+}
+function evOnDay(e,dk){
+  const r=evRange(e);
+  return !!r&&dk>=r.from&&dk<=r.to;
+}
+function pcdEventsMap(from,to){
+  const map={};
+  (App.D.events||[]).forEach(e=>{
+    const r=evRange(e); if(!r)return;
+    if(r.to<from||r.from>to)return;
+    let a=r.from<from?from:r.from, b=r.to>to?to:r.to, guard=0;
+    while(a<=b&&guard++<400){ (map[a]=map[a]||[]).push(e); a=App.addDays(a,1); }
+  });
+  Object.keys(map).forEach(k=>{
+    map[k].sort((x,y)=>{
+      const ax=timed(x)?1:0, ay=timed(y)?1:0;
+      if(ax!==ay)return ax-ay;
+      return (x.start||'').localeCompare(y.start||'')||String(x.summary).localeCompare(String(y.summary));
+    });
+  });
+  return map;
+}
+
+/* 좁은 칸에서는 '05:30' 대신 '5:30' */
+function pcdShortTime(t){const s=(t||'').slice(11,16);return s.replace(/^0/,'')}
+/* 그 주의 주일 절기 — 평일 칸에는 절기 이름이 없으니 앞 주일을 찾아 '… 주간'으로 쓴다 */
+function pcdWeekSeason(dk){
+  for(let i=0;i<7;i++){
+    const k=App.addDays(dk,-i);
+    const d=pcDay(k);
+    if(d&&d.s)return d.s;
+  }
+  return '';
+}
+
+/* ── 화면 ─────────────────────────────────────────────────────── */
+function pcdMonthName(m){ return `${+m.slice(0,4)}년 ${+m.slice(5,7)}월` }
+function pcdTheme(){
+  const t=(window.CHURCH_CAL&&window.CHURCH_CAL.meta&&window.CHURCH_CAL.meta.theme)||null;
+  if(!t)return '';
+  return `<div class="pcd-theme"><span>${App.esc(t.name)}</span>
+    <b>${App.esc(t.text)}</b><i>${App.esc(t.verse)}</i></div>`;
+}
+function pcdLegend(monthCols){
+  const used={};
+  (monthCols||[]).forEach(k=>{used[k]=1});
+  return `<div class="pcd-legend">${PC_ORDER.map(k=>{
+    const c=PC_COLOR[k];
+    return `<span class="lg ${used[k]?'on':''}" title="${App.esc(c.note)}"><i style="background:${c.bar}"></i>${c.name}</span>`;
+  }).join('')}</div>`;
+}
+
 function renderCalendar(){
   const D=App.D;
-  const v=calView();
-  const m=D.ui.calMonth||App.todayKey().slice(0,7);
   const el=document.getElementById('sc-calendar');
+  if(!el)return;
   const today=App.todayKey();
-  const monthEvents=D.events.filter(e=>App.inMonth(App.evDate(e),m));
-  const todayEvents=eventsOn(today);
-  const wkMon=App.mondayOf(today);
-  const weekEvents=D.events.filter(e=>{const d=App.evDate(e);return d>=wkMon&&d<=App.addDays(wkMon,6)});
-  const next=nextEventAfterNow();
+  const m=D.ui.calMonth||today.slice(0,7);
+  const sel=D.ui.calDate||today;
+  const first=new Date(+m.slice(0,4),+m.slice(5,7)-1,1);
+  const pad=first.getDay();                       /* 일=0 */
+  const daysIn=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();
+  const weeks=Math.ceil((pad+daysIn)/7);
+  const start=App.todayKey(first);
+  const gridEnd=App.addDays(start,weeks*7-1);
+  const evMap=pcdEventsMap(start,gridEnd);
+
+  /* 이 달에 쓰인 의전색 · 절기 · 기념일 수 */
+  const monthCols=[];let nSeason=0,nMark=0,nEv=0,nDays=0,firstData='';
+  for(let i=0;i<daysIn;i++){
+    const k=App.addDays(App.todayKey(first),i);
+    const d=pcDay(k);
+    if(d){ nDays++; if(!firstData)firstData=k;
+      (d.c||[]).forEach(c=>{if(monthCols.indexOf(c)<0)monthCols.push(c)});
+      if(d.s)nSeason++; nMark+=(d.m||[]).length }
+    nEv+=(evMap[k]||[]).length;
+  }
+  /* 총회 목회달력은 2026년 12월 ~ 2027년 12월 — 그 밖의 달은 그렇다고 밝힌다 */
+  const note=nDays===0
+    ? `<div class="pcd-note">이 달은 총회 목회달력(2026년 12월 ~ 2027년 12월)에 없습니다. 교회력 색과 성서정과 없이 <b>구글 캘린더 일정만</b> 보입니다.</div>`
+    : (nDays<daysIn?`<div class="pcd-note">총회 목회달력은 <b>${+firstData.slice(5,7)}월 ${+firstData.slice(8,10)}일</b>부터 실려 있습니다. 그 앞 날짜는 구글 일정만 보입니다.</div>`:'');
+  const monthEv=(D.events||[]).filter(e=>{const r=evRange(e);return r&&r.to>=App.todayKey(first)&&r.from<=App.addDays(App.todayKey(first),daysIn-1)}).length;
+
+  let cells='';
+  for(let i=0;i<weeks*7;i++){
+    const k=App.addDays(start,i);
+    cells+=pcdCell(k,m,sel,today,evMap[k]||[]);
+  }
 
   el.innerHTML=`
-  <div class="cal-top">
-    <div class="cal-row1">
-      <button class="icon-btn" type="button" data-action="cal-move" data-step="-1" aria-label="이전 달">‹</button>
-      <span class="mon">${+m.slice(0,4)}년 ${+m.slice(5,7)}월<span>${monthEvents.length}건</span></span>
-      <button class="icon-btn" type="button" data-action="cal-move" data-step="1" aria-label="다음 달">›</button>
-      <button class="btn sm ghost" type="button" data-action="cal-today">오늘</button>
-      <button class="btn sm primary cal-add" type="button" data-action="ev-add" data-date="${calSelected()}">＋ 일정</button>
-    </div>
-    <div class="cal-row2">
-      <div class="cal-subtabs">
-        <button class="chip ${v==='month'?'sel':''}" type="button" data-action="cal-tab" data-view="month">월간</button>
-        <button class="chip ${v==='week'?'sel':''}" type="button" data-action="cal-tab" data-view="week">주간</button>
-        <button class="chip ${v==='lecture'?'sel':''}" type="button" data-action="cal-tab" data-view="lecture">강의</button>
+  <div class="pcd">
+    <div class="pcd-top">
+      <div class="pcd-nav">
+        <button class="pcd-ar" type="button" data-action="cal-move" data-step="-1" aria-label="이전 달">‹</button>
+        <button class="pcd-mt" type="button" data-action="pcd-months" aria-label="달 고르기">${pcdMonthName(m)}<span>${m.slice(5,7)==='12'&&m.slice(0,4)==='2026'?'대림절 시작':''}</span></button>
+        <button class="pcd-ar" type="button" data-action="cal-move" data-step="1" aria-label="다음 달">›</button>
+        <button class="btn sm ghost pcd-today" type="button" data-action="cal-today">오늘</button>
+        <span class="pcd-sync">${syncLine()}</span>
       </div>
-      <div class="cal-sync">${syncLine()}<button class="icon-btn sm" type="button" data-action="gcal-sync" aria-label="구글 캘린더 새로고침">${App.ICON.down}</button></div>
-    </div>
-  </div>
-
-  <div class="cal-sum2">
-    <div class="cs"><span class="l">오늘</span><b>${todayEvents.length}<i>건</i></b></div>
-    <div class="cs wide"><span class="l">다음 일정</span><b class="nx">${next?`${mnTime(next.start)} ${App.esc(next.summary.slice(0,16))}${next.summary.length>16?'…':''}`:'없음'}</b><span class="m">${next?mnLeft(next.start):'오늘 일정 없음'}</span></div>
-    <div class="cs"><span class="l">이번 주</span><b>${weekEvents.length}<i>건</i></b></div>
-  </div>
-
-  ${v==='lecture'?`<div id="lectureList">${lectureList()}</div>`:`<div class="cal-body">
-    <div class="cal-main">${v==='month'?monthBlock(m):weekBlock()}</div>
-    <div class="cal-daycards">${dayPanel(calSelected())}</div>
-  </div>`}
-  `;
-
-  el.querySelectorAll('[data-cell]').forEach(c=>c.onclick=()=>{
-    D.ui.calDate=c.dataset.cell;App.save();calOpen=null;renderCalendar();
-    if(window.innerWidth<980){
-      const p=document.querySelector('.cal-daycards');
-      if(p&&p.getBoundingClientRect().top>window.innerHeight*0.55)setTimeout(()=>p.scrollIntoView({behavior:'smooth',block:'start'}),50);
-    }
-  });
-  bindDayPanel(el);
-  el.querySelectorAll('[data-evcard]').forEach(n=>n.onclick=e=>{
-    if(e.target.closest('button,textarea,input'))return;
-    calOpen=calOpen===n.dataset.evcard?null:n.dataset.evcard;renderCalendar();
-    if(calOpen&&window.innerWidth<980){const o=document.querySelector('.ev.open');if(o)setTimeout(()=>o.scrollIntoView({behavior:'smooth',block:'center'}),60);}
-  });
-  el.querySelectorAll('[data-lecture]').forEach(n=>n.onclick=()=>lectureEdit(n.dataset.lecture));
-}
-
-/* ── 월간 ── */
-function monthBlock(m){
-  return `<div class="cal-month-wrap">${monthGrid(m)}${legend()}</div>`;
-}
-function monthGrid(m){
-  const first=new Date(+m.slice(0,4),+m.slice(5,7)-1,1);
-  const start=App.mondayOf(App.todayKey(first));
-  const today=App.todayKey(), sel=calSelected();
-  let cells='';
-  for(let i=0;i<42;i++){
-    const k=App.addDays(start,i);
-    const evs=eventsOn(k);
-    const dow=App.dow(k);
-    const dots=evs.slice(0,3).map(e=>{const c=App.calCat(e);return `<i class="cdot" style="background:${c.color}"></i>`}).join('');
-    cells+=`<button class="cell ${App.inMonth(k,m)?'':'out'} ${dow===0?'sun':''} ${dow===6?'sat':''} ${k===today?'today':''} ${k===sel?'sel':''}" type="button" data-cell="${k}" aria-label="${App.fmtDate(k)} ${evs.length}건">
-      <span class="dn">${App.dateObj(k).getDate()}</span>
-      ${evs.length?`<span class="dots">${dots}${evs.length>3?`<i class="cmore">+${evs.length-3}</i>`:''}</span>`:''}
-      ${evs.length&&evs.some(e=>timed(e))?`<span class="cbars">${evs.filter(timed).slice(0,2).map(e=>`<i style="background:${App.calCat(e).color}"></i>`).join('')}</span>`:''}
-    </button>`;
-  }
-  return `<div class="cal">
-    <div class="cal-wd">${['월','화','수','목','금','토','일'].map((d,i)=>`<div class="${i===5?'sat':i===6?'sun':''}">${d}</div>`).join('')}</div>
-    <div class="cal-grid">${cells}</div>
-  </div>`;
-}
-function legend(){
-  return `<div class="cal-legend">
-    ${App.CALCATS.map(c=>`<i><b style="background:${c.color}"></b>${c.name}</i>`).join('')}
-  </div>`;
-}
-
-/* ── 주간 타임라인 ── */
-function weekBlock(){
-  const base=App.D.ui.calWeek||App.mondayOf(App.todayKey());
-  const days=[];for(let i=0;i<7;i++)days.push(App.addDays(base,i));
-  const sel=calSelected();
-  const selDay=days.includes(sel)?sel:(days.includes(App.todayKey())?App.todayKey():days[0]);
-  // 보이는 시간대 — 폰에서는 그 날 일정에 맞춰 좁게, 넓은 화면에서는 그 주 전체
-  const wide=(window.innerWidth||390)>=760;
-  const basis=wide?days:[selDay];
-  let lo=24,hi=0,any=false;
-  basis.forEach(k=>eventsOn(k).filter(timed).forEach(e=>{
-    any=true;
-    lo=Math.min(lo,mins(e.start)/60);
-    hi=Math.max(hi,(mins(e.start)+durMin(e))/60);
-  }));
-  if(!any){lo=9;hi=15}
-  else{lo=Math.max(5,Math.floor(lo)-1);hi=Math.min(23,Math.ceil(hi)+1)}
-  if(hi-lo<4)hi=Math.min(23,lo+4);
-  if(hi-lo>11)hi=lo+11;
-  const H=42,total=(hi-lo)*H;
-  const now=new Date(),nowMin=now.getHours()*60+now.getMinutes();
-  const nowTop=(nowMin-lo*60)/60*H;
-  const labels=[];for(let h=lo;h<=hi;h++)labels.push(`<span style="top:${(h-lo)*H}px">${String(h).padStart(2,'0')}</span>`);
-  const cols=days.map(k=>{
-    const evs=eventsOn(k).filter(timed);
-    const groups=[];
-    evs.forEach(e=>{
-      const a=mins(e.start),b=a+durMin(e);
-      const g=groups.find(g=>g.some(x=>a<mins(x.start)+durMin(x)&&b>mins(x.start)));
-      if(g)g.push(e);else groups.push([e]);
-    });
-    const pos=new Map();
-    groups.forEach(g=>g.sort((x,y)=>x.start.localeCompare(y.start)).forEach((e,i)=>pos.set(e,{i,n:g.length})));
-    return `<div class="wk-col ${k===selDay?'sel':''} ${k===App.todayKey()?'today':''}" data-cell="${k}">
-      <div class="tl-in" style="height:${total}px">
-        ${evs.map(e=>{
-          const p=pos.get(e)||{i:0,n:1};
-          const top=Math.max(0,(mins(e.start)-lo*60)/60*H);
-          const h=Math.max(26,durMin(e)/60*H);
-          const c=App.calCat(e);
-          const w=100/p.n-3;
-          return `<button class="tev" type="button" data-evcard-on="${e.id}" style="--c:${c.color};top:${top}px;height:${h}px;left:${p.i*(100/p.n)+1}%;width:${w}%">
-            <b>${App.esc(e.summary)}</b><i>${mnTime(e.start)}–${eventEnd(e)}${e.location?' · '+App.esc(e.location.slice(0,16)):''}</i>
-          </button>`;
-        }).join('')}
+      ${pcdTheme()}
+      <div class="pcd-sub">
+        <span>일정 <b>${monthEv}</b>건</span><span>절기 <b>${nSeason}</b></span><span>기념일 <b>${nMark}</b></span>
       </div>
-    </div>`;
-  }).join('');
-  const allDay=days.map(k=>{
-    const ads=eventsOn(k).filter(e=>!timed(e));
-    return `<div class="ad-col ${k===selDay?'sel':''}">${ads.map(e=>`<button class="wad" type="button" data-evcard-on="${e.id}" style="--c:${App.calCat(e).color}">${App.esc(e.summary.slice(0,16))}</button>`).join('')}</div>`;
-  }).join('');
-  const hasAd=days.some(k=>eventsOn(k).some(e=>!timed(e)));
-  return `<div class="wk">
-    <div class="wk-top">
-      <button class="icon-btn" type="button" data-action="cal-weekmove" data-step="-1" aria-label="이전 주">‹</button>
-      <b>${App.fmtDate(days[0])} – ${App.fmtDate(days[6])}</b>
-      <button class="icon-btn" type="button" data-action="cal-weekmove" data-step="1" aria-label="다음 주">›</button>
-      <button class="btn sm ghost" type="button" data-action="cal-day" data-date="${App.todayKey()}">이번 주</button>
+      ${pcdLegend(monthCols)}
+      ${note}
     </div>
-    <div class="wk-days">
-      ${days.map(k=>{const c=eventsOn(k).length;return `<button class="wk-d ${k===selDay?'sel':''} ${k===App.todayKey()?'today':''} ${App.dow(k)===0?'sun':''}" type="button" data-action="cal-day" data-date="${k}">
-        <span>${App.DW[App.dow(k)]}</span><b>${App.dateObj(k).getDate()}</b><i class="${c?'has':''}">${c||''}</i></button>`}).join('')}
-    </div>
-    ${hasAd?`<div class="wk-ad"><span class="ad-lb">종일</span><div class="ad-cols">${allDay}</div></div>`:''}
-    <div class="tl" style="--H:${H}px">
-      <div class="tl-labels" style="height:${total}px">${labels.join('')}</div>
-      <div class="tl-cols" data-date="${selDay}">${cols}</div>
-      ${selDay===App.todayKey()&&nowTop>0&&nowTop<total?`<div class="tl-now" style="top:${nowTop+8}px"></div>`:''}
-    </div>
-    <div class="tl-hint">${App.fmtDate(selDay)} ${App.DW[App.dow(selDay)]}요일 · ${eventsOn(selDay).length}건 · ${String(lo).padStart(2,'0')}시~${String(hi).padStart(2,'0')}시</div>
-  </div>`;
-}
-
-/* ── 날짜별 카드 ── */
-function dayPanel(dk){
-  const evs=eventsOn(dk);
-  const d=App.dateObj(dk);
-  return `<div class="dp">
-    <div class="dp-h">
-      <span class="dt">${d.getMonth()+1}월 ${d.getDate()}일</span>
-      <span class="dw">${App.DW[d.getDay()]}요일</span>
-      <span class="n">${evs.length}건</span>
-      <button class="btn sm ghost" type="button" data-action="ev-add" data-date="${dk}">＋ 추가</button>
-    </div>
-    ${evs.length?evs.map(e=>{
-      const open=calOpen===e.id, c=App.calCat(e), st=App.STATUS[e.status||'plan'];
-      return `<div class="ev ${open?'open':''}" data-evcard="${e.id}" style="--c:${c.color}">
-        <div class="ev-h">
-          <span class="ev-t">${timed(e)?`<b>${mnTime(e.start)}</b><i>${eventEnd(e)}</i>`:'<b class="ad">종일</b>'}</span>
-          <span class="ei">
-            <span class="et">${App.esc(e.summary)}</span>
-            <span class="em">${catBadge(e)}${e.location?`<i>· ${App.esc(e.location.slice(0,30))}</i>`:''}</span>
-          </span>
-          <span class="chev">${App.ICON.chev}</span>
+    <div class="pcd-body">
+      <div class="pcd-cal">
+        <div class="pcd-wd">${['일','월','화','수','목','금','토'].map((d,i)=>`<span class="${i===0?'sun':i===6?'sat':''}">${d}</span>`).join('')}</div>
+        <div class="pcd-grid">${cells}</div>
+        <div class="pcd-foot">
+          <span class="pcd-src">교회력·매일성서정과 — 총회 국내선교부 「2027년 총회 목회달력」</span>
         </div>
-        ${open?`<div class="ev-b">
-          <div class="status-pick">${Object.entries(App.STATUS).map(([k,s])=>`<button class="chip ${(e.status||'plan')===k?'st-'+k:''}" type="button" data-action="ev-status" data-set="${e.id}|${k}" style="${(e.status||'plan')===k?'':'color:'+s.color}"><span class="pt"></span>${s.label}</button>`).join('')}</div>
-          ${e.location?`<div class="lbl mt8">장소</div><div class="desc">${App.esc(e.location)}</div>`:''}
-          ${e.desc?`<div class="lbl mt8">설명</div><div class="desc clamp">${App.nl(e.desc)}</div>`:''}
-          <div class="lbl mt8">메모</div>
-          <textarea data-action="ev-note" data-ev="${e.id}" placeholder="이 일정에 대한 메모" style="min-height:56px;font-size:13.5px">${App.esc(e.note||'')}</textarea>
-          <div class="acts">
-            <button class="btn sm primary" type="button" data-action="ev-tojournal" data-ev="${e.id}">일지에 기록</button>
-            <button class="btn sm" type="button" data-action="ev-edit" data-ev="${e.id}">수정</button>
-          </div>
-        </div>`:''}
-      </div>`}).join('')
-    :`<div class="dp-none"><b>이 날은 일정이 없습니다</b><span>＋ 추가로 직접 넣거나, 구글 캘린더에 넣으면 자동으로 들어옵니다.</span></div>`}
-    ${(function(){const fs=App.foodOn?App.foodOn(dk):[];return fs.length?`<div class="dp-food"><div class="dp-food-h">🍽 이 날 다녀온 맛집</div>${fs.map(r=>`<button class="dp-food-i" type="button" data-action="food-open" data-food="${r.id}"><b>${App.esc(r.name)}</b><span>${App.esc([r.region,r.menu].filter(Boolean).join(' · '))}</span></button>`).join('')}</div>`:''})()}
+      </div>
+      ${pcdPanel(sel)}
+    </div>
   </div>`;
 }
-function bindDayPanel(el){
-  // 상세 카드의 시간/장소는 카드 전체 클릭으로 열고 닫는다 (위임 리스너가 나머지를 처리)
-  el.querySelectorAll('.tev,[data-evcard-on]').forEach(b=>b.onclick=e=>{
-    e.stopPropagation();
-    const id=b.dataset.evcardOn;
-    App.D.ui.calDate=App.evDate(App.D.events.find(x=>x.id===id)||{start:calSelected()});
-    calOpen=id;App.save();renderCalendar();
-  });
-  el.querySelectorAll('[data-action="ev-note"]').forEach(t=>{
-    t.onclick=e=>e.stopPropagation();
-  });
+
+function pcdCell(k,m,sel,today,evs){
+  const d=pcDay(k);
+  const inM=k.slice(0,7)===m;
+  const dow=App.dow(k);
+  const cols=pcColors(d);
+  const bars=cols.length
+    ? `<span class="pcd-bars">${cols.map(c=>`<i style="background:${PC_COLOR[c].bar}"></i>`).join('')}</span>`
+    : `<span class="pcd-bars bare"></span>`;
+  const cn=cols.length?PC_COLOR[cols[0]].soft:'#3a4657';
+  const season=(d&&d.s)?`<span class="pcd-s" style="color:${cn}">${App.esc(d.s)}</span>`:'';
+  const marks=(d&&d.m&&d.m.length)?`<span class="pcd-m">${App.esc(d.m.join(' · '))}</span>`:'';
+  const shown=evs.slice(0,2);
+  const evHTML=shown.map(e=>`<span class="pcd-ev"><i style="background:${App.calCat(e).color}"></i><b>${timed(e)?pcdShortTime(e.start):'종일'}</b><em>${App.esc(e.summary)}</em></span>`).join('');
+  const more=evs.length>shown.length?`<span class="pcd-more">＋${evs.length-shown.length}</span>`:'';
+  return `<button class="pcd-cell ${inM?'':'out'} ${dow===0?'sun':''} ${dow===6?'sat':''} ${k===today?'today':''} ${k===sel?'sel':''}" type="button"
+    data-action="pcd-day" data-date="${k}" aria-label="${App.fmtDate(k)}${d&&d.s?' '+App.esc(d.s):''} 일정 ${evs.length}건">
+    ${bars}
+    <span class="pcd-in">
+      <span class="pcd-dn">${+k.slice(8,10)}</span>
+      ${season}${marks}
+      <span class="pcd-evs">${evHTML}${more}</span>
+    </span>
+  </button>`;
 }
 
-/* ── 일지로 ── */
+/* 날짜 하나의 상세 — 절기·의전색 뜻, 매일성서정과, 구글 일정 */
+function pcdPanel(dk){
+  const d=pcDay(dk);
+  const evs=eventsOn(dk).concat((App.D.events||[]).filter(e=>{
+    const r=evRange(e); return r&&App.evDate(e)!==dk&&dk>=r.from&&dk<=r.to;
+  })).sort((a,b)=>{
+    const ax=timed(a)?1:0, ay=timed(b)?1:0;
+    if(ax!==ay)return ax-ay;
+    return (a.start||'').localeCompare(b.start||'');
+  });
+  const dt=App.dateObj(dk);
+  const isToday=dk===App.todayKey();
+  const cols=pcColors(d);
+  const wk=d&&d.s?'':pcdWeekSeason(dk);
+  const title=d&&d.s?d.s:(wk?wk+' 주간':'');
+  const info=pcInfo(d&&d.s?d.s:wk);
+  const seasonBox=(title||cols.length)
+    ? `<div class="pcd-sbox" style="--pc:${cols.length?PC_COLOR[cols[0]].bar:'#3a4657'};--pcs:${cols.length?PC_COLOR[cols[0]].soft:'#8b98ab'}">
+         <span class="sb"></span>
+         <div class="sbt">
+           <b>${App.esc(title||PC_COLOR[cols[0]].name+' 예전색')}</b>
+           <span>${cols.length?pcColorNames(d)+' · '+(cols.length>1?'고난주간 — 보라·붉은색 가운데 하나를 골라 씁니다':PC_COLOR[cols[0]].note):'의전색 표기 없음'}</span>
+         </div>
+       </div>`:'';
+  const marks=(d&&d.m&&d.m.length)
+    ? `<div class="pcd-marks">${d.m.map(x=>`<span>${App.esc(x)}</span>`).join('')}</div>`:'';
+  const readRows=(d&&d.r&&d.r.length)
+    ? d.r.map(x=>`<li><i>${pcdBookTag(x)}</i><b>${App.esc(x)}</b></li>`).join('')
+    : `<li class="none">이 날은 달력에 본문이 실려 있지 않습니다</li>`;
+  const altRows=(d&&d.a&&d.a.length)
+    ? `<div class="pcd-alt"><h5>준연속 읽기 <i>달력 오른쪽 이탤릭 본문</i></h5><ul>${d.a.map(x=>`<li><b>${App.esc(x)}</b></li>`).join('')}</ul></div>`:'';
+  const evRows=evs.length
+    ? evs.map(e=>{
+        const multi=evRange(e), span=multi&&multi.to>multi.from;
+        return `<button class="pcd-evrow" type="button" data-action="ev-edit" data-ev="${e.id}">
+          <span class="t">${timed(e)?mnTime(e.start)+(span?'…':''):'종일'}</span>
+          <span class="b">
+            <b>${App.esc(e.summary)}</b>
+            <i>${[span?`${+multi.from.slice(5,7)}/${+multi.from.slice(8,10)}~${+multi.to.slice(5,7)}/${+multi.to.slice(8,10)}`:'',
+                  e.location?App.esc(e.location):''].filter(Boolean).join(' · ')}</i>
+          </span>
+          <span class="ar">›</span>
+        </button>`}).join('')
+    : `<div class="pcd-noev">이 날은 일정이 없습니다</div>`;
+  return `<div class="pcd-panel" id="pcdPanel">
+    <div class="pcd-ph">
+      <span class="d">${dt.getMonth()+1}월 ${dt.getDate()}일</span>
+      <span class="w">${App.DW[dt.getDay()]}요일</span>
+      ${isToday?'<span class="tg">오늘</span>':''}
+      <span class="n">일정 ${evs.length}건</span>
+    </div>
+    ${seasonBox}
+    ${info?`<div class="pcd-mean">${info.text}</div>`:''}
+    ${marks}
+    <div class="pcd-sec">
+      <h4>매일성서정과</h4>
+      <ul class="pcd-read">${readRows}</ul>
+      ${altRows}
+    </div>
+    <div class="pcd-sec">
+      <h4>구글 캘린더 일정</h4>
+      ${evRows}
+    </div>
+    <div class="pcd-acts">
+      <button class="btn sm primary" type="button" data-action="ev-add" data-date="${dk}">＋ 일정</button>
+      <button class="btn sm" type="button" data-action="pcd-journal" data-date="${dk}">오늘의 일지</button>
+      <button class="btn sm ghost" type="button" data-action="go-cal-day" data-date="${dk}">스케줄에서 보기</button>
+    </div>
+  </div>`;
+}
+function pcdBookTag(t){
+  const b=(t||'').replace(/^또는\s*/,'').split(/\s/)[0];
+  if(b==='시')return '시편';
+  if(['마','막','눅','요'].indexOf(b)>=0)return '복음서';
+  if(['창','출','레','민','신','수','삿','룻','삼상','삼하','왕상','왕하','대상','대하','스','느','에','욥','잠','전','아','사','렘','애','겔','단','호','욜','암','옵','욘','미','나','합','습','학','슥','말'].indexOf(b)>=0)return '구약';
+  return '신약';
+}
+
+/* 날짜를 누르면 그날 상세가 화면에 들어오게 — 위임 처리(ACT) 한 곳에서만 그린다 */
+function pcdScrollPanel(){
+  if(window.innerWidth>=900)return;
+  const p=document.getElementById('pcdPanel');
+  if(!p)return;
+  const r=p.getBoundingClientRect();
+  if(r.top>window.innerHeight*0.52||r.top<0){
+    setTimeout(()=>{const q=document.getElementById('pcdPanel');if(q)q.scrollIntoView({behavior:'smooth',block:'start'})},60);
+  }
+}
+
+/* ── 달 고르기 ── */
+function pcdMonthSheet(){
+  const cur=App.D.ui.calMonth||App.todayKey().slice(0,7);
+  const years=[2026,2027];
+  const block=(y)=>`<div class="pcd-my"><b>${y}년</b><div class="pcd-mgrid">${
+    Array.from({length:12},(_,i)=>{
+      const mm=`${y}-${String(i+1).padStart(2,'0')}`;
+      const has=(window.CHURCH_CAL&&window.CHURCH_CAL.days&&window.CHURCH_CAL.days[mm+'-15'])||(window.CHURCH_CAL&&window.CHURCH_CAL.days&&window.CHURCH_CAL.days[mm+'-01']);
+      return `<button class="${mm===cur?'on':''} ${has?'':'off'}" type="button" data-action="pcd-goto" data-month="${mm}">${i+1}월</button>`;
+    }).join('')}</div></div>`;
+  App.sheet({title:'달 고르기',body:years.map(block).join('')});
+}
+
+/* ── ACT ─────────────────────────────────────────────────────── */
+App.ACT['pcd-day']=el=>{
+  App.D.ui.calDate=el.dataset.date;App.D.ui.calMonth=el.dataset.date.slice(0,7);App.save();
+  renderCalendar();pcdScrollPanel();
+};
+App.ACT['pcd-months']=()=>pcdMonthSheet();
+App.ACT['pcd-goto']=el=>{App.D.ui.calMonth=el.dataset.month;App.closeSheet();App.save();renderCalendar()};
+App.ACT['pcd-journal']=el=>{
+  const dk=el.dataset.date||App.D.ui.calDate||App.todayKey();
+  App.D.ui.journalDate=dk;App.D.ui.jMonth=dk.slice(0,7);App.D.ui.jCal=false;App.save();
+  App.go('journal');
+};
+
+/* ── 일정 → 일지 ── */
 function eventToJournal(id){
   const ev=App.D.events.find(x=>x.id===id);if(!ev)return;
   const dk=App.evDate(ev);
@@ -263,7 +373,7 @@ function eventToJournal(id){
   App.toast('오늘 일지에 기록했습니다');
 }
 
-/* ── 일정 편집 ── */
+/* ── 일정 편집 (그대로 살려 둔 기능) ───────────────────────────── */
 function eventEdit(id,date){
   const D=App.D;
   const e=id?D.events.find(x=>x.id===id):{id:'',uid:'',start:(date||App.todayKey())+'T09:00:00',end:'',summary:'',location:'',desc:'',status:'plan',note:'',lecture:false,org:'',audience:'',fee:''};
@@ -277,174 +387,32 @@ function eventEdit(id,date){
         <label class="fld"><span>시간 (비우면 종일)</span><input id="eTime" type="time" value="${tm}"></label>
       </div>
       <label class="fld"><span>장소</span><input id="eLoc" value="${App.esc(e.location)}"></label>
-      <label class="fld"><span>설명</span><textarea id="eDesc">${App.esc(e.desc)}</textarea></label>
-      <label class="fld"><span>상태</span><div class="chips" id="eStat">${Object.entries(App.STATUS).map(([k,s])=>`<button class="chip ${(e.status||'plan')===k?'st-'+k:''}" type="button" data-st="${k}" style="${(e.status||'plan')===k?'':'color:'+s.color}"><span class="pt"></span>${s.label}</button>`).join('')}</div></label>
-      <label class="fld"><span>강의로 표시</span><div class="chips"><button class="chip ${e.lecture?'sel':''}" type="button" id="eLec"><span class="pt"></span>강의·특강·교육</button></div></label>
-      <div id="lecFields" style="display:${e.lecture?'block':'none'}">
-        <div class="row2">
-          <label class="fld"><span>기관</span><input id="eOrg" value="${App.esc(e.org)}"></label>
-          <label class="fld"><span>대상</span><input id="eAud" value="${App.esc(e.audience)}"></label>
-        </div>
-        <label class="fld"><span>강사료</span><input id="eFee" value="${App.esc(e.fee)}" placeholder="예: 30만원"></label>
-      </div>`,
-    footer:`${id?'<button class="btn danger" data-del>삭제</button>':''}<button class="btn" data-x>취소</button><button class="btn primary" data-save>저장</button>`
+      <label class="fld"><span>설명</span><textarea id="eDesc">${App.esc(e.desc)}</textarea></label>`,
+    footer:`${id?'<button class="btn danger" data-del>삭제</button>':''}<button class="btn" data-x2>취소</button><button class="btn primary" data-save>저장</button>`
   });
-  let st=e.status||'plan', lec=!!e.lecture;
-  document.querySelectorAll('#eStat [data-st]').forEach(b=>b.onclick=()=>{
-    st=b.dataset.st;
-    document.querySelectorAll('#eStat [data-st]').forEach(x=>{x.className='chip';x.style.color=App.STATUS[x.dataset.st].color});
-    b.className='chip st-'+st;b.style.color='';
-  });
-  const lb=document.getElementById('eLec');
-  lb.onclick=()=>{lec=!lec;lb.classList.toggle('sel',lec);document.getElementById('lecFields').style.display=lec?'block':'none'};
-  document.querySelector('[data-x]').onclick=App.closeSheet;
-  document.querySelector('[data-save]').onclick=()=>{
-    const sum=document.getElementById('eSum').value.trim();
+  const sc=document.getElementById('scrim');
+  sc.querySelector('[data-x2]').onclick=App.closeSheet;
+  sc.querySelector('[data-save]').onclick=()=>{
+    const sum=sc.querySelector('#eSum').value.trim();
     if(!sum){App.toast('일정 이름을 적어 주세요');return}
-    const d=document.getElementById('eDate').value, t=document.getElementById('eTime').value;
-    const rec={summary:sum,start:d+(t?'T'+t+':00':'T00:00:00'),end:'',
-      location:document.getElementById('eLoc').value.trim(),
-      desc:document.getElementById('eDesc').value.trim(),status:st,lecture:lec,
-      org:document.getElementById('eOrg')?document.getElementById('eOrg').value.trim():'',
-      audience:document.getElementById('eAud')?document.getElementById('eAud').value.trim():'',
-      fee:document.getElementById('eFee')?document.getElementById('eFee').value.trim():''};
-    if(id)Object.assign(e,rec);
-    else D.events.push(Object.assign({id:App.uid('ev'),uid:'local-'+Date.now(),note:'',src:'local'},rec));
-    App.save();App.closeSheet();D.ui.calDate=d;App.save();renderCalendar();App.toast('저장했습니다');
-  };
-  const del=document.querySelector('[data-del]');
-  if(del)del.onclick=async()=>{
-    if(await App.ask('이 일정을 지울까요? 구글 캘린더에는 영향이 없습니다.','삭제')){
-      D.events=D.events.filter(x=>x.id!==id);App.save();App.closeSheet();renderCalendar();
+    const dt=sc.querySelector('#eDate').value||dk;
+    const tm2=sc.querySelector('#eTime').value;
+    const start=tm2?`${dt}T${tm2}:00`:dt;
+    const obj={summary:sum,start,end:start,location:sc.querySelector('#eLoc').value.trim(),
+      desc:sc.querySelector('#eDesc').value.trim()};
+    if(id){
+      Object.assign(e,obj);
+    }else{
+      D.events.push(Object.assign({id:App.uid('ev'),uid:'',src:'me',status:'plan',note:'',allDay:!tm2},obj));
     }
+    App.save();App.closeSheet();
+    if(D.ui.tab==='calendar')renderCalendar();else App.render();
+    App.toast('저장했습니다');
   };
-}
-
-/* ── 강의 목록 ── */
-function lectureList(){
-  const lecs=App.D.events.filter(App.lectureLike).sort((a,b)=>(a.start||'').localeCompare(b.start||''));
-  if(!lecs.length)return `<div class="card"><div class="card-b">${App.empty('강의 기록이 없습니다','캘린더 일정에 <b>강의로 표시</b>를 켜면 이곳에 월별로 모입니다.')}</div></div>`;
-  const groups={};
-  lecs.forEach(e=>{const k=App.evDate(e).slice(0,7);(groups[k]=groups[k]||[]).push(e)});
-  return Object.keys(groups).sort().map(k=>`
-    <div class="sec-title" style="margin-top:${k===Object.keys(groups)[0]?'0':'18px'}">${+k.slice(0,4)}년 ${+k.slice(5,7)}월
-      <span class="count">${groups[k].length}건 · 강사료 ${App.money(groups[k].reduce((a,e)=>a+(parseInt(String(e.fee).replace(/[^\d]/g,''))||0),0))}원</span></div>
-    <div class="lec-grid">
-      ${groups[k].map(e=>{
-        const st=App.STATUS[e.status||'plan'];
-        return `<article class="lec" data-lecture="${e.id}" style="--c:${st.color}">
-          <div class="lec-h">
-            <span class="lec-d">${App.fmtDate(App.evDate(e))} <i>${App.DW[App.dow(App.evDate(e))]}</i></span>
-            <span class="chip st-${e.status||'plan'}"><span class="pt"></span>${st.label}</span>
-          </div>
-          <div class="lec-t">${App.esc(e.summary)}</div>
-          <div class="lec-m">
-            <span><b>시간</b> ${timed(e)?mnTime(e.start):'종일'}</span>
-            <span><b>장소</b> ${App.esc(e.location||'—')}</span>
-            <span><b>기관</b> ${App.esc(e.org||'미입력')}</span>
-            <span><b>대상</b> ${App.esc(e.audience||'미입력')}</span>
-            <span><b>강사료</b> ${App.esc(e.fee||'미입력')}</span>
-          </div>
-        </article>`}).join('')}
-    </div>`).join('');
-}
-
-function lectureEdit(id){
-  const e=App.D.events.find(x=>x.id===id);if(!e)return;
-  App.sheet({
-    title:'강의 정보',
-    body:`<p class="muted" style="margin:0 0 10px">${App.esc(e.summary)} · ${App.fmtDate(App.evDate(e))}</p>
-      <div class="row2">
-        <label class="fld"><span>기관</span><input id="lOrg" value="${App.esc(e.org)}" placeholder="예: 정명고등학교"></label>
-        <label class="fld"><span>대상</span><input id="lAud" value="${App.esc(e.audience)}" placeholder="예: 고3 200명"></label>
-      </div>
-      <div class="row2">
-        <label class="fld"><span>강사료</span><input id="lFee" value="${App.esc(e.fee)}" placeholder="예: 30만원"></label>
-        <label class="fld"><span>상태</span><select id="lStat">${Object.entries(App.STATUS).map(([k,s])=>`<option value="${k}" ${(e.status||'plan')===k?'selected':''}>${s.label}</option>`).join('')}</select></label>
-      </div>
-      <label class="fld"><span>메모</span><textarea id="lNote">${App.esc(e.note)}</textarea></label>`,
-    footer:`<button class="btn" data-x>취소</button><button class="btn primary" data-save>저장</button>`
-  });
-  document.querySelector('[data-x]').onclick=App.closeSheet;
-  document.querySelector('[data-save]').onclick=()=>{
-    Object.assign(e,{org:document.getElementById('lOrg').value.trim(),audience:document.getElementById('lAud').value.trim(),
-      fee:document.getElementById('lFee').value.trim(),status:document.getElementById('lStat').value,
-      note:document.getElementById('lNote').value.trim()});
-    App.save();App.closeSheet();renderCalendar();App.toast('저장했습니다');
-  };
-}
-
-/* ── ICS 가져오기(수동 보조 수단) ── */
-function openIcs(){
-  App.sheet({
-    title:'ICS 파일로 가져오기',
-    body:`<p class="muted" style="margin:0 0 10px">보통은 구글 캘린더와 자동으로 맞춰집니다. 다른 캘린더의 <b style="color:#a9b7ca">.ics</b> 파일만 따로 넣고 싶을 때 쓰세요. 같은 일정(UID)은 두 번 들어가지 않습니다.</p>
-      <input type="file" id="icsFile" accept=".ics,text/calendar" style="padding:8px;font-size:13px">
-      <textarea id="icsText" style="min-height:120px;margin-top:8px;font-size:12.5px" placeholder="BEGIN:VCALENDAR … END:VCALENDAR"></textarea>`,
-    footer:`<button class="btn" data-x>취소</button><button class="btn primary" data-save>가져오기</button>`
-  });
-  const file=document.getElementById('icsFile');
-  file.onchange=()=>{const f=file.files[0];if(!f)return;const r=new FileReader();
-    r.onload=()=>{document.getElementById('icsText').value=r.result};r.readAsText(f)};
-  document.querySelector('[data-x]').onclick=App.closeSheet;
-  document.querySelector('[data-save]').onclick=()=>{
-    const text=document.getElementById('icsText').value;
-    if(!text.trim()){App.toast('ICS 내용이 없습니다');return}
-    const res=importICS(text);
-    App.closeSheet();
-    App.toast(res.added?`${res.added}건을 가져왔습니다${res.dup?` (중복 ${res.dup}건 건너뜀)`:''}`:(res.dup?'이미 모두 들어 있는 일정입니다':'읽을 수 있는 일정이 없습니다'));
-    renderCalendar();
-  };
-}
-function unescICal(s){
-  return String(s||'').replace(/\\n/gi,'\n').replace(/\\,/g,',').replace(/\\;/g,';').replace(/\\\\/g,'\\').trim();
-}
-function icsDate(key,val){
-  val=val.trim();
-  if(/^\d{8}$/.test(val))return `${val.slice(0,4)}-${val.slice(4,6)}-${val.slice(6,8)}`;
-  const m=val.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})?(Z)?$/);
-  if(!m)return val.slice(0,10);
-  if(m[7]){
-    const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)));
-    const p=n=>String(n).padStart(2,'0');
-    return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:00`;
+  if(id){
+    sc.querySelector('[data-del]').onclick=()=>{
+      D.events=D.events.filter(x=>x.id!==id);App.D.events=D.events;
+      App.save();App.closeSheet();renderCalendar();App.toast('일정을 지웠습니다');
+    };
   }
-  return `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00`;
 }
-function parseICS(text){
-  const lines=text.replace(/\r\n/g,'\n').replace(/\r/g,'\n').replace(/\n[ \t]/g,'').split('\n');
-  const out=[];let cur=null;
-  for(const ln of lines){
-    if(/^BEGIN:VEVENT/i.test(ln)){cur={};continue}
-    if(/^END:VEVENT/i.test(ln)){if(cur)out.push(cur);cur=null;continue}
-    if(!cur)continue;
-    const i=ln.indexOf(':');if(i<0)continue;
-    const key=ln.slice(0,i), val=ln.slice(i+1);
-    const name=key.split(';')[0].toUpperCase();
-    if(name==='UID')cur.uid=val.trim();
-    else if(name==='SUMMARY')cur.summary=unescICal(val);
-    else if(name==='LOCATION')cur.location=unescICal(val);
-    else if(name==='DESCRIPTION')cur.desc=unescICal(val);
-    else if(name==='DTSTART')cur.start=icsDate(key,val);
-    else if(name==='DTEND')cur.end=icsDate(key,val);
-  }
-  return out.filter(v=>v.summary&&v.start);
-}
-function importICS(text){
-  const list=parseICS(text);
-  let added=0,dup=0;
-  const known=new Set(App.D.events.map(e=>e.uid).filter(Boolean));
-  const knownKey=new Set(App.D.events.map(e=>(e.summary||'').trim()+'|'+App.evDate(e)));
-  list.forEach(v=>{
-    const uid=v.uid||('ics-'+Math.abs(hash(v.summary+v.start)));
-    const key=(v.summary||'').trim()+'|'+v.start.slice(0,10);
-    if(known.has(uid)||knownKey.has(key)){dup++;return}
-    known.add(uid);knownKey.add(key);
-    App.D.events.push({id:App.uid('ev'),uid,src:'ics',start:v.start,end:v.end||v.start,summary:v.summary,
-      location:v.location||'',desc:v.desc||'',status:'plan',note:'',lecture:false,org:'',audience:'',fee:''});
-    added++;
-  });
-  if(added)App.save();
-  return {added,dup};
-}
-function hash(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0}return h}

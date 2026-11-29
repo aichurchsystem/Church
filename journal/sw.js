@@ -1,4 +1,6 @@
 /* 목회 일지 서비스워커 — 앱 셸 캐시 + 새 버전 자동 반영
+   2026-11-30 「목회다이어리」 다시 만듦 — 월간 교회력·의전색·매일성서정과(seed-church-calendar.js)와
+     구글 캘린더 일정을 한 달 달력에: V=20261130b, CACHE=mj-v48
    2026-11-29 20:xx 설교 노트를 노션식 블록 편집기·밝은 미리보기로, 교재·묵상 페이지(PDF·글 내려받기),
      녹음(설교 노트·상담, IndexedDB)·드라이브로 보내기를 더함: V=20261129w, CACHE=mj-v46
    2026-11-29 15:xx 「설교 준비」+「설교 노트」 통합(허브 기본·D-day·상태, 대상·키워드·설교 시간 칩, 장례식·결혼식·축하 분류, 목록 필터)과 「설교」 탭 가죽 성경 아이콘(icons/sermon-book.webp): V=20261129t, CACHE=mj-v43
@@ -13,15 +15,15 @@
    2026-11-27 13:2x 차량 정보 링크(?car=) 채우기 추가: V=20261127L, CACHE=mj-v26
    2026-11-26: 네비게이션·앱 셸은 HTTP 캐시를 건너뛰고 늘 새로 받는다.
    (옛 화면이 남거나 304가 섞여 빈 화면이 되던 문제를 막는다) */
-const V='20261130a';
-const CACHE='mj-v47';
+const V='20261130b';
+const CACHE='mj-v48';
 /* 성경 본문(개역한글 4.4MB)은 따로 담는다 — 이 덩어리가 실패해도 앱 화면 캐시는 그대로 남는다 */
 const BIBLE_CACHE='mj-bible-v1';
 const BIBLE_FILES=['./assets/bible/krv.json'];
 const FILES=['./','./index.html','./styles.css?v='+V,'./core.js?v='+V,
   './install.js?v='+V,
   './text.js?v='+V,
-  './icons.js?v='+V,'./gcal.js?v='+V,'./seed.js?v='+V,'./seed-restaurants.js?v='+V,'./seed-verses.js?v='+V,'./seed-sermons.js?v='+V,
+  './icons.js?v='+V,'./gcal.js?v='+V,'./seed.js?v='+V,'./seed-restaurants.js?v='+V,'./seed-verses.js?v='+V,'./seed-church-calendar.js?v='+V,'./seed-sermons.js?v='+V,
   './view-cover.js?v='+V,'./view-home.js?v='+V,'./view-journal.js?v='+V,'./view-schedule.js?v='+V,
   './view-counsel.js?v='+V,'./view-calendar.js?v='+V,'./view-notes.js?v='+V,
   './view-sermons.js?v='+V,'./view-sermon-diary.js?v='+V,

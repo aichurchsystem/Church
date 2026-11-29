@@ -269,24 +269,25 @@ App.ask=function(msg,okLabel){
 };
 
 /* ── navigation ── */
-/* 2026-11-26 목사님 지시로 탭 구성 정리: 캘린더·메모는 탭에서 내리고(화면·자료는 보존)
-   그 자리에 운동(운동일지)을 넣었다. 순서: 홈·일지·스케줄·상담·설교·차량·다녀온 곳·보고·운동 */
+/* 2026-11-26 목사님 지시로 탭 구성 정리 → 2026-11-30 「목회다이어리」를 홈 다음에 다시 올림
+   순서: 홈·목회다이어리·일지·스케줄·상담·설교·차량·다녀온 곳·보고·운동 */
 App.TABS=[
-  {id:'home',name:'홈'},{id:'journal',name:'일지'},{id:'schedule',name:'스케줄'},
+  {id:'home',name:'홈'},{id:'calendar',name:'목회다이어리'},{id:'journal',name:'일지'},
+  {id:'schedule',name:'스케줄'},
   {id:'counsel',name:'상담'},{id:'sermons',name:'설교'},
   {id:'vehicle',name:'차량'},{id:'food',name:'다녀온 곳'},{id:'report',name:'보고'},
   {id:'workout',name:'운동'}
 ];
 /* 탭에서 내렸지만 화면·자료는 살려 두는 것 (다시 올릴 때 여기서 꺼내 쓴다)
-   calendar: 일정은 스케줄 화면이 맡는다 / notes: 목회 메모 */
-App.HIDDEN=[{id:'calendar',name:'캘린더'},{id:'notes',name:'메모'}];
+   2026-11-30 목사님 지시로 「목회다이어리」(calendar)를 다시 탭에 올렸다 — 월간 교회력·일정 */
+App.HIDDEN=[{id:'notes',name:'메모'}];
 App.TAB=id=>App.TABS.find(t=>t.id===id)||App.HIDDEN.find(t=>t.id===id)||App.TABS[0];
 /* 하단 바 탭 — 폰에서는 가로로 밀어서 본다(더보기 없음) */
-App.PRIMARY=['home','journal','schedule','counsel','sermons','vehicle','food','report','workout'];
+App.PRIMARY=['home','calendar','journal','schedule','counsel','sermons','vehicle','food','report','workout'];
 App.MORE=[];
 App.TABICON={home:'home',journal:'journal',schedule:'schedule',counsel:'counsel',calendar:'calendar',notes:'notes',sermons:'sermons',vehicle:'car',food:'food',report:'report',workout:'dumbbell'};
 /* 탭이 아닌 화면 — 표지(첫 화면)와 관리자, 그리고 내려 둔 화면 */
-App.EXTRA=['cover','admin','calendar'];   /* 메모는 화면에서 완전히 내렸다(자료는 보존) */
+App.EXTRA=['cover','admin'];   /* 메모는 화면에서 완전히 내렸다(자료는 보존) */
 App.isScreen=function(tab){return App.TABS.some(t=>t.id===tab)||App.EXTRA.indexOf(tab)>=0};
 /* 이전 화면 이력 — ← 버튼과 폰의 뒤로 가기가 같은 길을 쓴다.
    화면을 옮길 때마다 App._stack에 쌓고, 실제 되돌아가기는 브라우저 history가 맡는다.
@@ -319,7 +320,7 @@ App.go=function(tab,opt){
   if(tab==='home'||tab==='cover'){window.scrollTo({top:0,behavior:'instant'})}
   else{const y=App._scroll[tab]||0;window.scrollTo({top:y,behavior:'instant'});}
   /* 구글 캘린더 연동은 캘린더 탭 대신 스케줄 화면을 열 때 돈다 */
-  if(tab==='schedule'&&window.GCal)window.GCal.maybeSync();
+  if((tab==='schedule'||tab==='calendar')&&window.GCal)window.GCal.maybeSync();
 };
 window.addEventListener('popstate',function(){
   try{

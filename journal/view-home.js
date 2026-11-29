@@ -3,6 +3,8 @@
    그래서 데이터나 다른 스크립트 하나가 잘못돼도 메인은 절대 빈 화면이 되지 않는다. */
 /* 2026-11-26 목사님 지시: 캘린더·메모 타일을 내리고, 그 자리에 운동일지를 넣었다 */
 var MN_TILES=[
+  /* 2026-11-30 목사님 지시 — 「목회다이어리」를 다시 만들어 맨 앞에 세운다 */
+  {tab:'calendar',name:'목회다이어리', color:'#b79cff', icon:'calendar', hint:'한 달 교회력·일정'},
   {tab:'journal', name:'오늘 일지', color:'#57ce93', icon:'journal', hint:'오늘 한 일 한눈에'},
   {tab:'schedule',name:'스케줄',   color:'#82a9e6', icon:'schedule',hint:'앞으로의 일정'},
   {tab:'counsel', name:'상담 일지', color:'#6fd2d2', icon:'counsel', hint:'성도·심방 기록'},
@@ -78,6 +80,7 @@ function mnLeft(start){
 }
 function mnTileSub(tab,d){
   switch(tab){
+    case 'calendar':return d.evMonth?('이 달 일정 '+d.evMonth+'건'):'한 달 교회력·일정';
     case 'journal': return d.journalToday?('오늘 '+d.journalToday+'건 기록'):'오늘 기록 없음';
     case 'schedule':return d.evWeek?('앞으로 7일 '+d.evWeek+'건'):'앞으로 7일 한가함';
     case 'workout': return d.wo;
