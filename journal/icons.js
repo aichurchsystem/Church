@@ -45,3 +45,8 @@ App.CICON={
   calendar:'<svg viewBox="0 0 24 24" width="22" height="22"><rect x="2.8" y="4.6" width="18.4" height="16.2" rx="2.4" fill="#e8b04b"/><rect x="2.8" y="4.6" width="18.4" height="4.4" rx="2.2" fill="#c98f14"/><rect x="6.4" y="2.4" width="2" height="4.2" rx="1" fill="#ffe9b8"/><rect x="15.6" y="2.4" width="2" height="4.2" rx="1" fill="#ffe9b8"/></svg>',
   notes:'<svg viewBox="0 0 24 24" width="22" height="22"><rect x="4" y="3" width="16" height="18" rx="2.2" fill="#b79cff"/><rect x="7.2" y="7" width="9.6" height="1.6" rx=".8" fill="#fff"/><rect x="7.2" y="11" width="9.6" height="1.6" rx=".8" fill="#efe9ff"/></svg>'
 };
+
+/* 사진 아이콘 — 가죽 성경 표지 (2026-11-29 목사님 지시)
+   「설교」 탭과 홈 「설교 노트」 타일은 선 아이콘 대신 이 그림을 쓴다.
+   여기에 없는 탭은 그대로 App.CICON 선 아이콘을 쓴다. */
+App.IMGICON={sermons:'icons/sermon-book.webp'};

@@ -17,9 +17,15 @@ function sermNext(theme){
 
 function renderSermons(){
   const D=App.D;
-  /* 「설교 노트」 — 허브(성경 표지)와 예배별 원고 목록을 같은 화면 안에서 오간다 (하단 탭은 그대로) */
-  if((D.ui.sermonPage==='hub'||D.ui.sermonPage==='list')&&window.SNOTE){SNOTE.render();return}
-  /* 「예배 일지」 — 같은 설교 화면 안에서 다이어리 달력으로 바뀌 보여 준다 (하단 탭은 그대로) */
+  /* 2026-11-29 목사님 지시 — 「설교 준비」와 「설교 노트」를 한 화면으로 합쳤다.
+     「설교」 탭을 누르면 곧바로 설교 노트 허브(성경 표지)가 뜨고, 그 안에서
+     분류 → 설교 목록(D-day·상태) → 원고 → 현장 낭독으로 이어진다.
+     예배 일지는 허브 위 「예배 일지」 버튼으로 연다(같은 화면 안에서 갈아 끼운다). */
+  if(window.SNOTE){
+    if(D.ui.sermonPage==='diary'&&window.renderSermonDiary){renderSermonDiary();return}
+    SNOTE.render();return;
+  }
+  /* 아래는 「설교 노트」 스크립트를 불러오지 못했을 때만 보이는 예비 목록 */
   if(D.ui.sermonPage==='diary'&&window.renderSermonDiary){renderSermonDiary();return}
   const th=D.ui.sermonTheme||'dawn';
   const theme=App.THEME(th);
@@ -167,11 +173,20 @@ function sermonEdit(id,themeId,preset){
     ['slot','season','youtube','youtubeId','preacher','created'].forEach(k=>{if(s[k]!==undefined)rec[k]=s[k]});
     if(id)Object.assign(s,rec);
     else D.sermons.push(Object.assign({id:App.uid('s'),created:new Date().toISOString()},rec));
+    /* 예배 일지에서 적은 설교도 설교 노트 목록에 함께 뜨게 — 노트로 옮겨 둔다 */
+    try{
+      var saved = id ? s : D.sermons[D.sermons.length-1];
+      if(window.SNOTE&&SNOTE.fromSermon) SNOTE.fromSermon(saved);
+    }catch(e){console.warn('[sermon] 노트 반영',e)}
     D.ui.sermonTheme=theme;App.save();App.closeSheet();renderSermons();
     App.toast(s.slot?App.THEME(theme).name+' 칸에 저장했습니다':'저장했습니다');
   };
   const del=document.querySelector('[data-del]');
   if(del)del.onclick=async()=>{
-    if(await App.ask('이 설교 준비를 지울까요?','삭제')){D.sermons=D.sermons.filter(x=>x.id!==id);App.save();App.closeSheet();renderSermons()}
+    if(await App.ask('이 설교 준비를 지울까요?','삭제')){
+      D.sermons=D.sermons.filter(x=>x.id!==id);
+      try{ if(window.SNOTE&&SNOTE.dropSermon) SNOTE.dropSermon(id) }catch(e){}
+      App.save();App.closeSheet();renderSermons()
+    }
   };
 }

@@ -2281,3 +2281,15 @@ body:not(.is-cover) .nav-back{display:grid}
   .sj-d .ms .m{font-size:9.5px;letter-spacing:-.05em}
   .sj-foot i{font-size:10px}
 }
+
+/* ══════════════════════════════════════════════════════════
+   2026-11-29 「설교」 탭·「설교 노트」 타일 — 가죽 성경 표지 그림 아이콘
+   선 아이콘 대신 사진(icons/sermon-book.webp)을 쓴다. 선택 표시(금색)는 지금 규칙 그대로.
+   ══════════════════════════════════════════════════════════ */
+.tab .ti img.ti-img{width:22px;height:22px;border-radius:5px;display:block;object-fit:cover;
+  box-shadow:0 1px 3px rgba(0,0,0,.55),0 0 0 .5px rgba(232,176,75,.45)}
+.tab.on .ti img.ti-img{box-shadow:0 0 0 1.2px rgba(232,176,75,.95),0 1px 5px rgba(232,176,75,.4)}
+.mt-ico img.mt-img{width:26px;height:26px;border-radius:7px;display:block;object-fit:cover;
+  box-shadow:0 3px 8px rgba(0,0,0,.45),0 0 0 1px rgba(232,176,75,.42)}
+@media(min-height:760px){.mt-ico img.mt-img{width:28px;height:28px;border-radius:8px}}
+@media(max-height:700px){.mt-ico img.mt-img{width:20px;height:20px;border-radius:6px}}

@@ -6,9 +6,12 @@ var MN_TILES=[
   {tab:'journal', name:'오늘 일지', color:'#57ce93', icon:'journal', hint:'오늘 한 일 한눈에'},
   {tab:'schedule',name:'스케줄',   color:'#82a9e6', icon:'schedule',hint:'앞으로의 일정'},
   {tab:'counsel', name:'상담 일지', color:'#6fd2d2', icon:'counsel', hint:'성도·심방 기록'},
-  {tab:'sermons', name:'설교 준비', color:'#b79cff', icon:'sermons', hint:'설교 노트'},
-  /* 2026-11-29 목사님 지시 — 설교 노트 전용 메인(성경 표지)을 여는 타일. 하단 탭은 늘리지 않는다 */
-  {tab:'snote',   name:'설교 노트', color:'#d9a94b', icon:'sermons', hint:'원고 쓰고 현장에서 읽기', action:'snote'},
+  /* 2026-11-29 「설교 준비」·「설교 노트」를 한 화면으로 합쳤다 — 타일도 하나로,
+     아이콘은 가죽 성경 표지 그림. 비워진 자리에는 예배 일지(한 달 달력)를 세운다. */
+  {tab:'snote',   name:'설교 노트', color:'#d9a94b', icon:'sermons', img:'icons/sermon-book.webp',
+    hint:'설교 준비·원고·현장 낭독', action:'snote'},
+  {tab:'sermons', name:'예배 일지', color:'#82a9e6', icon:'calendar',
+    hint:'한 달 예배·설교 달력', action:'sj-page'},
   {tab:'vehicle', name:'차량 관리', color:'#f0a86b', icon:'car',     hint:'주유·정비·보험'},
   {tab:'food',    name:'다녀온 곳', color:'#a9b6d4', icon:'food',    hint:'식당·숙소 기록'},
   {tab:'workout', name:'운동일지',  color:'#f0564a', icon:'dumbbell',hint:'종목·세트·무게'}
@@ -37,6 +40,7 @@ function mnData(){
   out.people=mnSafe(function(){return D.people.length},0);
   out.records=mnSafe(function(){return D.records.length},0);
   out.sermons=mnSafe(function(){return D.sermons.length},0);
+  out.snotes=mnSafe(function(){return (D.snotes||[]).length},0);
   out.notes=mnSafe(function(){return D.notes.length},0);
   out.food=mnSafe(function(){return D.restaurants.length},0);
   out.car=mnSafe(function(){var c=App.car&&App.car();return c&&(c.name||c.model)?(c.name||'내 차'):'등록 전'},'등록 전');
@@ -78,7 +82,8 @@ function mnTileSub(tab,d){
     case 'schedule':return d.evWeek?('앞으로 7일 '+d.evWeek+'건'):'앞으로 7일 한가함';
     case 'workout': return d.wo;
     case 'counsel': return d.people+'명 · '+d.records+'건';
-    case 'sermons': return d.sermons+'편 준비';
+    case 'sermons': return '한 달 예배·설교 달력';
+    case 'snote':   return d.snotes+'편 설교';
     case 'vehicle': return d.car;
     case 'notes':   return d.notes+'개 메모';
     case 'food':    return d.food+'곳 등록';
@@ -93,11 +98,13 @@ function mnTileBadge(tab,d){
 
 function mnTileHTML(t){
   var icon=(App.ICON&&App.ICON[t.icon])||'';
+  var mark = t.img ? '<img class="mt-img" src="'+t.img+'" alt="" width="26" height="26">' : icon;
+  var wm = t.img ? ((App.CICON&&App.CICON[t.icon])||icon) : icon;
   var act=t.action?('data-action="'+t.action+'"'):('data-action="tab" data-tab="'+t.tab+'"');
   return '<button class="mtile" type="button" '+act+''
     +' style="--c:'+t.color+'" aria-label="'+App.esc(mnName(t))+'" data-edit="tile.'+t.tab+'">'
-    +'<span class="mt-ico">'+icon+'</span>'
-    +'<span class="mt-wm" aria-hidden="true">'+icon+'</span>'
+    +'<span class="mt-ico">'+mark+'</span>'
+    +'<span class="mt-wm" aria-hidden="true">'+wm+'</span>'
     +'<b>'+App.esc(mnName(t))+'</b>'
     +'<span class="mt-sub">'+App.esc(mnHint(t))+'</span>'
     +'<i class="mt-arrow" aria-hidden="true">'

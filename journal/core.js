@@ -4,8 +4,7 @@ const KEY='mj.v1';
 const App={};
 window.App=App;
 /* 빌드 표시 — index.html의 <meta name="app-version"> 값과 다르면 옛 화면이므로 한 번 새로 연다 */
-App.VERSION='20261129q';
-/* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
+App.VERSION='20261129s';/* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
 const SEED_VER_V='20261129f';
 /* 주일 예배 설교 163편(seed-sermons.js)을 심은 표시 — 같은 날짜가 있으면 건드리지 않는다 */
 const SEED_SUN_V='20261129a';
@@ -140,6 +139,8 @@ function blank(){
         jMonth:App.todayKey().slice(0,7),jCal:false,
         calMonth:App.todayKey().slice(0,7),calDate:App.todayKey(),calFilter:'all',
         calTab:'month',schMonth:false,noteTheme:'',noteTag:'',noteQ:'',sermonTheme:'dawn',carFilter:'',
+        /* 2026-11-29 「설교」 탭은 설교 노트 허브부터 — 예전 '설교 준비 목록'은 허브 안으로 흡수 */
+        sermonPage:'hub',snoteCat:'sun',
         foodQ:'',foodRegion:''}
   };
 }
@@ -358,7 +359,7 @@ App.homeFallback=function(){
   if(!el)return;
   try{document.body.classList.add('is-home');if(App.D&&App.D.ui)App.D.ui.tab='home'}catch(e){}
   const tiles=[['report','에스더 보고'],['journal','오늘 일지'],['schedule','스케줄'],['counsel','상담 일지'],
-    ['sermons','설교 준비'],['vehicle','차량 관리'],['food','다녀온 곳'],['workout','운동일지']];
+    ['sermons','설교 노트'],['vehicle','차량 관리'],['food','다녀온 곳'],['workout','운동일지']];
   el.innerHTML=`<div class="mnhome"><div class="mntiles">${tiles.map(([id,name])=>
     `<button class="mtile" type="button" data-action="tab" data-tab="${id}" style="--c:#82a9e6">
       <b>${name}</b><span class="mt-sub">열기</span></button>`).join('')}</div>
@@ -432,8 +433,11 @@ App.cicon=function(name){try{return (App.CICON&&App.CICON[name])||App.icon(name)
 function tabHTML(id){
   const t=App.TAB(id);
   const k=App.TABICON[id]||id;
+  const img=(App.IMGICON&&App.IMGICON[k])||'';
+  /* 「설교」 탭은 가죽 성경 표지 그림으로 (2026-11-29 목사님 지시) */
+  const ic=img?`<img class="ti-img" src="${img}" alt="" width="24" height="24" decoding="async">`:App.cicon(k);
   return `<button class="tab" type="button" data-action="tab" data-tab="${id}" aria-label="${t.name}">
-    <span class="ti">${App.cicon(k)}</span><span class="tl">${t.name}</span><i class="dotb"></i>
+    <span class="ti">${ic}</span><span class="tl">${t.name}</span><i class="dotb"></i>
   </button>`;
 }
 function buildTabs(){

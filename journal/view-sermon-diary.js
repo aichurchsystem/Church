@@ -219,7 +219,7 @@
     var s=st(),m=s.month,y=+m.slice(0,4),mo=+m.slice(5,7);
     var stt=monthStat(m);
     return '<div class="sj-head">'
-        +'<button class="sj-back" type="button" data-action="sj-list">‹ 설교 준비</button>'
+        +'<button class="sj-back" type="button" data-action="sj-list">‹ 설교 노트</button>'
         +'<span class="sj-k">'+sermonIcon()+'<span>예배 일지</span></span>'
       +'</div>'
       +'<div class="sj-nav">'
@@ -255,10 +255,14 @@
     App.D.ui.sermonPage='diary';
     /* 처음 들어가면 이번 달(11월이면 12월)로 맞춘다 */
     if(!/^\d{4}-\d{2}$/.test(App.D.ui.sermonMonth||''))App.D.ui.sermonMonth=defaultMonth();
-    App.save();renderSermons();window.scrollTo({top:0,behavior:'instant'});
+    App.save();
+    /* 메인 타일 등 다른 화면에서 불러도 설교 화면으로 넘어간다 */
+    if((App.D.ui.tab||'')!=='sermons')App.go('sermons');
+    else renderSermons();
+    window.scrollTo({top:0,behavior:'instant'});
   };
   App.ACT['sj-list']=function(){
-    App.D.ui.sermonPage='';
+    App.D.ui.sermonPage='hub';
     App.save();renderSermons();window.scrollTo({top:0,behavior:'instant'});
   };
   App.ACT['sj-move']=function(el){
