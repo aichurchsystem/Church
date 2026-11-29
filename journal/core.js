@@ -4,9 +4,11 @@ const KEY='mj.v1';
 const App={};
 window.App=App;
 /* 빌드 표시 — index.html의 <meta name="app-version"> 값과 다르면 옛 화면이므로 한 번 새로 연다 */
-App.VERSION='20261129f';
+App.VERSION='20261129g';
 /* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
 const SEED_VER_V='20261129f';
+/* 주일 예배 설교 163편(seed-sermons.js)을 심은 표시 — 같은 날짜가 있으면 건드리지 않는다 */
+const SEED_SUN_V='20261129a';
 
 /* 일정 시간·남은 시간 — 메인과 캘린더가 함께 쓴다 */
 function mnTime(start){
@@ -57,7 +59,10 @@ App.THEMES=[
   {id:'night',name:'철야 예배',color:'#b79cff'},
   {id:'sun',name:'주일 예배',color:'#57ce93'},
   {id:'dream',name:'꿈이 있는 예배',color:'#f08ba8'},
-  {id:'ext',name:'외부 강의',color:'#f0a86b'}
+  {id:'ext',name:'외부 강의',color:'#f0a86b'},
+  /* 2026-11-29 「예배 일지」와 함께 — 화요 간사 예배·청소년 포커스 예배도 설교 준비에서 따로 모은다 */
+  {id:'staff',name:'간사 예배',color:'#6fd2d2'},
+  {id:'focus',name:'청소년 포커스',color:'#bcd35f'}
 ];
 /* 캘린더 분류 — 일정 이름에서 종류를 읽어 색으로 구분 */
 App.CALCATS=[
@@ -183,6 +188,31 @@ App.load=function(){
       });
       try{localStorage.setItem('mj.seedVerses',SEED_VER_V)}catch(e){}
       if(_addedV)try{App.save()}catch(e){console.warn(e)}
+    }
+  }
+  if(window.SEED_SUN_SERMONS&&window.SEED_SUN_SERMONS.length){
+    /* 주일 예배 설교 163편(2022-11-27~2026-03-15) — 「예배 일지」의 주일 칸과
+       설교 화면의 주일 예배 목록이 함께 쓰는 자료다. 한 번만 심는다.
+       같은 날짜의 주일 기록이 이미 있으면 건너뛰고, 지운 기록은 저절로 되살리지 않는다. */
+    var _sv='';try{_sv=localStorage.getItem('mj.seedSunSermons')||''}catch(e){}
+    if(_sv!==SEED_SUN_V){
+      if(!Array.isArray(D.sermons))D.sermons=[];
+      var _haveS={},_addedS=0;
+      D.sermons.forEach(function(s){if(s&&s.theme==='sun'&&s.date)_haveS[s.date]=1});
+      window.SEED_SUN_SERMONS.forEach(function(x){
+        if(!x||!x.date||_haveS[x.date])return;
+        D.sermons.push({
+          id:'ssun_'+x.date.replace(/-/g,''),theme:'sun',slot:'sun',date:x.date,
+          title:x.title||'',passage:x.passage||'',season:x.season||'',preacher:x.preacher||'',
+          place:'글로벌비전교회',
+          youtube:x.youtubeId?'https://youtu.be/'+x.youtubeId:'',youtubeId:x.youtubeId||'',
+          status:'done',outline:{intro:'',points:[{t:'',b:''},{t:'',b:''},{t:'',b:''}],apply:''},
+          refs:'',created:'2026-11-29T00:00:00.000Z'
+        });
+        _haveS[x.date]=1;_addedS++;
+      });
+      try{localStorage.setItem('mj.seedSunSermons',SEED_SUN_V)}catch(e){}
+      if(_addedS)try{App.save()}catch(e){console.warn(e)}
     }
   }
   return D;

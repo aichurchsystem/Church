@@ -2149,3 +2149,134 @@ body:not(.is-cover) .nav-back{display:grid}
   .cd-d{min-height:42px}
   .cd-amt{font-size:8px}
 }
+
+/* ── 예배 일지 (2026-11-29 목사님 지시: 「설교」 화면 안에 다이어리형 한 달 예배 달력) ──
+   설교 화면 위의 들어가는 카드 + 달력·고른 날의 칸. 기존 카드·타이포 톤 그대로. */
+.sj-entry{
+  display:flex;align-items:center;gap:11px;width:100%;margin-bottom:12px;padding:12px 13px;
+  border-radius:15px;border:1px solid rgba(232,176,75,.3);text-align:left;
+  background:radial-gradient(280px 130px at 100% -30%,rgba(232,176,75,.18),transparent 70%),
+    linear-gradient(150deg,#1a2432,#121b27 84%);
+  box-shadow:0 8px 20px rgba(0,0,0,.28);
+}
+.sj-entry:hover{border-color:rgba(232,176,75,.46)}
+.sj-entry:active{transform:scale(.99)}
+.sj-entry .ic{flex:0 0 32px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  background:rgba(232,176,75,.14);color:var(--amber-2)}
+.sj-entry .ic svg{width:18px;height:18px;display:block}
+.sj-entry .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sj-entry .tx b{font-size:14.5px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
+.sj-entry .tx i{font-style:normal;font-size:12px;color:var(--ink-3);line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sj-entry .ar{flex:0 0 auto;font-size:19px;line-height:1;color:var(--ink-3)}
+
+.sj-head{display:flex;align-items:center;gap:8px;min-height:28px}
+.sj-back{flex:0 0 auto;height:28px;padding:0 10px;border-radius:9px;border:1px solid var(--line-2);
+  background:rgba(255,255,255,.05);color:var(--ink-2);font-size:12px;font-weight:700;white-space:nowrap}
+.sj-back:active{background:rgba(232,176,75,.16);color:var(--amber-2)}
+.sj-k{flex:1;min-width:0;display:flex;align-items:center;gap:6px;justify-content:flex-end;
+  font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:var(--amber-2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sj-k svg{width:15px;height:15px;flex:0 0 auto;display:block;color:var(--amber)}
+
+.sj-nav{display:flex;align-items:center;gap:2px;margin-top:9px;padding:5px 4px;
+  border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.sj-nb{width:34px;height:32px;border-radius:9px;border:0;background:none;
+  display:grid;place-items:center;color:var(--ink-2);font-size:18px;line-height:1}
+.sj-nb:active{background:rgba(255,255,255,.1);color:var(--amber-2)}
+.sj-m{flex:1;text-align:center;font-size:15px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.sj-td{height:28px;margin-left:2px;padding:0 10px;border-radius:9px;border:1px solid var(--line-2);
+  background:rgba(255,255,255,.05);color:var(--ink-2);font-size:11.5px;font-weight:750;white-space:nowrap}
+.sj-td:active{background:rgba(232,176,75,.18);color:var(--amber-2)}
+.sj-sum{margin-top:6px;font-size:11.5px;color:var(--ink-3);line-height:1.4}
+.sj-sum .sm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sj-sum .sm b{color:#f0cd8a;font-weight:750}
+
+.sj-wd{display:grid;grid-template-columns:repeat(7,1fr);margin-top:8px;padding-bottom:3px;
+  border-bottom:1px solid var(--line)}
+.sj-wd i{text-align:center;font-style:normal;font-size:10.5px;font-weight:700;color:var(--ink-3)}
+.sj-wd i:first-child{color:#e08b8b}
+.sj-wd i:last-child{color:#8ba8db}
+.sj-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:3px}
+.sj-d{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;
+  min-height:52px;padding:3px 1px 3px;border-radius:9px;border:1px solid transparent;
+  background:rgba(255,255,255,.035);color:var(--ink-2)}
+.sj-d:active{transform:scale(.96)}
+.sj-d.blank{background:none;border:0;pointer-events:none}
+.sj-d .dn{font-style:normal;font-size:11.5px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.sj-d.sun .dn{color:#e08b8b}
+.sj-d.sat .dn{color:#8ba8db}
+.sj-d.past{background:rgba(255,255,255,.02)}
+.sj-d.past .dn{color:#5f6d82}
+.sj-d.past.sun .dn{color:#a06666}
+.sj-d.past.sat .dn{color:#6b7f9f}
+.sj-d.today{background:linear-gradient(150deg,rgba(232,176,75,.2),rgba(232,176,75,.05));
+  border-color:rgba(232,176,75,.4)}
+.sj-d.today .dn{color:#2a1d07;background:linear-gradient(150deg,#f3c976,#dc9f33);
+  min-width:17px;height:17px;border-radius:6px;display:grid;place-items:center;
+  font-size:11px;box-shadow:0 2px 6px rgba(220,159,51,.34)}
+.sj-d.sel{box-shadow:inset 0 0 0 1.5px rgba(232,176,75,.8);background:rgba(232,176,75,.14)}
+.sj-d .ms{display:flex;flex-direction:column;gap:1px;width:100%;align-items:center}
+.sj-d .ms .m{display:block;width:100%;max-width:100%;text-align:center;
+  font-style:normal;font-size:10px;line-height:1.25;font-weight:700;letter-spacing:-.04em;
+  color:#5d6a7e;padding:0 1px;border-radius:4px;white-space:nowrap;overflow:hidden}
+.sj-d .ms .m.on{color:var(--c);background:rgba(255,255,255,.09)}
+.sj-d .ms .m.rec{color:#10161f;background:var(--c)}
+
+.sj-panel{margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
+.sj-ph{display:flex;align-items:baseline;gap:7px;min-width:0}
+.sj-ph b{font-size:13px;font-weight:750;letter-spacing:-.02em;white-space:nowrap}
+.sj-ph .n{flex:1;min-width:0;font-size:11px;color:var(--ink-3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sj-quiet{margin:6px 1px 1px;font-size:12px;color:var(--ink-3);line-height:1.5}
+.sj-rows{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.sj-row{display:flex;align-items:stretch;gap:0;border-radius:11px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);overflow:hidden}
+.sj-row.past{background:rgba(255,255,255,.025)}
+.sj-row.has{border-color:var(--line-2);background:rgba(255,255,255,.075)}
+.sj-row.now{box-shadow:inset 0 0 0 1px rgba(232,176,75,.32)}
+.sj-row .sj-b{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:8px 10px;text-align:left}
+.sj-row .bar{flex:0 0 3px;align-self:stretch;border-radius:99px;background:var(--c,#9aa8bd);opacity:.55}
+.sj-row.has .bar{opacity:1}
+.sj-row .m{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sj-row .m b{font-size:12.5px;font-weight:750;letter-spacing:-.02em;color:var(--ink-2)}
+.sj-row.has .m b{color:var(--ink)}
+.sj-row.past .m b{color:#8d9aad}
+.sj-row .tt{font-style:normal;font-size:13.5px;font-weight:700;letter-spacing:-.015em;
+  color:var(--ink);word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sj-row.past .tt{color:#c3ccda}
+.sj-row .ps{font-style:normal;font-size:12px;font-weight:650;color:var(--amber-2);line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sj-row.past .ps{color:#b39258}
+.sj-row .ph{font-size:11.5px;color:var(--ink-3);line-height:1.35}
+.sj-row .st{flex:0 0 auto;align-self:flex-start;margin:0;font-size:10.5px;font-weight:750;
+  color:var(--ink-3);white-space:nowrap}
+.sj-row.has .st{color:var(--c)}
+.sj-play{flex:0 0 34px;display:grid;place-items:center;border-left:1px solid var(--line);
+  color:var(--amber-2);font-size:11px;background:rgba(232,176,75,.07)}
+.sj-play:active{background:rgba(232,176,75,.18)}
+
+.sj-foot{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:12px;padding:9px 10px;
+  border-radius:12px;border:1px dashed var(--line-2);background:rgba(255,255,255,.02)}
+.sj-foot i{display:inline-flex;align-items:center;gap:5px;font-style:normal;
+  font-size:10.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.sj-foot i b{width:7px;height:7px;border-radius:99px;background:var(--c);display:block}
+.sj-foot i em{font-style:normal;font-weight:500;color:var(--ink-3)}
+
+.sj-body{display:block}
+@media(min-width:880px){
+  /* PC·태블릿: 달력과 고른 날의 칸을 좌우로 */
+  .sj-body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 18px;align-items:start}
+  .sj-body .sj-panel{margin-top:8px;padding-top:2px;border-top:0;
+    border-left:1px solid var(--line);padding-left:16px}
+  .sj-d{min-height:60px}
+  .sj-d .ms .m{font-size:10.5px}
+  .sj-wd i{font-size:11px}
+}
+@media(max-width:360px){
+  .sj-m{font-size:14px}
+  .sj-d{min-height:48px}
+  .sj-d .ms .m{font-size:9.5px;letter-spacing:-.05em}
+  .sj-foot i{font-size:10px}
+}

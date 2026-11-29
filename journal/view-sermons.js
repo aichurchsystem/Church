@@ -8,6 +8,8 @@ function sermNext(theme){
 
 function renderSermons(){
   const D=App.D;
+  /* 「예배 일지」 — 같은 설교 화면 안에서 다이어리 달력으로 바꿔 보여 준다 (하단 탭은 그대로) */
+  if(D.ui.sermonPage==='diary'&&window.renderSermonDiary){renderSermonDiary();return}
   const th=D.ui.sermonTheme||'dawn';
   const theme=App.THEME(th);
   const all=D.sermons.filter(s=>s.theme===th);
@@ -23,6 +25,12 @@ function renderSermons(){
 
   const el=document.getElementById('sc-sermons');
   el.innerHTML=`
+  <button class="sj-entry" type="button" data-action="sj-page">
+    <span class="ic">${App.ICON.calendar||App.ICON.book||''}</span>
+    <span class="tx"><b>예배 일지</b><i>한 달 예배·설교를 다이어리로 — 새벽·주일·수요·철야·간사·포커스</i></span>
+    <span class="ar">›</span>
+  </button>
+
   <div class="theme-tabs mb12">
     ${App.THEMES.map(t=>{
       const n=D.sermons.filter(s=>s.theme===t.id).length;
@@ -81,10 +89,12 @@ function renderSermons(){
   el.querySelectorAll('[data-s]').forEach(n=>n.onclick=()=>sermonEdit(n.dataset.s));
 }
 
-function sermonEdit(id,themeId){
+/* preset — 「예배 일지」에서 그 날·그 예배 칸을 눌렀을 때 미리 채워 둘 값(날짜·칸·본문 등) */
+function sermonEdit(id,themeId,preset){
   const D=App.D;
-  const s=id?D.sermons.find(x=>x.id===id):{id:'',theme:themeId||D.ui.sermonTheme||'dawn',title:'',passage:'',date:'',time:'',place:'',audience:'',
-    outline:{intro:'',points:[{t:'',b:''},{t:'',b:''},{t:'',b:''}],apply:''},refs:'',status:'prep'};
+  const s=id?D.sermons.find(x=>x.id===id)
+    :Object.assign({id:'',theme:themeId||D.ui.sermonTheme||'dawn',title:'',passage:'',date:'',time:'',place:'',audience:'',
+    outline:{intro:'',points:[{t:'',b:''},{t:'',b:''},{t:'',b:''}],apply:''},refs:'',status:'prep'},preset||{});
   if(!s)return;
   if(!s.outline)s.outline={intro:'',points:[{t:'',b:''},{t:'',b:''},{t:'',b:''}],apply:''};
   if(!Array.isArray(s.outline.points)||s.outline.points.length<3)s.outline.points=[0,1,2].map(i=>s.outline.points[i]||{t:'',b:''});
@@ -140,9 +150,12 @@ function sermonEdit(id,themeId){
       outline:{intro:document.getElementById('oIntro').value,
         points:[0,1,2].map(i=>({t:document.getElementById('pT'+i).value,b:document.getElementById('pB'+i).value})),
         apply:document.getElementById('oApply').value}};
+    /* 이 시트에 없는 값(예배 칸·절기·유튜브 링크·설교자·만든 날)은 그대로 살려 둔다 */
+    ['slot','season','youtube','youtubeId','preacher','created'].forEach(k=>{if(s[k]!==undefined)rec[k]=s[k]});
     if(id)Object.assign(s,rec);
     else D.sermons.push(Object.assign({id:App.uid('s'),created:new Date().toISOString()},rec));
-    D.ui.sermonTheme=theme;App.save();App.closeSheet();renderSermons();App.toast('저장했습니다');
+    D.ui.sermonTheme=theme;App.save();App.closeSheet();renderSermons();
+    App.toast(s.slot?App.THEME(theme).name+' 칸에 저장했습니다':'저장했습니다');
   };
   const del=document.querySelector('[data-del]');
   if(del)del.onclick=async()=>{
