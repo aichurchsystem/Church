@@ -1131,7 +1131,9 @@ async function boot() {
   // 회원용 단일 파일(오프라인)이나 file:// 로 열었을 때는 서비스 워커를 등록하지 않는다.
   if ('serviceWorker' in navigator && !window.__DIRECTORY_SEED__ && location.protocol !== 'file:') {
     try {
-      await navigator.serviceWorker.register(new URL('../sw.js', import.meta.url), { scope: '../' });
+      // 서비스 워커 파일은 이 앱 폴더(directory/) 안에 있다. 범위(scope)는 파일이 있는 폴더로 두어야
+      // 하므로 따로 scope 를 주지 않는다(상위 폴더를 주면 브라우저가 등록을 거부한다).
+      await navigator.serviceWorker.register(new URL('../sw.js', import.meta.url));
     } catch (err) {
       console.warn('service worker 등록 실패', err);
     }

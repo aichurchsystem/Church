@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1B3556">
 <meta name="format-detection" content="telephone=no">
+<meta name="app-version" content="2026.11.29-1">
 <title>노회 인명부 받기</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="manifest" href="manifest.webmanifest">
@@ -24,7 +25,11 @@
   .get-help summary { cursor: pointer; font-size: 12.5px; color: var(--navy-700); font-weight: 650; list-style: none; }
   .get-help summary::-webkit-details-marker { display: none; }
   .get-help ol { margin: 8px 0 0; padding-left: 18px; font-size: 12px; color: var(--muted); line-height: 1.8; }
-  .get-kakao { margin-top: 12px; padding: 11px 13px; border-radius: 12px; border: 1px solid #EBD3C6; background: #FBF3EC; font-size: 12.5px; line-height: 1.7; color: #6E5140; }
+  .get-kakao { margin-top: 12px; padding: 11px 13px; border-radius: 12px; border: 1px solid #EBD3C6; background: #FBF3EC; font-size: 12.5px; line-height: 1.7; color: #6E5140; text-align: left; }
+  .get-ios { margin-top: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid #CBD8E6; background: #F2F6FB; font-size: 12.5px; line-height: 1.75; color: #2C4462; text-align: left; }
+  .get-ios b { color: var(--navy-800); }
+  .get-ios ol { margin: 6px 0 0; padding-left: 18px; }
+  .get-ios li { margin: 2px 0; }
   .spin { width: 34px; height: 34px; margin: 0 auto; border-radius: 50%; border: 3px solid rgba(35, 66, 104, .18); border-top-color: var(--navy-700); animation: spin .9s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 </style>
@@ -43,6 +48,15 @@
     <div class="get-actions" id="get-actions" hidden>
       <button type="button" class="btn-primary" id="install-btn">바탕화면에 설치하기</button>
       <a class="btn-ghost" id="open-directory" href="index.html">인명부 열기</a>
+    </div>
+
+    <div class="get-ios" id="ios-steps" hidden>
+      <b>아이폰·아이패드는 이렇게 홈 화면에 넣습니다</b>
+      <ol>
+        <li>사파리 아래 가운데의 <b>공유</b> 단추를 누릅니다.</li>
+        <li>목록을 조금 내려 <b>[홈 화면에 추가]</b>를 고릅니다.</li>
+        <li>오른쪽 위 <b>[추가]</b>를 누르면 바탕화면에 아이콘이 생깁니다.</li>
+      </ol>
     </div>
 
     <div class="get-kakao" id="kakao-note" hidden></div>
@@ -69,6 +83,10 @@
   const $ = (sel) => document.querySelector(sel);
   const params = new URLSearchParams(location.search);
   const code = (params.get('org') || '').trim().toLowerCase();
+  const ua = navigator.userAgent;
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const inApp = /KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER\(inapp/i.test(ua);
   let deferredPrompt = null;
 
   function showToast(message) {
@@ -77,26 +95,52 @@
     node.textContent = message;
     node.hidden = false;
     requestAnimationFrame(() => node.classList.add('is-on'));
-    setTimeout(() => { node.classList.remove('is-on'); setTimeout(() => { node.hidden = true; }, 220); }, 2400);
+    setTimeout(() => { node.classList.remove('is-on'); setTimeout(() => { node.hidden = true; }, 220); }, 2600);
   }
 
-  function fail() {
-    $('#get-state').innerHTML =
-      '<p class="get-big">인명부를 받지 못했습니다.</p>' +
-      '<p class="get-small">인터넷 연결을 확인하시거나, 관리자에게 새 링크를 요청해 주세요.</p>';
-    $('#get-actions').hidden = false;
+  /** 받지 못했을 때 — 까닭에 따라 안내를 나눈다. */
+  function fail(reason) {
+    const big = $('#get-state');
+    const openLink = $('#open-directory');
     $('#install-btn').hidden = true;
-    $('#open-directory').href = 'index.html';
-    $('#open-directory').textContent = '인명부 열기 (노회 코드 입력)';
+    $('#ios-steps').hidden = true;
+    $('#get-actions').hidden = false;
+    openLink.textContent = '노회 코드 직접 입력하기';
+    openLink.href = 'index.html';
+
+    if (reason === 'nocode') {
+      big.innerHTML =
+        '<p class="get-big">링크 주소가 빠져 있습니다.</p>' +
+        '<p class="get-small">관리자에게 받은 링크를 <b>그대로 눌러</b> 주세요. 주소를 손으로 옮겨 적었다면 일부가 빠졌을 수 있습니다.</p>';
+      $('#get-foot').innerHTML = '관리자에게 새 링크를 받으시면 다시 열립니다.';
+      return;
+    }
+    if (reason === 'badcode') {
+      big.innerHTML =
+        '<p class="get-big">노회 코드를 확인하지 못했습니다.</p>' +
+        '<p class="get-small">링크가 잘못되었거나 주소가 중간에 잘렸을 수 있습니다. 관리자에게 <b>새 링크</b>를 받아 주세요.</p>';
+      $('#get-foot').innerHTML = '이미 인명부를 받은 기기라면 아래 [노회 코드 직접 입력하기]로 열 수 있습니다.';
+      return;
+    }
+    big.innerHTML =
+      '<p class="get-big">인명부를 받지 못했습니다.</p>' +
+      '<p class="get-small">인터넷 연결을 확인한 뒤 이 화면을 새로 고쳐 주세요. 계속 안 되면 관리자에게 새 링크를 요청해 주세요.</p>';
+  }
+
+  function showIOSGuide() {
+    if (!isIOS || standalone) return;
+    $('#ios-steps').hidden = false;
   }
 
   async function load() {
-    if (!isValidTenantId(code)) { fail(); return; }
+    if (!code) { fail('nocode'); return; }
+    if (!isValidTenantId(code)) { fail('badcode'); return; }
+
     let resolved = null;
     try {
       await storage().ready();
       resolved = await storage().resolveCode(code);
-      if (!resolved) { fail(); return; }
+      if (!resolved) { fail('badcode'); return; }
       const file = await storage().fileOrg(resolved.orgId);
       const count = file ? (file.members || []).length : resolved.members.length;
 
@@ -109,19 +153,30 @@
       $('#get-dev').textContent = org.developer || '박재용';
       $('#get-state').innerHTML =
         `<p class="get-big">${count}명의 최신 인명부를 받았습니다.</p>` +
-        '<p class="get-small">바탕화면에 설치하면 다음부터는 아이콘으로 바로 열립니다. 인터넷이 없어도 열립니다.</p>';
+        `<p class="get-small">${standalone
+          ? '이미 홈 화면에 설치되어 있습니다. 아래 [인명부 열기]로 들어가세요.'
+          : isIOS
+            ? '아래 [인명부 열기]로 확인한 뒤, 홈 화면에 추가해 두면 다음부터는 아이콘으로 바로 열립니다. 인터넷이 없어도 열립니다.'
+            : '아래 [인명부 열기]로 확인한 뒤, 바탕화면에 설치하면 다음부터는 아이콘으로 바로 열립니다. 인터넷이 없어도 열립니다.'}</p>`;
       $('#get-actions').hidden = false;
       $('#open-directory').href = `index.html?org=${encodeURIComponent(code)}`;
       $('#get-foot').innerHTML = `${org.privacyNote || '이 인명부는 노회 회원 전용 자료입니다.'}`;
+      if (org.sample) document.title = `${org.presbytery || '노회'} 인명부 (교육용) — 받기`;
+
+      // 아이폰은 설치 창을 띄울 수 없으므로 설치 단추 대신 순서를 보여 준다.
+      if (isIOS && !standalone) {
+        $('#install-btn').hidden = true;
+        showIOSGuide();
+      } else if (standalone) {
+        $('#install-btn').hidden = true;
+      }
     } catch (err) {
       console.error(err);
-      fail();
+      fail('network');
     }
   }
 
   // 카카오톡·인스타그램 같은 앱 안에서 열렸는지 확인한다.
-  const ua = navigator.userAgent;
-  const inApp = /KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER\(inapp/i.test(ua);
   if (inApp) {
     const note = $('#kakao-note');
     note.hidden = false;
@@ -154,6 +209,11 @@
       } else {
         showToast('설치를 취소했습니다. 위의 [아이콘이 안 보여요]를 참고해 주세요.');
       }
+      return;
+    }
+    if (isIOS) {
+      showIOSGuide();
+      showToast('사파리 아래 공유 단추 → [홈 화면에 추가] 순서로 넣어 주세요.');
       return;
     }
     showToast('설치 창이 뜨지 않으면 위의 [아이콘이 안 보여요]를 참고해 주세요.');

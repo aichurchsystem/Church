@@ -102,6 +102,18 @@ export function setupAdmin(ctx) {
     if (credential) {
       $('#login-id').value = credential.id || DEFAULT_ADMIN_ID;
       showLogin();
+      // 교육용 데모(sample) 기기에서는 처음 받은 기본 계정을 화면에 알려 준다.
+      const hint = $('#login-demo');
+      if (hint) {
+        const demo = !!(org().sample && credential.isDefault);
+        hint.hidden = !demo;
+        if (demo) {
+          $('#login-pw').value = DEFAULT_ADMIN_PW;
+          updateLoginButton();
+          hint.innerHTML = '교육용 데모 관리자 계정입니다. [로그인]을 누르면 들어갈 수 있습니다.<br>아이디 ' +
+            `<b>${escapeHtml(credential.id || DEFAULT_ADMIN_ID)}</b> · 비밀번호 <b>${escapeHtml(DEFAULT_ADMIN_PW)}</b>`;
+        }
+      }
     } else {
       await showSetup();
     }
@@ -265,6 +277,12 @@ export function setupAdmin(ctx) {
     renderChurches();
     updateAdminMeta();
     updateMetaNote();
+    syncPublishNote();
+    const verNode = $('#app-version');
+    if (verNode) {
+      const meta = document.querySelector('meta[name="app-version"]');
+      verNode.textContent = `앱 버전 ${meta ? meta.content : '-'}${state.org && state.org.sample ? ' · 교육용 데모' : ''}`;
+    }
   }
 
   function updateAdminMeta() {
@@ -1025,7 +1043,11 @@ export function setupAdmin(ctx) {
   async function makePublishLink() {
     const input = $('#publish-code');
     const value = input.value.trim();
-    if (!value) { toast('배포 암호를 입력해 주세요.'); return; }
+    if (!value) {
+      toast(org().publishHash ? '배포 암호를 입력해 주세요.' : '처음 쓰는 배포 암호를 입력해 주세요.');
+      input.focus();
+      return;
+    }
     const stored = org().publishHash;
     const digest = await sha256(value);
     if (stored && stored !== digest) {
@@ -1033,7 +1055,8 @@ export function setupAdmin(ctx) {
       input.focus();
       return;
     }
-    if (!stored) {
+    const firstTime = !stored;
+    if (firstTime) {
       state.org = await appStorage().saveOrg(tenant(), { publishHash: digest });
     }
     const consented = state.members.filter((m) => m.consent !== false).length;
@@ -1042,7 +1065,23 @@ export function setupAdmin(ctx) {
     $('#publish-link').textContent = link;
     $('#publish-link').dataset.href = link;
     $('#publish-result').hidden = false;
-    toast('배포 링크를 만들었습니다.');
+    input.value = '';
+    syncPublishNote();
+    toast(firstTime
+      ? '배포 암호를 처음 정하고 링크를 만들었습니다. 다음부터는 이 암호가 필요합니다.'
+      : '배포 링크를 만들었습니다.');
+  }
+
+  /** 배포 암호가 아직 없을 때와 있을 때 안내를 달리 쓴다. */
+  function syncPublishNote() {
+    const note = $('#publish-note');
+    const input = $('#publish-code');
+    if (!note || !input) return;
+    const has = !!org().publishHash;
+    input.placeholder = has ? '배포 암호' : '처음 정할 배포 암호 (기억해 두세요)';
+    note.textContent = has
+      ? '링크를 만들 때마다 같은 배포 암호를 넣어야 합니다. 관리자와 배포 암호를 따로 두고 싶을 때 쓰는 잠금장치입니다.'
+      : '아직 배포 암호가 없습니다. 지금 넣는 암호가 이 노회의 배포 암호로 정해집니다. 회원에게 알려 줄 필요는 없고, 관리자만 기억하면 됩니다.';
   }
 
   async function sha256(text) {
@@ -1594,7 +1633,7 @@ export function setupAdmin(ctx) {
       tab.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     TABS.forEach((key) => { $(`#tab-${key}`).hidden = key !== name; });
-    if (name === 'data') updateMetaNote();
+    if (name === 'data') { updateMetaNote(); syncPublishNote(); }
     if (name === 'settings') fillSettings();
     if (name === 'texts') fillTexts();
     if (name === 'churches') renderChurches();
