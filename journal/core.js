@@ -4,7 +4,7 @@ const KEY='mj.v1';
 const App={};
 window.App=App;
 /* 빌드 표시 — index.html의 <meta name="app-version"> 값과 다르면 옛 화면이므로 한 번 새로 연다 */
-App.VERSION='20261129g';
+App.VERSION='20261129h';
 /* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
 const SEED_VER_V='20261129f';
 /* 주일 예배 설교 163편(seed-sermons.js)을 심은 표시 — 같은 날짜가 있으면 건드리지 않는다 */
@@ -60,9 +60,9 @@ App.THEMES=[
   {id:'sun',name:'주일 예배',color:'#57ce93'},
   {id:'dream',name:'꿈이 있는 예배',color:'#f08ba8'},
   {id:'ext',name:'외부 강의',color:'#f0a86b'},
-  /* 2026-11-29 「예배 일지」와 함께 — 화요 간사 예배·청소년 포커스 예배도 설교 준비에서 따로 모은다 */
+  /* 2026-11-29 「예배 일지」와 함께 — 화요 간사 예배·주일 포커스 예배도 설교 준비에서 따로 모은다 */
   {id:'staff',name:'간사 예배',color:'#6fd2d2'},
-  {id:'focus',name:'청소년 포커스',color:'#bcd35f'}
+  {id:'focus',name:'주일 포커스',color:'#bcd35f'}
 ];
 /* 캘린더 분류 — 일정 이름에서 종류를 읽어 색으로 구분 */
 App.CALCATS=[

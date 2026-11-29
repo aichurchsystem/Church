@@ -1,5 +1,5 @@
 /* 목회 일지 서비스워커 — 앱 셸 캐시 + 새 버전 자동 반영
-   2026-11-29 12:5x 「예배 일지」(설교 화면 안 다이어리 달력) — view-sermon-diary.js·seed-sermons.js(주일 163편) 추가: V=20261129g, CACHE=mj-v34
+   2026-11-29 13:0x 「예배 일지」(설교 화면 안 다이어리 달력) — view-sermon-diary.js·seed-sermons.js(주일 163편) 추가, 포커스 이름 「주일 포커스 예배」, 목록 D-day 함수 보완: V=20261129h, CACHE=mj-v35
    2026-11-29 02:5x 메인에 차량 다이어리(한 달 달력) 추가 — view-car-diary.js: V=20261129e, CACHE=mj-v32
    2026-11-29 02:5x 홈 화면에 추가(앱 설치)를 살림 — install.js 추가(설치 버튼·앱 안 브라우저 안내): V=20261129d, CACHE=mj-v31
    2026-11-29 02:4x 맛집 명함 4장(연자방아·시루항아리·선녀풍 2호점·포천 제례식순두부) 카드 추가: V=20261129c, CACHE=mj-v30
@@ -8,8 +8,8 @@
    2026-11-27 13:2x 차량 정보 링크(?car=) 채우기 추가: V=20261127L, CACHE=mj-v26
    2026-11-26: 네비게이션·앱 셸은 HTTP 캐시를 건너뛰고 늘 새로 받는다.
    (옛 화면이 남거나 304가 섞여 빈 화면이 되던 문제를 막는다) */
-const V='20261129g';
-const CACHE='mj-v34';
+const V='20261129h';
+const CACHE='mj-v35';
 const FILES=['./','./index.html','./styles.css?v='+V,'./core.js?v='+V,
   './install.js?v='+V,
   './text.js?v='+V,

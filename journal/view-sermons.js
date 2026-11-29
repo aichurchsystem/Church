@@ -1,4 +1,13 @@
 /* 설교 준비 */
+/* D-day 표시 — 다음 설교 카드와 목록의 날짜 배지 (2026-11-29: 이 함수가 없어
+   설교가 한 편이라도 있으면 목록이 그려지지 않던 것을 채워 넣었다) */
+function ddLabel(k){
+  if(!k)return '미정';
+  const t=App.todayKey();
+  if(k===t)return '오늘';
+  const n=Math.round((App.dateObj(k)-App.dateObj(t))/86400000);
+  return n>0?`D-${n}`:`D+${-n}`;
+}
 function sermNext(theme){
   const today=App.todayKey();
   const pool=App.D.sermons.filter(s=>s.date&&s.date>=today&&(!theme||s.theme===theme));

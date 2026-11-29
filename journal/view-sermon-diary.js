@@ -36,7 +36,7 @@
     {id:'staff', name:'GV청소년선교회 간사 예배', short:'간사', theme:'staff', color:'#6fd2d2',
       note:'매주 화요일',
       on:function(d){return d.getDay()===2}},
-    {id:'focus', name:'청소년 포커스 예배', short:'포커스', theme:'focus', color:'#bcd35f',
+    {id:'focus', name:'주일 포커스 예배', short:'포커스', theme:'focus', color:'#bcd35f',
       note:'둘째·넷째 주',
       on:function(d){return d.getDay()===6&&[2,4].indexOf(Math.ceil(d.getDate()/7))>=0}}
   ];
@@ -171,7 +171,7 @@
     return '<div class="sj-row'+(f?' has':'')+(v.date<t?' past':'')+(v.date===t?' now':'')+'" style="--c:'+sl.color+'">'
       +'<button class="sj-b" type="button" data-action="sj-open" data-date="'+v.date+'" data-slot="'+sl.id+'"'
       +(rec?' data-s="'+esc(rec.id||'')+'"':'')
-      +' aria-label="'+esc(App.fmtDate(v.date)+' '+sl.name+(f?' 수정':' 추가'))+'">'
+      +' aria-label="'+esc(App.fmtDate(v.date)+' '+sl.name+(v.rec?' 수정':' 추가'))+'">'
       +'<i class="bar"></i>'
       +'<span class="m"><b>'+esc(sl.name)+'</b>'+line+'</span>'
       +'<span class="st">'+statusText(v)+'</span>'
