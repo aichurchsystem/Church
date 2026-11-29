@@ -5,8 +5,8 @@
      같은 부품을 홈(#hmCal)·탭(#sc-calendar) 두 자리에서 그린다(PCD_HOSTS).
    · 같은 날 고침 — 달력 격자가 1일을 늘 첫 칸(일요일)에 놓아 요일 열이 밀렸다.
      1일의 요일만큼 앞달 칸을 비우고 채우도록 고쳤다.
-   · 의전색·절기·매일성서정과는 PCK 총회 국내선교부 「2027년 교회력과 매일성서정과에 따른
-     총회 목회달력」 PDF(2026년 12월 ~ 2027년 12월)에서 그대로 뽑아 seed-church-calendar.js 에 담았다.
+   · 의전색·절기·매일성서정과는 교회력·매일성서정과 자료(2026년 12월 ~ 2027년 12월)에서
+     그대로 뽑아 seed-church-calendar.js 에 담았다. (교단 이름은 화면에도 파일에도 남기지 않는다)
    · 구글 캘린더 일정은 App.D.events(calendar.json 자동 동기화)를 그대로 읽어 날짜 칸에 올린다.
      기간이 있는 일정(예: 11/30~12/2 영성대회)은 기간 안의 모든 날에 표시한다.
    · 읽기 전용 — 구글 캘린더 자체는 건드리지 않는다. */
@@ -45,6 +45,13 @@ function syncLine(){
 }
 
 /* ── 교회력 데이터 ─────────────────────────────────────────────── */
+/* 자료 범위 글자 — meta.range(2026-11-29 ~ 2027-12-31)를 「2026년 11월 ~ 2027년 12월」로 */
+function pcRangeText(){
+  const r=(window.CHURCH_CAL&&window.CHURCH_CAL.meta&&window.CHURCH_CAL.meta.range)||[];
+  if(r.length<2)return '';
+  const f=s=>`${s.slice(0,4)}년 ${+s.slice(5,7)}월`;
+  return `${f(r[0])} ~ ${f(r[1])}`;
+}
 const PC_COLOR={
   purple :{bar:'#6A1493', soft:'#b98ae0', name:'보라',      note:'대림절·사순절 — 준비와 참회'},
   white  :{bar:'#EFEAD9', soft:'#e8ddc2', name:'흰색',      note:'성탄절·부활절·주현절 — 순결·거룩·기쁨'},
@@ -206,10 +213,11 @@ function pcdHTML(h){
       if(d.s)nSeason++; nMark+=(d.m||[]).length }
     nEv+=(evMap[k]||[]).length;
   }
-  /* 총회 목회달력은 2026년 12월 ~ 2027년 12월 — 그 밖의 달은 그렇다고 밝힌다 */
+  /* 자료는 2026년 12월 ~ 2027년 12월 — 그 밖의 달은 그렇다고 밝힌다 */
+  const rng=pcRangeText();
   const note=nDays===0
-    ? `<div class="pcd-note">이 달은 총회 목회달력(2026년 12월 ~ 2027년 12월)에 없습니다. 교회력 색과 성서정과 없이 <b>구글 캘린더 일정만</b> 보입니다.</div>`
-    : (nDays<daysIn?`<div class="pcd-note">총회 목회달력은 <b>${+firstData.slice(5,7)}월 ${+firstData.slice(8,10)}일</b>부터 실려 있습니다. 그 앞 날짜는 구글 일정만 보입니다.</div>`:'');
+    ? `<div class="pcd-note">이 달은 교회력·성서정과 자료${rng?`(${rng})`:''} 범위 밖입니다. 교회력 색과 성서정과 없이 <b>구글 캘린더 일정만</b> 보입니다.</div>`
+    : (nDays<daysIn?`<div class="pcd-note">교회력·성서정과 자료는 <b>${+firstData.slice(5,7)}월 ${+firstData.slice(8,10)}일</b>부터 실려 있습니다. 그 앞 날짜는 구글 일정만 보입니다.</div>`:'');
   const monthEv=(D.events||[]).filter(e=>{const r=evRange(e);return r&&r.to>=mFirst&&r.from<=App.addDays(mFirst,daysIn-1)}).length;
 
   let cells='';
@@ -238,9 +246,6 @@ function pcdHTML(h){
       <div class="pcd-cal">
         <div class="pcd-wd">${['일','월','화','수','목','금','토'].map((d,i)=>`<span class="${i===0?'sun':i===6?'sat':''}">${d}</span>`).join('')}</div>
         <div class="pcd-grid">${cells}</div>
-        <div class="pcd-foot">
-          <span class="pcd-src">교회력·매일성서정과 — 총회 국내선교부 「2027년 총회 목회달력」</span>
-        </div>
       </div>
       ${sel?pcdPanel(sel,h):pcdPrompt(h)}
     </div>
