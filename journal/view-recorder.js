@@ -155,8 +155,13 @@ REC.downloadBlob = function(blob, name){
     }catch(e){ res(false) }
   });
 };
+/* 목록을 그릴 때 받아 둔 녹음이 있으면 그대로 쓴다 — 공유 시트는 누른 즉시 열려야 한다 */
+REC.getCached = function(id){
+  if(RC.byId && RC.byId[id]) return Promise.resolve(RC.byId[id]);
+  return REC.get(id);
+};
 REC.send = function(id){
-  return REC.get(id).then(function(rec){
+  return REC.getCached(id).then(function(rec){
     if(!rec || !rec.blob){ App.toast('녹음 파일을 찾지 못했습니다'); return }
     var name = (rec.title || '녹음').replace(/[\\\/:*?"<>|]/g, ' ') + '.' + recExt(rec.mime);
     return REC.shareFile(rec.blob, name, {title:rec.title}).then(function(how){
@@ -172,7 +177,7 @@ var RC = {
   kind:'snote', ownerId:'', label:'', theme:'dark',
   onClose:null, rec:null, media:null, stream:null, chunks:[], seq:0,
   rid:'', t0:0, el:0, dur:0, timer:0, paused:false, blobs:{}, audio:null, playing:'', wake:null,
-  draftId:''
+  draftId:'', byId:{}
 };
 
 function recOv(){
@@ -250,6 +255,7 @@ function drawList(list){
     box.innerHTML = '<div class="rec-none">아직 이곳에 남긴 녹음이 없습니다.<br>위의 <b>녹음 시작</b>을 누르면 바로 시작합니다.</div>';
     return;
   }
+  list.forEach(function(r){ RC.byId[r.id] = r });
   box.innerHTML = list.map(function(r){
     var draft = r.status === 'draft';
     var nm = r.title || (draft ? '복구된 녹음 (이름 없음)' : '녹음');
@@ -279,7 +285,7 @@ REC.audioEl = function(id){
   var a = document.getElementById('recAudio');
   if(!a){ a = document.createElement('audio'); a.id = 'recAudio'; a.style.display = 'none'; document.body.appendChild(a) }
   RC.audio = a; RC.playing = id;
-  REC.get(id).then(function(r){
+  REC.getCached(id).then(function(r){
     if(!r || !r.blob) return;
     if(!RC.blobs[id]) RC.blobs[id] = URL.createObjectURL(r.blob);
     a.src = RC.blobs[id];
@@ -513,7 +519,7 @@ REC.del = async function(id){
 };
 
 REC.download = function(id){
-  REC.get(id).then(function(r){
+  REC.getCached(id).then(function(r){
     if(!r || !r.blob){ App.toast('녹음 파일을 찾지 못했습니다'); return }
     var name = (r.title || '녹음').replace(/[\\\/:*?"<>|]/g, ' ') + '.' + recExt(r.mime);
     REC.downloadBlob(r.blob, name).then(function(){ App.toast('파일로 내려받았습니다') });
