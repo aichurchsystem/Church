@@ -551,7 +551,7 @@ html[data-theme="night"] .share-opt .ic{color:#C3D2E8}
   .weekbar .wk-now{max-width:32rem;flex:0 1 32rem}
   .face{padding:.9rem 1rem 1.6rem}
   .face.on{display:flex;justify-content:center;align-items:flex-start}
-  .face-inner{width:32rem;max-width:32rem;flex:0 0 auto;box-shadow:0 10px 34px rgba(18,22,30,.16),0 1px 0 rgba(255,255,255,.5) inset}
+  .face-inner{width:clamp(20rem, calc((100svh - 12.6rem) * .6468), 32rem);max-width:none;flex:0 0 auto;box-shadow:0 10px 34px rgba(18,22,30,.16),0 1px 0 rgba(255,255,255,.5) inset}
   .bottombar{justify-content:center}
   .bottombar .tools,.bottombar .faces{max-width:32rem;margin:0 auto;width:100%}
 }
