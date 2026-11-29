@@ -3,6 +3,7 @@
     설교 페이지를 하나 만들어서 … 예배 일지 안에."
    "위에 다이어리를 검색해서 내가 다음 달이나 전 달이나 달을 조사할 수 있도록도 해 줘."
    "청소년 포커스 예배가 둘째 주, 넷째 주 있으니까 거기도 설교 관련된 것들 만들어 줘."
+   2026-11-29 이름 정정 — 「주일 포커스 예배」가 아니라 「G/FOCUS 예배」(알파벳 G). 매월 둘째·넷째 주 토요일 오전 10:00.
 
    원칙
    · 예배 규칙은 App.SLOTS 한 곳에만 둔다 — 한 줄 더하면 그 예배가 모든 달에 그대로 붙는다.
@@ -36,8 +37,8 @@
     {id:'staff', name:'GV청소년선교회 간사 예배', short:'간사', theme:'staff', color:'#6fd2d2',
       note:'매주 화요일',
       on:function(d){return d.getDay()===2}},
-    {id:'focus', name:'주일 포커스 예배', short:'포커스', theme:'focus', color:'#bcd35f',
-      note:'둘째·넷째 주',
+    {id:'focus', name:'G/FOCUS 예배', short:'G/FOCUS', theme:'focus', color:'#bcd35f',
+      note:'둘째·넷째 주 토요일 오전 10:00',
       on:function(d){return d.getDay()===6&&[2,4].indexOf(Math.ceil(d.getDate()/7))>=0}}
   ];
   var SLOT={};

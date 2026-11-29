@@ -60,9 +60,9 @@ App.THEMES=[
   {id:'sun',name:'주일 예배',color:'#57ce93'},
   {id:'dream',name:'꿈이 있는 예배',color:'#f08ba8'},
   {id:'ext',name:'외부 강의',color:'#f0a86b'},
-  /* 2026-11-29 「예배 일지」와 함께 — 화요 간사 예배·주일 포커스 예배도 설교 준비에서 따로 모은다 */
+  /* 2026-11-29 「예배 일지」와 함께 — 화요 간사 예배·G/FOCUS 예배도 설교 준비에서 따로 모은다 */
   {id:'staff',name:'간사 예배',color:'#6fd2d2'},
-  {id:'focus',name:'주일 포커스',color:'#bcd35f'}
+  {id:'focus',name:'G/FOCUS 예배',color:'#bcd35f'}
 ];
 /* 캘린더 분류 — 일정 이름에서 종류를 읽어 색으로 구분 */
 App.CALCATS=[

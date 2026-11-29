@@ -36,7 +36,7 @@ function renderSermons(){
   el.innerHTML=`
   <button class="sj-entry" type="button" data-action="sj-page">
     <span class="ic">${App.ICON.calendar||App.ICON.book||''}</span>
-    <span class="tx"><b>예배 일지</b><i>한 달 예배·설교를 다이어리로 — 새벽·주일·수요·철야·간사·포커스</i></span>
+    <span class="tx"><b>예배 일지</b><i>한 달 예배·설교를 다이어리로 — 새벽·주일·수요·철야·간사·G/FOCUS</i></span>
     <span class="ar">›</span>
   </button>
 
