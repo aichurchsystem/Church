@@ -367,7 +367,18 @@ function seasonOf(id){
   return (d.snSeasons||[]).filter(function(s){return s.id===id})[0] || null;
 }
 function seasonName(id){ var s=seasonOf(id); return s ? s.name : ''; }
-function hasBody(n){ return !!(n && String(n.body||'').replace(/<[^>]*>/g,'').trim()) }
+function hasBody(n){
+  if(!n) return false;
+  if(Array.isArray(n.blocks) && n.blocks.length){
+    return n.blocks.some(function(b){
+      if(!b || !b.type) return false;
+      if(b.type === 'hr') return true;
+      if(b.type === 'scr') return !!(b.ref || String(b.text||'').replace(/<[^>]*>/g,'').trim());
+      return !!String(b.text||'').replace(/<[^>]*>/g,'').trim();
+    });
+  }
+  return !!String(n.body||'').replace(/<[^>]*>/g,'').trim();
+}
 
 /* ══════════════════════════════════════════════════════════
    화면 — 설교 화면 안의 「설교 노트」 구역 / 허브 / 분류 목록
@@ -687,7 +698,9 @@ function noteSearchText(n){
   if(!n) return '';
   return [n.title, n.passage, n.audience, (n.audiences||[]).join(' '), (n.tags||[]).join(' '), n.sub,
     n.minutes ? n.minutes + '분' : '', n.big, n.key, n.place,
-    String(n.body||'').replace(/<[^>]*>/g,' ')].join(' ').replace(/\s+/g,' ');
+    String(n.body||'').replace(/<[^>]*>/g,' '),
+    (n.blocks||[]).map(function(b){ return (b.ref ? b.ref + ' ' : '') + String(b.text||'').replace(/<[^>]*>/g,' ') }).join(' ')]
+    .join(' ').replace(/\s+/g,' ');
 }
 
 function noteCard(n, showSeason){
@@ -773,7 +786,9 @@ SN.openRead = function(id, opt){
   var c = SN.CAT(n.cat);
   var base = RS.size;
   var sids = (n.seasons||[]).map(seasonName).filter(Boolean);
-  var bodyHTML = renderBody(field(n,'body'), RS.lines);
+  var bodyHTML = (Array.isArray(n.blocks) && n.blocks.length)
+    ? SNBK.readBody(n, RS.lines)
+    : renderBody(field(n,'body'), RS.lines);
 
   el.className = 'sn-ov sn-read ' + (RS.theme==='light'?'light':'dark');
   el.innerHTML = ''
@@ -796,7 +811,7 @@ SN.openRead = function(id, opt){
         + (n.big ? '<div class="sn-r-big"><span class="lb">빅 아이디어</span>'+esc(n.big)+'</div>' : '')
         + (n.key ? '<div class="sn-r-key"><span class="lb">핵심 문장</span>'+esc(n.key)+'</div>' : '')
         + scriptureHTML(n)
-        + '<div class="sn-r-body sn-body'+(RS.font==='sans'?' sans':' serif')+'">'
+        + '<div class="sn-r-body sn-body sn-doc'+(RS.font==='sans'?' sans':' serif')+'">'
           + (bodyHTML || '<div class="sn-r-empty">아직 원고가 없습니다.<br>오른쪽 위 <b>편집</b>을 눌러 써 넣으세요.</div>')
         + '</div>'
         + '<div class="sn-r-end"></div>'
@@ -1077,124 +1092,25 @@ SN.openEditor = function(id, opt){
   readSettings();
   ED.rec = n; ED.isNew = !!opt.isNew; ED.dirty = false;
   var el = editEl();
+  el.className = 'sn-ov snb-light';
   document.body.appendChild(el);    /* 나중에 연 화면이 위로 오게 */
-  var d = ensure();
-  var cat = n.cat||'sun';
-  var auds = [];
-  d.snotes.forEach(function(x){ if(x.audience && auds.indexOf(x.audience)<0) auds.push(x.audience) });
-  auds = auds.slice(-8);
-
-  el.innerHTML = ''
-    + '<div class="sn-ov-h">'
-      + '<button class="sn-ov-btn" type="button" data-action="sn-ed-close">닫기</button>'
-      + '<span class="tt">설교 노트</span>'
-      + '<button class="sn-ov-btn strong" type="button" data-action="sn-ed-done">저장</button>'
-    + '</div>'
-    + '<div class="sn-ed-b">'
-      + '<label class="sn-lb">분류</label>'
-      + '<div class="sn-catpick">' + CATS.map(function(c){
-          return '<button class="sn-cat'+(c.id===cat?' sel':'')+'" type="button" style="--c:'+c.color+'" data-action="sn-ed-cat" data-cat="'+c.id+'"><span class="dt"></span>'+esc(c.name)+'</button>';
-        }).join('') + '</div>'
-      + (cat==='season' ? seasonPickHTML(n) : '')
-      /* 하위 항목 — 「축하」를 고르면 권면·축사를 고른다 */
-      + (SUBS[cat] ? '<div class="fld" style="margin-top:8px"><div class="sn-lb">'+esc(SN.CAT(cat).name)+' — 하위 항목</div>'
-          + '<div class="sn-subs" style="margin:0">'
-            + '<button class="sn-sub'+((n.sub||'')?'':' sel')+'" type="button" data-action="sn-ed-sub" data-v="">전체</button>'
-            + SUBS[cat].map(function(v){
-                return '<button class="sn-sub'+((n.sub||'')===v?' sel':'')+'" type="button" data-action="sn-ed-sub" data-v="'+esc(v)+'">'+esc(v)+'</button>';
-              }).join('')
-          + '</div></div>' : '')
-      /* 설교 준비에서 옮겨 온 값 — 날짜·시간·장소·상태를 원고와 한 화면에서 */
-      + '<div class="sn-f2" style="margin-top:10px">'
-        + '<div class="fld"><label class="sn-lb" for="snEDate">설교 날짜</label>'
-          + '<input class="sn-in" id="snEDate" type="date" value="'+esc(n.date||'')+'"></div>'
-        + '<div class="fld"><label class="sn-lb" for="snETime">예배 시간</label>'
-          + '<input class="sn-in" id="snETime" type="time" value="'+esc(n.time||'')+'"></div>'
-      + '</div>'
-      + '<div class="fld"><label class="sn-lb" for="snEPlace">장소 <i>기관·주소</i></label>'
-        + '<input class="sn-in" id="snEPlace" value="'+esc(n.place||'')+'" placeholder="예: 글로벌비전교회" list="snPlaceList"></div>'
-      + '<label class="sn-lb">상태</label>'
-      + '<div class="sn-statpick" id="snEStat">'
-        + ['prep','done','hold'].map(function(k){
-            var v = App.SSTATUS[k] || {label:k, color:'#82a9e6'};
-            var on = (n.status||'prep') === k;
-            var kls = k === 'prep' ? 'st-plan' : 'st-' + k;
-            return '<button class="chip'+(on?' '+kls:'')+'" type="button" data-action="sn-ed-status" data-st="'+k+'"'
-              + (on?'':' style="color:'+v.color+'"')+'><span class="pt"></span>'+esc(v.label)+'</button>';
-          }).join('')
-      + '</div>'
-      + '<datalist id="snPlaceList">'+placeOptions()+'</datalist>'
-      + '<div class="fld" style="margin-top:10px"><label class="sn-lb" for="snETitle">① 제목</label>'
-        + '<input class="sn-in" id="snETitle" value="'+esc(n.title||'')+'" placeholder="예: 두려움 앞에서"></div>'
-      + '<div class="sn-f2">'
-        + '<div class="fld"><label class="sn-lb" for="snEAud">② 대상</label>'
-          + '<input class="sn-in" id="snEAud" value="'+esc(n.audience||'')+'" placeholder="청소년 · 성도 · 목회자" list="snAudList"></div>'
-        + '<div class="fld"><label class="sn-lb" for="snEPass">③ 본문 구절</label>'
-          + '<input class="sn-in" id="snEPass" value="'+esc(n.passage||'')+'" placeholder="창 1:1-5"></div>'
-      + '</div>'
-      + '<datalist id="snAudList">'+auds.map(function(a){return '<option value="'+esc(a)+'">'}).join('')+'</datalist>'
-      /* 대상·핵심 키워드·설교 시간 — 칩으로 고르고 나중에 그 값으로 찾는다 (2026-11-29 목사님 지시) */
-      + '<div class="sn-cgwrap">'
-        + chipPickHTML('aud', n, '대상', '여러 개 고를 수 있습니다')
-        + chipPickHTML('tag', n, '핵심 키워드', '설교·강의를 키워드로 찾기')
-        + chipPickHTML('min', n, '설교 시간', '10분~120분')
-      + '</div>'
-      + '<div class="fld"><label class="sn-lb" for="snEBig">④ 빅 아이디어 <i>한 줄 요약</i></label>'
-        + '<input class="sn-in" id="snEBig" value="'+esc(n.big||'')+'" placeholder="이 설교를 한 문장으로"></div>'
-      + '<div class="fld"><label class="sn-lb" for="snEKey">⑤ 핵심 문장 <i>던질 한 문장</i></label>'
-        + '<input class="sn-in" id="snEKey" value="'+esc(n.key||'')+'" placeholder="가장 세게 남길 한 문장"></div>'
-      + '<div class="fld"><label class="sn-lb" for="snEScr">⑥ 성경 말씀 <i>인용할 본문</i></label>'
-        + '<textarea class="sn-ta" id="snEScr" rows="3" placeholder="성경 말씀을 붙여넣거나 「본문 검색」으로 넣으세요">'+esc(n.scripture||'')+'</textarea>'
-        + '<div id="snEScrDual" class="sn-escdual"></div>'
-        + '<div class="sn-bib-actions"><button class="btn sm" type="button" data-action="sn-bible">본문 검색</button>'
-        + '<button class="btn sm" type="button" data-action="sn-topic">성구 사전</button></div></div>'
-      + '<label class="sn-lb">⑦ 본문 내용 <i>원고</i></label>'
-      + '<div class="sn-fmt" id="snFmt">'
-        + '<button class="sn-fb b" type="button" data-action="sn-fmt" data-fmt="bold">가</button>'
-        + '<button class="sn-fb i" type="button" data-action="sn-fmt" data-fmt="italic">가</button>'
-        + '<button class="sn-fb u" type="button" data-action="sn-fmt" data-fmt="underline">가</button>'
-        + '<span class="sn-fsep"></span>'
-        + '<button class="sn-fb c" type="button" data-action="sn-fmt" data-fmt="color" data-v="#ff6b6b" title="빨강"><span class="sw" style="--sw:#ff6b6b"></span></button>'
-        + '<button class="sn-fb c" type="button" data-action="sn-fmt" data-fmt="color" data-v="#ffab40" title="주황"><span class="sw" style="--sw:#ffab40"></span></button>'
-        + '<button class="sn-fb c" type="button" data-action="sn-fmt" data-fmt="color" data-v="#63b3ff" title="파랑"><span class="sw" style="--sw:#63b3ff"></span></button>'
-        + '<button class="sn-fb c" type="button" data-action="sn-fmt" data-fmt="color" data-v="#5fd39b" title="초록"><span class="sw" style="--sw:#5fd39b"></span></button>'
-        + '<span class="sn-fsep"></span>'
-        + '<button class="sn-fb sz" type="button" data-action="sn-fmt" data-fmt="size" data-v="2">작게</button>'
-        + '<button class="sn-fb sz" type="button" data-action="sn-fmt" data-fmt="size" data-v="3">본문</button>'
-        + '<button class="sn-fb sz" type="button" data-action="sn-fmt" data-fmt="size" data-v="4">크게</button>'
-        + '<button class="sn-fb sz" type="button" data-action="sn-fmt" data-fmt="size" data-v="6">아주</button>'
-        + '<span class="sn-fsep"></span>'
-        + '<button class="sn-fb wide" type="button" data-action="sn-fmt" data-fmt="clear" title="서식 지우기">서식 지움</button>'
-      + '</div>'
-      + '<div class="sn-edbody '+(RS.font==='sans'?'sans':'serif')+'" id="snEBody" contenteditable="true" spellcheck="false" data-ph="원고를 써 넣으세요. 손가락으로 글자를 골라 빨강·굵게·확대를 넣을 수 있습니다.">'+sanitize(n.body||'')+'</div>'
-      + '<div class="sn-edstate"><b id="snSaveState">자동 저장</b><span>입력하는 대로 이 기기에 저장됩니다 · '+(n.date?App.fmtDate(n.date):'')+'</span>'
-        + '<button class="sn-ov-btn" style="margin-left:auto;height:26px;font-size:10.5px" type="button" data-action="sn-ed-del" data-id="'+n.id+'">삭제</button></div>'
-    + '</div>';
-
+  var hadBlocks = Array.isArray(n.blocks);
+  el.innerHTML = SNBK.editorHTML(n, {isNew:opt.isNew});
   el.hidden = false;
   document.body.style.overflow = 'hidden';
-
-  /* 저장 연결 */
-  ['snETitle','snEAud','snEPass','snEBig','snEKey','snEScr','snEDate','snETime','snEPlace'].forEach(function(id){
-    var f = document.getElementById(id);
-    if(f) f.addEventListener('input', function(){ ED.dirty = true; queueSave(); });
-  });
-  var body = document.getElementById('snEBody');
-  if(body){
-    body.addEventListener('input', function(){ ED.dirty = true; queueSave(); });
-    body.addEventListener('paste', function(e){
-      try{
-        e.preventDefault();
-        var t = (e.clipboardData||window.clipboardData).getData('text/plain') || '';
-        document.execCommand('insertText', false, t);
-      }catch(err){}
-    });
-  }
-  var fmt = document.getElementById('snFmt');
-  if(fmt) fmt.addEventListener('mousedown', function(e){ if(e.target.closest('[data-action="sn-fmt"]')) e.preventDefault() });
-  if(opt.focusBody && body) setTimeout(function(){ body.focus() }, 60);
+  /* 옛 원고(body HTML)를 블록으로 옮긴 것을 바로 저장해 둔다 */
+  if(!hadBlocks) App.save();
+  SNBK.bindEditor();
   refreshEdDual(true);
-  if(!BIBLE.krv && noteRefs(n).length) loadKRV(function(){ refreshEdDual(true) });
+  /* 성경 본문이 아직 없으면 받아 놓고 구절 블록까지 다시 그린다 */
+  var needKrv = !BIBLE.krv && ((noteRefs(n).length) || (n.blocks||[]).some(function(b){ return b && b.type === 'scr' }));
+  if(needKrv) loadKRV(function(){
+    refreshEdDual(true);
+    try{ SNBK.rerender() }catch(e){}
+  });
+  if(opt.focusBody) setTimeout(function(){
+    var b = document.querySelector('#snbBlocks .bk-t'); if(b) b.focus();
+  }, 90);
 };
 
 /* ── 칩 고르기 — 대상·핵심 키워드·설교 시간 ─────────────────── */
@@ -1261,41 +1177,47 @@ function queueSave(){
 }
 SN.saveEditor = function(quiet){
   var n = ED.rec; if(!n) return;
-  var g = function(id){ var e = document.getElementById(id); return e ? e.value : '' };
-  var bodyEl = document.getElementById('snEBody');
-  n.title = g('snETitle').trim();
+  /* 칸이 화면에 없을 때(다른 화면에서 부른 경우)는 값을 건드리지 않는다 */
+  var g = function(id){ var e = document.getElementById(id); return e ? e.value : null };
+  var t = g('snETitle'); if(t !== null) n.title = t.trim();
   /* ② 대상 — 칩으로 고른 값과 직접 적은 값을 함께 살린다(옛 audience 문자열도 계속 채운다) */
-  var typed = g('snEAud').trim();
+  var typed = g('snEAud');
+  if(typed !== null) typed = typed.trim();
   var audArr = Array.isArray(n.audiences) ? n.audiences.slice() : splitTokens(n.audience);
-  splitTokens(typed).forEach(function(t){ if(audArr.indexOf(t) < 0) audArr.push(t) });
+  if(typed) splitTokens(typed).forEach(function(x){ if(audArr.indexOf(x) < 0) audArr.push(x) });
   n.audiences = audArr;
-  n.audience = typed || audArr.join(', ');
+  n.audience = (typed !== null && typed) ? typed : (audArr.join(', ') || n.audience || '');
   if(!Array.isArray(n.tags)) n.tags = [];
   n.minutes = minOf(n) || null;
-  n.passage = g('snEPass').trim();
-  n.big = g('snEBig').trim();
-  n.key = g('snEKey').trim();
+  var v;
+  if((v = g('snEPass')) !== null) n.passage = v.trim();
+  if((v = g('snEBig')) !== null) n.big = v.trim();
+  if((v = g('snEKey')) !== null) n.key = v.trim();
   /* 설교 준비에서 옮겨 온 값 — 같은 설교가 예배 일지·D-day에도 반영된다 */
-  n.date = g('snEDate') || n.date || '';
-  n.time = g('snETime') || '';
-  n.place = g('snEPlace').trim();
+  if((v = g('snEDate')) !== null) n.date = v || n.date || '';
+  if((v = g('snETime')) !== null) n.time = v || '';
+  if((v = g('snEPlace')) !== null) n.place = v.trim();
   if(!n.status) n.status = 'prep';
-  n.scripture = g('snEScr');
-  if(bodyEl){
-    var html = bodyEl.innerHTML;
-    normalizeColors(bodyEl);
-    html = bodyEl.innerHTML;
-    /* 빈 편집기는 '' 로 */
-    var text = bodyEl.textContent.replace(/\u200b/g,'').trim();
-    n.body = text ? sanitize(html) : '';
+  if((v = g('snEScr')) !== null) n.scripture = v;
+  /* ⑦ 원고 — 블록이 있으면 블록에서, 없으면 옛 편집기에서 */
+  if(window.SNBK && document.getElementById('snbBlocks')){
+    SNBK.commit();
+    n.blocks = ED.blocks;
+    n.body = SNBK.bodyHTML(n.blocks, {plain:true});
+  }else{
+    var bodyEl = document.getElementById('snEBody');
+    if(bodyEl){
+      normalizeColors(bodyEl);
+      var text = bodyEl.textContent.replace(/\u200b/g,'').trim();
+      n.body = text ? sanitize(bodyEl.innerHTML) : '';
+    }
   }
   n.updatedAt = new Date().toISOString();
   try{ pushToSermon(n) }catch(e){ console.warn('[snote] 설교 기록 반영', e) }
   App.save();
   try{ refreshEdDual() }catch(e){}
   var st = document.getElementById('snSaveState');
-  if(st && quiet) st.textContent = '저장됨';
-  if(!quiet) st && (st.textContent = '저장됨');
+  if(st) st.textContent = '저장됨';
 };
 SN.saveEditorNow = function(){ clearTimeout(saveTimer); SN.saveEditor(true) };
 
@@ -1447,6 +1369,7 @@ SN.seasonLink = function(sid){
    ══════════════════════════════════════════════════════════ */
 SN.backupSheet = function(){
   var d = ensure();
+  var recsN = ((d.recs||[])).length;
   var mi = SN.mergeBackupInfo();
   var body = '<div class="sn-bk">'
     + '<p style="margin:0 0 6px">설교 <b>'+d.snotes.length+'편</b> · 절기 <b>'+d.snSeasons.length+'개</b>를 파일로 내려받거나, 붙여넣어 되살릴 수 있습니다.</p>'
@@ -1454,6 +1377,10 @@ SN.backupSheet = function(){
       + '<button class="btn primary" data-action="sn-backup-save">파일로 내려받기</button>'
       + '<button class="btn" data-action="sn-backup-copy">텍스트로 복사</button>'
     + '</div>'
+    + '<p class="sn-bk-note">녹음 파일은 백업에 포함되지 않습니다 — 기기로 내려받아 보관하세요.'
+      + (recsN ? ' (녹음 '+recsN+'개)' : '') + '</p>'
+    + '<div class="row"><button class="btn" data-action="sn-backup-share">드라이브로 보내기</button></div>'
+    + '<p class="sn-bk-hint">공유 시트에서 드라이브를 고르시면 됩니다.</p>'
     + '<p style="margin:14px 0 0"><b>되살리기</b> — 백업 파일의 내용을 붙여넣고 눌러 주세요.</p>'
     + '<textarea id="snBkText" placeholder="여기에 백업 JSON을 붙여넣으세요"></textarea>'
     + '<div class="row"><button class="btn" data-action="sn-backup-load">붙여넣은 내용으로 되살리기</button></div>'
@@ -1501,14 +1428,28 @@ SN.restorePreMerge = async function(){
 
 function backupData(){
   var d = ensure();
-  return {kind:'sermon-notes', v:2, exportedAt:new Date().toISOString(),
-    notes:d.snotes, seasons:d.snSeasons, bible:d.snBible, chips:d.snChipCustom||{aud:[],tag:[]}};
+  /* 녹음은 목록만 — 소리 파일(Blob)은 IndexedDB 에 있고 백업 JSON 에는 넣지 않는다 */
+  var recs = (d.recs||[]).map(function(r){
+    return {id:r.id, kind:r.kind, ownerId:r.ownerId, title:r.title, date:r.date, dur:r.dur||0, at:r.at||''};
+  });
+  return {kind:'sermon-notes', v:3, exportedAt:new Date().toISOString(),
+    notes:d.snotes, seasons:d.snSeasons, bible:d.snBible, chips:d.snChipCustom||{aud:[],tag:[]}, recs:recs};
 }
 SN.backupSave = function(){
   try{
     App.download('설교노트-백업-'+today()+'.json', JSON.stringify(backupData(), null, 1));
     App.toast('백업 파일을 내려받았습니다');
   }catch(e){ App.toast('내려받지 못했습니다') }
+};
+SN.backupShare = function(){
+  try{
+    var txt = JSON.stringify(backupData(), null, 1);
+    var blob = new Blob([txt], {type:'application/json'});
+    var name = '설교노트-백업-'+today()+'.json';
+    REC.shareFile(blob, name, {title:'설교 노트 백업'}).then(function(how){
+      App.toast(how === 'shared' ? '공유 시트로 보냈습니다' : (how === 'cancel' ? '보내기를 취소했습니다' : '백업 파일을 내려받았습니다'));
+    });
+  }catch(e){ App.toast('백업 파일을 만들지 못했습니다') }
 };
 SN.backupCopy = function(){
   var txt = JSON.stringify(backupData());
@@ -1555,6 +1496,12 @@ SN.backupLoad = function(){
   });
   if(p.bible && typeof p.bible === 'object'){
     Object.keys(p.bible).forEach(function(k){ if(!d.snBible[k]) d.snBible[k] = p.bible[k] });
+  }
+  /* 녹음 목록(제목·날짜·길이)도 함께 — 소리 파일은 이 기기에 있는 것만 남는다 */
+  if(Array.isArray(p.recs)){
+    var have = {};
+    (d.recs||[]).forEach(function(r){ if(r && r.id) have[r.id] = 1 });
+    p.recs.forEach(function(r){ if(r && r.id && !have[r.id]) d.recs.push(r) });
   }
   /* 직접 더한 대상·키워드도 함께 되살린다 */
   if(p.chips && typeof p.chips === 'object'){
@@ -1719,7 +1666,12 @@ function drawDualViews(){
   var e;
   if((e = document.getElementById('snBib')) && !e.hidden){ drawBible(); return }
   if((e = document.getElementById('snTopic')) && !e.hidden){ drawTopics(); return }
-  if((e = document.getElementById('snEdit')) && !e.hidden){ refreshEdDual(true); return }
+  if((e = document.getElementById('snEdit')) && !e.hidden){
+    refreshEdDual(true);
+    try{ SNBK.rerender() }catch(err){}
+    return;
+  }
+  if((e = document.getElementById('snPrev')) && !e.hidden){ SNBK.refreshScripture(); return }
   if((e = document.getElementById('snRead')) && !e.hidden && CUR.note){ SN.openRead(CUR.note.id); return }
 }
 
@@ -1874,6 +1826,19 @@ SN.refBlockText = refBlockText;
 
 SN.bibInsert = function(){
   var r = BIB.ref; if(!r){ App.toast('먼저 구절을 찾아 주세요'); return }
+  var key = refKey(r);
+  /* 블록 편집기에서 고른 성경 구절 블록에 넣는다 */
+  if(BIB.for && BIB.for.blockId){
+    var bk = (ED.blocks||[]).filter(function(b){ return b.id === BIB.for.blockId })[0];
+    if(bk){
+      bk.ref = key; bk.type = 'scr';
+      try{ A['sn-bib-close']() }catch(e){}
+      ED.dirty = true; queueSave();
+      SNBK.render(bk.id, 'end');
+      App.toast('「'+key+'」를 구절 블록에 넣었습니다');
+      return;
+    }
+  }
   var block = refBlockText(r);
   if(!block){ App.toast('넣을 본문이 없습니다'); return }
   if(BIB.for && BIB.for.noteId){
@@ -1885,6 +1850,7 @@ SN.bibInsert = function(){
       var ta = document.getElementById('snEScr');
       if(ta && ED.rec === n) ta.value = n.scripture;
       if(ED.rec === n) refreshEdDual(true);
+      try{ A['sn-bib-close']() }catch(e){}
       App.toast('「성경 말씀」에 넣었습니다');
       return;
     }
@@ -2079,12 +2045,11 @@ A['sn-ed-close'] = function(){ SN.closeEditor() };
 A['sn-ed-done'] = function(){
   SN.saveEditorNow();
   var n = ED.rec;
+  var id = n && n.id;
   SN.closeEditor();
   App.toast('저장했습니다');
-  if(n && n.id){
-    /* 저장하고 바로 낭독으로 — 설교 직전에 한 번에 */
-    SN.openRead(n.id);
-  }
+  /* 저장하면 정돈된 미리보기로 — 거기서 「낭독」을 누르면 읽는 화면 (2026-11-29 목사님 확정) */
+  if(id) SN.openPreview(id);
 };
 A['sn-ed-del'] = async function(el){
   var id = el.getAttribute('data-id');
@@ -2176,6 +2141,7 @@ A['sn-season-add'] = function(el){
 /* 백업 */
 A['sn-backup'] = function(){ SN.backupSheet() };
 A['sn-backup-save'] = function(){ SN.backupSave() };
+A['sn-backup-share'] = function(){ SN.backupShare() };
 A['sn-backup-copy'] = function(){ SN.backupCopy() };
 A['sn-backup-load'] = function(){ SN.backupLoad() };
 A['sn-merge-backup'] = function(){ SN.downloadMergeSnapshot() };
@@ -2556,4 +2522,21 @@ document.addEventListener('DOMContentLoaded', function(){
     try{ ensure(); seed(); tpSeed() }catch(e){ console.warn('[snote] boot', e) }
   }, 400);
 });
+
+/* ── 바깥 모듈(블록 편집기·교재·녹음)에 넘기는 다리 ─────────────
+   이 파일은 하나의 닫힌 함수 안에서 돌아가므로, 새 화면 파일들이 쓰는
+   함수와 자료(노트·설정·칩 고르기 등)만 여기서 내어 준다. */
+window.SNCORE = {
+  esc:esc, sanitize:sanitize, uid:uid, today:today, ensure:ensure,
+  findNote:findNote, hasBody:hasBody, noteSearchText:noteSearchText, hubSearchHTML:hubSearchHTML,
+  renderList:renderList, renderHub:renderHub,
+  audOfNote:audOfNote, tagsOfNote:tagsOfNote, minOf:minOf,
+  chipPickHTML:chipPickHTML, seasonPickHTML:seasonPickHTML, placeOptions:placeOptions,
+  seasonName:seasonName, parseRef:parseRef, refKey:refKey, versesOfRef:versesOfRef,
+  kr2Of:kr2Of, kr2LineList:kr2LineList, kr2LineInfo:kr2LineInfo, dualHTML:dualHTML,
+  noteRefs:noteRefs, loadKRV:loadKRV, queueSave:queueSave, saveSettings:saveSettings,
+  scriptureHTML:scriptureHTML, renderBody:renderBody,
+  askText:askText, ED:ED, RS:RS, CUR:CUR, BIBLE:BIBLE, CATS:CATS, SUBS:SUBS
+};
+
 })();

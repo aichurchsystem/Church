@@ -60,6 +60,7 @@ function renderCounsel(){
           <h2>${App.esc(person.name)}</h2>
           <span class="chip" style="color:${App.PCAT(person.category).color}"><span class="pt"></span>${App.PCAT(person.category).name}</span>
           <span class="hint"></span>
+          <button class="btn sm ghost counsel-rec" data-prec="${person.id}">${App.ICON.mic}<span>녹음</span></button>
           <button class="btn sm ghost" data-pedit>수정</button>
         </div>
         <div class="card-b">
@@ -70,7 +71,8 @@ function renderCounsel(){
           <div class="sec-title">상담 기록 <span class="count">${recs.length}건</span></div>
           <div class="timeline">
             ${recs.length?recs.map(r=>`<article class="rec" data-rid="${r.id}">
-              <div class="rh"><span class="rd">${App.fmtDate(r.date)}</span><span class="rt">${App.esc(r.topic||'상담')}</span></div>
+              <div class="rh"><span class="rd">${App.fmtDate(r.date)}</span><span class="rt">${App.esc(r.topic||'상담')}</span>
+                <button class="rec-mic" data-rrec="r:${r.id}" data-label="${App.esc((r.topic||'상담')+' '+r.date)}" aria-label="이 상담 녹음">${App.ICON.mic}</button></div>
               ${r.content?`<div class="rc">${App.nl(r.content)}</div>`:''}
               ${r.next?`<div class="rn">다음 약속 · ${App.esc(r.next)}</div>`:''}
             </article>`).join('')
@@ -100,6 +102,19 @@ function renderCounsel(){
   el.querySelector('[data-padd]').onclick=()=>personEdit(null);
   el.querySelector('[data-pexport]').onclick=exportCounsel;
   const pe=el.querySelector('[data-pedit]');if(pe)pe.onclick=()=>personEdit(person.id);
+  /* 녹음 — 상담 대화를 이 기기에 남긴다 */
+  const prec=el.querySelector('[data-prec]');
+  if(prec&&window.REC)prec.onclick=e=>{
+    e.stopPropagation();
+    REC.open('counsel',person.id,{theme:'dark',label:person.name,onClose:()=>{try{renderCounsel()}catch(err){}}});
+  };
+  el.querySelectorAll('[data-rrec]').forEach(b=>{
+    if(!window.REC)return;
+    b.onclick=e=>{
+      e.stopPropagation();
+      REC.open('counsel',b.dataset.rrec,{theme:'dark',label:(b.dataset.label||'').trim(),onClose:()=>{try{renderCounsel()}catch(err){}}});
+    };
+  });
   const ra=el.querySelector('[data-radd]');
   if(ra)ra.onclick=()=>{
     const content=el.querySelector('#rContent').value.trim(), topic=el.querySelector('#rTopic').value.trim();
