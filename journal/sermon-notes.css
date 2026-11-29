@@ -363,7 +363,7 @@
   font-size:12px;line-height:1.66;padding:8px 9px;border-radius:9px}
 .sn-dual-col .sn-verses li{gap:4px;margin-bottom:5px;align-items:flex-start}
 .sn-dual-col .sn-verses .vno{font-size:8.5px;min-width:9px;padding-top:4px}
-.sn-dual-empty{flex:1 1 auto;min-height:66px;display:flex;align-items:center;justify-content:center;text-align:center;
+.sn-dual-empty{flex:1 1 auto;max-height:min(200px,32vh);min-height:66px;display:flex;align-items:center;justify-content:center;text-align:center;
   padding:10px 7px;border-radius:9px;border:1px dashed var(--line-2);background:rgba(255,255,255,.02);
   color:var(--ink-3);font-size:10.5px;font-weight:700;line-height:1.5}
 .sn-dual-empty:active{background:rgba(232,176,75,.12);border-color:rgba(232,176,75,.5);color:var(--amber-2)}
