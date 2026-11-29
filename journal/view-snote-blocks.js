@@ -199,7 +199,8 @@ function bkInfoOpen(n){
     if(v === '1') return true;
     if(v === '0') return false;
   }catch(e){}
-  return !(n && Array.isArray(n.blocks) && n.blocks.length);
+  /* 처음 여는 새 노트는 정보 칸을 펴 두고, 이미 쓴 노트는 원고 자리부터 보여 준다 */
+  return !(n && n.title);
 }
 
 function bkPropsHTML(n){

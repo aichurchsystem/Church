@@ -1046,3 +1046,8 @@
   .stu-dual .sn-dual-grid{grid-template-columns:1fr}
   .stu-dual .sn-dual-col .sn-verses{max-height:none}
 }
+
+/* 편집 화면의 구절 블록 — 빈 칸(개역개정)이 크게 늘어나지 않게 */
+.bk-scr .sn-dual-grid{align-items:start}
+.bk-scr .sn-dual-empty{min-height:0;max-height:none;padding:10px 8px;font-size:10.5px}
+.snb-light .bk-scr .sn-verses{max-height:none}
