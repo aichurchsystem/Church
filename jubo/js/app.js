@@ -415,7 +415,8 @@
   async function gotoWeek(w, face) {
     state.week = w;
     state.loading = true;
-    var d = draft(w) || await getJSON('data/' + w + '.json') || seedWeek(w);
+    var known = !state.index.weeks.length || state.index.weeks.indexOf(w) >= 0;
+    var d = draft(w) || (known ? await getJSON('data/' + w + '.json') : null) || seedWeek(w);
     state.data = d;
     state.loading = false;
     if (!d && !state.index.weeks.length) { state.index.weeks = Object.keys((window.JUBO_SEED && window.JUBO_SEED.weeks) || {}); }
