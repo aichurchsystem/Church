@@ -1,5 +1,6 @@
 /* 목회 일지 서비스워커 — 앱 셸 캐시 + 새 버전 자동 반영
-   2026-11-29 13:2x 「예배 일지」 이름 정정 「G/FOCUS 예배」·둘째·넷째 주 토요일 오전 10:00: V=20261129k, CACHE=mj-v38
+   2026-11-29 13:4x 「설교 노트」(view-sermon-notes.js·sermon-notes.css·seed-topics.js·성경 표지)·개역한글 성경 본문(assets/bible/krv.json, 별도 캐시): V=20261129n, CACHE=mj-v39
+   2026-11-29 13:2x 「예배 일지」 이름 정정 「G/FOCUS 예배」·둘째·넷째 주 토요일 오전 10:00
    2026-11-29 13:0x 「예배 일지」(설교 화면 안 다이어리 달력) — view-sermon-diary.js·seed-sermons.js(주일 163편) 추가, 포커스 이름 「주일 포커스 예배」, 목록 D-day 함수 보완: V=20261129h, CACHE=mj-v35
    2026-11-29 02:5x 메인에 차량 다이어리(한 달 달력) 추가 — view-car-diary.js: V=20261129e, CACHE=mj-v32
    2026-11-29 02:5x 홈 화면에 추가(앱 설치)를 살림 — install.js 추가(설치 버튼·앱 안 브라우저 안내): V=20261129d, CACHE=mj-v31
@@ -9,19 +10,25 @@
    2026-11-27 13:2x 차량 정보 링크(?car=) 채우기 추가: V=20261127L, CACHE=mj-v26
    2026-11-26: 네비게이션·앱 셸은 HTTP 캐시를 건너뛰고 늘 새로 받는다.
    (옛 화면이 남거나 304가 섞여 빈 화면이 되던 문제를 막는다) */
-const V='20261129k';
-const CACHE='mj-v38';
+const V='20261129n';
+const CACHE='mj-v39';
+/* 성경 본문(개역한글 4.4MB)은 따로 담는다 — 이 덩어리가 실패해도 앱 화면 캐시는 그대로 남는다 */
+const BIBLE_CACHE='mj-bible-v1';
+const BIBLE_FILES=['./assets/bible/krv.json'];
 const FILES=['./','./index.html','./styles.css?v='+V,'./core.js?v='+V,
   './install.js?v='+V,
   './text.js?v='+V,
   './icons.js?v='+V,'./gcal.js?v='+V,'./seed.js?v='+V,'./seed-restaurants.js?v='+V,'./seed-verses.js?v='+V,'./seed-sermons.js?v='+V,
   './view-cover.js?v='+V,'./view-home.js?v='+V,'./view-journal.js?v='+V,'./view-schedule.js?v='+V,
   './view-counsel.js?v='+V,'./view-calendar.js?v='+V,'./view-notes.js?v='+V,
-  './view-sermons.js?v='+V,'./view-sermon-diary.js?v='+V,'./view-vehicle.js?v='+V,'./view-car-diary.js?v='+V,'./view-food.js?v='+V,'./view-report.js?v='+V,
+  './view-sermons.js?v='+V,'./view-sermon-diary.js?v='+V,
+  './sermon-notes.css?v='+V,'./seed-topics.js?v='+V,'./view-sermon-notes.js?v='+V,
+  './view-vehicle.js?v='+V,'./view-car-diary.js?v='+V,'./view-food.js?v='+V,'./view-report.js?v='+V,
   './view-workout.js?v='+V,'./workout.css?v='+V,'./mjauto.js?v='+V,
   './view-admin.js?v='+V,
   './manifest.json','./calendar.json',
   './assets/carnival.jpg','./assets/cover-stand.jpg','./assets/cover-desk.jpg','./assets/journal-mark.png',
+  './assets/sermon-notes-cover.webp',
   './icons/icon-192.png','./icons/icon-512.png','./icons/maskable-192.png','./icons/maskable-512.png',
   './icons/apple-180.png','./icons/favicon-32.png',
   './assets/workout/barbell.png','./assets/workout/dumbbell.png','./assets/workout/bench.png',
@@ -33,11 +40,18 @@ const FILES=['./','./index.html','./styles.css?v='+V,'./core.js?v='+V,
 
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES).catch(()=>{})).then(()=>self.skipWaiting()));
+  /* 성경 본문은 한 번 더 담아 둔다(오프라인 조회). 실패해도 설치는 계속된다. */
+  e.waitUntil((async()=>{
+    try{
+      const c=await caches.open(BIBLE_CACHE);
+      await c.addAll(BIBLE_FILES.map(u=>new Request(u,{cache:'reload'})));
+    }catch(err){console.warn('[sw] 성경 본문 캐시',err)}
+  })());
 });
 self.addEventListener('activate',e=>{
   e.waitUntil((async()=>{
     const ks=await caches.keys();
-    const old=ks.filter(k=>k!==CACHE);
+    const old=ks.filter(k=>k!==CACHE&&k!==BIBLE_CACHE);
     await Promise.all(old.map(k=>caches.delete(k)));
     await self.clients.claim();
     const cs=await self.clients.matchAll({type:'window'});
@@ -56,13 +70,14 @@ self.addEventListener('fetch',e=>{
   if(!url.pathname.startsWith(base))return;
   const isNav=e.request.mode==='navigate';
   const isData=url.pathname.endsWith('/calendar.json');
+  const isBible=url.pathname.indexOf('/assets/bible/')>=0;   /* 따로 담는 성경 본문은 CACHE에 겹쳐 넣지 않는다 */
   e.respondWith((async()=>{
     try{
       /* 늘 네트워크가 먼저. 브라우저 HTTP 캐시(옛 파일)는 쓰지 않는다. */
       const res=await fetch(e.request,{cache:'no-store'});
       if(res&&res.ok){
         const copy=res.clone();
-        caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});
+        if(!isBible) caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});
         return res;
       }
       /* 304 등이 오면 캐시본으로 대신한다 (빈 응답을 화면에 넘기지 않는다) */

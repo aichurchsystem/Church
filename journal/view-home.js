@@ -7,6 +7,8 @@ var MN_TILES=[
   {tab:'schedule',name:'스케줄',   color:'#82a9e6', icon:'schedule',hint:'앞으로의 일정'},
   {tab:'counsel', name:'상담 일지', color:'#6fd2d2', icon:'counsel', hint:'성도·심방 기록'},
   {tab:'sermons', name:'설교 준비', color:'#b79cff', icon:'sermons', hint:'설교 노트'},
+  /* 2026-11-29 목사님 지시 — 설교 노트 전용 메인(성경 표지)을 여는 타일. 하단 탭은 늘리지 않는다 */
+  {tab:'snote',   name:'설교 노트', color:'#d9a94b', icon:'sermons', hint:'원고 쓰고 현장에서 읽기', action:'snote'},
   {tab:'vehicle', name:'차량 관리', color:'#f0a86b', icon:'car',     hint:'주유·정비·보험'},
   {tab:'food',    name:'다녀온 곳', color:'#a9b6d4', icon:'food',    hint:'식당·숙소 기록'},
   {tab:'workout', name:'운동일지',  color:'#f0564a', icon:'dumbbell',hint:'종목·세트·무게'}
@@ -91,7 +93,8 @@ function mnTileBadge(tab,d){
 
 function mnTileHTML(t){
   var icon=(App.ICON&&App.ICON[t.icon])||'';
-  return '<button class="mtile" type="button" data-action="tab" data-tab="'+t.tab+'"'
+  var act=t.action?('data-action="'+t.action+'"'):('data-action="tab" data-tab="'+t.tab+'"');
+  return '<button class="mtile" type="button" '+act+''
     +' style="--c:'+t.color+'" aria-label="'+App.esc(mnName(t))+'" data-edit="tile.'+t.tab+'">'
     +'<span class="mt-ico">'+icon+'</span>'
     +'<span class="mt-wm" aria-hidden="true">'+icon+'</span>'

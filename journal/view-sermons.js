@@ -17,7 +17,9 @@ function sermNext(theme){
 
 function renderSermons(){
   const D=App.D;
-  /* 「예배 일지」 — 같은 설교 화면 안에서 다이어리 달력으로 바꿔 보여 준다 (하단 탭은 그대로) */
+  /* 「설교 노트」 — 허브(성경 표지)와 예배별 원고 목록을 같은 화면 안에서 오간다 (하단 탭은 그대로) */
+  if((D.ui.sermonPage==='hub'||D.ui.sermonPage==='list')&&window.SNOTE){SNOTE.render();return}
+  /* 「예배 일지」 — 같은 설교 화면 안에서 다이어리 달력으로 바뀌 보여 준다 (하단 탭은 그대로) */
   if(D.ui.sermonPage==='diary'&&window.renderSermonDiary){renderSermonDiary();return}
   const th=D.ui.sermonTheme||'dawn';
   const theme=App.THEME(th);
@@ -39,6 +41,8 @@ function renderSermons(){
     <span class="tx"><b>예배 일지</b><i>한 달 예배·설교를 다이어리로 — 새벽·주일·수요·철야·간사·G/FOCUS</i></span>
     <span class="ar">›</span>
   </button>
+
+  ${window.SNOTE?SNOTE.sectionHTML():''}
 
   <div class="theme-tabs mb12">
     ${App.THEMES.map(t=>{
