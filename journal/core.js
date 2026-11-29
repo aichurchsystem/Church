@@ -4,7 +4,8 @@ const KEY='mj.v1';
 const App={};
 window.App=App;
 /* 빌드 표시 — index.html의 <meta name="app-version"> 값과 다르면 옛 화면이므로 한 번 새로 연다 */
-App.VERSION='20261129s';/* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
+App.VERSION='20261129t';
+/* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
 const SEED_VER_V='20261129f';
 /* 주일 예배 설교 163편(seed-sermons.js)을 심은 표시 — 같은 날짜가 있으면 건드리지 않는다 */
 const SEED_SUN_V='20261129a';
@@ -479,7 +480,10 @@ App.moreSheet=function(){
 
 /* ── 이벤트 위임 — 화면을 다시 그려도 핸들러가 사라지지 않는다 ── */
 App.ACT={
-  tab:el=>{const id=el.dataset.tab;App.closeSheet();App.go(id)},
+  tab:el=>{const id=el.dataset.tab;App.closeSheet();
+    /* 「설교」 탭을 누르면 늘 설교 노트 허브(성경 표지)부터 — ?go=diary 같은 바로 열기는 App.go 를 직접 쓴다 */
+    if(id==='sermons'&&App.D&&App.D.ui)App.D.ui.sermonPage='hub';
+    App.go(id)},
   'enter':()=>App.go('home'),      /* 표지를 눌러 타일 메인으로 */
   'cover':()=>App.go('cover'),     /* 메인에서 표지로 돌아가기 */
   more:()=>App.moreSheet(),

@@ -83,7 +83,8 @@ function ensure(){
   d.ui = d.ui || {};
   if(!CATBY[d.ui.snoteCat]) d.ui.snoteCat = 'sun';
   /* 「설교」 탭을 누르면 곧바로 설교 노트 허브가 뜬다 — 설교 준비 화면은 없앴다 */
-  if(['hub','list','diary'].indexOf(d.ui.sermonPage) < 0) d.ui.sermonPage = 'hub';  if(!d.ui.snSeason) d.ui.snSeason = '';
+  if(['hub','list','diary'].indexOf(d.ui.sermonPage) < 0) d.ui.sermonPage = 'hub';
+  if(!d.ui.snSeason) d.ui.snSeason = '';
   if(!d.ui.snQ) d.ui.snQ = '';
   return d;
 }
