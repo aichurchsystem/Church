@@ -4,7 +4,7 @@ const KEY='mj.v1';
 const App={};
 window.App=App;
 /* 빌드 표시 — index.html의 <meta name="app-version"> 값과 다르면 옛 화면이므로 한 번 새로 연다 */
-App.VERSION='20261129n';
+App.VERSION='20261129p';
 /* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
 const SEED_VER_V='20261129f';
 /* 주일 예배 설교 163편(seed-sermons.js)을 심은 표시 — 같은 날짜가 있으면 건드리지 않는다 */
@@ -622,6 +622,21 @@ App.init=function(){
     }catch(e){}
     App.go(want);
   },'home');
+  step(()=>{
+    /* 바로 열리는 주소 — ?go=snote(설교 노트 성경 표지 메인)·?go=diary(예배 일지)
+       설교 노트 주소가 목회일지 루트와 같아 늘 목회일지가 열리던 것을 목사님이 지적하심(2026-11-29).
+       파라미터가 없으면 지금처럼 표지·홈 그대로다. */
+    let g='';
+    try{ g=(new URL(location.href)).searchParams.get('go')||''; }catch(e){}
+    g=String(g).toLowerCase();
+    if(g!=='snote'&&g!=='diary')return;
+    const D=App.D; D.ui=D.ui||{};
+    D.ui.sermonPage=(g==='snote')?'hub':'diary';
+    App.save();
+    App.go('sermons');
+    /* 주소의 ?go 는 남겨 둔다 — 처음 설치 때 서비스워커가 한 번 새로고침해도
+       같은 화면으로 다시 열리게. 뒤로 가기는 표지로 돌아간다. */
+  },'go-param');
   step(()=>{
     const d=new Date();
     document.getElementById('barDate').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${App.DW[d.getDay()]}요일`;

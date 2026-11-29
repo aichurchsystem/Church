@@ -50,7 +50,7 @@ function ensure(){
   if(!d.snBible || typeof d.snBible!=='object') d.snBible = {};
   d.ui = d.ui || {};
   if(!CATBY[d.ui.snoteCat]) d.ui.snoteCat = 'sun';
-  if(d.ui.sermonPage!=='hub' && d.ui.sermonPage!=='list') d.ui.sermonPage = '';
+  if(d.ui.sermonPage!=='hub' && d.ui.sermonPage!=='list' && d.ui.sermonPage!=='diary') d.ui.sermonPage = '';
   if(!d.ui.snSeason) d.ui.snSeason = '';
   if(!d.ui.snQ) d.ui.snQ = '';
   return d;
@@ -390,7 +390,7 @@ SN.openRead = function(id, opt){
         + '</div>'
         + (n.big ? '<div class="sn-r-big"><span class="lb">빅 아이디어</span>'+esc(n.big)+'</div>' : '')
         + (n.key ? '<div class="sn-r-key"><span class="lb">핵심 문장</span>'+esc(n.key)+'</div>' : '')
-        + (n.scripture ? '<div class="sn-r-scr">'+esc(n.scripture)+'</div>' : '')
+        + scriptureHTML(n)
         + '<div class="sn-r-body sn-body'+(RS.font==='sans'?' sans':' serif')+'">'
           + (bodyHTML || '<div class="sn-r-empty">아직 원고가 없습니다.<br>오른쪽 위 <b>편집</b>을 눌러 써 넣으세요.</div>')
         + '</div>'
@@ -421,6 +421,22 @@ SN.openRead = function(id, opt){
   if(RS.auto) startAuto();
   wakeOn();
 };
+
+/**
+ * 낭독 화면의 본문 블록 — 담긴 구절이면 개역한글·개역개정 두 칸으로
+ */
+function scriptureHTML(n){
+  if(!n) return '';
+  var txt = String(n.scripture || '');
+  if(!txt.trim()) return '';
+  var refs = noteRefs(n);
+  if(!refs.length) return '<div class="sn-r-scr">' + esc(txt) + '</div>';
+  var extra = scrExtra(txt);
+  return '<div class="sn-r-scr sn-r-scr-dual">'
+    + refs.map(function(k){ return dualHTML(k, {label:k, cls:'in-read', src:'short'}) }).join('')
+    + (extra.length ? '<div class="sn-r-extra">' + extra.map(esc).join('<br>') + '</div>' : '')
+    + '</div>';
+}
 
 function renderBody(html, lines){
   var box = document.createElement('div');
@@ -455,6 +471,7 @@ function bindReadGestures(sc){
   }, {passive:true});
   sc.addEventListener('touchend', function(e){
     if(moved || Date.now()-t0 > 420) { savePos(); return }
+    if(e.target && e.target.closest && e.target.closest('button,a,textarea,input')) { savePos(); return }
     toggleFocus();
     savePos();
   }, {passive:true});
@@ -641,6 +658,7 @@ SN.openEditor = function(id, opt){
   readSettings();
   ED.rec = n; ED.isNew = !!opt.isNew; ED.dirty = false;
   var el = editEl();
+  document.body.appendChild(el);    /* 나중에 연 화면이 위로 오게 */
   var d = ensure();
   var cat = n.cat||'sun';
   var auds = [];
@@ -674,6 +692,7 @@ SN.openEditor = function(id, opt){
         + '<input class="sn-in" id="snEKey" value="'+esc(n.key||'')+'" placeholder="가장 세게 남길 한 문장"></div>'
       + '<div class="fld"><label class="sn-lb" for="snEScr">⑥ 성경 말씀 <i>인용할 본문</i></label>'
         + '<textarea class="sn-ta" id="snEScr" rows="3" placeholder="성경 말씀을 붙여넣거나 「본문 검색」으로 넣으세요">'+esc(n.scripture||'')+'</textarea>'
+        + '<div id="snEScrDual" class="sn-escdual"></div>'
         + '<div class="sn-bib-actions"><button class="btn sm" type="button" data-action="sn-bible">본문 검색</button>'
         + '<button class="btn sm" type="button" data-action="sn-topic">성구 사전</button></div></div>'
       + '<label class="sn-lb">⑦ 본문 내용 <i>원고</i></label>'
@@ -721,6 +740,7 @@ SN.openEditor = function(id, opt){
   var fmt = document.getElementById('snFmt');
   if(fmt) fmt.addEventListener('mousedown', function(e){ if(e.target.closest('[data-action="sn-fmt"]')) e.preventDefault() });
   if(opt.focusBody && body) setTimeout(function(){ body.focus() }, 60);
+  refreshEdDual(true);
 };
 
 function seasonPickHTML(n){
@@ -760,6 +780,7 @@ SN.saveEditor = function(quiet){
   }
   n.updatedAt = new Date().toISOString();
   App.save();
+  try{ refreshEdDual() }catch(e){}
   var st = document.getElementById('snSaveState');
   if(st && quiet) st.textContent = '저장됨';
   if(!quiet) st && (st.textContent = '저장됨');
@@ -1062,7 +1083,141 @@ function loadKRV(cb){
   });
 }
 
-var BIB = {q:'', tab:'krv', ref:null, cache:{}};
+/* ══════════════════════════════════════════════════════════
+   두 본문 나란히 — 개역한글(앱에 담은 본문) · 개역개정(붙여넣어 기기에 저장한 본문)
+   개역개정은 저작권(2068년까지) 때문에 앱에 담거나 받아오지 않는다.
+   목사님이 붙여넣어 둔 구절만 그 자리에서 불러와 왼쪽·오른쪽 두 칸으로 함께 보인다.
+   ══════════════════════════════════════════════════════════ */
+var DUAL = {open:''};       /* 지금 붙여넣기 칸이 열린 구절 키 */
+
+function kr2Of(key){
+  var rec = ((ensure().snBible || {})[key] || {}).kr2;
+  return rec && String(rec.text || '').trim() ? rec : null;
+}
+function kr2LineList(rec){
+  if(!rec) return [];
+  return String(rec.text || '').split(/\n+/).map(function(l){ return l.replace(/\s+$/, '') })
+    .filter(function(l){ return l.trim() });
+}
+/* "1 태초에…"처럼 절 번호를 붙여 넣어도 줄을 맞춘다 */
+function kr2LineInfo(l){
+  var m = /^\s*(\d{1,3})[.)]?\s+(.*)$/.exec(l);
+  return m ? {v:+m[1], t:m[2]} : {v:0, t:String(l).replace(/^\s+/, '')};
+}
+
+function dualHTML(ref, opt){
+  opt = opt || {};
+  var r = typeof ref === 'string' ? parseRef(ref) : ref;
+  if(!r) return '<div class="sn-bib-note">구절 표기를 알아보지 못했습니다.</div>';
+  var key = refKey(r);
+  var vs = versesOfRef(key);
+  var rec = kr2Of(key);
+  var open = DUAL.open && DUAL.open === key;
+
+  var krv = '<div class="sn-dual-col">'
+    + '<div class="sn-dual-h">개역한글<i>1961</i></div>'
+    + (vs && vs.length
+        ? '<ul class="sn-verses">' + vs.map(function(o, k){
+            return '<li class="' + (k % 2 === 0 ? 'sn-dim' : '') + '"><span class="vno">' + o.v + '</span><span>' + esc(o.t) + '</span></li>';
+          }).join('') + '</ul>'
+        : '<div class="sn-dual-none">본문을 불러오는 중입니다…</div>')
+    + '</div>';
+
+  var kr2head = '<div class="sn-dual-h">개역개정'
+    + (rec && ! open ? '<button class="sn-dual-re" type="button" data-action="sn-kr2-open" data-key="' + esc(key) + '">다시</button>' : '')
+    + '</div>';
+  var kr2body;
+  if(open){
+    kr2body = '<textarea class="sn-paste" id="snKr2Ta" data-key="' + esc(key) + '" placeholder="개역개정 본문을 여기에 붙여넣으세요">' + esc(rec ? rec.text : '') + '</textarea>'
+      + '<div class="sn-dual-acts">'
+        + '<button class="sn-tool on" type="button" data-action="sn-kr2-save" data-key="' + esc(key) + '">저장</button>'
+        + '<button class="sn-tool" type="button" data-action="sn-kr2-cancel">닫기</button>'
+      + '</div>';
+  } else if(rec){
+    var lines = kr2LineList(rec).map(kr2LineInfo);
+    kr2body = '<ul class="sn-verses kr2">' + lines.map(function(o, k){
+      return '<li class="' + (k % 2 === 0 ? 'sn-dim' : '') + '"><span class="vno">' + (o.v || '') + '</span><span>' + esc(o.t) + '</span></li>';
+    }).join('') + '</ul>';
+  } else {
+    kr2body = '<button class="sn-dual-empty" type="button" data-action="sn-kr2-open" data-key="' + esc(key) + '">'
+      + '개역개정 — 눌러서 붙여넣기</button>';
+  }
+  var kr2 = '<div class="sn-dual-col kr2">' + kr2head + kr2body + '</div>';
+
+  return '<div class="sn-dual' + (opt.cls ? ' ' + opt.cls : '') + '" data-ref="' + esc(key) + '">'
+    + (opt.label ? '<div class="sn-dual-lb">' + esc(opt.label) + '</div>' : '')
+    + '<div class="sn-dual-grid">' + krv + kr2 + '</div>'
+    + (opt.actions || '')
+    + (opt.src === false ? ''
+        : '<div class="sn-bib-src">' + (opt.src === 'short'
+            ? '개역한글 — 개역한글판(대한성서공회, 1961) · 개역개정은 목사님이 이 기기에 붙여넣어 저장한 본문'
+            : '개역한글 — 성경전서 개역한글판(대한성서공회, 1961) · 공개 배포본을 앱에 담았습니다'
+              + '<br>개역개정 — 저작권이 있어 앱에 담지 않았습니다 · 목사님이 이 기기에 붙여넣어 저장한 본문입니다')
+          + '</div>')
+    + '</div>';
+}
+
+/* 붙여넣기 저장 뒤에 열려 있는 화면을 다시 그린다 */
+function drawDualViews(){
+  var e;
+  if((e = document.getElementById('snBib')) && !e.hidden){ drawBible(); return }
+  if((e = document.getElementById('snTopic')) && !e.hidden){ drawTopics(); return }
+  if((e = document.getElementById('snEdit')) && !e.hidden){ refreshEdDual(true); return }
+  if((e = document.getElementById('snRead')) && !e.hidden && CUR.note){ SN.openRead(CUR.note.id); return }
+}
+
+/* 노트에 담긴 구절 — "[개역한글] 시 23:1-4" 줄에서 구절을 걷어낸다 */
+function scrRefs(txt){
+  var out = [], seen = {};
+  String(txt||'').split(/\n+/).forEach(function(l){
+    var m = /^\s*\[(개역한글|개역개정)\]\s*(.+?)\s*$/.exec(l);
+    if(!m) return;
+    var p = parseRef(m[2]);
+    if(!p) return;
+    var k = refKey(p);
+    if(seen[k]) return; seen[k] = 1; out.push(k);
+  });
+  return out;
+}
+/* 구절 표기·절 번호 줄이 아닌, 목사님이 직접 적은 줄 */
+function scrExtra(txt){
+  var extra = [];
+  String(txt||'').split(/\n+/).forEach(function(l){
+    if(!l.trim()) return;
+    if(/^\s*\[(개역한글|개역개정)\]/.test(l)) return;
+    if(/^\s*\d{1,3}\s+\S/.test(l)) return;
+    extra.push(l.trim());
+  });
+  return extra;
+}
+function noteRefs(n){
+  var refs = scrRefs(n && n.scripture);
+  if(!refs.length){ var p = parseRef((n && n.passage) || ''); if(p) refs = [refKey(p)]; }
+  return refs;
+}
+
+/* 편집 화면 ⑥ 성경 말씀 밑에 붙는 두 칸 */
+function edScriptureDualHTML(n){
+  var refs = noteRefs(n);
+  if(!refs.length){
+    return '<div class="sn-bib-note" style="margin-top:7px">본문 구절(③)을 적으면 여기에 개역한글과 개역개정이 나란히 나옵니다. '
+      + '개역개정은 붙여넣어 두면 다음부터 저절로 붙어 나옵니다.</div>';
+  }
+  return refs.map(function(k){ return dualHTML(k, {label:k, cls:'in-ed', src:'short'}) }).join('');
+}
+function refreshEdDual(force){
+  var box = document.getElementById('snEScrDual');
+  var n = ED.rec;
+  if(!box || !n) return;
+  var refs = noteRefs(n);
+  if(DUAL.open && refs.indexOf(DUAL.open) < 0) DUAL.open = '';
+  var sig = refs.join(',') + '|' + DUAL.open + '|' + refs.map(function(k){ var r = kr2Of(k); return r ? String(r.at || 'y') : '' }).join(',');
+  if(!force && box._sig === sig) return;
+  box._sig = sig;
+  box.innerHTML = edScriptureDualHTML(n);
+}
+
+var BIB = {q:'', ref:null, cache:{}};
 
 SN.openBible = function(opts){
   var el = document.getElementById('snBib');
@@ -1072,6 +1227,7 @@ SN.openBible = function(opts){
     document.body.appendChild(el);
   }
   BIB.for = opts || {};             /* {noteId} — 없으면 새 노트로 */
+  document.body.appendChild(el);    /* 나중에 연 화면이 위로 오게 */
   var pre = '';
   if(BIB.for.noteId){
     var n = findNote(BIB.for.noteId);
@@ -1082,12 +1238,12 @@ SN.openBible = function(opts){
   el.hidden = false;
   document.body.style.overflow = 'hidden';
   drawBible();
+  if(!BIBLE.krv) loadKRV(function(){ var e2 = document.getElementById('snBib'); if(e2 && !e2.hidden) drawBible() });
   setTimeout(function(){ var i = document.getElementById('snBibQ'); if(i){ i.focus(); i.select() } }, 80);
 };
 
 function drawBible(){
   var el = document.getElementById('snBib'); if(!el) return;
-  var tab = BIB.tab;
   el.innerHTML = ''
     + '<div class="sn-ov-h">'
       + '<button class="sn-ov-btn" type="button" data-action="sn-bib-close">닫기</button>'
@@ -1099,10 +1255,6 @@ function drawBible(){
         + '<input id="snBibQ" type="search" value="'+esc(BIB.q)+'" placeholder="창 1:1-5 · 롬 8:28 · 시 23" autocomplete="off">'
         + '<button type="button" data-action="sn-bib-go">찾기</button>'
       + '</div>'
-      + '<div class="sn-bib-tabs">'
-        + '<button class="sn-bt'+(tab==='kr2'?' sel':'')+'" type="button" data-action="sn-bib-tab" data-tab="kr2">개역개정</button>'
-        + '<button class="sn-bt'+(tab==='krv'?' sel':'')+'" type="button" data-action="sn-bib-tab" data-tab="krv">개역한글</button>'
-      + '</div>'
       + '<div class="sn-bib-pane" id="snBibPane">' + biblePaneHTML() + '</div>'
     + '</div>';
   var i = document.getElementById('snBibQ');
@@ -1110,30 +1262,6 @@ function drawBible(){
     i.addEventListener('input', function(){ BIB.q = i.value });
     i.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); SN.bibGo() } });
   }
-  bindBibSwipe();
-}
-
-function bindBibSwipe(){
-  var pane = document.getElementById('snBibPane'); if(!pane || pane._sw) return;
-  pane._sw = 1;
-  var x0=0,y0=0,lock='';
-  pane.addEventListener('touchstart', function(e){
-    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; lock = '';
-  }, {passive:true});
-  pane.addEventListener('touchmove', function(e){
-    var dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
-    if(!lock && (Math.abs(dx) > 12 || Math.abs(dy) > 12)) lock = Math.abs(dx) > Math.abs(dy)*1.4 ? 'x' : 'y';
-  }, {passive:true});
-  pane.addEventListener('touchend', function(e){
-    if(lock !== 'x') return;
-    var dx = (e.changedTouches[0].clientX - x0);
-    if(Math.abs(dx) < 46) return;
-    /* 오른쪽으로 밀면 이전 탭(개역개정), 왼쪽으로 밀면 다음 탭(개역한글) */
-    var tabs = ['kr2','krv'];
-    var i = tabs.indexOf(BIB.tab);
-    var to = dx > 0 ? Math.max(0, i-1) : Math.min(tabs.length-1, i+1);
-    if(to !== i){ BIB.tab = tabs[to]; drawBible() }
-  }, {passive:true});
 }
 
 function biblePaneHTML(){
@@ -1143,49 +1271,11 @@ function biblePaneHTML(){
       + '<br>구절 표기를 알아보지 못하면 지어내지 않고 여기서 멈춥니다.</div>';
   }
   var key = refKey(r);
-  var head = '<div class="sn-bib-ver"><b>'+esc(BIB.tab==='krv'?'개역한글':'개역개정')+'</b><span>'+esc(key)+'</span></div>';
-  if(BIB.tab === 'krv'){
-    if(!BIBLE.krv) return head + '<div class="sn-bib-note">성경 본문을 불러오는 중입니다…</div>';
-    var book = BIBLE.krv.books[r.bi];
-    if(!book) return head + '<div class="sn-bib-note">본문을 찾지 못했습니다.</div>';
-    var chapters = book[1];
-    if(r.ch < 1 || r.ch > chapters.length) return head + '<div class="sn-bib-note">'+esc(r.book)+'에는 '+r.ch+'장이 없습니다.</div>';
-    var arr = chapters[r.ch-1] || [];
-    var v1 = r.v1 || 1, v2 = r.v1 ? r.v2 : arr.length;
-    if(v2 > arr.length) v2 = arr.length;
-    var items = '';
-    for(var v=v1; v<=v2; v++){
-      var txt = arr[v-1] || '';
-      var dim = ((v - v1) % 2 === 0) ? ' sn-dim' : '';
-      items += '<li class="'+dim.trim()+'"><span class="vno">'+v+'</span><span>'+esc(txt)+'</span></li>';
-    }
-    return head
-      + '<ul class="sn-verses" style="list-style:none;padding:11px 12px;margin:0">'+items+'</ul>'
-      + '<div class="sn-bib-actions">'
-        + '<button class="btn primary" type="button" data-action="sn-bib-insert">원고에 「성경 말씀」로 넣기</button>'
-      + '</div>'
-      + '<div class="sn-bib-src">성경전서 개역한글판(대한성서공회, 1961) · 공개 배포본을 앱에 담았습니다</div>';
-  }
-  /* 개역개정 — 붙여넣은 것만 */
-  var rec = (ensure().snBible[key] || {}).kr2;
-  if(rec && rec.text){
-    var lines = String(rec.text).split(/\n+/).filter(function(x){ return x.trim() });
-    var html = lines.map(function(l, i){
-      return '<li class="'+(i%2===0?'sn-dim':'')+'"><span class="vno"></span><span>'+esc(l.replace(/\s+$/,''))+'</span></li>';
-    }).join('');
-    return head
-      + '<ul class="sn-verses" style="list-style:none;padding:11px 12px;margin:0">'+html+'</ul>'
-      + '<div class="sn-bib-actions">'
-        + '<button class="btn primary" type="button" data-action="sn-bib-insert">원고에 「성경 말씀」로 넣기</button>'
-        + '<button class="btn" type="button" data-action="sn-bib-repaste">다시 붙여넣기</button>'
-      + '</div>'
-      + '<div class="sn-bib-src">개역개정은 저작권이 있어 앱에 담지 않았습니다 · 목사님이 붙여넣은 본문을 이 기기에 저장했습니다</div>';
-  }
-  return head
-    + '<div class="sn-bib-note"><b>개역개정은 저작권이 있어 앱에 넣을 수 없습니다.</b><br>'
-      + '성경 앱 등에서 이 구절을 복사해 아래에 붙여넣어 주세요. <b>이 기기에 저장</b>되어 다음부터 같은 구절을 찾으면 함께 나옵니다.</div>'
-    + '<textarea class="sn-paste" id="snPasteKr2" placeholder="개역개정 본문을 붙여넣으세요"></textarea>'
-    + '<div class="sn-bib-actions"><button class="btn primary" type="button" data-action="sn-bib-savekr2">이 구절로 저장</button></div>';
+  return (BIBLE.krv ? '' : '')
+    + dualHTML(key, {label:key})
+    + '<div class="sn-bib-actions">'
+      + '<button class="btn primary" type="button" data-action="sn-bib-insert">원고에 「성경 말씀」로 넣기</button>'
+    + '</div>';
 }
 
 SN.bibGo = function(){
@@ -1201,36 +1291,34 @@ SN.bibGo = function(){
     return;
   }
   BIB.ref = r;
-  if(BIB.tab === 'krv' && !BIBLE.krv){
-    loadKRV(function(){ var p = document.getElementById('snBibPane'); if(p) p.innerHTML = biblePaneHTML() });
+  if(!BIBLE.krv){
+    loadKRV(function(){ var p = document.getElementById('snBibPane'); if(p && !DUAL.open) p.innerHTML = biblePaneHTML() });
   }
   var pane = document.getElementById('snBibPane');
   if(pane) pane.innerHTML = biblePaneHTML();
 };
 
-function currentVerses(){
-  var r = BIB.ref; if(!r) return null;
+/* 한 구절을 「성경 말씀」에 넣을 때 — 두 본문을 다 넣어 낭독 화면에서도 같이 보이게 */
+function refBlockText(ref){
+  var r = typeof ref === 'string' ? parseRef(ref) : ref;
+  if(!r) return '';
   var key = refKey(r);
-  if(BIB.tab === 'krv'){
-    if(!BIBLE.krv) return null;
-    var book = BIBLE.krv.books[r.bi]; if(!book) return null;
-    var chapters = book[1];
-    if(r.ch < 1 || r.ch > chapters.length) return null;
-    var arr = chapters[r.ch-1] || [];
-    var v1 = r.v1 || 1, v2 = r.v1 ? Math.min(r.v2, arr.length) : arr.length;
-    var lines = [];
-    for(var v=v1; v<=v2; v++) lines.push(v+' '+arr[v-1]);
-    return {ver:'개역한글', key:key, text:lines.join('\n')};
+  var parts = [];
+  var vs = versesOfRef(key);
+  if(vs && vs.length) parts.push('[개역한글] '+key+'\n'+vs.map(function(o){ return o.v+' '+o.t }).join('\n'));
+  var rec = kr2Of(key);
+  if(rec){
+    var lines = kr2LineList(rec).map(kr2LineInfo);
+    parts.push('[개역개정] '+key+'\n'+lines.map(function(o){ return (o.v ? o.v+' ' : '')+o.t }).join('\n'));
   }
-  var rec = (ensure().snBible[key] || {}).kr2;
-  if(!rec || !rec.text) return null;
-  return {ver:'개역개정', key:key, text:Object.assign ? rec.text : rec.text};
+  return parts.join('\n\n');
 }
+SN.refBlockText = refBlockText;
 
 SN.bibInsert = function(){
-  var v = currentVerses();
-  if(!v){ App.toast('넣을 본문이 없습니다'); return }
-  var block = '['+v.ver+'] '+v.key+'\n'+v.text;
+  var r = BIB.ref; if(!r){ App.toast('먼저 구절을 찾아 주세요'); return }
+  var block = refBlockText(r);
+  if(!block){ App.toast('넣을 본문이 없습니다'); return }
   if(BIB.for && BIB.for.noteId){
     var n = findNote(BIB.for.noteId);
     if(n){
@@ -1239,6 +1327,7 @@ SN.bibInsert = function(){
       App.save();
       var ta = document.getElementById('snEScr');
       if(ta && ED.rec === n) ta.value = n.scripture;
+      if(ED.rec === n) refreshEdDual(true);
       App.toast('「성경 말씀」에 넣었습니다');
       return;
     }
@@ -1247,20 +1336,6 @@ SN.bibInsert = function(){
   var d = ensure();
   var rec = SN.newNote(d.ui.snoteCat, {scripture:block});
   App.toast('새 노트에 넣었습니다 · 제목을 적어 주세요');
-};
-
-SN.bibSaveKr2 = function(){
-  var ta = document.getElementById('snPasteKr2');
-  var txt = ta ? String(ta.value||'').trim() : '';
-  if(!txt){ App.toast('붙여넣은 본문이 없습니다'); return }
-  var r = BIB.ref; if(!r){ App.toast('먼저 구절을 찾아 주세요'); return }
-  var d = ensure();
-  var key = refKey(r);
-  d.snBible[key] = Object.assign({}, d.snBible[key], {kr2:{text:txt, at:new Date().toISOString()}});
-  App.save();
-  var pane = document.getElementById('snBibPane');
-  if(pane) pane.innerHTML = biblePaneHTML();
-  App.toast('이 기기에 저장했습니다');
 };
 
 /* ══════════════════════════════════════════════════════════
@@ -1441,28 +1516,29 @@ A['sn-bib-close'] = function(){
   document.body.style.overflow = '';
 };
 A['sn-bib-go'] = function(){ SN.bibGo() };
-A['sn-bib-tab'] = function(el){
-  BIB.tab = el.getAttribute('data-tab');
-  if(BIB.tab === 'krv' && !BIBLE.krv){
-    loadKRV(function(){ var p = document.getElementById('snBibPane'); if(p) p.innerHTML = biblePaneHTML() });
-  }
-  var tabs = document.querySelectorAll('.sn-bt');
-  Array.prototype.forEach.call(tabs, function(b){ b.classList.toggle('sel', b.getAttribute('data-tab') === BIB.tab) });
-  var pane = document.getElementById('snBibPane');
-  if(pane) pane.innerHTML = biblePaneHTML();
-};
 A['sn-bib-insert'] = function(){ SN.bibInsert() };
-A['sn-bib-savekr2'] = function(){ SN.bibSaveKr2() };
-A['sn-bib-repaste'] = function(){
-  var r = BIB.ref; if(!r) return;
-  var key = refKey(r);
+/* 개역개정 겉 — 두 칸 중 오른쪽 칸에서 바로 붙여넣기 */
+A['sn-kr2-open'] = function(el){
+  DUAL.open = el.getAttribute('data-key') || '';
+  drawDualViews();
+  setTimeout(function(){
+    var t = document.getElementById('snKr2Ta');
+    if(t){ t.focus(); try{ t.setSelectionRange(t.value.length, t.value.length) }catch(e){} }
+  }, 70);
+};
+A['sn-kr2-cancel'] = function(){ DUAL.open = ''; drawDualViews() };
+A['sn-kr2-save'] = function(el){
+  var key = el.getAttribute('data-key') || DUAL.open;
+  if(!key) return;
+  var ta = document.getElementById('snKr2Ta');
+  var txt = ta ? String(ta.value||'').trim() : '';
+  if(!txt){ App.toast('붙여넣은 본문이 없습니다'); return }
   var d = ensure();
-  var old = ((d.snBible[key]||{}).kr2||{}).text || '';
-  var pane = document.getElementById('snBibPane');
-  if(!pane) return;
-  pane.innerHTML = '<div class="sn-bib-ver"><b>개역개정</b><span>'+esc(key)+'</span></div>'
-    + '<textarea class="sn-paste" id="snPasteKr2">'+esc(old)+'</textarea>'
-    + '<div class="sn-bib-actions"><button class="btn primary" type="button" data-action="sn-bib-savekr2">이 구절로 저장</button></div>';
+  d.snBible[key] = Object.assign({}, d.snBible[key], {kr2:{text:txt, at:new Date().toISOString()}});
+  App.save();
+  DUAL.open = '';
+  drawDualViews();
+  App.toast('이 기기에 저장했습니다');
 };
 
 /* 홈 타일에서 들어오기 */
@@ -1478,33 +1554,77 @@ A['snote'] = function(){
    성구 사전 — 상황 · 대상 · 절기 세 갈래 (목사님이 직접 고치고 늘린다)
    ══════════════════════════════════════════════════════════ */
 var TP = {axis:'situation', q:'', id:'', expand:{}};
-var SEED_TP = '20261129a';
+var SEED_TP = '20261129b';
 
 function tpEnsure(){
   var d = ensure();
   if(!d.snTopics || typeof d.snTopics !== 'object') d.snTopics = {v:'', items:[], recent:[]};
   if(!Array.isArray(d.snTopics.items)) d.snTopics.items = [];
   if(!Array.isArray(d.snTopics.recent)) d.snTopics.recent = [];
+  if(!Array.isArray(d.snTopics.del)) d.snTopics.del = [];
   return d.snTopics;
+}
+
+/* ── 씨앗 병합 ────────────────────────────────────────────────
+   목사님이 고치고 지운 것이 기준이다. 씨앗 버전이 올라오면
+   기기에 없는 주제만 더하고, 있는 주제·이름 바꾼 주제·축 옮긴 주제는
+   손대지 않는다. 지운 주제는 씨앗 키(sk)를 t.del 에 남겨 다시 살아나지 않게 한다. */
+function tpRefSig(refs){
+  return (refs||[]).map(function(r){ return String(r).replace(/\s+/g,'') }).sort().join('|');
 }
 function tpSeed(){
   var t = tpEnsure();
   var seed = window.SN_TOPIC_SEED;
   if(!seed) return;
-  if(t.v === (seed.v || SEED_TP)) return;
-  var have = {};
-  t.items.forEach(function(x){ have[(x.axis||'')+'|'+(x.name||'')] = 1 });
-  var added = 0;
+  var sv = String(seed.v || SEED_TP);
+  if(t.v && String(t.v) === sv) return;          /* 같은 씨앗이면 할 일 없음 */
+  if(t.v && String(t.v) > sv) return;            /* 기기가 더 새로우면 씨앗을 되돌리지 않는다 */
+  var del = {}; t.del.forEach(function(k){ del[k] = 1 });
+  var byKey = {};
+  t.items.forEach(function(x){ if(x && x.sk) byKey[x.sk] = x });
+
+  /* ① 예전 씨앗(키 없이 들어온 주제)에 씨앗 키를 붙인다 —
+        이름이 그대로면 축·이름으로, 이름을 바꿨으면 구절 묶음으로 찾는다. */
+  var seedList = [];
   (seed.axes||[]).forEach(function(ax){
     (ax.items||[]).forEach(function(it){
-      var key = ax.id + '|' + it.n;
-      if(have[key]) return;
-      t.items.push({id:uid('tp'), axis:ax.id, name:it.n, refs:(it.refs||[]).slice(), built:1});
-      have[key] = 1; added++;
+      seedList.push({k: it.k || (ax.id + '/' + it.n), axis: ax.id, name: it.n, refs: it.refs || [], s: it.s || 'a'});
     });
   });
-  t.v = seed.v || SEED_TP;
-  if(added) try{ App.save() }catch(e){}
+  var byAxisName = {}, byName = {}, bySig = {};
+  seedList.forEach(function(s){
+    byAxisName[s.axis + '|' + s.name] = s;
+    if(!byName[s.name]) byName[s.name] = []; byName[s.name].push(s);
+    var sig = tpRefSig(s.refs);
+    if(sig){ if(!bySig[sig]) bySig[sig] = []; bySig[sig].push(s) }
+  });
+  t.items.forEach(function(x){
+    if(!x || x.sk) return;
+    var s = byAxisName[(x.axis||'situation') + '|' + x.name] || null;
+    if(!s && byName[x.name] && byName[x.name].length === 1) s = byName[x.name][0];
+    if(!s){
+      var sig = tpRefSig(x.refs);
+      if(sig && bySig[sig] && bySig[sig].length === 1) s = bySig[sig][0];
+    }
+    if(s && !byKey[s.k]){ x.sk = s.k; byKey[s.k] = x; }
+  });
+
+  /* ② 기기에 없는 씨앗 주제만 더한다 */
+  var older = !!(t.v && String(t.v) < sv);   /* 앞 씨앗이 들어 있던 기기 */
+  var added = 0, gone = 0;
+  seedList.forEach(function(s){
+    if(byKey[s.k]) return;                       /* 이미 있는 주제 — 그대로 둔다 */
+    if(del[s.k]) return;                         /* 목사님이 지운 주제 — 되살리지 않는다 */
+    if(older && s.s === 'a'){
+      /* 앞 씨앗에 있던 주제인데 기기에 없다 — 목사님이 지운 것으로 보고 다시 넣지 않는다 */
+      t.del.push(s.k); del[s.k] = 1; gone++; return;
+    }
+    var it = {id:uid('tp'), axis:s.axis, name:s.name, refs:(s.refs||[]).slice(), sk:s.k, built:1};
+    t.items.push(it); byKey[s.k] = it; added++;
+  });
+  t.v = sv;
+  try{ App.save() }catch(e){}
+  if(added || gone) console.log('[snote] 성구 사전 씨앗 — 새 주제 '+added+'개'+(gone?' · 지운 주제 '+gone+'개 유지':''));
 }
 function tpAxes(){ return [{id:'situation',name:'상황'},{id:'audience',name:'대상'},{id:'season',name:'절기'}] }
 function tpAxisName(id){ var a = tpAxes().filter(function(x){return x.id===id})[0]; return a?a.name:'상황' }
@@ -1551,6 +1671,7 @@ SN.openTopics = function(noteId){
   TP.noteId = noteId || (ED.rec ? ED.rec.id : '');
   TP.id = ''; TP.q = '';
   var el = topicEl();
+  document.body.appendChild(el);    /* 나중에 연 화면이 위로 오게 */
   el.hidden = false;
   document.body.style.overflow = 'hidden';
   drawTopics();
@@ -1617,14 +1738,12 @@ function topicDetailHTML(){
   var body = '';
   (x.refs||[]).forEach(function(ref, i){
     var vs = versesOfRef(ref);
-    body += '<div style="margin:0 0 10px">'
+    body += '<div style="margin:0 0 12px">'
       + '<div class="sn-bib-ver"><b>'+esc(ref)+'</b>'
-        + '<button class="sn-tool" style="height:24px" type="button" data-action="sn-topic-insert" data-id="'+x.id+'" data-i="'+i+'">원고에 넣기</button>'
-        + '<button class="sn-tool warn" style="height:24px;margin-left:auto" type="button" data-action="sn-topic-delref" data-id="'+x.id+'" data-i="'+i+'">빼기</button>'
+        + '<button class="sn-tool" style="height:24px;margin-left:auto" type="button" data-action="sn-topic-insert" data-id="'+x.id+'" data-i="'+i+'">원고에 넣기</button>'
+        + '<button class="sn-tool warn" style="height:24px" type="button" data-action="sn-topic-delref" data-id="'+x.id+'" data-i="'+i+'">빼기</button>'
       + '</div>'
-      + (vs ? '<ul class="sn-verses" style="list-style:none;margin:0;padding:10px 12px">'
-          + vs.map(function(o, k){ return '<li class="'+(k%2===0?'sn-dim':'')+'"><span class="vno">'+o.v+'</span><span>'+esc(o.t)+'</span></li>' }).join('')
-          + '</ul>'
+      + (vs ? dualHTML(ref, {src:false})
         : '<div class="sn-bib-note">이 구절의 본문을 불러오지 못했습니다.</div>')
       + '</div>';
   });
@@ -1641,7 +1760,8 @@ function topicDetailHTML(){
       + '</div>'
       + body
       + '<div class="sn-bib-actions"><button class="btn" type="button" data-action="sn-topic-addref" data-id="'+x.id+'">＋ 구절 추가</button></div>'
-      + '<div class="sn-bib-src">개역한글(대한성서공회, 1961) · 공개 배포본</div>'
+      + '<div class="sn-bib-src">개역한글 — 성경전서 개역한글판(대한성서공회, 1961) · 공개 배포본을 앱에 담았습니다'
+        + '<br>개역개정 — 저작권이 있어 앱에 담지 않았습니다 · 목사님이 이 기기에 붙여넣어 저장한 본문입니다</div>'
     + '</div>';
 }
 
@@ -1654,6 +1774,7 @@ function tpInsert(text){
     App.save();
     var ta = document.getElementById('snEScr');
     if(ta && ED.rec === n) ta.value = n.scripture;
+    if(ED.rec === n) refreshEdDual(true);
     App.toast('「성경 말씀」에 넣었습니다');
     return;
   }
@@ -1661,11 +1782,7 @@ function tpInsert(text){
   SN.newNote(d.ui.snoteCat, {scripture:text});
   App.toast('새 노트에 넣었습니다');
 }
-function refText(ref){
-  var vs = versesOfRef(ref);
-  if(!vs) return '['+ref+']';
-  return '[개역한글] '+ref+'\n' + vs.map(function(o){ return o.v+' '+o.t }).join('\n');
-}
+function refText(ref){ return refBlockText(ref) || '['+ref+']' }
 
 A['sn-topic-close'] = function(){
   var el = document.getElementById('snTopic');
@@ -1680,7 +1797,7 @@ A['sn-topic-open'] = function(el){
   var t = tpEnsure();
   t.recent = [id].concat((t.recent||[]).filter(function(x){ return x!==id })).slice(0,12);
   App.save();
-  if(!BIBLE.krv) loadKRV(function(){ drawTopics() });
+  if(!BIBLE.krv) loadKRV(function(){ if(TP.id) drawTopics() });
   drawTopics();
 };
 A['sn-topic-back'] = function(){ TP.id = ''; drawTopics() };
@@ -1705,6 +1822,17 @@ A['sn-topic-del'] = async function(el){
   var t = tpEnsure();
   t.items = t.items.filter(function(y){ return y.id!==x.id });
   t.recent = (t.recent||[]).filter(function(y){ return y!==x.id });
+  /* 씨앗에서 온 주제는 지운 표시를 남겨, 씨앗을 다시 읽어도 살아나지 않게 한다.
+     씨앗 키가 없는 예전 주제는 이름으로 씨앗 키를 찾아 남긴다. */
+  if(!x.sk){
+    var seed = window.SN_TOPIC_SEED || {axes:[]};
+    (seed.axes||[]).forEach(function(ax){
+      (ax.items||[]).forEach(function(s){
+        if(!x.sk && s.n === x.name && (ax.id === (x.axis||'situation'))) x.sk = s.k || (ax.id + '/' + s.n);
+      });
+    });
+  }
+  if(x.sk && t.del.indexOf(x.sk) < 0) t.del.push(x.sk);
   App.save(); TP.id = ''; drawTopics();
 };
 A['sn-topic-move'] = function(el){

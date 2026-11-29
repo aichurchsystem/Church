@@ -349,6 +349,52 @@
 .sn-bib-actions .btn{flex:1;min-width:130px}
 .sn-bib-src{margin-top:12px;font-size:9.5px;line-height:1.5;color:var(--ink-3);text-align:center}
 
+/* ── 두 본문 나란히 — 개역한글 · 개역개정 ─────────────────────── */
+.sn-dual{margin:0 0 10px}
+.sn-dual-lb{font-size:11px;font-weight:800;color:var(--amber-2);margin:0 0 5px 1px}
+.sn-dual-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:stretch}
+.sn-dual-col{min-width:0;display:flex;flex-direction:column;gap:4px}
+.sn-dual-h{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.02em;
+  color:var(--ink-3);min-height:18px}
+.sn-dual-h i{font-style:normal;font-weight:600;font-size:9px;color:#5d6b7d}
+.sn-dual-re{margin-left:auto;height:19px;padding:0 6px;border-radius:6px;border:1px solid var(--line-2);
+  background:rgba(255,255,255,.06);color:var(--ink-2);font-size:9.5px;font-weight:750}
+.sn-dual-col .sn-verses{flex:1 1 auto;max-height:min(42vh,320px);overflow-y:auto;-webkit-overflow-scrolling:touch;
+  font-size:12px;line-height:1.66;padding:8px 9px;border-radius:9px}
+.sn-dual-col .sn-verses li{gap:4px;margin-bottom:5px;align-items:flex-start}
+.sn-dual-col .sn-verses .vno{font-size:8.5px;min-width:9px;padding-top:4px}
+.sn-dual-empty{flex:1 1 auto;min-height:66px;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:10px 7px;border-radius:9px;border:1px dashed var(--line-2);background:rgba(255,255,255,.02);
+  color:var(--ink-3);font-size:10.5px;font-weight:700;line-height:1.5}
+.sn-dual-empty:active{background:rgba(232,176,75,.12);border-color:rgba(232,176,75,.5);color:var(--amber-2)}
+.sn-dual-none{padding:10px 8px;border-radius:9px;border:1px dashed var(--line-2);color:var(--ink-3);
+  font-size:10.5px;line-height:1.5}
+.sn-dual .sn-paste{margin-top:0;min-height:118px;font-size:11.5px;padding:7px 8px;line-height:1.55}
+.sn-dual-acts{display:flex;gap:4px;margin-top:2px}
+.sn-dual-acts .sn-tool{flex:1;height:26px;font-size:10.5px}
+.sn-dual .sn-bib-src{margin-top:7px}
+
+/* 낭독 화면 본문 블록 안의 두 칸 */
+.sn-r-scr-dual{white-space:normal;padding:9px 10px}
+.sn-r-scr-dual .sn-dual{margin-bottom:10px}
+.sn-r-scr-dual .sn-dual:last-child{margin-bottom:0}
+.sn-r-scr-dual .sn-dual-lb{font-size:.96em}
+.sn-r-scr-dual .sn-dual-h{font-size:.8em}
+.sn-r-scr-dual .sn-dual-col .sn-verses{font-size:1em;line-height:1.6}
+.sn-r-scr-dual .sn-dual-empty{font-size:.86em}
+.sn-r-extra{margin-top:8px;font-size:.9em;line-height:1.6;color:rgba(255,255,255,.7);white-space:pre-wrap}
+.sn-read.light .sn-r-extra{color:rgba(0,0,0,.55)}
+.sn-read.light .sn-dual-h{color:rgba(0,0,0,.5)}
+.sn-read.light .sn-dual-h i{color:rgba(0,0,0,.36)}
+.sn-read.light .sn-dual .sn-verses{background:rgba(0,0,0,.035);border-color:rgba(0,0,0,.1);color:rgba(0,0,0,.82)}
+.sn-read.light .sn-dual-empty{border-color:rgba(0,0,0,.16);color:rgba(0,0,0,.45);background:rgba(0,0,0,.02)}
+.sn-read.light .sn-dual-re{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.12);color:rgba(0,0,0,.6)}
+.sn-read.light .sn-dual .sn-bib-src{color:rgba(0,0,0,.3)}
+
+/* 편집 화면 ⑥ 밑의 두 칸은 더 낮게 */
+.sn-escdual{margin-top:7px}
+.sn-escdual .sn-dual-col .sn-verses{max-height:min(30vh,232px)}
+
 /* ── 백업 ────────────────────────────────────────────────────── */
 .sn-bk{font-size:12.5px;line-height:1.65;color:var(--ink-2)}
 .sn-bk textarea{width:100%;min-height:120px;margin-top:6px;border-radius:10px;border:1px solid var(--line-2);
