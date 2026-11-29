@@ -2266,7 +2266,8 @@ body:not(.is-cover) .nav-back{display:grid}
 
 .sj-body{display:block}
 @media(min-width:880px){
-  /* PC·태블릿: 달력과 고른 날의 칸을 좌우로 */
+  /* PC·태블릿: 달력과 고른 날의 칸을 좌우로, 달 이동은 손 닿는 폭으로 */
+  .sj-nav{max-width:560px}
   .sj-body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 18px;align-items:start}
   .sj-body .sj-panel{margin-top:8px;padding-top:2px;border-top:0;
     border-left:1px solid var(--line);padding-left:16px}
