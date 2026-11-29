@@ -86,6 +86,16 @@ function pcColors(d){
 function pcColorNames(d){
   return pcColors(d).map(k=>PC_COLOR[k].name).join(' + ');
 }
+/* 같은 보라라도 대림절은 밝은 보라, 사순절은 짙은 보라 — 절기에 맞춰 뜻을 적는다 */
+function pcColorNote(title,k){
+  const s=title||'';
+  if(k==='purple'){
+    if(/사순절|재의수요일|종려|고난/.test(s))return '사순절 — 참회 (짙고 어두운 보라)';
+    if(/대림절/.test(s))return '대림절 — 기다림과 준비 (밝은 보라)';
+    return '보라 — 준비와 참회';
+  }
+  return PC_COLOR[k].note;
+}
 
 /* 기간이 있는 일정 — 구글 종일 일정의 끝(end)은 '다음 날'이라 하루 뺀다 */
 function evRange(e){
@@ -267,7 +277,7 @@ function pcdPanel(dk){
          <span class="sb"></span>
          <div class="sbt">
            <b>${App.esc(title||PC_COLOR[cols[0]].name+' 예전색')}</b>
-           <span>${cols.length?pcColorNames(d)+' · '+(cols.length>1?'고난주간 — 보라·붉은색 가운데 하나를 골라 씁니다':PC_COLOR[cols[0]].note):'의전색 표기 없음'}</span>
+           <span>${cols.length?pcColorNames(d)+' · '+(cols.length>1?'고난주간 — 보라·붉은색 가운데 하나를 골라 씁니다':pcColorNote(title,cols[0])):'의전색 표기 없음'}</span>
          </div>
        </div>`:'';
   const marks=(d&&d.m&&d.m.length)
