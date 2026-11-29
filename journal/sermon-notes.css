@@ -380,7 +380,7 @@
 .sn-r-scr-dual .sn-dual:last-child{margin-bottom:0}
 .sn-r-scr-dual .sn-dual-lb{font-size:.96em}
 .sn-r-scr-dual .sn-dual-h{font-size:.8em}
-.sn-r-scr-dual .sn-dual-col .sn-verses{font-size:1em;line-height:1.6}
+.sn-r-scr-dual .sn-dual-col .sn-verses{font-size:min(1em,15px);line-height:1.6}  /* 글씨를 키워도 두 칸은 15px까지만 */
 .sn-r-scr-dual .sn-dual-empty{font-size:.86em}
 .sn-r-extra{margin-top:8px;font-size:.9em;line-height:1.6;color:rgba(255,255,255,.7);white-space:pre-wrap}
 .sn-read.light .sn-r-extra{color:rgba(0,0,0,.55)}

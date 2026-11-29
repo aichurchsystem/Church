@@ -418,6 +418,16 @@ SN.openRead = function(id, opt){
   sc.scrollTop = saved || 0;
 
   bindReadGestures(sc);
+  /* 성경 본문이 아직 없으면 받아 놓고 이 화면을 다시 그린다 */
+  if(!BIBLE.krv && noteRefs(n).length){
+    loadKRV(function(){
+      if(el.hidden || !CUR.note || CUR.note.id !== n.id) return;
+      var y = sc.scrollTop;
+      SN.openRead(n.id);
+      var sc2 = document.getElementById('snRScroll');
+      if(sc2) sc2.scrollTop = y;
+    });
+  }
   if(RS.auto) startAuto();
   wakeOn();
 };
@@ -433,8 +443,9 @@ function scriptureHTML(n){
   if(!refs.length) return '<div class="sn-r-scr">' + esc(txt) + '</div>';
   var extra = scrExtra(txt);
   return '<div class="sn-r-scr sn-r-scr-dual">'
-    + refs.map(function(k){ return dualHTML(k, {label:k, cls:'in-read', src:'short'}) }).join('')
+    + refs.map(function(k){ return dualHTML(k, {label:k, cls:'in-read', src:false}) }).join('')
     + (extra.length ? '<div class="sn-r-extra">' + extra.map(esc).join('<br>') + '</div>' : '')
+    + '<div class="sn-bib-src">개역한글 — 개역한글판(대한성서공회, 1961) · 개역개정은 저작권이 있어 앱에 담지 않고 목사님이 이 기기에 붙여넣어 저장한 본문만 보입니다</div>'
     + '</div>';
 }
 
@@ -741,6 +752,7 @@ SN.openEditor = function(id, opt){
   if(fmt) fmt.addEventListener('mousedown', function(e){ if(e.target.closest('[data-action="sn-fmt"]')) e.preventDefault() });
   if(opt.focusBody && body) setTimeout(function(){ body.focus() }, 60);
   refreshEdDual(true);
+  if(!BIBLE.krv && noteRefs(n).length) loadKRV(function(){ refreshEdDual(true) });
 };
 
 function seasonPickHTML(n){
@@ -1120,7 +1132,7 @@ function dualHTML(ref, opt){
         ? '<ul class="sn-verses">' + vs.map(function(o, k){
             return '<li class="' + (k % 2 === 0 ? 'sn-dim' : '') + '"><span class="vno">' + o.v + '</span><span>' + esc(o.t) + '</span></li>';
           }).join('') + '</ul>'
-        : '<div class="sn-dual-none">본문을 불러오는 중입니다…</div>')
+        : '<div class="sn-dual-none">' + (BIBLE.krv ? '이 구절의 본문을 찾지 못했습니다.' : '본문을 불러오는 중입니다…') + '</div>')
     + '</div>';
 
   var kr2head = '<div class="sn-dual-h">개역개정'
