@@ -11,7 +11,7 @@ import {
   distinctValues,
   initialOf
 } from './search.js';
-import { storage, isValidTenantId, makeCredential, verifyCredential, newSession } from './storage.js';
+import { storage, isValidTenantId, orgIdForCode, makeCredential, verifyCredential, newSession } from './storage.js';
 import {
   $, $$, escapeHtml, debounce, toast, confirmDialog, telHref, smsHref,
   formatDate, lockScroll, onEscape
@@ -33,6 +33,9 @@ const state = {
   adminSession: null,
   admin: null,
   ready: false,
+  lock: null,        // 이 노회에 걸린 회원용 비밀번호 설정(없으면 null)
+  locked: false,     // 지금 잠금 화면에 있는지
+  pendingCode: '',   // 잠금을 풀면 열 노회 코드
   page: 'cover' // cover | results | org
 };
 
@@ -40,6 +43,7 @@ const state = {
 
 const views = {
   enter: $('#view-enter'),
+  lock: $('#view-lock'),
   directory: $('#view-directory'),
   admin: $('#view-admin')
 };
@@ -73,6 +77,111 @@ function showEnter(message = '') {
     err.hidden = true;
   }
   $('#org-code').focus();
+}
+
+/* ── 회원용 비밀번호 잠금 ─────────────────────────────
+ * 잠긴 노회는 비밀번호를 확인하기 전까지 `data/orgs/<id>.json` 을 요청하지 않는다.
+ * 한 번 넣은 기기에서는 푼 표시(열쇠 조각)만 localStorage 에 남겨 다시 묻지 않는다.
+ */
+
+const unlockKey = (orgId) => `directory:unlock:${orgId}`;
+
+function isUnlocked(orgId, lock) {
+  try {
+    const saved = localStorage.getItem(unlockKey(orgId));
+    return !!(saved && lock && lock.token && saved === lock.token);
+  } catch {
+    return false;
+  }
+}
+
+function rememberUnlock(orgId, lock) {
+  if (!lock || !lock.token) return;
+  try {
+    localStorage.setItem(unlockKey(orgId), lock.token);
+  } catch { /* 저장하지 못해도 이번에는 열린다 */ }
+}
+
+function forgetUnlock(orgId) {
+  try {
+    localStorage.removeItem(unlockKey(orgId));
+  } catch { /* 무시 */ }
+}
+
+async function sha256Hex(text) {
+  const buffer = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buffer)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function matchesPassword(lock, password) {
+  if (!lock || !lock.hash) return false;
+  const got = await sha256Hex(`${lock.salt || ''}|${password}`);
+  if (got.length !== lock.hash.length) return false;
+  let diff = 0;
+  for (let i = 0; i < got.length; i += 1) diff |= got.charCodeAt(i) ^ lock.hash.charCodeAt(i);
+  return diff === 0;
+}
+
+function showLock(lock) {
+  state.locked = true;
+  if (lock) state.lock = lock;
+  const org = $('#lock-org');
+  const hint = $('#lock-hint');
+  const err = $('#lock-error');
+  if (org) {
+    org.textContent = (state.lock && state.lock.name) || '';
+    org.hidden = !org.textContent;
+  }
+  if (hint) {
+    hint.textContent = (state.lock && state.lock.hint) || '';
+    hint.hidden = !hint.textContent;
+  }
+  if (err) err.hidden = true;
+  const progress = $('#lock-progress');
+  if (progress) progress.hidden = true;
+  const input = $('#lock-pw');
+  if (input) input.value = '';
+  const submit = $('#lock-submit');
+  if (submit) submit.disabled = true;
+  showView('lock');
+  if (input) setTimeout(() => input.focus(), 60);
+}
+
+async function submitLock(event) {
+  event.preventDefault();
+  const input = $('#lock-pw');
+  const password = (input.value || '').trim();
+  if (!password || !state.lock) return;
+  const err = $('#lock-error');
+  const progress = $('#lock-progress');
+  const submit = $('#lock-submit');
+  err.hidden = true;
+  progress.hidden = false;
+  submit.disabled = true;
+  try {
+    if (!(await matchesPassword(state.lock, password))) {
+      progress.hidden = true;
+      err.textContent = '비밀번호가 맞지 않습니다. 다시 넣어 주세요.';
+      err.hidden = false;
+      input.value = '';
+      input.focus();
+      return;
+    }
+    rememberUnlock(state.tenantId, state.lock);
+    const opened = await enterDirectory(state.pendingCode || state.code);
+    if (!opened) {
+      progress.hidden = true;
+      err.textContent = '명단을 열지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';
+      err.hidden = false;
+      submit.disabled = false;
+    }
+  } catch (e) {
+    console.error(e);
+    progress.hidden = true;
+    err.textContent = '명단을 열지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+    err.hidden = false;
+    submit.disabled = false;
+  }
 }
 
 /* ── 글자 크기 ─────────────────────────────────────── */
@@ -904,30 +1013,60 @@ async function resolveTenant() {
       showEnter('노회 코드는 8자 이상이어야 합니다. 다시 확인해 주세요.');
       return;
     }
-    const resolved = await storage().resolveCode(fromUrl);
-    if (!resolved) {
+    if ((await openWithLock(fromUrl)) === 'bad') {
       showEnter('노회 코드를 확인해 주세요. 등록되지 않은 코드입니다.');
-      return;
     }
-    await enterDirectory(fromUrl, resolved);
     return;
   }
 
   const saved = storage().savedOrgCode();
   if (saved) {
-    const resolved = await storage().resolveCode(saved);
-    if (resolved) {
-      await enterDirectory(saved, resolved);
-      return;
-    }
+    const result = await openWithLock(saved);
+    if (result !== 'bad') return;
     storage().forgetOrg();
+    showEnter('노회 코드를 확인해 주세요. 등록되지 않은 코드입니다.');
+    return;
   }
   showEnter();
 }
 
-async function enterDirectory(code, resolved) {
+/**
+ * 잠금이 걸린 노회인지 먼저 보고, 잠겨 있으면 비밀번호 화면에서 멈춘다.
+ * 비밀번호를 확인하기 전에는 노회 자료 파일을 요청하지 않는다.
+ *   'ok'     — 열었다
+ *   'locked' — 비밀번호 화면으로 갔습니다
+ *   'bad'    — 등록되지 않은 코드
+ */
+async function openWithLock(code) {
+  const orgId = await orgIdForCode(code);
+  if (!orgId) return 'bad';
+  state.tenantId = orgId;
+  state.code = code;
+  state.pendingCode = code;
+  state.lock = await storage().lockInfo(orgId);
+  if (state.lock && !isUnlocked(orgId, state.lock)) {
+    storage().rememberOrg(code);
+    showLock(state.lock);
+    return 'locked';
+  }
+  const opened = await enterDirectory(code);
+  return opened ? 'ok' : 'bad';
+}
+
+async function enterDirectory(code) {
+  const resolved = await storage().resolveCode(code);
+  if (!resolved) return false;
+  await hydrateDirectory(code, resolved);
+  showPage('cover');
+  showView('directory');
+  state.locked = false;
+  return true;
+}
+
+async function hydrateDirectory(code, resolved) {
   state.tenantId = resolved.orgId;
   state.code = code;
+  state.pendingCode = code;
   state.org = resolved.org;
   // 관리자 기기가 아니면, 앱을 열 때 자료 파일이 바뀌었는지 보고 최신 명단으로 맞춘다.
   const credential = await storage().getCredential(resolved.orgId);
@@ -940,8 +1079,8 @@ async function enterDirectory(code, resolved) {
   updateCoverFacts();
   renderChips();
   renderList();
-  showPage('cover');
-  showView('directory');
+  const relock = $('#relock');
+  if (relock) relock.hidden = !state.lock;
   state.ready = true;
 }
 
@@ -969,7 +1108,26 @@ const ctx = {
     updateCoverFacts();
     renderList();
   },
+  /** 잠금 화면에서 관리자로 들어올 때처럼, 앱이 아직 자료를 읽지 않았으면 이때 읽는다. */
+  async ensureData() {
+    if (state.ready) return true;
+    const code = state.pendingCode || state.code;
+    if (!code) return false;
+    const resolved = await storage().resolveCode(code);
+    if (!resolved) return false;
+    await hydrateDirectory(code, resolved);
+    return true;
+  },
+  /** 관리자로 들어온 기기는 잠금을 다시 묻지 않게 표시한다. */
+  markUnlocked() {
+    if (state.lock) rememberUnlock(state.tenantId, state.lock);
+    state.locked = false;
+  },
   showDirectory() {
+    if (!state.ready) {
+      showLock(state.lock);
+      return;
+    }
     showPage('cover');
     showView('directory');
   },
@@ -1098,17 +1256,30 @@ function bindDirectory() {
       showEnter('노회 코드는 8자 이상이어야 합니다. 다시 확인해 주세요.');
       return;
     }
-    const resolved = await storage().resolveCode(code);
-    if (!resolved) {
-      showEnter('노회 코드를 확인해 주세요. 등록되지 않은 코드입니다.');
-      return;
-    }
-    await enterDirectory(code, resolved);
+    const result = await openWithLock(code);
+    if (result === 'bad') showEnter('노회 코드를 확인해 주세요. 등록되지 않은 코드입니다.');
   });
 
   $('#org-code').addEventListener('input', (e) => {
     $('#enter-submit').disabled = e.target.value.trim().length === 0;
     $('#enter-error').hidden = true;
+  });
+
+  /* 회원용 비밀번호 화면 */
+  $('#lock-form').addEventListener('submit', submitLock);
+  $('#lock-pw').addEventListener('input', (e) => {
+    $('#lock-submit').disabled = e.target.value.trim().length === 0;
+    $('#lock-error').hidden = true;
+  });
+  $('#lock-admin').addEventListener('click', () => {
+    showView('admin');
+    state.admin.open();
+  });
+
+  $('#relock').addEventListener('click', () => {
+    if (!state.lock) return;
+    forgetUnlock(state.tenantId);
+    location.reload();
   });
 }
 

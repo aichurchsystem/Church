@@ -39,6 +39,7 @@ const SESSION_HOURS = 8;
 export const KEYS = {
   org: ORG_KEY,
   orgInfo: (t) => `directory:${t}:org`,
+  orgCopy: (t) => `directory:${t}:orgcopy`, // 자료 파일의 노회 정보 사본(오프라인용)
   members: (t) => `directory:${t}:members`,
   churches: (t) => `directory:${t}:churches`,
   meta: (t) => `directory:${t}:meta`,
@@ -225,6 +226,7 @@ export class LocalStorageAdapter {
   constructor(storage = null) {
     this.storage = storage || (typeof indexedDB !== 'undefined' ? new BrowserStore() : window.localStorage);
     this._files = new Map();
+    this._locks = undefined;
   }
 
   /** IndexedDB 준비가 끝날 때까지 기다린다. */
@@ -243,7 +245,35 @@ export class LocalStorageAdapter {
       file = null;
     }
     this._files.set(orgId, file);
+    // 다음에 인터넷이 없을 때도 노회 이름·설정으로 화면을 그릴 수 있게 사본을 남긴다.
+    if (file && file.org) {
+      try { this.storage.setItem(KEYS.orgCopy(orgId), JSON.stringify(file.org)); } catch { /* 무시 */ }
+    }
     return file;
+  }
+
+  /**
+   * 회원용 잠금 목록(data/locks.json). 회원 명단이 아닌 설정 파일이라
+   * 코드를 확인하기 전에도 받아 두고, 잠긴 노회인지 먼저 본다.
+   */
+  async _lockConfig() {
+    if (this._locks !== undefined) return this._locks;
+    let file = null;
+    try {
+      const res = await fetch(new URL('data/locks.json', APP_BASE), { cache: 'no-cache' });
+      if (res.ok) file = await res.json();
+    } catch {
+      file = null;
+    }
+    this._locks = file;
+    return file;
+  }
+
+  /** 이 노회에 회원용 비밀번호 잠금이 걸려 있으면 그 설정을 돌려준다(없으면 null). */
+  async lockInfo(orgId) {
+    const file = await this._lockConfig();
+    const lock = file && file.orgs && file.orgs[orgId];
+    return lock && lock.hash ? lock : null;
   }
 
   /**
@@ -254,7 +284,15 @@ export class LocalStorageAdapter {
     const orgId = await orgIdForCode(code);
     if (!orgId) return null;
     const file = await this._tenantFile(orgId);
-    if (!file || !file.org) return null;
+    if (!file || !file.org) {
+      // 자료 파일을 받지 못했더라도(오프라인) 이 기기에 남은 사본으로 연다.
+      const saved = this._readJSON(KEYS.orgCopy(orgId), null);
+      const kept = this._readJSON(KEYS.members(orgId), null);
+      if (saved && Array.isArray(kept) && kept.length) {
+        return { orgId, org: { ...saved, ...this._orgOverrides(orgId) }, members: kept.filter((m) => m && m.tenantId === orgId) };
+      }
+      return null;
+    }
     if (file.orgId && file.orgId !== orgId) return null; // 다른 노회 파일이면 거부
     const members = (file.members || []).filter((m) => m && m.tenantId === orgId);
     return { orgId, org: { ...file.org, ...this._orgOverrides(orgId) }, members };
@@ -263,8 +301,9 @@ export class LocalStorageAdapter {
   async getOrg(orgId) {
     if (!isValidTenantId(orgId)) return null;
     const file = await this._tenantFile(orgId);
-    if (!file || !file.org) return null;
-    return { ...file.org, ...this._orgOverrides(orgId) };
+    if (file && file.org) return { ...file.org, ...this._orgOverrides(orgId) };
+    const saved = this._readJSON(KEYS.orgCopy(orgId), null);
+    return saved ? { ...saved, ...this._orgOverrides(orgId) } : null;
   }
 
   /** 관리자가 화면에서 바꾼 명칭·로고 등 — 자료 파일은 두고 이 기기에만 덧씌운다. */
@@ -577,6 +616,7 @@ export class SeedStorage {
   async getCredential() { return null; }
   async getSession() { return null; }
   async refreshFromFile() { return null; }
+  async lockInfo() { return null; } // 시드 파일은 잠금을 푼 뒤에 읽어 들인다
 
   async fileOrg() {
     return {

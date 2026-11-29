@@ -105,7 +105,8 @@ export function setupAdmin(ctx) {
       // 교육용 데모(sample) 기기에서는 처음 받은 기본 계정을 화면에 알려 준다.
       const hint = $('#login-demo');
       if (hint) {
-        const demo = !!(org().sample && credential.isDefault);
+        // 잠금 화면에서 들어오면 노회 자료를 아직 읽지 않았으므로 잠금 설정의 데모 표시도 본다.
+        const demo = !!((org().sample || (state.lock && state.lock.demo)) && credential.isDefault);
         hint.hidden = !demo;
         if (demo) {
           $('#login-pw').value = DEFAULT_ADMIN_PW;
@@ -164,6 +165,8 @@ export function setupAdmin(ctx) {
     const session = ctx.newSession(id);
     await appStorage().setSession(tenant(), session);
     state.adminSession = session;
+    // 관리자로 들어온 기기는 회원용 비밀번호를 다시 묻지 않는다.
+    if (ctx.markUnlocked) ctx.markUnlocked();
     $('#login-pw').value = '';
     await showPanel();
     toast('관리자로 로그인했습니다.');
@@ -256,6 +259,11 @@ export function setupAdmin(ctx) {
   /* ── 패널 ───────────────────────────────────────── */
 
   async function showPanel() {
+    // 잠금 화면에서 관리자로 들어오면 아직 명단을 읽지 않았으므로 여기서 읽는다.
+    if (ctx.ensureData && !(await ctx.ensureData())) {
+      showLogin('인명부 자료를 읽지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+      return;
+    }
     hideAuthScreens();
     $('#admin-panel').hidden = false;
     state.metaInfo = await appStorage().getMeta(tenant());

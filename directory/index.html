@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1B3556">
-<meta name="app-version" content="2026.11.29-1">
+<meta name="app-version" content="2026.11.29-2">
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="노회 인명부 — 노회 회원 전용 자료">
 <meta name="robots" content="noindex, nofollow, noarchive">
@@ -36,6 +36,30 @@
     </form>
     <p class="auth-foot">코드를 모르시면 노회 관리자에게 문의해 주세요.<br>이 인명부는 노회 회원 전용 자료입니다.</p>
     <p class="auth-dev">앱개발자: <span id="enter-dev">박재용</span></p>
+  </div>
+</section>
+
+<!-- ══════════ 회원용 비밀번호(잠금) ══════════ -->
+<section id="view-lock" class="auth-screen lock-screen" aria-label="회원용 비밀번호 확인" hidden>
+  <div class="auth-card lock-card">
+    <div class="lock-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.2"></rect><path d="M8.5 10V7.5a3.5 3.5 0 017 0V10"></path></svg>
+    </div>
+    <h1 class="auth-title">노회 인명부</h1>
+    <p class="lock-org" id="lock-org" hidden></p>
+    <p class="auth-sub">회원용 비밀번호를 넣어 주세요.<br>한 번 넣은 기기에서는 다시 묻지 않습니다.</p>
+    <form id="lock-form" novalidate>
+      <label class="sr-only" for="lock-pw">회원용 비밀번호</label>
+      <input id="lock-pw" class="field lock-field" type="password" inputmode="numeric"
+             autocomplete="current-password" maxlength="12" placeholder="회원용 비밀번호">
+      <p class="form-error" id="lock-error" hidden></p>
+      <button type="submit" class="btn-primary lock-submit" id="lock-submit" disabled>명단 열기</button>
+    </form>
+    <p class="lock-progress" id="lock-progress" hidden>명단을 여는 중입니다…</p>
+    <p class="lock-hint" id="lock-hint" hidden></p>
+    <button type="button" class="link-btn" id="lock-admin">관리자로 들어가기</button>
+    <p class="auth-foot">이 인명부는 노회 회원 전용 자료입니다.<br>비밀번호를 모르시면 노회 관리자에게 문의해 주세요.</p>
+    <p class="auth-dev">앱개발자: <span id="lock-dev">박재용</span></p>
   </div>
 </section>
 
@@ -193,6 +217,7 @@
 
   <div class="privacy-bar">
     <p id="privacy-text">본 인명부는 노회 회원 전용 자료입니다. 개인정보의 무단 복제 및 외부 배포를 금합니다.</p>
+    <button type="button" class="privacy-admin" id="relock" hidden>잠그기</button>
     <button type="button" class="privacy-admin" id="open-admin">관리자</button>
   </div>
 </div>
