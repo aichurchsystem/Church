@@ -2,12 +2,12 @@
 "app": "박재용 목사 목회 일지",
 "source": "google-calendar",
 "calendar": "pjy53283683@gmail.com",
-"generated": "2026-11-29T01:43:25+09:00",
+"generated": "2026-11-29T13:43:26+09:00",
 "range": {
 "from": "2026-10-15",
 "to": "2027-08-26"
 },
-"count": 121,
+"count": 160,
 "events": [
 {
 "uid": "mo7btor9u4rkbfca50eh2bip1k_20261016",
@@ -253,6 +253,15 @@
 "allDay": false
 },
 {
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20261201T100000Z",
+"start": "2026-12-01T19:00:00",
+"end": "2026-12-01T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
 "uid": "6fn5nt9l9ndtl6ft6anh1t5sts_20261201T203000Z",
 "start": "2026-12-02T05:30:00",
 "end": "2026-12-02T06:30:00",
@@ -307,6 +316,15 @@
 "allDay": false
 },
 {
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20261208T100000Z",
+"start": "2026-12-08T19:00:00",
+"end": "2026-12-08T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
 "uid": "d0fcsc372onv7t7a7p04ikubb8",
 "start": "2026-12-09",
 "end": "2026-12-10",
@@ -343,12 +361,30 @@
 "allDay": false
 },
 {
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20261215T100000Z",
+"start": "2026-12-15T19:00:00",
+"end": "2026-12-15T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
 "uid": "vua0jtc99a2btof7jo33uiames",
 "start": "2026-12-21T19:00:00",
 "end": "2026-12-21T21:00:00",
 "summary": "2027년도 강도사고시 대비 조직신학 교육",
 "location": "",
 "desc": "2027년도 강도사고시 예배자들을 위한 조직신학 교육 프로그램. 오후 7시~9시.",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20261222T100000Z",
+"start": "2026-12-22T19:00:00",
+"end": "2026-12-22T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
 "allDay": false
 },
 {
@@ -388,6 +424,15 @@
 "allDay": true
 },
 {
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20261229T100000Z",
+"start": "2026-12-29T19:00:00",
+"end": "2026-12-29T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
 "uid": "aijanbm2tomtk5faaqqgnosdn8_20270101T080000Z",
 "start": "2027-01-01T17:00:00",
 "end": "2027-01-01T18:30:00",
@@ -412,6 +457,15 @@
 "summary": "줌 새벽 예배 (1월 첫 주)",
 "location": "줌 (글로벌비전교회)",
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270105T100000Z",
+"start": "2027-01-05T19:00:00",
+"end": "2027-01-05T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
 "allDay": false
 },
 {
@@ -469,6 +523,15 @@
 "allDay": false
 },
 {
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270112T100000Z",
+"start": "2027-01-12T19:00:00",
+"end": "2027-01-12T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
 "uid": "tv55fji1dmk66sgifv84ptuqqk",
 "start": "2027-01-14",
 "end": "2027-01-17",
@@ -476,6 +539,15 @@
 "location": "승동기도원 (경기도 가평군 가평읍 경반안로 261)",
 "desc": "주제: THE CHRISTIAN · 참된 그리스인 (갈라디아서 2:20 / More Like Jesus - 말씀으로 발견하는 정체성, 삶으로 이어가는 믿음)\n회비: 90,000원\n프로그램: 지도자세미나 / 말씀 집회 / 팀미션 / 사명자 결의식 / CELEBRATE\n전문강사: 박재용 목사, 이우제 교수, 서태근 목사, 안관숙 목사, 정현진 목사, 황우성 목사, 양재영 목사, A-MEN(3인조 보컬 그룹)\n주최: GV청소년선교회 (02-429-1318)\n담당자: 전자옥 전도사 (010-6491-3683)",
 "allDay": true
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270119T100000Z",
+"start": "2027-01-19T19:00:00",
+"end": "2027-01-19T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
 },
 {
 "uid": "np5oljmkmsh6auuaqvruutn5bo_20270120",
@@ -494,6 +566,15 @@
 "location": "",
 "desc": "백석총회 2027년도 강도사고시 날짜. 시각 미정.",
 "allDay": true
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270126T100000Z",
+"start": "2027-01-26T19:00:00",
+"end": "2027-01-26T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
 },
 {
 "uid": "3frkk4k9tf6p7i7qlop79vf2cs_20270131T050000Z",
@@ -529,6 +610,15 @@
 "summary": "줌 새벽 예배 (2월 첫 주)",
 "location": "줌 (글로벌비전교회)",
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270202T100000Z",
+"start": "2027-02-02T19:00:00",
+"end": "2027-02-02T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
 "allDay": false
 },
 {
@@ -586,6 +676,33 @@
 "allDay": true
 },
 {
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270209T100000Z",
+"start": "2027-02-09T19:00:00",
+"end": "2027-02-09T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270216T100000Z",
+"start": "2027-02-16T19:00:00",
+"end": "2027-02-16T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270223T100000Z",
+"start": "2027-02-23T19:00:00",
+"end": "2027-02-23T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
 "uid": "3frkk4k9tf6p7i7qlop79vf2cs_20270228T050000Z",
 "start": "2027-02-28T14:00:00",
 "end": "2027-02-28T15:30:00",
@@ -628,6 +745,15 @@
 "summary": "줌 새벽 예배 (3월 첫 주)",
 "location": "줌 (글로벌비전교회)",
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270302T100000Z",
+"start": "2027-03-02T19:00:00",
+"end": "2027-03-02T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
 "allDay": false
 },
 {
@@ -676,6 +802,33 @@
 "allDay": false
 },
 {
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270309T100000Z",
+"start": "2027-03-09T19:00:00",
+"end": "2027-03-09T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270316T100000Z",
+"start": "2027-03-16T19:00:00",
+"end": "2027-03-16T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270323T100000Z",
+"start": "2027-03-23T19:00:00",
+"end": "2027-03-23T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
 "uid": "3frkk4k9tf6p7i7qlop79vf2cs_20270328T050000Z",
 "start": "2027-03-28T14:00:00",
 "end": "2027-03-28T15:30:00",
@@ -691,6 +844,15 @@
 "summary": "현천식품 교육원 설립을 위한 예배",
 "location": "현천식품",
 "desc": "매월 마지막 주일 오후 2시, 현천식품에서 교육원 설립을 위한 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270330T100000Z",
+"start": "2027-03-30T19:00:00",
+"end": "2027-03-30T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
 "allDay": false
 },
 {
@@ -718,6 +880,15 @@
 "summary": "줌 새벽 예배 (4월 첫 주)",
 "location": "줌 (글로벌비전교회)",
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270406T100000Z",
+"start": "2027-04-06T19:00:00",
+"end": "2027-04-06T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
 "allDay": false
 },
 {
@@ -757,6 +928,24 @@
 "allDay": false
 },
 {
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270413T100000Z",
+"start": "2027-04-13T19:00:00",
+"end": "2027-04-13T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270420T100000Z",
+"start": "2027-04-20T19:00:00",
+"end": "2027-04-20T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
 "uid": "3frkk4k9tf6p7i7qlop79vf2cs_20270425T050000Z",
 "start": "2027-04-25T14:00:00",
 "end": "2027-04-25T15:30:00",
@@ -772,6 +961,15 @@
 "summary": "현천식품 교육원 설립을 위한 예배",
 "location": "현천식품",
 "desc": "매월 마지막 주일 오후 2시, 현천식품에서 교육원 설립을 위한 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270427T100000Z",
+"start": "2027-04-27T19:00:00",
+"end": "2027-04-27T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
 "allDay": false
 },
 {
@@ -799,6 +997,15 @@
 "summary": "줌 새벽 예배 (5월 첫 주)",
 "location": "줌 (글로벌비전교회)",
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270504T100000Z",
+"start": "2027-05-04T19:00:00",
+"end": "2027-05-04T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
 "allDay": false
 },
 {
@@ -847,6 +1054,15 @@
 "allDay": false
 },
 {
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270511T100000Z",
+"start": "2027-05-11T19:00:00",
+"end": "2027-05-11T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
 "uid": "serrkn68uf1hm3980gmgtpii70_20270515",
 "start": "2027-05-15",
 "end": "2027-05-16",
@@ -854,6 +1070,24 @@
 "location": "",
 "desc": "",
 "allDay": true
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270518T100000Z",
+"start": "2027-05-18T19:00:00",
+"end": "2027-05-18T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270525T100000Z",
+"start": "2027-05-25T19:00:00",
+"end": "2027-05-25T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
 },
 {
 "uid": "3frkk4k9tf6p7i7qlop79vf2cs_20270530T050000Z",
@@ -889,6 +1123,15 @@
 "summary": "줌 새벽 예배 (6월 첫 주)",
 "location": "줌 (글로벌비전교회)",
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270601T100000Z",
+"start": "2027-06-01T19:00:00",
+"end": "2027-06-01T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
 "allDay": false
 },
 {
@@ -937,6 +1180,33 @@
 "allDay": false
 },
 {
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270608T100000Z",
+"start": "2027-06-08T19:00:00",
+"end": "2027-06-08T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270615T100000Z",
+"start": "2027-06-15T19:00:00",
+"end": "2027-06-15T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270622T100000Z",
+"start": "2027-06-22T19:00:00",
+"end": "2027-06-22T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
 "uid": "3frkk4k9tf6p7i7qlop79vf2cs_20270627T050000Z",
 "start": "2027-06-27T14:00:00",
 "end": "2027-06-27T15:30:00",
@@ -952,6 +1222,15 @@
 "summary": "현천식품 교육원 설립을 위한 예배",
 "location": "현천식품",
 "desc": "매월 마지막 주일 오후 2시, 현천식품에서 교육원 설립을 위한 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270629T100000Z",
+"start": "2027-06-29T19:00:00",
+"end": "2027-06-29T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
 "allDay": false
 },
 {
@@ -979,6 +1258,15 @@
 "summary": "줌 새벽 예배 (7월 첫 주)",
 "location": "줌 (글로벌비전교회)",
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270706T100000Z",
+"start": "2027-07-06T19:00:00",
+"end": "2027-07-06T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
 "allDay": false
 },
 {
@@ -1018,6 +1306,24 @@
 "allDay": false
 },
 {
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270713T100000Z",
+"start": "2027-07-13T19:00:00",
+"end": "2027-07-13T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270720T100000Z",
+"start": "2027-07-20T19:00:00",
+"end": "2027-07-20T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
 "uid": "3frkk4k9tf6p7i7qlop79vf2cs_20270725T050000Z",
 "start": "2027-07-25T14:00:00",
 "end": "2027-07-25T15:30:00",
@@ -1036,6 +1342,15 @@
 "allDay": false
 },
 {
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270727T100000Z",
+"start": "2027-07-27T19:00:00",
+"end": "2027-07-27T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
 "uid": "smfr3rv7r4cur4d88g7o3ejhek_20270801T203000Z",
 "start": "2027-08-02T05:30:00",
 "end": "2027-08-02T06:30:00",
@@ -1051,6 +1366,15 @@
 "summary": "줌 새벽 예배 (8월 첫 주)",
 "location": "줌 (글로벌비전교회)",
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270803T100000Z",
+"start": "2027-08-03T19:00:00",
+"end": "2027-08-03T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
 "allDay": false
 },
 {
@@ -1096,6 +1420,33 @@
 "summary": "줌 새벽 예배 (8월 첫 주)",
 "location": "줌 (글로벌비전교회)",
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270810T100000Z",
+"start": "2027-08-10T19:00:00",
+"end": "2027-08-10T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270817T100000Z",
+"start": "2027-08-17T19:00:00",
+"end": "2027-08-17T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270824T100000Z",
+"start": "2027-08-24T19:00:00",
+"end": "2027-08-24T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
 "allDay": false
 }
 ]
