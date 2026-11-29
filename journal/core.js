@@ -320,7 +320,7 @@ App.go=function(tab,opt){
   if(tab==='home'||tab==='cover'){window.scrollTo({top:0,behavior:'instant'})}
   else{const y=App._scroll[tab]||0;window.scrollTo({top:y,behavior:'instant'});}
   /* 구글 캘린더 연동은 캘린더 탭 대신 스케줄 화면을 열 때 돈다 */
-  if((tab==='schedule'||tab==='calendar')&&window.GCal)window.GCal.maybeSync();
+  if((tab==='schedule'||tab==='calendar'||tab==='home')&&window.GCal)window.GCal.maybeSync();
 };
 window.addEventListener('popstate',function(){
   try{
@@ -599,6 +599,8 @@ App.init=function(){
      '일정이 없다'로 보이지 않게 (2026-11-27) */
   step(()=>{App.D.ui.calDate=App.todayKey();App.D.ui.calMonth=App.todayKey().slice(0,7);
     App.D.ui.journalDate=App.todayKey();App.D.ui.jMonth=App.todayKey().slice(0,7);
+    /* 홈의 목회다이어리는 이번 달·날짜 고르기 전으로 (2026-11-30) */
+    App.D.ui.hmCalMonth=App.todayKey().slice(0,7);App.D.ui.hmCalDate='';
     App.D.ui.jCal=false},'date-reset');
   App._scroll={};App._tab=null;
   /* 메모 화면은 2026-11-26 내렸다. 남아 있던 자료는 지우지 않고 한 번 파일로 내려받게 한다 */

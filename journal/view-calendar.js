@@ -1,6 +1,10 @@
 /* 목회다이어리 — 한 달을 한눈에: 교회력 절기·의전색·매일성서정과 + 구글 캘린더 일정
    ────────────────────────────────────────────────────────────────────────────
    2026-11-30 목사님 지시로 「목회다이어리」를 다시 만든다.
+   · 2026-11-30 두 번째 지시 — 이 달력을 메인(홈) 인사 띠 아래로 옮기고, 차량 다이어리는 차량관리 안으로.
+     같은 부품을 홈(#hmCal)·탭(#sc-calendar) 두 자리에서 그린다(PCD_HOSTS).
+   · 같은 날 고침 — 달력 격자가 1일을 늘 첫 칸(일요일)에 놓아 요일 열이 밀렸다.
+     1일의 요일만큼 앞달 칸을 비우고 채우도록 고쳤다.
    · 의전색·절기·매일성서정과는 PCK 총회 국내선교부 「2027년 교회력과 매일성서정과에 따른
      총회 목회달력」 PDF(2026년 12월 ~ 2027년 12월)에서 그대로 뽑아 seed-church-calendar.js 에 담았다.
    · 구글 캘린더 일정은 App.D.events(calendar.json 자동 동기화)를 그대로 읽어 날짜 칸에 올린다.
@@ -148,6 +152,20 @@ function pcdWeekSeason(dk){
 }
 
 /* ── 화면 ─────────────────────────────────────────────────────── */
+/* 같은 달력 부품을 두 곳에서 쓴다 — 「홈」의 목회다이어리와 「목회다이어리」 탭.
+   보는 달·고른 날은 화면마다 따로 둔다(홈에서 넘겨본 달이 탭의 달을 바꾸지 않게). */
+const PCD_HOSTS=[
+  {id:'sc-calendar',panel:'pcdPanel',  month:'calMonth',  date:'calDate',  scope:'tab'},
+  {id:'hmCal',      panel:'hmPcdPanel',month:'hmCalMonth',date:'hmCalDate',scope:'home'}
+];
+function pcdHost(id){ return PCD_HOSTS.filter(h=>h.id===id)[0]||PCD_HOSTS[0] }
+function pcdHostOf(el){ const w=(el&&el.closest)?el.closest('.pcd'):null; return pcdHost(w?w.dataset.host:'') }
+function pcdState(h){
+  const D=App.D,today=App.todayKey();D.ui=D.ui||{};
+  if(!/^\d{4}-\d{2}$/.test(D.ui[h.month]||''))D.ui[h.month]=today.slice(0,7);
+  if(typeof D.ui[h.date]!=='string')D.ui[h.date]=(h.scope==='tab'?today:'');
+  return {m:D.ui[h.month],sel:D.ui[h.date]||''};
+}
 function pcdMonthName(m){ return `${+m.slice(0,4)}년 ${+m.slice(5,7)}월` }
 function pcdTheme(){
   const t=(window.CHURCH_CAL&&window.CHURCH_CAL.meta&&window.CHURCH_CAL.meta.theme)||null;
@@ -155,34 +173,37 @@ function pcdTheme(){
   return `<div class="pcd-theme"><span>${App.esc(t.name)}</span>
     <b>${App.esc(t.text)}</b><i>${App.esc(t.verse)}</i></div>`;
 }
-function pcdLegend(monthCols){
+/* 홈은 좁으니 이 달에 실제로 쓰인 색만 (onlyUsed) 한 줄로 */
+function pcdLegend(monthCols,onlyUsed){
   const used={};
   (monthCols||[]).forEach(k=>{used[k]=1});
-  return `<div class="pcd-legend">${PC_ORDER.map(k=>{
+  const list=(onlyUsed&&monthCols&&monthCols.length)?PC_ORDER.filter(k=>used[k]):PC_ORDER;
+  return `<div class="pcd-legend">${list.map(k=>{
     const c=PC_COLOR[k];
     return `<span class="lg ${used[k]?'on':''}" title="${App.esc(c.note)}"><i style="background:${c.bar}"></i>${c.name}</span>`;
   }).join('')}</div>`;
 }
 
-function renderCalendar(){
+/* 달력 한 벌의 HTML — host(h)가 「어느 화면인지」를 정한다 */
+function pcdHTML(h){
   const D=App.D;
-  const el=document.getElementById('sc-calendar');
-  if(!el)return;
   const today=App.todayKey();
-  const m=D.ui.calMonth||today.slice(0,7);
-  const sel=D.ui.calDate||today;
-  const first=new Date(+m.slice(0,4),+m.slice(5,7)-1,1);
-  const pad=first.getDay();                       /* 일=0 */
-  const daysIn=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();
-  const weeks=Math.ceil((pad+daysIn)/7);
-  const start=App.todayKey(first);
+  const st=pcdState(h), m=st.m, sel=st.sel;
+  const y=+m.slice(0,4), mo=+m.slice(5,7);
+  /* 그 달 1일의 요일만큼 앞달 칸을 비우고 격자를 1일 앞에서부터 채운다.
+     1일을 첫 칸(일요일)에 그대로 넣던 탓에 요일 열이 밀렸다 — 2026-11-30 고침 */
+  const lead=new Date(y,mo-1,1).getDay();          /* 일=0 */
+  const daysIn=new Date(y,mo,0).getDate();
+  const weeks=Math.ceil((lead+daysIn)/7);
+  const mFirst=`${m}-01`;
+  const start=App.addDays(mFirst,-lead);
   const gridEnd=App.addDays(start,weeks*7-1);
   const evMap=pcdEventsMap(start,gridEnd);
 
   /* 이 달에 쓰인 의전색 · 절기 · 기념일 수 */
   const monthCols=[];let nSeason=0,nMark=0,nEv=0,nDays=0,firstData='';
   for(let i=0;i<daysIn;i++){
-    const k=App.addDays(App.todayKey(first),i);
+    const k=App.addDays(mFirst,i);
     const d=pcDay(k);
     if(d){ nDays++; if(!firstData)firstData=k;
       (d.c||[]).forEach(c=>{if(monthCols.indexOf(c)<0)monthCols.push(c)});
@@ -193,7 +214,7 @@ function renderCalendar(){
   const note=nDays===0
     ? `<div class="pcd-note">이 달은 총회 목회달력(2026년 12월 ~ 2027년 12월)에 없습니다. 교회력 색과 성서정과 없이 <b>구글 캘린더 일정만</b> 보입니다.</div>`
     : (nDays<daysIn?`<div class="pcd-note">총회 목회달력은 <b>${+firstData.slice(5,7)}월 ${+firstData.slice(8,10)}일</b>부터 실려 있습니다. 그 앞 날짜는 구글 일정만 보입니다.</div>`:'');
-  const monthEv=(D.events||[]).filter(e=>{const r=evRange(e);return r&&r.to>=App.todayKey(first)&&r.from<=App.addDays(App.todayKey(first),daysIn-1)}).length;
+  const monthEv=(D.events||[]).filter(e=>{const r=evRange(e);return r&&r.to>=mFirst&&r.from<=App.addDays(mFirst,daysIn-1)}).length;
 
   let cells='';
   for(let i=0;i<weeks*7;i++){
@@ -201,8 +222,8 @@ function renderCalendar(){
     cells+=pcdCell(k,m,sel,today,evMap[k]||[]);
   }
 
-  el.innerHTML=`
-  <div class="pcd">
+  return `
+  <div class="pcd ${h.scope==='home'?'pcd--home':''}" data-host="${h.id}">
     <div class="pcd-top">
       <div class="pcd-nav">
         <button class="pcd-ar" type="button" data-action="cal-move" data-step="-1" aria-label="이전 달">‹</button>
@@ -215,7 +236,7 @@ function renderCalendar(){
       <div class="pcd-sub">
         <span>일정 <b>${monthEv}</b>건</span><span>절기 <b>${nSeason}</b></span><span>기념일 <b>${nMark}</b></span>
       </div>
-      ${pcdLegend(monthCols)}
+      ${pcdLegend(monthCols,h.scope==='home')}
       ${note}
     </div>
     <div class="pcd-body">
@@ -226,10 +247,28 @@ function renderCalendar(){
           <span class="pcd-src">교회력·매일성서정과 — 총회 국내선교부 「2027년 총회 목회달력」</span>
         </div>
       </div>
-      ${pcdPanel(sel)}
+      ${sel?pcdPanel(sel,h):pcdPrompt(h)}
     </div>
   </div>`;
 }
+
+/* 홈은 날짜를 누르기 전까지 상세를 접어 둔다 — 첫 화면이 길어지지 않게 */
+function pcdPrompt(h){
+  return `<div class="pcd-panel pcd-prompt" id="${h.panel}">
+    <div class="pcd-hint">날짜를 누르면 그날의 절기·의전색·매일성서정과·일정이 여기 펼쳐집니다.</div>
+  </div>`;
+}
+
+/* 화면에 그린다 — 호스트(홈·탭)마다 자기 자리에 */
+function pcdRender(h){
+  const el=document.getElementById(h.id);
+  if(!el)return;
+  el.innerHTML=pcdHTML(h);
+}
+/* 「목회다이어리」 탭 — core.js 등이 이 이름으로 부른다 */
+function renderCalendar(){ pcdRender(PCD_HOSTS[0]) }
+/* 「홈」의 목회다이어리 — view-home.js 가 골격을 그린 뒤 부른다 */
+window.pcdHomeRender=function(){ pcdRender(PCD_HOSTS[1]) };
 
 function pcdCell(k,m,sel,today,evs){
   const d=pcDay(k);
@@ -257,7 +296,8 @@ function pcdCell(k,m,sel,today,evs){
 }
 
 /* 날짜 하나의 상세 — 절기·의전색 뜻, 매일성서정과, 구글 일정 */
-function pcdPanel(dk){
+function pcdPanel(dk,h){
+  h=h||PCD_HOSTS[0];
   const d=pcDay(dk);
   const evs=eventsOn(dk).concat((App.D.events||[]).filter(e=>{
     const r=evRange(e); return r&&App.evDate(e)!==dk&&dk>=r.from&&dk<=r.to;
@@ -300,7 +340,7 @@ function pcdPanel(dk){
           <span class="ar">›</span>
         </button>`}).join('')
     : `<div class="pcd-noev">이 날은 일정이 없습니다</div>`;
-  return `<div class="pcd-panel" id="pcdPanel">
+  return `<div class="pcd-panel" id="${h.panel}">
     <div class="pcd-ph">
       <span class="d">${dt.getMonth()+1}월 ${dt.getDate()}일</span>
       <span class="w">${App.DW[dt.getDay()]}요일</span>
@@ -335,19 +375,22 @@ function pcdBookTag(t){
 }
 
 /* 날짜를 누르면 그날 상세가 화면에 들어오게 — 위임 처리(ACT) 한 곳에서만 그린다 */
-function pcdScrollPanel(){
+function pcdScrollPanel(hostId){
   if(window.innerWidth>=900)return;
-  const p=document.getElementById('pcdPanel');
+  const host=document.getElementById(hostId||'sc-calendar');
+  if(!host)return;
+  const p=host.querySelector('.pcd-panel');
   if(!p)return;
   const r=p.getBoundingClientRect();
   if(r.top>window.innerHeight*0.52||r.top<0){
-    setTimeout(()=>{const q=document.getElementById('pcdPanel');if(q)q.scrollIntoView({behavior:'smooth',block:'start'})},60);
+    setTimeout(()=>{const q=host.querySelector('.pcd-panel');if(q)q.scrollIntoView({behavior:'smooth',block:'start'})},60);
   }
 }
 
 /* ── 달 고르기 ── */
+let pcdSheetHost='sc-calendar';
 function pcdMonthSheet(){
-  const cur=App.D.ui.calMonth||App.todayKey().slice(0,7);
+  const cur=pcdState(pcdHost(pcdSheetHost)).m;
   const years=[2026,2027];
   const block=(y)=>`<div class="pcd-my"><b>${y}년</b><div class="pcd-mgrid">${
     Array.from({length:12},(_,i)=>{
@@ -359,14 +402,39 @@ function pcdMonthSheet(){
 }
 
 /* ── ACT ─────────────────────────────────────────────────────── */
-App.ACT['pcd-day']=el=>{
-  App.D.ui.calDate=el.dataset.date;App.D.ui.calMonth=el.dataset.date.slice(0,7);App.save();
-  renderCalendar();pcdScrollPanel();
+/* core.js의 달력 버튼을 이 화면 것으로 바꾼다 — 홈·탭 두 자리를 모두 안다 */
+App.ACT['cal-move']=el=>{
+  const h=pcdHostOf(el),D=App.D;
+  const [y,mm]=pcdState(h).m.split('-').map(Number);
+  const d=new Date(y,mm-1+(+el.dataset.step||0),1);
+  D.ui[h.month]=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+  if(h.scope==='home')D.ui[h.date]='';      /* 달을 넘기면 상세는 접는다 */
+  App.save();pcdRender(h);
 };
-App.ACT['pcd-months']=()=>pcdMonthSheet();
-App.ACT['pcd-goto']=el=>{App.D.ui.calMonth=el.dataset.month;App.closeSheet();App.save();renderCalendar()};
+App.ACT['cal-today']=el=>{
+  const h=pcdHostOf(el),D=App.D,t=App.todayKey();
+  D.ui[h.month]=t.slice(0,7);D.ui[h.date]=t;
+  App.save();pcdRender(h);pcdScrollPanel(h.id);
+};
+App.ACT['cal-day']=el=>{
+  const h=pcdHostOf(el);App.D.ui[h.date]=el.dataset.date;App.save();pcdRender(h);pcdScrollPanel(h.id);
+};
+App.ACT['pcd-day']=el=>{
+  const h=pcdHostOf(el),D=App.D,k=el.dataset.date;
+  if(!k)return;
+  D.ui[h.date]=k;D.ui[h.month]=k.slice(0,7);App.save();
+  pcdRender(h);pcdScrollPanel(h.id);
+};
+App.ACT['pcd-months']=el=>{pcdSheetHost=pcdHostOf(el).id;pcdMonthSheet()};
+App.ACT['pcd-goto']=el=>{
+  const h=pcdHost(pcdSheetHost),D=App.D;
+  D.ui[h.month]=el.dataset.month;
+  if(h.scope==='home')D.ui[h.date]='';
+  App.closeSheet();App.save();pcdRender(h);
+};
 App.ACT['pcd-journal']=el=>{
-  const dk=el.dataset.date||App.D.ui.calDate||App.todayKey();
+  const h=pcdHostOf(el);
+  const dk=el.dataset.date||pcdState(h).sel||App.todayKey();
   App.D.ui.journalDate=dk;App.D.ui.jMonth=dk.slice(0,7);App.D.ui.jCal=false;App.save();
   App.go('journal');
 };
@@ -422,7 +490,9 @@ function eventEdit(id,date){
   if(id){
     sc.querySelector('[data-del]').onclick=()=>{
       D.events=D.events.filter(x=>x.id!==id);App.D.events=D.events;
-      App.save();App.closeSheet();renderCalendar();App.toast('일정을 지웠습니다');
+      App.save();App.closeSheet();
+      if(App.D.ui.tab==='calendar')renderCalendar();else App.render();
+      App.toast('일정을 지웠습니다');
     };
   }
 }

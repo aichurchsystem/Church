@@ -156,16 +156,18 @@ function mnHeroHTML(){
   +'</div>';
 }
 
-/* 차량 다이어리 — 홈 인사 띠 아래 한 덩어리 (2026-11-29 목사님 지시)
+/* 목회다이어리 — 홈 인사 띠 아래 한 덩어리 (2026-11-30 목사님 지시)
+   "교회력이 있는 목회다이어리를 지금 차량다이어리 있는 메인화면에 넣어줘"
+   달력은 view-calendar.js 가 그리고, 여기서는 자리(#hmCal)만 잡아 둔다.
    이 블록 하나가 실패해도 홈 타일은 그대로 그려진다. */
-function mnDiaryHTML(){
-  try{return (App.carDiaryHTML&&App.carDiaryHTML())||''}catch(e){console.warn('[home] 차량 다이어리',e);return ''}
+function mnCalHTML(){
+  return '<div class="hm-cal" id="hmCal"></div>';
 }
 
 function mnShellHTML(){
   return '<div class="mnhome">'
     + mnHeroHTML()
-    + mnDiaryHTML()
+    + mnCalHTML()
     +'<div class="mntiles">'
       + mnReportHTML()
       + MN_TILES.map(mnTileHTML).join('')
@@ -224,7 +226,8 @@ function renderHome(){
   var el=document.getElementById('sc-home');
   if(!el)return;
   el.innerHTML=mnShellHTML();   /* 1) 골격 먼저 — 무슨 일이 있어도 타일 8개가 그려진다 */
-  try{mnRefresh()}catch(e){console.warn('[home] 숫자 채우기',e)}  /* 2) 숫자는 따로 */
+  try{if(window.pcdHomeRender)window.pcdHomeRender()}catch(e){console.warn('[home] 목회다이어리',e)}  /* 2) 교회력 달력 */
+  try{mnRefresh()}catch(e){console.warn('[home] 숫자 채우기',e)}  /* 3) 숫자는 따로 */
 }
 
 /* 메인 → 일지: 날짜 달력을 펼친 상태로 연다 */

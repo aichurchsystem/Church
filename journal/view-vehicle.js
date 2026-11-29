@@ -37,6 +37,11 @@ function renderVehicle(){
    .sort((a,b)=>(a.dday==null?9e9:a.dday)-(b.dday==null?9e9:b.dday));
   const next=dues.find(d=>d.dday!=null&&d.dday>=0);
 
+  /* 차량 다이어리(한 달 달력) — 2026-11-30 목사님 지시로 홈에서 이 화면 안으로 옮겼다.
+     기록은 view-car-diary.js 가 그리고, 이 블록이 실패해도 차량 화면은 그대로 뜬다. */
+  let diary='';
+  try{ diary=(App.carDiaryHTML&&App.carDiaryHTML())||'' }catch(e){ console.warn('[vehicle] 차량 다이어리',e) }
+
   const el=document.getElementById('sc-vehicle');
   el.innerHTML=`
   <div class="car-hero">
@@ -79,6 +84,8 @@ function renderVehicle(){
       <span class="cs">${(exps.find(e=>e.type==='fuel')||{}).date?App.fmtDate(exps.find(e=>e.type==='fuel').date):'기록 없음'}</span>
     </div>
   </div>
+
+  ${diary}
 
   <div class="car-quick">
     <div class="cq-h">빠른 기록 <span>누르면 바로 입력창이 열립니다</span></div>

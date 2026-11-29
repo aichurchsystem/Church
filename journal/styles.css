@@ -1596,13 +1596,14 @@ body.is-cover .tabbar{display:none}
 .cover-back{display:none;flex:0 0 auto}
 body.is-home .cover-back{display:grid}
 
-.cv{position:relative;display:flex;flex-direction:column;min-height:100svh;overflow:hidden;
+/* 표지 화면의 뿌리 — 차량 카드의 .cv(값)와 이름이 겹쳐 칸이 늘어나던 것을 #sc-cover로 가둔다(2026-11-30) */
+#sc-cover>.cv{position:relative;display:flex;flex-direction:column;min-height:100svh;overflow:hidden;
   cursor:pointer;-webkit-tap-highlight-color:transparent;
   background:
     radial-gradient(520px 300px at 6% -12%, rgba(232,176,75,.15), transparent 66%),
     radial-gradient(520px 320px at 100% 0%, rgba(80,120,200,.13), transparent 64%),
     linear-gradient(180deg,#070c12 0%,#0a1017 55%,#0b1220 100%)}
-@supports not (height:100svh){.cv{min-height:100vh}}
+@supports not (height:100svh){#sc-cover>.cv{min-height:100vh}}
 
 /* 사진 — 남는 높이를 다 쓰고 아래로 배경색에 녹아든다 */
 .cv-photo{position:relative;flex:1 1 auto;min-height:210px;overflow:hidden;background:#0a1017}
@@ -2472,3 +2473,26 @@ body:not(.is-cover) .nav-back{display:grid}
   border:1px solid rgba(232,176,75,.24);border-radius:9px;padding:6px 9px}
 .pcd-note b{color:var(--amber-2)}
 .pcd-panel{scroll-margin-top:72px}
+
+/* ══════════════════════════════════════════════════════════════════
+   2026-11-30 목회다이어리를 메인(홈)으로 — 인사 띠 아래 차량 다이어리 자리
+   홈에서는 날짜를 고르기 전까지 상세를 접어 두고, 칸을 조금 낮춰 첫 화면이 길어지지 않게 한다.
+   ══════════════════════════════════════════════════════════════════ */
+.hm-cal{min-width:0}
+.hm-cal:empty{display:none}
+.pcd--home .pcd-top{background:linear-gradient(158deg,rgba(232,176,75,.10),rgba(255,255,255,.02) 62%)}
+.pcd--home .pcd-legend .lg{font-size:10.5px}
+.pcd--home .pcd-cell{min-height:72px}
+.pcd--home .pcd-prompt{padding:10px 12px;border-style:dashed;background:rgba(255,255,255,.025)}
+.pcd-hint{font-size:12px;line-height:1.5;color:var(--ink-3);letter-spacing:-.01em}
+@media(min-width:560px){
+  .pcd--home .pcd-cell{min-height:86px}
+}
+@media(min-width:1000px){
+  .pcd--home .pcd-cell{min-height:94px}
+  .pcd--home .pcd-prompt{align-self:start}
+}
+/* 가로로 눕힌 짧은 화면: 홈 달력도 낮춘다 */
+@media(max-height:520px){
+  .pcd--home .pcd-cell{min-height:62px}
+}
