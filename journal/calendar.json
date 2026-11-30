@@ -2,22 +2,13 @@
 "app": "박재용 목사 목회 일지",
 "source": "google-calendar",
 "calendar": "pjy53283683@gmail.com",
-"generated": "2026-11-30T17:43:53+09:00",
+"generated": "2026-12-01T01:43:59+09:00",
 "range": {
-"from": "2026-10-16",
-"to": "2027-08-27"
+"from": "2026-10-17",
+"to": "2027-08-28"
 },
-"count": 160,
+"count": 159,
 "events": [
-{
-"uid": "mo7btor9u4rkbfca50eh2bip1k_20261016",
-"start": "2026-10-16",
-"end": "2026-10-17",
-"summary": "안경희(갈래24동창)님의 생일",
-"location": "",
-"desc": "",
-"allDay": true
-},
 {
 "uid": "3obv1tpuvniong3nlhvr7mkcpk",
 "start": "2026-10-20T13:00:00",
