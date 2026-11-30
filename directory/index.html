@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1B3556">
-<meta name="app-version" content="2026.11.29-3">
+<meta name="app-version" content="2026.11.30-1">
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="노회 인명부 — 노회 회원 전용 자료">
 <meta name="robots" content="noindex, nofollow, noarchive">
@@ -108,6 +108,19 @@
         </button>
         <button type="submit" class="cover-go" id="cover-go">찾기</button>
       </form>
+
+      <!-- 이름 검색 아래 — 시찰·직분 권역으로 바로 찾기 -->
+      <div class="cover-filters" id="cover-filters" aria-label="권역 검색">
+        <div class="cover-filter-row" id="cover-filter-row-sachal">
+          <span class="cover-filter-label">시찰</span>
+          <div class="cover-chips" id="cover-chips-sachal" role="group" aria-label="시찰 선택"></div>
+        </div>
+        <div class="cover-filter-row" id="cover-filter-row-rank">
+          <span class="cover-filter-label">직분</span>
+          <div class="cover-chips" id="cover-chips-rank" role="group" aria-label="직분 선택"></div>
+        </div>
+      </div>
+
       <p class="cover-hint" id="cover-hint">이름을 검색해 주세요 · 초성(예: ㅂㅅ)과 부분 일치도 찾습니다</p>
       <p class="cover-privacy" id="cover-privacy">명단은 검색한 분만 보입니다.</p>
     </div>
