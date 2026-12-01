@@ -23,6 +23,46 @@
 
   var ARTICLES = [
     {
+      id: 'edu-moe-digital-safe-forum-2026',
+      cat: 'edu',
+      title: '교육부, 네이버·구글·메타 등과 청소년 디지털 안전망 구축 나선다',
+      desc: '교육부가 1일 16개 시도교육청·7개 부처와 네이버·카카오·구글·메타·틱톡 등 국내외 플랫폼·금융 기업이 참여한 ‘2026 디지털 세이프 포럼’을 열었습니다. AI 시대 사이버폭력과 폭력영상물 유포, 청소년 온라인 도박 등 새로운 디지털 위험에 대응해 예방교육 콘텐츠 공동 제작·송출과 학생 마음건강 지원 등 민관 협력 과제를 발굴할 계획입니다.',
+      source: '전자신문·교육부 (2026-12-01)',
+      url: 'https://www.etnews.com/20261201000175'
+    },
+    {
+      id: 'policy-mogef-local-awards-2026',
+      cat: 'policy',
+      title: '성평등가족부, 원주·예산·거제 등 청소년정책 우수 지방정부 19곳 표창',
+      desc: '성평등가족부가 청소년 교통·교육·문화 여건 개선과 정책 참여 확대에 기여한 지방정부 19곳에 정부표창을 수여합니다. 대통령 표창은 예체능·체험 활동 바우처를 지원한 강원 원주시, 무료 통학 순환버스 ‘예스버스’를 운영한 충남 예산군, 전담 부서와 조례를 강화한 경남 거제시가 받습니다.',
+      source: '연합뉴스·성평등가족부 (2026-12-01)',
+      url: 'https://www.yna.co.kr/view/AKR20261201061300530'
+    },
+    {
+      id: 'paper-seoul-free-winter-camp-2026',
+      cat: 'paper',
+      title: '서울시교육청, 초6~고2 대상 ‘1박 2일 무료 겨울캠프’ 운영',
+      desc: '서울시교육청학생교육원이 12월 1일부터 내년 1월 22일까지 남양주 대성리교육원에서 ‘2026-2027 별밤·모닥불 캠프’를 엽니다. 서울 지역 초6~고2 학급·동아리 단위로 9개 기수 최대 810명이 참가하며, 1박 2일 숙박·3식 식사·임차버스가 전액 무료로 지원됩니다.',
+      source: '파이낸셜뉴스·서울시교육청 (2026-12-01)',
+      url: 'https://www.fnnews.com/news/202612010929443438'
+    },
+    {
+      id: 'benefit-yeosu-g2-consulting-2026',
+      cat: 'benefit',
+      title: '여수시, 예비 고3 대상 ‘맞춤형 1:1 진학 컨설팅’ 12월 8일부터 접수',
+      desc: '여수시가 관내 고등학교 2학년 학생·학부모 50명을 대상으로 12월 19일 ‘맞춤형 1:1 진학 컨설팅’을 운영합니다. 전국 진로·진학 전문가 10명이 학생부와 성적을 사전 분석해 수시·정시 지원 전략을 1시간씩 심층 상담하며, 12월 8일부터 여수시행복교육지원센터 누리집에서 선착순 접수합니다.',
+      source: '여수시청 (2026-12-01)',
+      url: 'http://news.yeosu.go.kr/news/articleView.html?idxno=42072'
+    },
+    {
+      id: 'news-who-unicef-youth-mental-health-2026',
+      cat: 'news',
+      title: 'WHO 유럽·UNICEF, 아동·청소년 정신건강 서비스 강화 다부문 매핑 도구 보급',
+      desc: '세계보건기구(WHO) 유럽지역사무소가 유니세프 등과 협력해 아동·청소년 정신건강 서비스와 지원 체계를 점검하는 다부문 매핑 도구를 발표했습니다. 유럽 지역 아동·청소년 7명 중 1명이 정신건강 문제를 겪고 15~29세 사망 원인 1위가 자살인 가운데, 보건·교육·복지 등 12개 영역을 4단계로 평가해 지원 공백을 줄이도록 돕습니다.',
+      source: 'UNESCO Chair GHE·WHO/Europe (2026-12-01)',
+      url: 'https://unescochair-ghe.org/who-europe-multisectoral-mapping-tool-for-child-and-youth-mental-health-services-and-systems-to-strengthen-the-quality-of-care/'
+    },
+    {
       id: 'edu-seoul-g3-transition-2026',
       cat: 'edu',
       title: '서울시교육청, 수능 이후 고3 교육공백 해소…등교수업 원칙·금융·AI 맞춤형 교육',
