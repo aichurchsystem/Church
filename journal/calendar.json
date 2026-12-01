@@ -2,12 +2,12 @@
 "app": "박재용 목사 목회 일지",
 "source": "google-calendar",
 "calendar": "pjy53283683@gmail.com",
-"generated": "2026-12-01T06:35:28+09:00",
+"generated": "2026-12-01T23:37:19+09:00",
 "range": {
 "from": "2026-10-17",
 "to": "2027-08-28"
 },
-"count": 171,
+"count": 175,
 "events": [
 {
 "uid": "3obv1tpuvniong3nlhvr7mkcpk",
@@ -901,6 +901,15 @@
 "allDay": false
 },
 {
+"uid": "54aiq1e2t24tmaqstj6dqgfrt4",
+"start": "2027-03-15",
+"end": "2027-03-19",
+"summary": "백석총회 교육국 · 강도사교육",
+"location": "대천한화리조트",
+"desc": "백석총회 교육국 일정 — 강도사교육 (2027-03-15 월 ~ 03-18 목), 대천한화리조트",
+"allDay": true
+},
+{
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270316T100000Z",
 "start": "2027-03-16T19:00:00",
 "end": "2027-03-16T21:00:00",
@@ -1054,6 +1063,15 @@
 "allDay": false
 },
 {
+"uid": "nc283jueli6t4snt9jiiu9ih64",
+"start": "2027-04-26",
+"end": "2027-04-29",
+"summary": "백석총회 교육국 · 신임원교육",
+"location": "평창한화리조트",
+"desc": "백석총회 교육국 일정 — 신임원교육 (2027-04-26 월 ~ 04-28 수), 평창한화리조트",
+"allDay": true
+},
+{
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270427T100000Z",
 "start": "2027-04-27T19:00:00",
 "end": "2027-04-27T21:00:00",
@@ -1198,6 +1216,15 @@
 "allDay": false
 },
 {
+"uid": "t5d9l654kc8anr58v5non7ghio",
+"start": "2027-05-31",
+"end": "2027-06-03",
+"summary": "백석총회 교육국 · 사모세미나",
+"location": "대천한화리조트",
+"desc": "백석총회 교육국 일정 — 사모세미나 (2027-05-31 월 ~ 06-02 수), 대천한화리조트",
+"allDay": true
+},
+{
 "uid": "2jn0u7ld6k514c8fnc4o57vcg8_20270530T203000Z",
 "start": "2027-05-31T05:30:00",
 "end": "2027-05-31T06:30:00",
@@ -1286,6 +1313,15 @@
 "location": "",
 "desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
 "allDay": false
+},
+{
+"uid": "lpif1c7njjmnrmb2lccflur2ig",
+"start": "2027-06-21",
+"end": "2027-06-24",
+"summary": "백석총회 교육국 · 사부세미나",
+"location": "제주한화콘도",
+"desc": "백석총회 교육국 일정 — 사부(여목회자 남편)세미나 (2027-06-21 월 ~ 06-23 수), 제주한화콘도. 2027년 신설.",
+"allDay": true
 },
 {
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270622T100000Z",
