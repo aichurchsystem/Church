@@ -19,7 +19,7 @@ def run_gog(frm, to):
     cmd = ['gog', '--readonly', 'calendar', 'events', 'primary',
            '--from', frm + 'T00:00:00+09:00', '--to', to + 'T00:00:00+09:00',
            '--all-pages', '--max', '2500', '--results-only',
-           '--select', 'id,summary,start,end,location,description,status']
+           '--select', 'id,summary,start,end,location,description,status,colorId']
     p = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
     if p.returncode != 0:
         raise SystemExit('gog failed: ' + (p.stderr or p.stdout)[:400])
@@ -61,6 +61,8 @@ def norm(ev):
         'location': (ev.get('location') or '').strip(),
         'desc': desc,
         'allDay': allday,
+        # 구글 캘린더가 정한 일정 색 (11 = Tomato/빨강). 색을 안 고른 일정은 빈 값
+        'color': str(ev.get('colorId') or ''),
     }
 
 

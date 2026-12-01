@@ -86,6 +86,9 @@ App.calCatId=function(e){
   return 'personal';
 };
 App.calCat=function(e){const id=App.calCatId(e);return App.CALCATS.find(c=>c.id===id)||App.CALCATS[5]};
+/* 구글 캘린더에서 일정 색을 빨강(Tomato, colorId 11)으로 고른 일정.
+   색은 앱에서 정하지 않고 구글 캘린더가 준 colorId 를 그대로 따른다(calendar.json 의 color). */
+App.evRed=function(e){return !!e&&String(e.color||'')==='11'};
 App.CAT=id=>App.CATS.find(c=>c.id===id)||App.CATS[6];
 App.THEME=id=>App.THEMES.find(t=>t.id===id)||App.THEMES[0];
 App.chapter=id=>App.CHAPTERS.find(c=>c.id===id)||App.CHAPTERS[0];

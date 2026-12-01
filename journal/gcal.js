@@ -51,16 +51,17 @@ const GCal={
         e=D.events.find(x=>x.src!=='gcal'&&((x.summary||'').trim()+'|'+App.evDate(x))===k);
       }
       if(e){
-        const before=[e.summary,e.start,e.end,e.location,e.desc];
+        const before=[e.summary,e.start,e.end,e.location,e.desc,e.color||''];
         Object.assign(e,{summary:r.summary,start:r.start,end:r.end||r.start,
-          location:r.location||'',desc:r.desc||'',uid:r.uid||e.uid,src:'gcal',allDay:!!r.allDay});
+          location:r.location||'',desc:r.desc||'',color:r.color||'',
+          uid:r.uid||e.uid,src:'gcal',allDay:!!r.allDay});
         if(!e.id)e.id=App.uid('ev');
-        if(before.join('\u0001')!==[e.summary,e.start,e.end,e.location,e.desc].join('\u0001'))changed=true;
+        if(before.join('\u0001')!==[e.summary,e.start,e.end,e.location,e.desc,e.color||''].join('\u0001'))changed=true;
         seen.add(e.id);
       }else{
         const ne={id:App.uid('ev'),uid:r.uid||('g-'+Math.random().toString(36).slice(2,8)),
           src:'gcal',start:r.start,end:r.end||r.start,summary:r.summary,
-          location:r.location||'',desc:r.desc||'',status:'plan',note:'',
+          location:r.location||'',desc:r.desc||'',color:r.color||'',status:'plan',note:'',
           lecture:false,org:'',audience:'',fee:'',allDay:!!r.allDay};
         D.events.push(ne);seen.add(ne.id);changed=true;
       }

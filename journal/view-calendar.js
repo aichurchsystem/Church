@@ -177,14 +177,17 @@ function pcdMonthName(m){ return `${+m.slice(0,4)}년 ${+m.slice(5,7)}월` }
 /* 교단 주제 띠는 두지 않는다 — 2026-11-30 목사님 지시("우리 교단 것이 아니니 다이어리에서 다 빼줘").
    달력 머리는 달 이동·일정/절기/기념일 수·의전색 범례만 남긴다. */
 /* 홈은 좁으니 이 달에 실제로 쓰인 색만 (onlyUsed) 한 줄로 */
-function pcdLegend(monthCols,onlyUsed){
+function pcdLegend(monthCols,onlyUsed,nRed){
   const used={};
   (monthCols||[]).forEach(k=>{used[k]=1});
   const list=(onlyUsed&&monthCols&&monthCols.length)?PC_ORDER.filter(k=>used[k]):PC_ORDER;
+  const redChip=nRed
+    ? `<span class="lg red on" title="구글 캘린더에서 빨간색으로 지정한 일정"><i></i>빨강 지정 ${nRed}</span>`
+    : '';
   return `<div class="pcd-legend">${list.map(k=>{
     const c=PC_COLOR[k];
     return `<span class="lg ${used[k]?'on':''}" title="${App.esc(c.note)}"><i style="background:${c.bar}"></i>${c.name}</span>`;
-  }).join('')}</div>`;
+  }).join('')}${redChip}</div>`;
 }
 
 /* 달력 한 벌의 HTML — host(h)가 「어느 화면인지」를 정한다 */
@@ -219,6 +222,8 @@ function pcdHTML(h){
     ? `<div class="pcd-note">이 달은 교회력·성서정과 자료${rng?`(${rng})`:''} 범위 밖입니다. 교회력 색과 성서정과 없이 <b>구글 캘린더 일정만</b> 보입니다.</div>`
     : (nDays<daysIn?`<div class="pcd-note">교회력·성서정과 자료는 <b>${+firstData.slice(5,7)}월 ${+firstData.slice(8,10)}일</b>부터 실려 있습니다. 그 앞 날짜는 구글 일정만 보입니다.</div>`:'');
   const monthEv=(D.events||[]).filter(e=>{const r=evRange(e);return r&&r.to>=mFirst&&r.from<=App.addDays(mFirst,daysIn-1)}).length;
+  /* 구글 캘린더에서 빨강으로 지정한 일정 수 (이 달) */
+  const nRed=(D.events||[]).filter(e=>{const r=evRange(e);return r&&App.evRed(e)&&r.to>=mFirst&&r.from<=App.addDays(mFirst,daysIn-1)}).length;
 
   let cells='';
   for(let i=0;i<weeks*7;i++){
@@ -239,7 +244,7 @@ function pcdHTML(h){
       <div class="pcd-sub">
         <span>일정 <b>${monthEv}</b>건</span><span>절기 <b>${nSeason}</b></span><span>기념일 <b>${nMark}</b></span>
       </div>
-      ${pcdLegend(monthCols,h.scope==='home')}
+      ${pcdLegend(monthCols,h.scope==='home',nRed)}
       ${note}
     </div>
     <div class="pcd-body">
@@ -282,7 +287,10 @@ function pcdCell(k,m,sel,today,evs){
   const season=(d&&d.s)?`<span class="pcd-s" style="color:${cn}">${App.esc(d.s)}</span>`:'';
   const marks=(d&&d.m&&d.m.length)?`<span class="pcd-m">${App.esc(d.m.join(' · '))}</span>`:'';
   const shown=evs.slice(0,2);
-  const evHTML=shown.map(e=>`<span class="pcd-ev"><i style="background:${App.calCat(e).color}"></i><b>${timed(e)?pcdShortTime(e.start):'종일'}</b><em>${App.esc(e.summary)}</em></span>`).join('');
+  const evHTML=shown.map(e=>{
+    const red=App.evRed(e);
+    return `<span class="pcd-ev${red?' red':''}"><i style="background:${red?'#ffffff':App.calCat(e).color}"></i><b>${timed(e)?pcdShortTime(e.start):'종일'}</b><em>${App.esc(e.summary)}</em></span>`;
+  }).join('');
   const more=evs.length>shown.length?`<span class="pcd-more">＋${evs.length-shown.length}</span>`:'';
   return `<button class="pcd-cell ${inM?'':'out'} ${dow===0?'sun':''} ${dow===6?'sat':''} ${k===today?'today':''} ${k===sel?'sel':''}" type="button"
     data-action="pcd-day" data-date="${k}" aria-label="${App.fmtDate(k)}${d&&d.s?' '+App.esc(d.s):''} 일정 ${evs.length}건">
@@ -330,7 +338,7 @@ function pcdPanel(dk,h){
   const evRows=evs.length
     ? evs.map(e=>{
         const multi=evRange(e), span=multi&&multi.to>multi.from;
-        return `<button class="pcd-evrow" type="button" data-action="ev-edit" data-ev="${e.id}">
+        return `<button class="pcd-evrow${App.evRed(e)?' red':''}" type="button" data-action="ev-edit" data-ev="${e.id}">
           <span class="t">${timed(e)?mnTime(e.start)+(span?'…':''):'종일'}</span>
           <span class="b">
             <b>${App.esc(e.summary)}</b>

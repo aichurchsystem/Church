@@ -203,7 +203,7 @@ function schMonthGrid(m){
     const dow=App.dow(k);
     cells+=`<button class="cell ${App.inMonth(k,m)?'':'out'} ${dow===0?'sun':''} ${dow===6?'sat':''} ${k===today?'today':''} ${k===sel?'sel':''}" type="button" data-sch="day" data-date="${k}" aria-label="${App.fmtDate(k)} ${evs.length}건">
       <span class="dn">${App.dateObj(k).getDate()}</span>
-      ${evs.length?`<span class="dots">${evs.slice(0,3).map(e=>`<i class="cdot" style="background:${App.chapterInfo(App.chapterOf(e)).color}"></i>`).join('')}${evs.length>3?`<i class="cmore">+${evs.length-3}</i>`:''}</span>`:''}
+      ${evs.length?`<span class="dots">${evs.slice(0,3).map(e=>`<i class="cdot" style="background:${App.evRed(e)?'#ef5350':App.chapterInfo(App.chapterOf(e)).color}"></i>`).join('')}${evs.length>3?`<i class="cmore">+${evs.length-3}</i>`:''}</span>`:''}
     </button>`;
   }
   return `<div class="cal">
@@ -232,7 +232,7 @@ function schEventRow(e){
   const ci=App.chapterInfo(App.chapterOf(e));
   const st=App.STATUS[e.status||'plan'];
   const t=timed(e)?`<b>${mnTime(e.start)}</b>`:'<b class="ad">종일</b>';
-  return `<div class="ev sch-ev ${open?'open':''}" data-evc="${e.id}" style="--c:${ci.color}">
+  return `<div class="ev sch-ev ${open?'open':''} ${App.evRed(e)?'red':''}" data-evc="${e.id}" style="--c:${ci.color}">
     <div class="ev-h">
       <span class="ev-t">${t}</span>
       <span class="ei">
