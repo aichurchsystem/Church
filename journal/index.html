@@ -9,7 +9,7 @@
 <meta property="og:description" content="구글 캘린더와 자동으로 맞춰지는 목회 일지 — 일지·스케줄·상담·캘린더·목회 메모·설교 준비">
 <meta property="og:site_name" content="목회일지">
 <meta name="theme-color" content="#0a1017">
-<meta name="app-version" content="20261130e">
+<meta name="app-version" content="20261202b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="styles.css?v=20261201b">
 <link rel="stylesheet" href="workout.css?v=20261130e">
 <link rel="stylesheet" href="sermon-notes.css?v=20261130e">
-<script>window.APP_VERSION='20261202a';</script>
+<script>window.APP_VERSION='20261202b';</script>
 <script>
 /* ── 설치 신호를 가장 먼저 받아 둔다 ────────────────────────────────
    크롬이 "이 앱은 홈 화면에 깔 수 있다"고 알려 주는 순간(beforeinstallprompt)은
@@ -94,11 +94,11 @@ window.addEventListener('appinstalled',function(){window.__mjInstalled=true});
 <input type="file" id="fileImport" accept="application/json,.json" hidden>
 
 <script src="seed.js?v=20261130e"></script>
-<script src="seed-restaurants.js?v=20261130e"></script>
+<script src="seed-restaurants.js?v=20261202b"></script>
 <script src="seed-verses.js?v=20261202a"></script>
 <script src="seed-church-calendar.js?v=20261130e"></script>
 <script src="seed-sermons.js?v=20261130e"></script>
-<script src="core.js?v=20261202a"></script>
+<script src="core.js?v=20261202b"></script>
 <script src="text.js?v=20261130e"></script>
 <script src="icons.js?v=20261130e"></script>
 <script src="gcal.js?v=20261201b"></script>
@@ -120,7 +120,7 @@ window.addEventListener('appinstalled',function(){window.__mjInstalled=true});
 <script src="view-recorder.js?v=20261130e"></script>
 <script src="view-vehicle.js?v=20261130e"></script>
 <script src="view-car-diary.js?v=20261130e"></script>
-<script src="view-food.js?v=20261130e"></script>
+<script src="view-food.js?v=20261202b"></script>
 <script src="view-report.js?v=20261130e"></script>
 <script src="view-workout.js?v=20261130e"></script>
 <script src="view-admin.js?v=20261130e"></script>
@@ -134,7 +134,7 @@ window.addEventListener('appinstalled',function(){window.__mjInstalled=true});
     if(reloaded)return;reloaded=true;location.reload();
   });
   try{
-    navigator.serviceWorker.register('sw.js?v=20261130e',{updateViaCache:'none'}).then(function(r){      try{r.update()}catch(e){}
+    navigator.serviceWorker.register('sw.js?v=20261202b',{updateViaCache:'none'}).then(function(r){      try{r.update()}catch(e){}
     }).catch(function(){});
   }catch(e){}
 })();

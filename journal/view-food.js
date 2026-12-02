@@ -31,9 +31,13 @@ App.foodSeed=function(batch){
       id:App.uid('f'),name:s.name||'',alias:s.alias||'',type:s.type||s.kind||'식당',region:s.region||'',address:s.address||'',
       menu:s.menu||'',price:s.price||'',hours:s.hours||'',rating:+s.rating||0,
       reviews:s.reviews||'',phone:s.phone||'',mapUrl:s.mapUrl||'',website:s.website||'',note:s.note||'',
-      pick:!!s.pick,visited:s.visited===true,
+      pick:!!s.pick,visited:(s.visited===true||Array.isArray(s.visited)),
       photo:s.photo||'',photoType:s.photoType||'',
-      visits:(Array.isArray(s.visited)?s.visited:[]).filter(Boolean).map(d=>({id:App.uid('fv'),date:d,memo:''}))
+      visits:(Array.isArray(s.visited)?s.visited:[]).filter(Boolean).map(d=>({
+        id:App.uid('fv'),
+        date:typeof d==='string'?d:(d.date||''),
+        memo:typeof d==='string'?'':(d.memo||'')
+      })).filter(v=>v.date)
     });
     n++;
   });

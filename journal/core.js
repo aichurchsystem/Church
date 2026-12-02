@@ -4,7 +4,7 @@ const KEY='mj.v1';
 const App={};
 window.App=App;
 /* 빌드 표시 — index.html의 <meta name="app-version"> 값과 다르면 옛 화면이므로 한 번 새로 연다 */
-App.VERSION='20261202a';
+App.VERSION='20261202b';
 /* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
 const SEED_VER_V='20261202a';
 /* 주일 예배 설교 163편(seed-sermons.js)을 심은 표시 — 같은 날짜가 있으면 건드리지 않는다 */
@@ -172,6 +172,17 @@ App.load=function(){
       try{
         App.foodSeed('card20261129');
         try{localStorage.setItem('mj.seedRestaurants2',SEED_CARDS_V)}catch(e){}
+      }catch(e){console.warn(e)}
+    }
+  }
+  if(window.SEED_RESTAURANTS&&window.SEED_RESTAURANTS.length&&typeof SEED_CARDS_V2!=='undefined'){
+    /* 2026-12-02 명함 1장(봉평 메밀꽃향기) — 위 11-29 묶음과 따로 표시를 두어,
+       이미 앱을 쓰던 기기에 이 카드 하나만 더한다(같은 이름은 건너뜀). */
+    var _rv3='';try{_rv3=localStorage.getItem('mj.seedRestaurants3')||''}catch(e){}
+    if(_rv3!==SEED_CARDS_V2){
+      try{
+        App.foodSeed('card20261202');
+        try{localStorage.setItem('mj.seedRestaurants3',SEED_CARDS_V2)}catch(e){}
       }catch(e){console.warn(e)}
     }
   }
