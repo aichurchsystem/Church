@@ -2,12 +2,12 @@
 "app": "박재용 목사 목회 일지",
 "source": "google-calendar",
 "calendar": "pjy53283683@gmail.com",
-"generated": "2026-12-02T23:43:30+09:00",
+"generated": "2026-12-03T01:43:37+09:00",
 "range": {
-"from": "2026-10-18",
-"to": "2027-08-29"
+"from": "2026-10-19",
+"to": "2027-08-30"
 },
-"count": 178,
+"count": 180,
 "events": [
 {
 "uid": "3obv1tpuvniong3nlhvr7mkcpk",
@@ -1786,6 +1786,26 @@
 "summary": "GV청소년선교회 사역 예배",
 "location": "",
 "desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "3frkk4k9tf6p7i7qlop79vf2cs_20270829T050000Z",
+"start": "2027-08-29T14:00:00",
+"end": "2027-08-29T15:30:00",
+"summary": "가정 주일 예배 (매월 마지막 주일)",
+"location": "",
+"desc": "글로벌비전교회 매월 마지막 주일 가정 주일 예배",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "83vafhl1ldbj7i2bcec6oudoqg_20270829T050000Z",
+"start": "2027-08-29T14:00:00",
+"end": "2027-08-29T15:30:00",
+"summary": "현천식품 교육원 설립을 위한 예배",
+"location": "현천식품",
+"desc": "매월 마지막 주일 오후 2시, 현천식품에서 교육원 설립을 위한 예배",
 "allDay": false,
 "color": ""
 }
