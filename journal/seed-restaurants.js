@@ -750,7 +750,7 @@ window.SEED_RESTAURANTS = [
   "rating": 4.2,
   "reviews": 215,
   "phone": "02-444-0007",
-  "mapUrl": "https://naver.me/FiLo2JR8",
+  "mapUrl": "https://map.naver.com/p/entry/place/38008278",
   "note": "2026-12-03 등록 · 자양동 기사식당 거리 · 2006년부터 · 단체석(입식 10·좌식 8)·매장 앞 주차 6~7대 · 반찬 셀프바",
   "photo": SEED_CARD_PHOTO.jjipzip,
   "photoType": "sign",
