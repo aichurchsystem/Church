@@ -198,6 +198,18 @@ App.load=function(){
       }catch(e){console.warn(e)}
     }
   }
+
+  if(window.SEED_RESTAURANTS&&window.SEED_RESTAURANTS.length&&typeof SEED_CARDS_V4!=='undefined'){
+    /* 2026-12-03 자양동 「찜집」(가게·간판 사진) — 위 묶음들과 따로 표시를 두어,
+       이미 앱을 쓰던 기기에 이 카드 하나만 더한다(같은 이름은 건너뜀). */
+    var _rv5='';try{_rv5=localStorage.getItem('mj.seedRestaurants5')||''}catch(e){}
+    if(_rv5!==SEED_CARDS_V4){
+      try{
+        App.foodSeed('card20261203b');
+        try{localStorage.setItem('mj.seedRestaurants5',SEED_CARDS_V4)}catch(e){}
+      }catch(e){console.warn(e)}
+    }
+  }
   if(window.SEED_VERSES&&window.SEED_VERSES.length){
     /* 새벽 예배 본문(매일성경 12월분) — 한 번만 심는다.
        기기에 있는 본문은 지우지도 고치지도 않고, 같은 날짜가 이미 있으면 건너뛴다
