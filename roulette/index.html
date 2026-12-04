@@ -3451,7 +3451,8 @@ function fwBoom(delay, vol) {
 let celTimers = [];
 function celebrate() {
   celTimers.forEach(clearTimeout); celTimers = [];
-  confettiBurst();                          /* 무대 위쪽에서 한 번 (기존 연출) */
+  /* 색종이는 오버레이 안쪽 캔버스(#ovFw, 카드 아래)로만 뿌린다 —
+     무대 캔버스(z 56)는 카드 위로 지나가 이름을 가리므로 여기서는 쓰지 않는다 */
   fanfare(); brassFanfare(); percussion(); applause(2.4);
   synth(1318.5, .45, 'sine', .10, .12);
   /* 폭죽 소리 4발 — 팡파르·박수에 묻히지 않게 낮게, 시차를 두고 */
