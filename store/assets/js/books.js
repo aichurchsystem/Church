@@ -165,11 +165,11 @@
     card.focus();
   }
 
-  function close() {
+  function close(keepHash) {
     if (modal.hidden) return;
     modal.hidden = true;
     document.body.classList.remove('bk-lock');
-    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    if (!keepHash && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
@@ -199,7 +199,9 @@
   /* #book-<id>로 들어오면 바로 열기 */
   function fromHash() {
     var m = /^#book-(.+)$/.exec(location.hash || '');
-    if (m) open(decodeURIComponent(m[1]));
+    if (m) { open(decodeURIComponent(m[1])); return; }
+    /* 주소에서 책 표시가 빠지면(뒤로 가기·다른 #으로 이동) 모달도 닫는다 */
+    if (!modal.hidden) close(true);
   }
   window.addEventListener('hashchange', fromHash);
   fromHash();
