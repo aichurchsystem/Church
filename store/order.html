@@ -107,6 +107,18 @@
 .ocode[data-state="checking"] input { opacity: .72; }
 .ocode[data-state="none"] .ocode-msg, .ocode[data-state="used"] .ocode-msg, .ocode[data-state="expired"] .ocode-msg, .ocode[data-state="error"] .ocode-msg, .ocode[data-state="offline"] .ocode-msg { color: #F2B7A9; font-weight: 700; }
 .ocode[data-state="none"] input, .ocode[data-state="used"] input, .ocode[data-state="expired"] input { border-color: rgba(242, 183, 169, .55); }
+/* 입금 계좌 */
+.opay { background: var(--t-card-bg); border: 1px solid var(--t-hair-strong); border-radius: 13px; padding: 12px 15px 13px; box-shadow: var(--t-shadow-1); }
+.opay[hidden] { display: none; }
+.opay .ct { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--t-accent-text); }
+.opay .bank { margin-top: 4px; font-size: 12.5px; font-weight: 700; color: var(--t-card-title); }
+.opay-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+.opay-no { font-family: ui-monospace, Menlo, monospace; font-size: 19px; font-weight: 700; letter-spacing: .01em; color: var(--t-price-num); font-variant-numeric: tabular-nums; user-select: all; -webkit-user-select: all; }
+.opay-row .btn { margin-left: auto; min-height: 38px; padding: 0 12px; font-size: 12.5px; }
+.opay-holder { margin-top: 5px; font-size: 12px; color: var(--t-card-body); }
+.opay-holder b { color: var(--t-card-title); font-weight: 700; }
+.opay-note { margin-top: 6px; font-size: 11.5px; line-height: 1.55; color: var(--t-muted); }
+@media (max-width: 430px) { .opay-row .btn { margin-left: 0; width: 100%; } }
 @media (max-width: 640px) {
   .ohead { padding: 20px 0 18px; }
   .ohead h1 { font-size: 26px; }
@@ -150,7 +162,7 @@
 <section class="ohead"><div class="shell">
   <p class="crumb"><a href="index.html">목회도구</a> · 주문서</p>
   <h1>주문서</h1>
-  <p class="lead">프로그램을 고르고 교회 정보를 적어 주세요. 접수와 동시에 주문번호가 발급되고, 입금 계좌와 금액을 문자로 안내드립니다. 입금이 확인되면 전용 주소와 관리자 계정을 만들어 드립니다.</p>
+  <p class="lead">프로그램을 고르고 교회 정보를 적어 주세요. 접수와 동시에 주문번호가 발급되고, 금액은 문자로 확인해 드립니다. 입금 계좌는 주문 요약에 적어 두었고, 입금이 확인되면 전용 주소와 관리자 계정을 만들어 드립니다.</p>
   <ol class="osteps">
     <li class="on"><b>1</b>상품 선택</li><span class="ar">›</span>
     <li class="on"><b>2</b>정보 입력</li><span class="ar">›</span>
@@ -232,6 +244,18 @@
       <p class="incl" id="sIncl">1년 뒤 호스팅 3만 원(3년 선납 9만 원). 교인 수 제한 없음. 무통장 입금.</p>
     </div>
 
+    <div class="opay" id="payAcct" hidden>
+      <p class="ct">입금 계좌</p>
+      <p class="bank" id="acctBank"></p>
+      <div class="opay-row">
+        <b class="opay-no" id="acctNo"></b>
+        <button type="button" class="btn btn-line-dark btn-sm" id="acctCopy" aria-describedby="acctNote">계좌번호 복사</button>
+      </div>
+      <p class="opay-holder">예금주 <b id="acctHolder"></b></p>
+      <p class="opay-note" id="acctNote">주문서를 보내신 뒤 이 계좌로 입금해 주세요. 입금자명은 담당자 이름으로 남겨 주시면 확인이 빠릅니다.</p>
+      <p class="sronly" id="acctMsg" role="status" aria-live="polite"></p>
+    </div>
+
     <div class="consent-card" id="consent">
       <p class="ct">개인정보 수집·이용 동의 <em>필수</em></p>
       <table class="ctbl">
@@ -247,7 +271,7 @@
 
     <div class="osubmit-col">
       <button type="submit" class="btn btn-gold" id="orderSubmit">주문서 보내기</button>
-      <p class="hint">보내신 뒤 영업일 1~2일 안에 입금 계좌와 금액을 문자로 안내드립니다.</p>
+      <p class="hint">보내신 뒤 영업일 1~2일 안에 금액을 문자로 확인해 드립니다.</p>
     </div>
   </aside>
 </form>

@@ -19,6 +19,23 @@
   var VKEY = 'mjv_sub';
   var ENDPOINT = (window.MJ_STORE && window.MJ_STORE.verifyEndpoint) || '';   /* assets/js/config.js 한 곳에서 정합니다 */
 
+  /* ── 입금 계좌 ──
+     계좌·예금주는 assets/js/config.js 한 곳(window.MJ_STORE.account)에서만 나온다.
+     사업자 통장으로 바뀌면 config.js의 account 세 값만 고치면 이 화면과 접수 확인이 함께 따라온다. */
+  var ACCT = (window.MJ_STORE && window.MJ_STORE.account) || null;
+  function acctText() {
+    return ACCT && ACCT.no ? ACCT.bank + ' ' + ACCT.no + ' (예금주 ' + ACCT.holder + ')' : '';
+  }
+  function paintAccount() {
+    var box = document.getElementById('payAcct');
+    if (!box || !ACCT || !ACCT.no) return;
+    var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v || ''; };
+    set('acctBank', ACCT.bank);
+    set('acctNo', ACCT.no);
+    set('acctHolder', ACCT.holder);
+    box.hidden = false;
+  }
+
   var money = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원'; };
   var $ = function (s) { return form.querySelector(s) || document.querySelector(s); };
   var val = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
@@ -225,6 +242,7 @@
       ['입금자명', val('deposit') || val('name') + ' (담당자와 같음)'],
       ['수량', qty() + ''],
       ['결제 금액', $('#sTot').textContent],
+      ['입금 계좌', acctText() || '—'],
       ['요청사항', val('memo') || '—'],
       ['동의', '개인정보 수집·이용 동의함 · ' + nowText()]
     ]);
@@ -236,7 +254,10 @@
       rows.map(function (r) {
         return '<tr><td data-l="' + r[0] + '" style="width:110px;color:var(--muted)">' + r[0] +
           '</td><td data-l="' + r[0] + '"><b style="color:var(--t-card-title)">' + r[1] + '</b></td></tr>';
-      }).join('') + '</tbody></table></div>';
+      }).join('') + '</tbody></table></div>' +
+      (ACCT && ACCT.no
+        ? '<p>입금 계좌는 <b>' + ACCT.bank + ' ' + ACCT.no + '</b> (예금주 ' + ACCT.holder + ')입니다. 위 금액을 이 계좌로 입금해 주세요.</p>'
+        : '');
     var rcNo = document.getElementById('rcNo');
     rcNo.textContent = orderNo() + ' (예시)';
     document.getElementById('rcBody').innerHTML = html;
@@ -289,6 +310,18 @@
   function plain() {
     return '【목회도구 주문】\n' + summaryRows().map(function (r) { return r[0] + ': ' + r[1]; }).join('\n');
   }
+  var acctCopy = document.getElementById('acctCopy');
+  if (acctCopy) acctCopy.addEventListener('click', function () {
+    var no = (ACCT && ACCT.no) || '';
+    if (!no) return;
+    copyText(no);
+    acctCopy.textContent = '복사했어요';
+    var msg = document.getElementById('acctMsg');
+    if (msg) msg.textContent = '계좌번호 ' + no + '을 복사했습니다.';
+    setTimeout(function () { acctCopy.textContent = '계좌번호 복사'; }, 2000);
+  });
+  paintAccount();
+
   var rcCopy = document.getElementById('rcCopy');
   if (rcCopy) rcCopy.addEventListener('click', function () {
     copyText(plain());
