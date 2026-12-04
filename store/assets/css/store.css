@@ -582,6 +582,27 @@ table.tbl tbody tr.is-pick td:first-child { box-shadow: inset 3px 0 0 var(--gold
   .brand-sub { display: none; }
   .site-head .brand-name-lg { font-size: 20px; }
 
+  /* ── 휴대폰: 세로 길이 줄이기 (2026-12-04 목사님 지시) ── */
+  .hero-grid { padding: 24px 0 26px; gap: 22px; }
+  .section { padding: 30px 0; }
+  .section--tight { padding: 22px 0; }
+  .page-head { padding: 22px 0 24px; }
+  .display { font-size: 28px; }
+  .sec-title { font-size: 22px; }
+  .sec-lead { font-size: 14px; line-height: 1.62; }
+  .sec-head { margin-bottom: 14px; }
+  /* 화면 캡처는 세로로 쌓지 않고 좌우로 넘겨 봅니다 */
+  .shot-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch; margin: 0 -18px; padding: 2px 18px 8px; }
+  .shot-row .shot { flex: 0 0 76%; scroll-snap-align: center; }
+  .shot-row .shot:last-child { grid-column: auto; }
+  .shot .frame { max-height: 430px; }
+  .shot img { max-height: 430px; object-fit: cover; object-position: top center; }
+  .pcard-media img, .pcard-media.tall img { height: 150px; }
+  .cta { padding: 22px 18px; margin-top: 26px; }
+  .divider { margin: 20px 0; }
+
+
   /* 표는 카드처럼 — 가로 넘침 0 */
   table.tbl thead { display: none; }
   table.tbl, table.tbl tbody, table.tbl tr, table.tbl td { display: block; width: 100%; }
