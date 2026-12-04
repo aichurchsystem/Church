@@ -290,7 +290,7 @@ main{flex:1;display:flex;min-height:0;position:relative;z-index:1}
 .ev-name{margin-top:8px;max-width:100%;font-family:var(--disp);font-weight:700;
   font-size:var(--ev-fs,46px);line-height:1.08;letter-spacing:.005em;
   word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;
-  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  max-height:2.2em;overflow:hidden;       /* 두 줄까지만 보인다(측정과 표시가 같은 방식) */
   /* 금색 그라디언트 + 얇은 외곽선 + 은은한 그림자 */
   background:linear-gradient(177deg,#fffdf5 2%,#fff3d4 24%,#f8d98f 50%,#e2ad53 74%,#b8832f 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
@@ -827,7 +827,7 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:56}
   .ev-kicker{display:none}
   .ev-name{margin:0;flex:0 1 auto;min-width:0;font-size:30px;line-height:1.1;text-wrap:nowrap;
     display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    -webkit-line-clamp:unset;padding:0;filter:drop-shadow(0 2px 8px rgba(0,0,0,.9))}
+    max-height:none;padding:0;filter:drop-shadow(0 2px 8px rgba(0,0,0,.9))}
   .ev-sub{margin:0;flex:0 1 auto;min-width:0;font-size:13px;letter-spacing:.10em;text-indent:0;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#a9b6c0}
   .win-event{font-size:17px;bottom:14px;max-width:calc(100% - 36px)}
@@ -3743,11 +3743,11 @@ function renderEvent() {
 function fitEventName() {
   const el = $('evName');
   if (!el) return;
-  if (evNarrow()) { el.style.fontSize = ''; el.style.display = ''; el.style.webkitLineClamp = ''; return; }
+  if (evNarrow()) { el.style.fontSize = ''; el.style.display = ''; el.style.maxHeight = ''; return; }
   const hero = $('evPanel');
   if (!hero || hero.classList.contains('hide') || !el.clientWidth) { el.style.fontSize = ''; return; }
-  el.style.display = 'block';            /* 줄 수를 재려면 클램프를 잠시 푼다 */
-  el.style.webkitLineClamp = 'unset';
+  el.style.display = 'block';            /* 줄 수를 재려면 두 줄 제한을 잠시 푼다 */
+  el.style.maxHeight = 'none';
   const hcs = getComputedStyle(hero);
   const maxW = Math.max(240, hero.clientWidth - parseFloat(hcs.paddingLeft) - parseFloat(hcs.paddingRight));
   let pick = 40;
@@ -3758,7 +3758,8 @@ function fitEventName() {
   }
   el.style.fontSize = pick + 'px';
   el.style.display = '';
-  el.style.webkitLineClamp = '';
+  el.style.maxHeight = el.style.maxHeight === 'none' ? '' : el.style.maxHeight;
+  el.style.maxHeight = '';
 }
 function saveEvent() {
   try { localStorage.setItem(EV_KEY, JSON.stringify({ n: String(evInfo.n || ''), s: String(evInfo.s || '') })); } catch (e) {}
