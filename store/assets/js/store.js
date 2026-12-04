@@ -101,7 +101,7 @@
     receiptBody.innerHTML = '<div class="table-wrap"><table class="tbl"><tbody>' +
       rows.map(function (r) {
         return '<tr><td data-l="' + esc(r[0]) + '" style="width:130px;color:var(--muted)">' + esc(r[0]) +
-          '</td><td data-l="' + esc(r[0]) + '"><b style="color:#17293C">' + esc(r[1]) + '</b></td></tr>';
+          '</td><td data-l="' + esc(r[0]) + '"><b style="color:var(--t-card-title)">' + esc(r[1]) + '</b></td></tr>';
       }).join('') + '</tbody></table></div>';
 
     summaryText = '【목회도구 도입 문의】\n' + rows.map(function (r) {

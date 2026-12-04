@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#12263C">
+<meta name="theme-color" content="#12100C">
 <title>AI 목회 도구 구독자 확인 — 목회도구 스토어</title>
 <meta name="description" content="구글 계정 이메일과 휴대폰 번호로 구독자 명단을 대조합니다. 확인되면 교회 인명부 10만 원 할인, 명단에 없으면 정가 33만 원으로 진행합니다.">
 <meta property="og:title" content="AI 목회 도구 구독자 확인 — 목회도구 스토어">
@@ -12,6 +12,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/store.css">
+<link rel="stylesheet" href="assets/css/store-gold.css">
 </head>
 <body>
 <a class="skip" href="#main" style="position:absolute;left:-9999px">본문으로</a>
@@ -78,7 +79,7 @@
         <input type="checkbox" id="v-agree" name="vagree">
         <span>구독자 확인을 위해 이메일과 휴대폰 번호를 명단과 대조하는 데 동의합니다. 확인 목적으로만 쓰고, 결과 안내 뒤에는 따로 보관하지 않습니다. (<a href="privacy.html" style="text-decoration:underline">개인정보 처리방침</a>)</span>
       </label>
-      <p class="err" id="vAgreeErr" style="font-size:12.5px;color:#B0563C;display:none;margin-top:6px">동의에 체크해 주세요.</p>
+      <p class="err" id="vAgreeErr" style="font-size:12.5px;color:var(--t-danger);display:none;margin-top:6px">동의에 체크해 주세요.</p>
 
       <div class="form-actions">
         <button type="submit" class="btn btn-gold">구독 확인 요청</button>
@@ -99,18 +100,18 @@
         </ul>
       </div>
       <div class="card" style="padding:18px 20px">
-        <h4 style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#8A6A32">미자립·개척 교회 할인</h4>
+        <h4 style="font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--t-accent-link)">미자립·개척 교회 할인</h4>
         <p style="margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink-2)">이 할인은 구독자 확인과 따로, <b>담당이 교회명을 확인</b>해 적용합니다. 서류는 받지 않습니다. 두 할인이 함께 적용되면 13만 원입니다.</p>
       </div>
       <div class="card" style="padding:18px 20px">
-        <h4 style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#8A6A32">개인정보</h4>
+        <h4 style="font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--t-accent-link)">개인정보</h4>
         <p style="margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink-2)">이메일과 휴대폰 번호는 구독 여부 확인에만 씁니다. 화면과 문서에는 <b>010-****-3683</b>처럼 가려서 남깁니다.</p>
       </div>
     </aside>
   </div>
 
   <div class="card receipt" id="vReceipt" style="margin-top:22px;padding:24px;border-color:rgba(201,169,109,.7)">
-    <p class="eyebrow" style="color:#8A6A32">접수 내용</p>
+    <p class="eyebrow" style="color:var(--t-accent-link)">접수 내용</p>
     <h2 class="sec-title" id="vReceiptTitle" style="font-size:24px;margin-top:6px">구독 확인 요청을 접수했습니다</h2>
     <p class="sec-lead" id="vReceiptLead">시안이라 실제로 전송되지는 않았습니다. 명단 대조가 연결되면 이 화면에서 바로 결과가 나오고, 결과는 문자로도 알려드립니다.</p>
     <div id="vReceiptBody" style="margin-top:16px"></div>
@@ -189,7 +190,7 @@
         <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a>
         <a href="apply.html">문의 폼으로 보내기</a>
       </div>
-      <p style="margin-top:10px;font-size:12.5px;line-height:1.65;color:rgba(232,223,203,.5)">
+      <p style="margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--t-foot-faint)">
         문의는 폼으로 받습니다. 접수 순서대로 담당(에스더)이 확인해 답을 드립니다.
       </p>
     </div>

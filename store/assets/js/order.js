@@ -150,7 +150,7 @@
     var html = '<div class="table-wrap" style="margin-top:9px"><table class="tbl"><tbody>' +
       rows.map(function (r) {
         return '<tr><td data-l="' + r[0] + '" style="width:110px;color:var(--muted)">' + r[0] +
-          '</td><td data-l="' + r[0] + '"><b style="color:#17293C">' + r[1] + '</b></td></tr>';
+          '</td><td data-l="' + r[0] + '"><b style="color:var(--t-card-title)">' + r[1] + '</b></td></tr>';
       }).join('') + '</tbody></table></div>';
     var rcNo = document.getElementById('rcNo');
     rcNo.textContent = orderNo() + ' (예시)';

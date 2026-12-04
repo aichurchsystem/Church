@@ -109,7 +109,7 @@
     var rows = summary(status), html = '<div class="table-wrap" style="margin-top:9px"><table class="tbl"><tbody>' +
       rows.map(function (r) {
         return '<tr><td data-l="' + r[0] + '" style="width:110px;color:var(--muted)">' + r[0] +
-          '</td><td data-l="' + r[0] + '"><b style="color:#17293C">' + r[1] + '</b></td></tr>';
+          '</td><td data-l="' + r[0] + '"><b style="color:var(--t-card-title)">' + r[1] + '</b></td></tr>';
       }).join('') + '</tbody></table></div>';
     $('#vReceiptBody').innerHTML = html;
     $('#vReceiptTitle').textContent = status === 'ok' ? '구독자로 확인되었습니다' : '구독 확인 요청을 접수했습니다';
