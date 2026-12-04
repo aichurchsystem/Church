@@ -72,7 +72,7 @@
   modal.hidden = true;
   modal.innerHTML =
     '<div class="bk-backdrop" data-close></div>' +
-    '<div class="bk-modal-card" role="dialog" aria-modal="true" aria-labelledby="bkModalTitle">' +
+    '<div class="bk-modal-card" role="dialog" aria-modal="true" aria-labelledby="bkModalTitle" tabindex="-1">' +
       '<button class="bk-x" type="button" data-close aria-label="닫기">' +
         '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
       '</button>' +
@@ -162,7 +162,7 @@
     document.body.classList.add('bk-lock');
     card.scrollTop = 0;
     if (history.replaceState) history.replaceState(null, '', '#book-' + b.id);
-    q('.bk-x').focus();
+    card.focus();
   }
 
   function close() {
