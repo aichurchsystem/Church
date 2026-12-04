@@ -2,23 +2,13 @@
 "app": "박재용 목사 목회 일지",
 "source": "google-calendar",
 "calendar": "pjy53283683@gmail.com",
-"generated": "2026-12-04T21:43:27+09:00",
+"generated": "2026-12-05T05:43:32+09:00",
 "range": {
-"from": "2026-10-20",
-"to": "2027-08-31"
+"from": "2026-10-21",
+"to": "2027-09-01"
 },
-"count": 185,
+"count": 186,
 "events": [
-{
-"uid": "3obv1tpuvniong3nlhvr7mkcpk",
-"start": "2026-10-20T13:00:00",
-"end": "2026-10-20T14:25:00",
-"summary": "Flight to 다롄 (KE 873)",
-"location": "서울 ICN",
-"desc": "이처럼 자동으로 생성된 일정의 세부정보를 확인하려면 공식 Google Calendar 앱을 사용하세요. https://g.co/calendar\n\nGmail에서 수신한 이메일에서 생성된 일정입니다. https://mail.google.com/mail?extsrc=cal&plid=ACUX6DM8MTfulsuEKMobs7enLZ_5fohNo2_8G4c",
-"allDay": false,
-"color": ""
-},
 {
 "uid": "sjsepjlgdr1cvdivm668vf83pc",
 "start": "2026-10-23T21:00:00",
@@ -1858,6 +1848,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "s0ohtvt7h8gv65k61hjm1l03f8_20270830T203000Z",
+"start": "2027-08-31T05:30:00",
+"end": "2027-08-31T06:30:00",
+"summary": "줌 새벽 예배 (9월 첫 주)",
+"location": "줌 (글로벌비전교회)",
+"desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
+"allDay": false,
+"color": "11"
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270831T100000Z",
+"start": "2027-08-31T19:00:00",
+"end": "2027-08-31T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false,
+"color": ""
 }
 ]
 }
