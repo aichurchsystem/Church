@@ -13,6 +13,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/store.css">
 <link rel="stylesheet" href="assets/css/store-gold.css">
+<link rel="stylesheet" href="assets/css/books.css">
 </head>
 <body>
 <a class="skip" href="#main" style="position:absolute;left:-9999px">본문으로</a>
@@ -30,13 +31,13 @@
       <span class="brand-name brand-name-lg">목회 도구 <em class="brand-store">스토어</em></span>
     </span>
   </a>
-  <nav class="nav" id="nav"><a href="directory.html">교회 인명부</a><a href="bible2027.html">성경 1년 1독</a><a href="goldenbell.html">골든벨</a><a href="roulette.html">추첨기</a><a href="snote.html">설교 노트</a><a href="pricing.html">요금</a></nav>
+  <nav class="nav" id="nav"><a href="directory.html">교회 인명부</a><a href="bible2027.html">성경 1년 1독</a><a href="goldenbell.html">골든벨</a><a href="roulette.html">추첨기</a><a href="snote.html">설교 노트</a><a href="#books">책</a><a href="pricing.html">요금</a></nav>
   <div class="head-cta"><a class="btn btn-gold btn-sm" href="apply.html">구매 문의</a></div>
   <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
   </button>
 </div>
-<div class="mobile-nav" id="mobileNav"><a href="directory.html">교회 인명부</a><a href="bible2027.html">성경 1년 1독</a><a href="goldenbell.html">골든벨</a><a href="roulette.html">추첨기</a><a href="snote.html">설교 노트</a><a href="pricing.html">요금</a><a class="btn btn-gold" href="apply.html">구매 문의</a></div>
+<div class="mobile-nav" id="mobileNav"><a href="directory.html">교회 인명부</a><a href="bible2027.html">성경 1년 1독</a><a href="goldenbell.html">골든벨</a><a href="roulette.html">추첨기</a><a href="snote.html">설교 노트</a><a href="#books">책</a><a href="pricing.html">요금</a><a class="btn btn-gold" href="apply.html">구매 문의</a></div>
 </header>
 
 <main id="main">
@@ -66,6 +67,25 @@
     <div class="hero-caption"><span>교회 전용 주소</span><b>목회도구.kr/c/gvch2601</b><i>주소 형식 예시</i></div>
   </div>
 </div></div></section>
+
+<section class="shelf" id="books" aria-labelledby="booksTitle"><div class="shell">
+  <div class="shelf-head">
+    <div>
+      <p class="eyebrow">서재 · 박재용 목사의 책</p>
+      <h2 class="shelf-title" id="booksTitle">설교 준비하던 책상에서, 이 서가로</h2>
+      <p class="shelf-lead">교회 현장에서 쓰고 가르치며 쓴 책 일곱 권입니다. 표지를 누르면 책 소개와 차례가 열립니다.</p>
+    </div>
+    <span class="shelf-count"><b id="bookCount">7</b><span style="margin-left:1px">권</span></span>
+  </div>
+  <div class="shelf-stage">
+    <div class="shelf-books" id="bookShelf" role="list" aria-label="박재용 목사 저서"></div>
+    <noscript><p class="shelf-lead">책 소개는 화면 스크립트로 열립니다. 책 문의는 <a href="mailto:pjy53283683@gmail.com" style="text-decoration:underline;color:#E8CE9B">pjy53283683@gmail.com</a>으로 보내 주세요.</p></noscript>
+  </div>
+  <div class="shelf-foot">
+    <p class="shelf-hint">옆으로 넘기기 <b aria-hidden="true">→</b></p>
+    <div class="shelf-dots" id="shelfDots" aria-hidden="true"></div>
+  </div>
+</div></section>
 
 <section class="section--tight section--paper" aria-label="이런 교회에 맞습니다"><div class="shell">
   <div class="grid-4">
@@ -457,5 +477,7 @@
   </div>
 </div></footer>
 <script src="assets/js/store.js"></script>
+<script src="assets/books/books-data.js"></script>
+<script src="assets/js/books.js"></script>
 </body>
 </html>
