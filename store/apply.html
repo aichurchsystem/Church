@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12263C">
+<title>도입 문의 — 목회도구 스토어</title>
+<meta name="description" content="교회명과 담당자, 희망 프로그램을 적어 보내 주세요. 확인 후 금액과 입금 계좌, 발급 일정을 안내드립니다.">
+<meta property="og:title" content="도입 문의 — 목회도구 스토어">
+<meta property="og:description" content="교회명과 담당자, 희망 프로그램을 적어 보내 주세요. 확인 후 금액과 입금 계좌, 발급 일정을 안내드립니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/store.css">
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">본문으로</a>
+
+<div class="ribbon"><div class="shell">
+  <span><b>교회 인명부</b> 시범 발급 중</span><span class="dot"></span>
+  <span>가상 인물 12명 <b>무료 체험</b> 공개</span><span class="dot"></span>
+  <span>1교회 1라이선스</span>
+</div></div>
+
+<header class="site-head"><div class="shell">
+  <a class="brand" href="index.html">
+    <span class="seal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M6.4 9.4h11.2" stroke="#1B2E44" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="9.2" stroke="#1B2E44" stroke-width="1.1" opacity=".45"/></svg></span>
+    <span>
+      <span class="brand-name">목회도구</span>
+      <span class="brand-sub">박재용 목사</span>
+    </span>
+  </a>
+  <nav class="nav" id="nav"><a href="directory.html">교회 인명부</a><a href="bible2027.html">성경 1년 1독</a><a href="roulette.html">추첨기</a><a href="journal.html">목회 일지</a><a href="pricing.html">요금</a></nav>
+  <div class="head-cta"><a class="btn btn-gold btn-sm" href="apply.html">도입 문의</a></div>
+  <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+</div>
+<div class="mobile-nav" id="mobileNav"><a href="directory.html">교회 인명부</a><a href="bible2027.html">성경 1년 1독</a><a href="roulette.html">추첨기</a><a href="journal.html">목회 일지</a><a href="pricing.html">요금</a><a class="btn btn-gold" href="apply.html">도입 문의</a></div>
+</header>
+
+<main id="main">
+
+<section class="page-head"><div class="shell">
+  <p class="crumb"><a href="index.html">목회도구</a> · 도입 문의</p>
+  <h1>도입 문의</h1>
+  <p class="lead">교회 정보와 희망 프로그램을 적어 보내 주세요. 담당(에스더)이 확인한 뒤 금액과 입금 계좌, 발급 일정을 문자나 메일로 안내드립니다.</p>
+</div></section>
+
+<section class="section section--tight"><div class="shell">
+  <div class="note" style="margin-bottom:18px">
+    <span class="note-title">지금은 화면 확인용 시안입니다</span>
+    실제 접수(메일 발송)는 아직 연결되어 있지 않습니다. 입력과 검증 화면만 확인하실 수 있고, 작성한 내용은 아래 ‘내용 복사’로 가져가 문자·메일로 보내실 수 있습니다.
+  </div>
+
+  <div class="grid-2 cols-form">
+    <form class="card" id="applyForm" style="padding:24px" novalidate>
+      <div class="form-grid">
+        <div class="field" data-field="name">
+          <label for="f-name">이름<span class="req">*</span></label>
+          <input id="f-name" name="name" type="text" placeholder="홍길동" autocomplete="name">
+          <span class="err">이름을 적어 주세요.</span>
+        </div>
+        <div class="field" data-field="church">
+          <label for="f-church">교회명<span class="req">*</span></label>
+          <input id="f-church" name="church" type="text" placeholder="○○교회" autocomplete="organization">
+          <span class="err">교회명을 적어 주세요.</span>
+        </div>
+        <div class="field" data-field="role">
+          <label for="f-role">직분</label>
+          <select id="f-role" name="role">
+            <option value="">선택</option>
+            <option>담임목사</option><option>부목사</option><option>강도사</option>
+            <option>전도사</option><option>장로</option><option>집사</option>
+            <option>간사</option><option>기타</option>
+          </select>
+        </div>
+        <div class="field" data-field="size">
+          <label for="f-size">교인 수</label>
+          <select id="f-size" name="size">
+            <option value="">선택</option>
+            <option>50명 이하</option><option>100명 이하</option>
+            <option>300명 이하</option><option>500명 이상</option><option>미정</option>
+          </select>
+        </div>
+        <div class="field" data-field="phone">
+          <label for="f-phone">연락처<span class="req">*</span> <span class="hint">문자로 안내드립니다</span></label>
+          <input id="f-phone" name="phone" type="tel" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel">
+          <span class="err">연락처를 숫자로 적어 주세요. (예: 010-1234-5678)</span>
+        </div>
+        <div class="field" data-field="email">
+          <label for="f-email">이메일<span class="req">*</span></label>
+          <input id="f-email" name="email" type="email" placeholder="name@example.com" autocomplete="email" inputmode="email">
+          <span class="err">이메일 주소를 확인해 주세요.</span>
+        </div>
+
+        <div class="field full" data-field="programs">
+          <label>희망 프로그램<span class="req">*</span> <span class="hint">여러 개를 고르셔도 됩니다</span></label>
+          <div class="check-row">
+            <label class="check"><input type="checkbox" name="program" value="교회 인명부">교회 인명부</label>
+            <label class="check"><input type="checkbox" name="program" value="성경 1년 1독">성경 1년 1독</label>
+            <label class="check"><input type="checkbox" name="program" value="경품 추첨기">경품 추첨기</label>
+            <label class="check"><input type="checkbox" name="program" value="목회 일지">목회 일지</label>
+          </div>
+          <span class="err">희망 프로그램을 하나 이상 골라 주세요.</span>
+        </div>
+
+        <div class="field full">
+          <label>할인 해당 여부 <span class="hint">해당하시면 금액을 조정해 안내드립니다</span></label>
+          <div class="check-row check-row-2">
+            <label class="check"><input type="checkbox" name="discount" value="AI 목회 도구 구독 중">AI 목회 도구 구독 중</label>
+            <label class="check"><input type="checkbox" name="discount" value="미자립·개척 교회">미자립·개척 교회</label>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="f-memo">문의</label>
+          <textarea id="f-memo" name="memo" placeholder="지금 명단은 어떻게 관리하시는지, 행사 일정, 궁금한 점을 적어 주세요."></textarea>
+        </div>
+      </div>
+
+      <div class="divider" style="margin:20px 0"></div>
+      <label class="consent">
+        <input type="checkbox" id="f-agree" name="agree">
+        <span>개인정보 수집·이용에 동의합니다. (이름·교회명·연락처·이메일을 문의 응대 목적으로만 사용합니다. <a href="privacy.html" style="text-decoration:underline">개인정보 처리방침</a>)</span>
+      </label>
+      <p class="err" id="agreeErr" style="font-size:12.5px;color:#B0563C;display:none;margin-top:6px">동의에 체크해 주세요.</p>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-gold">문의 보내기</button>
+        <span class="form-note">보내신 내용은 담당(에스더)이 확인합니다. 영업일 기준 1~2일 안에 답을 드립니다.</span>
+      </div>
+    </form>
+
+    <aside style="display:grid;gap:12px">
+      <div class="card" style="padding:20px">
+        <h3 style="font-family:var(--serif);font-size:18px;font-weight:800;color:#17293C">보내신 뒤에 이렇게 진행됩니다</h3>
+        <div class="feat-list" style="margin-top:14px">
+          <div class="feat"><span class="n">1</span><div><h4>접수 확인</h4><p>담당이 내용을 확인하고 금액·일정을 정리합니다.</p></div></div>
+          <div class="feat"><span class="n">2</span><div><h4>입금 안내</h4><p>계좌와 금액을 문자로 보냅니다. 무통장 입금입니다.</p></div></div>
+          <div class="feat"><span class="n">3</span><div><h4>발급</h4><p>입금 확인 뒤 주소·QR·관리자 계정을 만들어 드립니다.</p></div></div>
+        </div>
+      </div>
+      <div class="card" style="padding:18px 20px">
+        <h4 style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#8A6A32">바로 연락</h4>
+        <p style="margin-top:8px;font-size:14px"><a href="tel:010-5328-3683" style="font-weight:700;color:#1B3555">010-5328-3683</a></p>
+        <p style="font-size:14px"><a href="mailto:pjy53283683@gmail.com" style="color:#1B3555">pjy53283683@gmail.com</a></p>
+        <div class="note" style="margin-top:12px;font-size:12.5px">입금 계좌는 신청 확인 후 문자로 안내드립니다.</div>
+      </div>
+      <div class="card" style="padding:18px 20px">
+        <h4 style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#8A6A32">먼저 보실 것</h4>
+        <div class="foot-links" style="margin-top:8px;font-size:13px;display:grid;gap:6px">
+          <a href="pricing.html" style="color:#1B3555">요금 안내</a>
+          <a href="terms.html" style="color:#1B3555">이용약관</a>
+          <a href="privacy.html" style="color:#1B3555">개인정보 처리방침</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="card receipt" id="receipt" style="margin-top:22px;padding:24px;border-color:rgba(201,169,109,.7)">
+    <p class="eyebrow" style="color:#8A6A32">접수 내용</p>
+    <h2 class="sec-title" id="receiptTitle" style="font-size:24px;margin-top:6px">문의 내용을 확인해 주세요</h2>
+    <p class="sec-lead" id="receiptLead">아래 내용으로 정리되었습니다. 지금은 시안이라 실제 접수는 되지 않았습니다. ‘내용 복사’로 가져가 문자나 메일로 보내 주시면 바로 확인하겠습니다.</p>
+    <div id="receiptBody" style="margin-top:16px"></div>
+    <div class="badge-line" style="margin-top:18px">
+      <button type="button" class="btn btn-navy btn-sm" id="copyBtn">내용 복사</button>
+      <a class="btn btn-line-dark btn-sm" href="mailto:pjy53283683@gmail.com">메일로 보내기</a>
+      <button type="button" class="btn btn-line-dark btn-sm" id="againBtn">다시 쓰기</button>
+    </div>
+  </div>
+</div></section>
+
+</main>
+
+<footer class="site-foot"><div class="shell">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html">
+        <span class="seal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M6.4 9.4h11.2" stroke="#1B2E44" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="9.2" stroke="#1B2E44" stroke-width="1.1" opacity=".45"/></svg></span>
+        <span><span class="brand-name">목회도구</span></span>
+      </a>
+      <p>박재용 목사가 교회 현장에서 쓰려고 만들고, 함께 쓰고 있는 목회 프로그램입니다. 교회 인명부 · 경품 추첨기 · 목회 일지.</p>
+      <div class="foot-biz">
+        <b>상호</b> 목회도구 (가칭) · <b>대표</b> 박재용<br>
+        <b>사업자등록·통신판매업 신고</b> 정식 판매 전 등록<br>
+        <b>입금 계좌</b> 신청 후 문자로 안내
+      </div>
+    </div>
+    <div>
+      <h4>프로그램</h4>
+      <div class="foot-links">
+        <a href="directory.html">교회 인명부</a>
+        <a href="bible2027.html">성경 1년 1독</a>
+        <a href="roulette.html">경품 추첨기</a>
+        <a href="journal.html">목회 일지</a>
+        <a href="pricing.html">요금 안내</a>
+      </div>
+    </div>
+    <div>
+      <h4>이용 안내</h4>
+      <div class="foot-links">
+        <a href="apply.html">도입 문의</a>
+        <a href="order.html">주문서 작성</a>
+        <a href="terms.html">이용약관</a>
+        <a href="privacy.html">개인정보 처리방침</a>
+        <a href="directory.html#demo">무료 체험</a>
+      </div>
+    </div>
+    <div class="foot-contact">
+      <h4>문의</h4>
+      <div class="foot-links">
+        <a href="tel:010-5328-3683">010-5328-3683</a>
+        <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a>
+        <a href="apply.html">문의 폼으로 보내기</a>
+      </div>
+      <p style="margin-top:10px;font-size:12.5px;line-height:1.65;color:rgba(232,223,203,.5)">
+        문의는 폼으로 받습니다. 접수 순서대로 담당(에스더)이 확인해 답을 드립니다.
+      </p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <span>© 2026 박재용. 목회도구 스토어.</span>
+    <span>이 사이트의 화면은 가상 인물로 만든 예시 화면입니다.</span>
+  </div>
+</div></footer>
+<script src="assets/js/store.js"></script>
+</body>
+</html>
