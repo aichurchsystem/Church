@@ -170,6 +170,17 @@ function mnCalHTML(){
   return '<div class="hm-cal" id="hmCal"></div>';
 }
 
+/* 「청소년 뉴스 활성화 방안」 — 타일 아래 한 줄 입구 (2026-12-04)
+   타일을 더 늘리면 메인이 길어지므로 지난 목회일지와 같은 보조 줄로 둔다. */
+function mnYouthHTML(){
+  var icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="10.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>';
+  return '<button class="mn-past mn-ynews" type="button" data-action="go-youthnews">'
+    +'<i class="mp-ico">'+icon+'</i>'
+    +'<span>청소년 뉴스 활성화 방안 — 원고 5편·운영안</span>'
+    +'<i class="mp-ar" aria-hidden="true">›</i>'
+  +'</button>';
+}
+
 function mnShellHTML(){
   return '<div class="mnhome">'
     + mnHeroHTML()
@@ -179,6 +190,7 @@ function mnShellHTML(){
       + MN_TILES.map(mnTileHTML).join('')
     +'</div>'
     + mnPastHTML()
+    + mnYouthHTML()
     +'<div class="mn-foot2">'+App.esc(App.tx('home.foot','박재용 목사 · 글로벌비전교회 담임 · GV청소년선교회 대표'))+'</div>'
   +'</div>';
 }

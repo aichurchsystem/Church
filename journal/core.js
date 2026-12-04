@@ -4,7 +4,7 @@ const KEY='mj.v1';
 const App={};
 window.App=App;
 /* 빌드 표시 — index.html의 <meta name="app-version"> 값과 다르면 옛 화면이므로 한 번 새로 연다 */
-App.VERSION='20261204a';
+App.VERSION='20261204b';
 /* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
 const SEED_VER_V='20261204a';
 /* 주일 예배 설교 163편(seed-sermons.js)을 심은 표시 — 같은 날짜가 있으면 건드리지 않는다 */
@@ -318,14 +318,16 @@ App.TABS=[
 ];
 /* 탭에서 내렸지만 화면·자료는 살려 두는 것 (다시 올릴 때 여기서 꺼내 쓴다)
    2026-11-30 목사님 지시로 「목회다이어리」(calendar)를 다시 탭에 올렸다 — 월간 교회력·일정 */
-App.HIDDEN=[{id:'notes',name:'메모'}];
+App.HIDDEN=[{id:'notes',name:'메모'},
+  /* 2026-12-04 「청소년 뉴스 활성화 방안」 리포트 — 탭에는 올리지 않고 메인·보고 화면에서 들어간다 */
+  {id:'youthnews',name:'청소년 뉴스'} ];
 App.TAB=id=>App.TABS.find(t=>t.id===id)||App.HIDDEN.find(t=>t.id===id)||App.TABS[0];
 /* 하단 바 탭 — 폰에서는 가로로 밀어서 본다(더보기 없음) */
 App.PRIMARY=['home','calendar','journal','schedule','counsel','sermons','vehicle','food','report','workout'];
 App.MORE=[];
 App.TABICON={home:'home',journal:'journal',schedule:'schedule',counsel:'counsel',calendar:'calendar',notes:'notes',sermons:'sermons',vehicle:'car',food:'food',report:'report',workout:'dumbbell'};
 /* 탭이 아닌 화면 — 표지(첫 화면)와 관리자, 그리고 내려 둔 화면 */
-App.EXTRA=['cover','admin'];   /* 메모는 화면에서 완전히 내렸다(자료는 보존) */
+App.EXTRA=['cover','admin','youthnews'];   /* 메모는 화면에서 완전히 내렸다(자료는 보존) */
 App.isScreen=function(tab){return App.TABS.some(t=>t.id===tab)||App.EXTRA.indexOf(tab)>=0};
 /* 이전 화면 이력 — ← 버튼과 폰의 뒤로 가기가 같은 길을 쓴다.
    화면을 옮길 때마다 App._stack에 쌓고, 실제 되돌아가기는 브라우저 history가 맡는다.
@@ -379,7 +381,7 @@ App.render=function(){
   const t=D.ui.tab;
   const names={cover:'renderCover',home:'renderHome',journal:'renderJournal',schedule:'renderSchedule',counsel:'renderCounsel',
     calendar:'renderCalendar',notes:'renderNotes',sermons:'renderSermons',vehicle:'renderVehicle',food:'renderFood',
-    report:'renderReport',workout:'renderWorkout',admin:'renderAdmin'};
+    report:'renderReport',workout:'renderWorkout',youthnews:'renderYouthnews',admin:'renderAdmin'};
   let err=null;
   try{
     const fn=window[names[t]||''];

@@ -333,9 +333,19 @@ function listHTML(){
   if(!html)return '<div class="rp-none">해당하는 항목이 없습니다.</div>';
   return '<ul class="rp-list '+RP.view+'">'+html+'</ul>';
 }
+/* 「청소년 뉴스 활성화 방안」으로 가는 줄 — 2026-12-04 목사님 지시로 앱에 넣은 새 리포트.
+   보고 일지와 나란히 보도록 화면 맨 위에 한 줄로 둔다(자료가 없어도 이 줄은 늘 보인다). */
+function ynLinkHTML(){
+  var ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="10.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>';
+  return '<button class="rp-yn" type="button" data-action="go-youthnews">'
+    +'<span class="yn-ico">'+ic+'</span>'
+    +'<span class="yn-tx"><b>청소년 뉴스 활성화 방안</b><i>「청소년 나라」 주 5편 · 원고 5편 · 정할 것 8건</i></span>'
+    +'<em aria-hidden="true">›</em>'
+  +'</button>';
+}
 function bodyHTML(){
   var d=RP.data;
-  var out=routineHTML()+headHTML()+datesHTML();
+  var out=ynLinkHTML()+routineHTML()+headHTML()+datesHTML();
   if(d){
     if(d.summary)out+='<p class="rp-sum">'+App.esc(d.summary)+'</p>';
     if(RP.err==='stale')out+='<p class="rp-cau">네트워크가 없어 마지막으로 받은 내용을 보여 줍니다.</p>';
