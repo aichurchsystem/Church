@@ -16,8 +16,23 @@
     });
   }
   function dateText(v) {
-    var m = String(v || '').match(/(\d{4})-(\d{2})-(\d{2})/);
-    return m ? m[1] + '.' + m[2] + '.' + m[3] : (v || '—');
+    var m = String(v || '').match(/(\d{4})[-.]\s*(\d{1,2})[-.]\s*(\d{1,2})/);
+    if (!m) return v || '—';
+    return m[1] + '.' + ('0' + m[2]).slice(-2) + '.' + ('0' + m[3]).slice(-2);
+  }
+  /* 사용 시각 — 서버가 '2026-12-04 12:28' 로 주기도 하고, 시트가 날짜로 읽어
+     'Fri Dec 04 2026 12:28:00 GMT+0900' 처럼 오기도 합니다. 둘 다 받습니다. */
+  function usedText(v) {
+    var s = String(v || '');
+    if (!s) return '';
+    var m = s.match(/(\d{4})[-.]\s*(\d{1,2})[-.]\s*(\d{1,2})[ T](\d{1,2}):(\d{2})/);
+    if (m) return ('0' + m[2]).slice(-2) + '.' + ('0' + m[3]).slice(-2) + ' ' + ('2' + m[4]).slice(-2) + ':' + m[5];
+    var d = new Date(s);
+    if (!isNaN(d.getTime())) {
+      var p = function (n) { return ('0' + n).slice(-2); };
+      return p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    }
+    return s.slice(5, 16);
   }
   function todayYmd() {
     var d = new Date(), p = function (n) { return ('0' + n).slice(-2); };
@@ -207,7 +222,7 @@
       var badge = c.used
         ? '<span class="st st--done">사용</span>'
         : (expired ? '<span class="st st--void">기간 지남</span>' : '<span class="st st--wait">미사용</span>');
-      var when = c.used && c.usedAt ? '<span class="when-mini">' + esc(String(c.usedAt).slice(5, 16)) + '</span>' : '';
+      var when = c.used && c.usedAt ? '<span class="when-mini">' + esc(usedText(c.usedAt)) + '</span>' : '';
       return '<tr>' +
         '<td class="code-cell" data-l="코드">' + esc(c.code) + '</td>' +
         '<td class="ch" data-l="교회명"><b>' + esc(c.church || '—') + '</b>' +
