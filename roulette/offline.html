@@ -63,6 +63,8 @@ header{position:absolute;left:0;right:0;top:0;height:60px;z-index:20;
   padding:6px 20px 2px;pointer-events:none}
 header > *{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-meta{display:flex;align-items:center;gap:7px;min-width:0}
+.brand.off .brand-sub{display:none}   /* 오프라인일 때는 배지가 그 줄을 대신한다 */
 .brand-mark{width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;
   background:radial-gradient(circle at 34% 26%, #0d3440, #061118 62%, #03080d);
   border:1px solid rgba(86,232,226,.42);
@@ -90,7 +92,8 @@ header > *{pointer-events:auto}
 #btnInstall.show{display:inline-flex}
 
 main{flex:1;display:flex;min-height:0;position:relative;z-index:1}
-.stage{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+.stage{flex:1;display:flex;flex-direction:column;min-width:0;position:relative;
+  margin-left:402px}   /* 예전 왼쪽 행사명 패널(384+18)의 자리 — 룰렛 크기·위치를 그대로 지킨다 */
 .scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;
   padding:60px 0 70px}
 
@@ -279,27 +282,28 @@ main{flex:1;display:flex;min-height:0;position:relative;z-index:1}
    오른쪽 당첨자 명단과 겹치지 않게 무대(.stage) 안에서만 자리를 잡고,
    룰렛은 fitMachine()이 이 블록의 높이만큼 아래에서 시작한다.
    좁은·세로 화면에서는 아래 띠로 바뀐다(아래쪽 미디어 질의). */
-.evpanel{position:absolute;left:0;right:0;top:62px;z-index:15;pointer-events:none;
-  display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 34px}
+/* ── 행사명 (머리글 띠 안 · 한 줄 · 화면 가운데) — 2026-12-04 ──────────
+   룰렛은 a658a30 그대로(크기·좌표) 두고, 행사명은 머리글 띠의 남는 자리에만 넣는다.
+   띠 높이(60)와 룰렛 위 빈 자리(설계 84px)를 넘지 않게 fitEventName()이 글씨를 줄인다.
+   좁은·세로 화면에서는 아래 띠로 바뀐다(아래쪽 미디어 질의). */
+.evpanel{position:absolute;left:0;right:0;top:1px;z-index:19;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  text-align:center;padding:0 6px}
 .evpanel.hide{display:none}
-.ev-kicker{display:flex;align-items:center;justify-content:center;gap:15px;
-  font-size:11.5px;font-weight:800;letter-spacing:.46em;text-indent:.46em;color:#e3c893;
-  text-shadow:0 2px 12px rgba(0,0,0,.95);white-space:nowrap}
-.ev-kicker::before,.ev-kicker::after{content:"";width:78px;height:1px;flex-shrink:1;
-  background:linear-gradient(90deg,rgba(226,196,138,0),rgba(226,196,138,.8),rgba(226,196,138,0))}
-.ev-name{margin-top:8px;max-width:100%;font-family:var(--disp);font-weight:700;
-  font-size:var(--ev-fs,46px);line-height:1.08;letter-spacing:.005em;
-  word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;
-  max-height:2.2em;overflow:hidden;       /* 두 줄까지만 보인다(측정과 표시가 같은 방식) */
+.ev-name{margin:0;max-width:100%;font-family:var(--disp);font-weight:700;
+  transform:translateX(var(--ev-dx,0px));
+  font-size:var(--ev-fs,46px);line-height:1.05;letter-spacing:.004em;
+  white-space:nowrap;text-wrap:nowrap;overflow:hidden;text-overflow:ellipsis;
   /* 금색 그라디언트 + 얇은 외곽선 + 은은한 그림자 */
   background:linear-gradient(177deg,#fffdf5 2%,#fff3d4 24%,#f8d98f 50%,#e2ad53 74%,#b8832f 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   -webkit-text-stroke:1px rgba(255,246,224,.26);
   filter:drop-shadow(0 3px 14px rgba(0,0,0,.95)) drop-shadow(0 0 34px rgba(240,196,120,.22));
-  padding:0 0 .04em}
-.ev-sub{margin-top:10px;max-width:100%;font-size:15px;font-weight:700;letter-spacing:.26em;
+  padding:0 0 .02em}
+.ev-sub{margin:3px 0 0;max-width:100%;font-size:12px;font-weight:700;letter-spacing:.26em;
+  transform:translateX(var(--ev-dx,0px));
   text-indent:.26em;color:#cdb894;text-shadow:0 2px 12px rgba(0,0,0,.95);
-  word-break:keep-all;overflow-wrap:anywhere}
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev-sub.hide{display:none}
 .panel-grab{display:none}
 .sec{display:flex;flex-direction:column;gap:7px;min-height:0;flex:0 0 auto}
@@ -735,8 +739,8 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:56}
 @media (max-width:560px){.mul-foot .ad-btn{align-self:stretch}}
 
 /* ── 오프라인 실행 배지 · 단일 HTML 파일 저장 ── */
-.netbadge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;
-  font-size:11px;font-weight:700;letter-spacing:.04em;white-space:nowrap;
+.netbadge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px 3px;border-radius:99px;
+  font-size:9.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap;flex-shrink:0;
   color:#a9fbdd;background:rgba(67,240,168,.10);border:1px solid rgba(67,240,168,.34)}
 .netbadge[hidden]{display:none}
 .netbadge i{width:6px;height:6px;border-radius:50%;background:#43f0a8;flex-shrink:0;
@@ -819,15 +823,15 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:56}
 /* ── 좁은 화면·세로 화면 — 행사명은 아래 띠로 바뀐다 (2026-12-04) ───────── */
 @media (max-aspect-ratio: 16/10), (max-width: 860px){
   main{padding-bottom:76px}
+  .stage{margin-left:0}      /* 좁은 화면은 예전처럼 무대가 화면 전체를 쓴다 */
   .evpanel{position:absolute;left:0;right:0;top:auto;bottom:-76px;height:70px;
     padding:0 18px;flex-direction:row;align-items:center;justify-content:center;gap:12px;
     text-align:left;z-index:18;overflow:hidden;
     border-top:1px solid rgba(240,205,130,.22);
     background:linear-gradient(90deg, rgba(24,26,33,.97), rgba(8,10,15,.98) 62%)}
-  .ev-kicker{display:none}
   .ev-name{margin:0;flex:0 1 auto;min-width:0;font-size:30px;line-height:1.1;text-wrap:nowrap;
     display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    max-height:none;padding:0;filter:drop-shadow(0 2px 8px rgba(0,0,0,.9))}
+    padding:0;filter:drop-shadow(0 2px 8px rgba(0,0,0,.9))}
   .ev-sub{margin:0;flex:0 1 auto;min-width:0;font-size:13px;letter-spacing:.10em;text-indent:0;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#a9b6c0}
   .win-event{font-size:17px;bottom:14px;max-width:calc(100% - 36px)}
@@ -1004,12 +1008,14 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:56}
     </div>
     <div class="brand-txt">
       <h1 id="appTitle"><em>경품 추첨기</em></h1>
-      <div class="brand-sub" id="appSub">공기 혼합식 · 드럼 회전 추첨</div>
+      <div class="brand-meta">
+        <div class="brand-sub" id="appSub">공기 혼합식 · 드럼 회전 추첨</div>
+        <span class="netbadge" id="netBadge" hidden><i></i><span id="netBadgeTxt">오프라인 실행</span></span>
+      </div>
     </div>
     <span class="devtag">앱 개발자 박재용</span>
   </div>
   <div class="tools">
-    <span class="netbadge" id="netBadge" hidden><i></i><span id="netBadgeTxt">오프라인 실행</span></span>
     <button class="iconbtn" id="btnOffline" title="인터넷 없는 컴퓨터에서 열 수 있는 단일 HTML 파일로 저장합니다">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6v9.6"/><path d="M8.4 9.8 12 13.4l3.6-3.6"/><rect x="4.2" y="16.6" width="15.6" height="3.8" rx="1.3"/></svg>
       <span class="lbl">오프라인 저장</span>
@@ -1036,7 +1042,6 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:56}
 <main>
   <section class="stage">
     <div class="evpanel" id="evPanel" aria-label="행사명">
-      <div class="ev-kicker">경품 추첨</div>
       <h2 class="ev-name" id="evName">2027 제46차 청소년 바이블컨퍼런스</h2>
       <div class="ev-sub" id="evSub">2027. 1. 14~16 · 가평 승동기도원</div>
     </div>
@@ -1456,11 +1461,9 @@ function fitMachine() {
   const sw = sceneEl.offsetWidth, sh = sceneEl.offsetHeight;
   if (!sw || !sh) return;
   const actH = actionsEl ? actionsEl.offsetHeight : 74;
-  /* 상단 띠 — 행사명이 있으면 그 높이만큼 룰렛을 아래에서 시작한다 */
-  const hero = $('evPanel');
-  const padT = (hero && !hero.classList.contains('hide') && !evNarrow())
-    ? Math.max(56, Math.round(hero.offsetTop + hero.offsetHeight + 10))
-    : 58;                 // 상단 제목 띠
+  /* 상단 여백은 언제나 58 — 행사명은 머리글 띠 안에만 들어가므로
+     룰렛의 자리(설계 y 58)와 크기(설계 700)는 a658a30 과 똑같다 */
+  const padT = 58;
   sceneEl.style.paddingTop = padT + 'px';
   sceneEl.style.paddingBottom = actH + 'px';
   const availH = sh - padT - actH - 2;
@@ -3178,7 +3181,7 @@ function fwShellPath(p, u) {
 function fwLaunch(tx, ty, cols, n, spd, dur) {
   if (!fwCtx) return;
   fwShells.push({
-    x0: fwW * (tx + rand(-.03, .03)), y0: fwH * 1.04,
+    x0: fwW * tx, y0: fwH * 1.04,          /* 2026-12-04 — 좌우 흩어짐 없이 늘 같은 자리에서 */
     tx: fwW * tx, ty: fwH * ty, cols: cols, n: n, spd: spd,
     dur: dur || .62, t: 0, wob: rand(4, 11), ph: rand(0, 6.28)
   });
@@ -3188,29 +3191,31 @@ function fwLaunch(tx, ty, cols, n, spd, dur) {
 /* ── 우산형 폭발 ───────────────────────────────────────────
    중심에서 위쪽 반원으로 살이 고르게 뻗고, 끝이 아래로 말려 내려온다.
    살은 곡선(2차 베지에)으로 그려 우산 천처럼 보이게 한다. */
-function fwUmbrella(x, y, cols, n, spd) {
+function fwUmbrella(x, y, cols, n, R) {
   if (!fwCtx) return;
   const base = Math.min(fwW, fwH);
-  n = n || 36; spd = spd || base * .70;
-  fwParts.push({ k: 'core', x: x, y: y, t: 0, life: .72, r: base * .085, c1: cols[0], c2: cols[1] });
-  fwParts.push({ k: 'glow', x: x, y: y, t: 0, life: 1.50, r: base * .48, c1: cols[1], c2: cols[2] });
-  fwParts.push({ k: 'canopy', x: x, y: y, t: 0, life: 1.45, r: base * .40, c1: cols[0], c2: cols[1] });
+  n = n || 40; R = R || fwW * .40;         /* R — 살 끝이 닿는 반경(px) */
+  /* drag .955 · 1.5초 기준: 속도 1px/s 가 실제로 가는 거리 */
+  const VF = .356, v0 = R / VF;
+  fwParts.push({ k: 'core', x: x, y: y, t: 0, life: .72, r: base * .075, c1: cols[0], c2: cols[1] });
+  fwParts.push({ k: 'glow', x: x, y: y, t: 0, life: 1.50, r: R * 1.02, c1: cols[1], c2: cols[2] });
+  fwParts.push({ k: 'canopy', x: x, y: y, t: 0, life: 1.45, r: R * .94, c1: cols[0], c2: cols[1] });
   for (let i = 0; i < n; i++) {
     const q = n === 1 ? .5 : i / (n - 1);
     const a = -Math.PI / 2 + (q - .5) * Math.PI * 1.18 + rand(-.03, .03);
-    const v = spd * (.84 + .30 * Math.sin(q * Math.PI)) * rand(.94, 1.06);
+    const v = v0 * (.84 + .30 * Math.sin(q * Math.PI)) * rand(.94, 1.06);
     fwParts.push({
       k: 'rib', ox: x, oy: y, x: x, y: y,
       vx: Math.cos(a) * v, vy: Math.sin(a) * v,
-      t: 0, life: rand(1.35, 1.95), c: cols[i % 3], w: rand(2.4, 4.2),
+      t: 0, life: rand(1.35, 1.95), c: cols[i % 3], w: rand(2.6, 4.6),
       drag: .955, g: 220, bul: rand(.10, .22)
     });
   }
   /* 살 끝에서 떨어지는 불똥 */
-  for (let i = 0; i < 16; i++) {
-    const a = rand(-Math.PI * .95, -Math.PI * .05), v = spd * rand(.45, .90);
+  for (let i = 0; i < 22; i++) {
+    const a = rand(-Math.PI * .95, -Math.PI * .05), v = v0 * rand(.45, .90);
     fwParts.push({
-      k: 'ember', x: x + Math.cos(a) * base * rand(.07, .19), y: y + Math.sin(a) * base * rand(.07, .19),
+      k: 'ember', x: x + Math.cos(a) * R * rand(.18, .52), y: y + Math.sin(a) * R * rand(.18, .52),
       vx: Math.cos(a) * v * .35, vy: Math.sin(a) * v * .22, t: 0, life: rand(1.4, 2.4),
       c: cols[(Math.random() * 3) | 0], r: rand(1.2, 2.4), drag: .990, g: 150, sd: rand(0, 6.28)
     });
@@ -3220,18 +3225,19 @@ function fwUmbrella(x, y, cols, n, spd) {
 
 /* ── 빛비(류미네) ──────────────────────────────────────────
    폭발한 자리에서 가느다란 빛 가닥이 3~5초 동안 천천히 내려온다. */
-function fwLumine(x, y, cols) {
+function fwLumine(x, y, cols, R) {
   if (!fwCtx || cfReduced()) return;
   const base = Math.min(fwW, fwH);
-  const N = Math.round(rand(18, 24));
+  R = R || fwW * .40;
+  const N = Math.round(rand(22, 30));
   for (let i = 0; i < N; i++) {
-    const a = rand(0, Math.PI * 2), r0 = base * rand(.03, .18);
+    const a = rand(0, Math.PI * 2), r0 = R * rand(.10, .62);
     fwParts.push({
       k: 'lum',
       x: x + Math.cos(a) * r0, y: y + Math.sin(a) * r0 * .8,
       vx: Math.cos(a) * base * rand(.004, .020), vy: base * rand(.010, .042),
       t: 0, life: rand(3.2, 4.8), c: cols[(Math.random() * 3) | 0],
-      len: rand(50, 130), w: rand(1.1, 2.4),
+      len: rand(60, 150), w: rand(1.2, 2.6),
       drag: .997, g: base * rand(.020, .040), sd: rand(0, 6.28)
     });
   }
@@ -3296,28 +3302,28 @@ function fxFrame(now) {
       if (u >= 1) {                       /* 꼭대기 — 우산이 터지고 빛비가 내린다 */
         fwShells.splice(i, 1);
         fwUmbrella(p.tx, p.ty, p.cols, p.n, p.spd);
-        fwLumine(p.tx, p.ty, p.cols);
+        fwLumine(p.tx, p.ty, p.cols, p.spd);
         continue;
       }
       const c = fwShellPath(p, u), c0 = fwShellPath(p, Math.max(0, u - .05));
-      const w = 2.0 + 7.0 * u;
+      const w = 2.6 + 9.5 * u;               /* 가는 줄기로 시작해 꼭대기에서 굵게 */
       const dx = c.x - c0.x, dy = c.y - c0.y, dl = Math.hypot(dx, dy) || 1;
-      const L = 80 + 180 * u;
+      const L = 110 + 250 * u;               /* 꼬리도 길게 */
       const tx0 = c.x - dx / dl * L, ty0 = c.y - dy / dl * L;
       const gr = fwCtx.createLinearGradient(tx0, ty0, c.x, c.y);
       gr.addColorStop(0, fwA('#ffb84a', 0));
       gr.addColorStop(.45, fwA('#ffcf76', .20 + .34 * u));
       gr.addColorStop(1, fwA('#fff6e0', .95));
       /* 바깥 번짐 — 멀리서도 빛줄기가 보이게 */
-      fwCtx.strokeStyle = fwA('#ffd98e', .10 + .16 * u);
-      fwCtx.lineWidth = w * 3.2;
+      fwCtx.strokeStyle = fwA('#ffd98e', .16 + .24 * u);
+      fwCtx.lineWidth = w * 3.8;
       fwCtx.beginPath(); fwCtx.moveTo(tx0, ty0); fwCtx.lineTo(c.x, c.y); fwCtx.stroke();
       fwCtx.strokeStyle = gr; fwCtx.lineWidth = w;
       fwCtx.beginPath(); fwCtx.moveTo(tx0, ty0); fwCtx.lineTo(c.x, c.y); fwCtx.stroke();
       fwCtx.strokeStyle = fwA('#ffffff', .50 + .38 * u); fwCtx.lineWidth = Math.max(1, w * .40);
       fwCtx.beginPath(); fwCtx.moveTo(c.x - dx / dl * L * .45, c.y - dy / dl * L * .45);
       fwCtx.lineTo(c.x, c.y); fwCtx.stroke();
-      const hr = 7 + 13 * u;
+      const hr = 9 + 17 * u;
       const rg = fwCtx.createRadialGradient(c.x, c.y, 0, c.x, c.y, hr);
       rg.addColorStop(0, 'rgba(255,255,255,.95)');
       rg.addColorStop(.40, fwA('#ffe3a8', .45));
@@ -3445,24 +3451,26 @@ function startFx() {
   fwSize();
   buildTwinkle();
   if (cfReduced()) {                    /* 움직임 줄이기 — 상승 없이 폭발 한 컷만 */
-    fwUmbrella(fwW * .22, fwH * .32, FW_COLS[0], 18, Math.min(fwW, fwH) * .18);
+    fwUmbrella(fwW * .5, fwH * .46, FW_COLS[0], 26, fwW * .38);
     cfRain(12);
     return;
   }
-  /* 한 번에 한 줄기씩 · 두 발 (2026-12-04).
-     첫 줄기: 무대 왼쪽 → 0.62초 상승 → 우산 폭발 → 빛비
-     둘째 줄기: 오른쪽 → 0.64초 상승 → 우산 폭발 → 빛비. 전체 4초 안쪽. */
+  /* 한 번에 한 줄기씩 · 두 발, 모두 화면 가운데에서 (2026-12-04 목사님 지시).
+     아래에서 길게 솟아올라 우산이 크게 퍼진다. 첫 줄기 0.06초 → 둘째 1.62초, 전체 4초 안쪽.
+     ※ 당첨 카드가 화면 가운데를 세로 2~73% 로 덮고 있어, 위 1/4 지점에서 터뜨리면
+       폭발이 카드에 완전히 가려 아무것도 보이지 않는다. 그래서 폭발 지점을 카드 뒤
+       가운데(위 47%)로 내려, 우산이 카드 양옆과 위로 크게 퍼지게 했다. */
   const shots = [
-    { at: 80,   x: .20, y: .31, c: 0, n: 36, s: .70, dur: .62 },
-    { at: 1660, x: .80, y: .27, c: 2, n: 38, s: .72, dur: .64 }
+    { at: 60,   x: .5, y: .47, c: 0, n: 46, R: .40, dur: .70 },
+    { at: 1620, x: .5, y: .44, c: 2, n: 48, R: .41, dur: .72 }
   ];
   shots.forEach(s => celTimers.push(setTimeout(() => {
     if (!fwOn) return;
-    fwLaunch(s.x, s.y, FW_COLS[s.c], s.n, Math.min(fwW, fwH) * s.s, s.dur);
+    fwLaunch(s.x, s.y, FW_COLS[s.c], s.n, fwW * s.R, s.dur);
   }, s.at)));
   /* 폭발음은 한 발에 한 번씩 — 빛줄기가 꼭대기에 닿는 순간 */
-  celTimers.push(setTimeout(() => { if (fwOn) fwBoom(0, .075); }, 80 + 620));
-  celTimers.push(setTimeout(() => { if (fwOn) fwBoom(0, .062); }, 1660 + 640));
+  celTimers.push(setTimeout(() => { if (fwOn) fwBoom(0, .075); }, 60 + 700));
+  celTimers.push(setTimeout(() => { if (fwOn) fwBoom(0, .062); }, 1620 + 720));
   [[0, 70], [900, 52], [1700, 58]].forEach(r => {
     celTimers.push(setTimeout(() => { if (fwOn) cfRain(r[1]); }, r[0]));
   });
@@ -3738,28 +3746,42 @@ function renderEvent() {
   fitEventName();
   fitMachine();          /* 행사명 높이가 바뀌면 룰렛 자리도 따라 움직인다 */
 }
-/* 무대 폭에 맞춰 가장 큰 글씨를 고른다 — 두 줄까지, 그보다 길면 잘라 낸다.
-   16:9 넓은 화면 기준 96px에서 시작해 40px까지 줄여 본다. */
+/* 행사명이 쓸 수 있는 자리(설계 px) — 로고 오른쪽 끝과 단추 왼쪽 끝 사이,
+   가운데는 무대(=룰렛)의 가운데. */
+function evNameBox() {
+  const st = document.querySelector('.stage'), br = document.querySelector('.brand'), tl = document.querySelector('.tools');
+  const stW = st ? st.offsetWidth : 808;
+  const cx = st ? st.offsetLeft + stW / 2 : 806;   /* 무대 가운데 = 룰렛 가운데 */
+  const left = br ? br.offsetLeft + br.offsetWidth : cx - 400;
+  const right = tl ? tl.offsetLeft : cx + 400;
+  return { cx: cx, left: Math.max(left, cx - stW / 2), right: Math.min(right, cx + stW / 2) };
+}
+/* 머리글 띠 안에서 가장 큰 글씨를 고른다 — 한 줄, 84px에서 시작해 40px까지.
+   띠 높이와 룰렛 위 빈 자리(설계 84px)를 넘지 않게 블록 높이도 함께 본다. */
 function fitEventName() {
   const el = $('evName');
   if (!el) return;
-  if (evNarrow()) { el.style.fontSize = ''; el.style.display = ''; el.style.maxHeight = ''; return; }
   const hero = $('evPanel');
-  if (!hero || hero.classList.contains('hide') || !el.clientWidth) { el.style.fontSize = ''; return; }
-  el.style.display = 'block';            /* 줄 수를 재려면 두 줄 제한을 잠시 푼다 */
-  el.style.maxHeight = 'none';
-  const hcs = getComputedStyle(hero);
-  const maxW = Math.max(240, hero.clientWidth - parseFloat(hcs.paddingLeft) - parseFloat(hcs.paddingRight));
-  let pick = 40;
+  if (hero) hero.style.setProperty('--ev-dx', '0px');
+  if (evNarrow()) { el.style.fontSize = ''; el.style.maxWidth = ''; return; }
+  if (!hero || hero.classList.contains('hide') || !el.clientWidth) { el.style.fontSize = ''; el.style.maxWidth = ''; return; }
+  const box = evNameBox();
+  el.style.maxWidth = Math.max(240, box.right - box.left - 32) + 'px';
+  let pick = 0, dx = 0;
   for (let f = 84; f >= 40; f -= 2) {
     el.style.fontSize = f + 'px';
-    const lines = Math.max(1, Math.round(el.scrollHeight / (f * 1.08)));
-    if (lines <= 2 && el.scrollWidth <= maxW + 1) { pick = f; break; }
+    const w = el.scrollWidth;
+    const lo = box.left + 16 + w / 2, hi = box.right - 16 - w / 2;
+    const c = Math.min(Math.max(box.cx, lo), hi);
+    if (lo <= hi && Math.abs(c - box.cx) <= 24 && hero.offsetHeight <= 80) { pick = f; dx = c - box.cx; break; }
   }
-  el.style.fontSize = pick + 'px';
-  el.style.display = '';
-  el.style.maxHeight = el.style.maxHeight === 'none' ? '' : el.style.maxHeight;
-  el.style.maxHeight = '';
+  if (pick) {                       /* 폭에 맞는 가장 큰 글씨 — 가운데에서 조금만 밀어 넣는다 */
+    el.style.fontSize = pick + 'px';
+    hero.style.setProperty('--ev-dx', dx.toFixed(1) + 'px');
+  } else {                          /* 아주 긴 이름 — 40px로도 자리가 모자라면 말줄임으로 자른다 */
+    el.style.fontSize = '40px';
+    el.style.maxWidth = Math.max(240, 2 * Math.min(box.cx - box.left, box.right - box.cx) - 16) + 'px';
+  }
 }
 function saveEvent() {
   try { localStorage.setItem(EV_KEY, JSON.stringify({ n: String(evInfo.n || ''), s: String(evInfo.s || '') })); } catch (e) {}
@@ -4169,6 +4191,8 @@ $('adRows').addEventListener('click', e => {
     if (!badge || !badgeTxt) return;
     var off = isFile || navigator.onLine === false || swSaysOffline;
     badge.hidden = !off;
+    var bd = document.querySelector('.brand');
+    if (bd) bd.classList.toggle('off', off);
     if (off) badgeTxt.textContent = isFile ? '단일 파일 실행 중' : '오프라인 실행 중';
   }
   /* 서비스 워커가 화면을 저장본에서 돌려줬으면 확실히 오프라인이다
@@ -4177,6 +4201,8 @@ $('adRows').addEventListener('click', e => {
     if (!badge || !badgeTxt) return;
     swSaysOffline = true;
     badge.hidden = false;
+    var bd2 = document.querySelector('.brand');
+    if (bd2) bd2.classList.add('off');
     badgeTxt.textContent = txt || '오프라인 실행 중';
   }
   if (!isFile && navigator.serviceWorker) {
