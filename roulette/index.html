@@ -506,7 +506,9 @@ main{flex:1;display:flex;min-height:0;position:relative;z-index:1}
 @keyframes ovrays{0%{opacity:0;transform:translate(-50%,-50%) scale(.82) rotate(-5deg)}
   22%{opacity:.62}100%{opacity:.20;transform:translate(-50%,-50%) scale(1.08) rotate(2deg)}}
 /* 아래쪽 바닥 빛 — 퍼레이드가 있던 자리를 은은한 무대 조명으로 채운다 */
-.ov-floor{position:absolute;left:0;right:0;bottom:0;height:var(--par-h);z-index:0;pointer-events:none;
+.ov-floor{position:absolute;left:0;right:0;bottom:0;height:calc(var(--par-h) + 40px);z-index:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to top, #000 62%, transparent 100%);
+  mask-image:linear-gradient(to top, #000 62%, transparent 100%);
   background:radial-gradient(58% 128% at 50% 128%, rgba(240,196,120,.20), rgba(186,132,62,.06) 52%, transparent 78%)}
 
 /* ── 반짝이는 별빛 ─────────────────────────────────────── */
@@ -3161,9 +3163,53 @@ const FW_STYLES = {
     coreA: .82, glowA: .71, canopyA: .73,
     boom: { vol: .046, hz: 92, lp: 1050, zing: 4, zingVol: .006 },
     cf: [[0, 60], [900, 44], [1900, 46]]
+  },
+  /* ── 2026-12-04 밤 — 목사님 새 지시 ───────────────────────────────
+     "그냥 흘러내리는 게 하지 말고, 큰 기둥으로 폭죽을 쏘고, 하늘에서 퍼지게 해줘."
+     아래로 늘어지는 대신, 화면 아래에서 굵은 빛기둥이 힘차게 솟고 위쪽 하늘에서
+     크게 터져 사방으로 퍼진다. 세 안 모두 기둥이 먼저 보이고 터지는 자리는 위쪽.
+     mode:'pillar' — fwShow()가 기둥과 폭발을 맡는다.
+     R = 퍼지는 반경(화면 폭 비율) · flat = 위에서 올려다본 원근으로 세로를 눌러 보이는 비율
+     layers = [별 비율, 속도 배율, 수명 최소, 수명 최대, 굵기 배율]
+     근거 수치: 폭죽-레퍼런스.md (터진 지름 ≈ 터진 높이의 0.72~0.85 · 별은 1초 안에
+     공기저항으로 감속 · 사례로 본 별 꼬리 길이는 반경의 25~40%) */
+  C: {                                  /* A안 · 기둥 + 한 번의 큰 방사형 폭발 */
+    mode: 'pillar', rise: .86, breakY: .155, col: 0,
+    colW: .115, colLen: .46, shed: 720, wob: .008,
+    R: .58, flat: .78, n: 250, drag: .952, g: .30, lift: 0,
+    layers: [[.54, 1.00, 1.00, 1.40, .66], [.30, .60, .78, 1.02, 1.05], [.16, .30, .42, .58, 1.55]],
+    ribW: [2.4, 4.8], ribA: .98, tl: .12, tr: 10, glitter: .05,
+    petals: 30,
+    coreA: 1.00, glowA: .95, canopyA: .90,
+    boom: { vol: .072, hz: 86, lp: 1200, zing: 6, zingVol: .010 },
+    cf: [[240, 56], [760, 40]]
+  },
+  D: {                                  /* B안 · 기둥 + 연달아 터지는 3발 */
+    mode: 'pillar', rise: .84, breakY: .150, col: 0,
+    colW: .125, colLen: .46, shed: 780, wob: .010,
+    R: .56, flat: .74, n: 200, drag: .952, g: .30, lift: 0,
+    layers: [[.54, 1.00, 1.00, 1.40, .66], [.30, .60, .78, 1.02, 1.05], [.16, .30, .42, .58, 1.55]],
+    ribW: [2.4, 4.8], ribA: .98, tl: .12, tr: 10, glitter: .05,
+    coreA: 1.00, glowA: .95, canopyA: .92,
+    subs: [
+      { dx: -.280, dy: .165, R: .285, n: 90, c: 2, at: .26, fly: .26, v: .62 },
+      { dx: .280, dy: .125, R: .265, n: 82, c: 4, at: .52, fly: .26, v: .56 }
+    ],
+    boom: { vol: .082, hz: 84, lp: 1150, zing: 6, zingVol: .010 },
+    cf: [[200, 62], [900, 46], [1600, 40]]
+  },
+  E: {                                  /* C안 · 기둥 + 크게 부풀었다 짧게 사그라지는 폭발 */
+    mode: 'pillar', rise: .90, breakY: .170, col: 0,
+    colW: .105, colLen: .46, shed: 700, wob: .007,
+    R: .58, flat: .92, n: 230, drag: .966, g: .15, lift: .26,
+    layers: [[.58, 1.00, .92, 1.24, .72], [.28, .58, .74, .98, 1.10], [.14, .30, .42, .58, 1.45]],
+    ribW: [2.4, 4.8], ribA: .96, tl: .13, tr: 11, glitter: .10,
+    coreA: 1.00, glowA: .90, canopyA: .94,
+    boom: { vol: .066, hz: 96, lp: 1400, zing: 8, zingVol: .012 },
+    cf: [[220, 58], [820, 44]]
   }
 };
-const FW_PICK = 'B';        /* 기본 배포 = B — A로 바꾸려면 이 글자만 'A'로 */
+const FW_PICK = 'C';        /* 2026-12-04 목사님 선택 = A안(기둥 → 한 번 크게) */
 const FW = FW_STYLES[FW_PICK];
 let fwParts = [], cfParts = [], fwRaf = null, fwLast = 0, fwW = 0, fwH = 0, fwOn = false;
 let fwShells = [];   /* 아래에서 올라가는 빛줄기 — 한 번에 한 줄기만 */
@@ -3174,6 +3220,59 @@ function fwA(hex, a) {
     Math.max(0, Math.min(1, a)).toFixed(3) + ')';
 }
 function cfReduced() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+/* 빛가닥 스프라이트 — 한 번만 그려 두고 별마다 늘렸다 줄여 찍는다(빠르고 부드럽다).
+   왼쪽은 투명, 오른쪽은 하얀 머리. 위아래를 깎아 빛줄기 모양으로 만든다. */
+const fwSpriteCache = {};
+function fwStreakSprite(col) {
+  if (fwSpriteCache[col]) return fwSpriteCache[col];
+  const W = 256, H = 48, cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  const lg = g.createLinearGradient(0, 0, W, 0);
+  lg.addColorStop(0, fwA(col, 0));
+  lg.addColorStop(.45, fwA(col, .34));
+  lg.addColorStop(.80, fwA(col, .84));
+  lg.addColorStop(.96, fwA('#fff6df', .98));
+  lg.addColorStop(1, 'rgba(255,255,255,.92)');
+  g.filter = 'blur(1.4px)';
+  g.fillStyle = lg;
+  g.beginPath();
+  g.moveTo(0, H / 2);
+  g.quadraticCurveTo(W * .55, H * .38, W, 0);
+  g.lineTo(W, H);
+  g.quadraticCurveTo(W * .55, H * .62, 0, H / 2);
+  g.closePath();
+  g.fill();
+  fwSpriteCache[col] = cv;
+  return cv;
+}
+/* 기둥 스프라이트 — 아래(머리)가 하얗게 달아오르고 위(꼬리)로 옅어지는 불줄기.
+   좌우 가장자리도 부드러워 '막대'의 곧은 선이 남지 않는다. */
+function fwColumnSprite() {
+  if (fwSpriteCache.__col) return fwSpriteCache.__col;
+  const W = 96, H = 256, cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  const hg = g.createLinearGradient(0, 0, W, 0);
+  hg.addColorStop(0, 'rgba(255,160,48,0)');
+  hg.addColorStop(.14, 'rgba(255,168,58,.55)');
+  hg.addColorStop(.30, 'rgba(255,214,150,.95)');
+  hg.addColorStop(.40, 'rgba(255,246,226,1)');
+  hg.addColorStop(.60, 'rgba(255,246,226,1)');
+  hg.addColorStop(.70, 'rgba(255,214,150,.95)');
+  hg.addColorStop(.86, 'rgba(255,168,58,.55)');
+  hg.addColorStop(1, 'rgba(255,160,48,0)');
+  g.fillStyle = hg; g.fillRect(0, 0, W, H);
+  const vg = g.createLinearGradient(0, 0, 0, H);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(.50, 'rgba(255,255,255,.30)');
+  vg.addColorStop(.86, 'rgba(255,255,255,.88)');
+  vg.addColorStop(1, 'rgba(255,255,255,1)');
+  g.globalCompositeOperation = 'destination-in';
+  g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  fwSpriteCache.__col = cv;
+  return cv;
+}
 function fwSize() {
   if (!fwCv || !fwCtx) return;
   const r = fwCv.getBoundingClientRect();
@@ -3299,6 +3398,143 @@ function fwLumine(x, y, cols, R, cnt) {
   if (!fwRaf) { fwLast = performance.now(); fwRaf = requestAnimationFrame(fxFrame); }
 }
 
+/* ── 상승 기둥 + 하늘 폭발 (2026-12-04 밤 목사님 지시) ─────────────
+   실제 폭죽의 상승 꼬리(rising tail)는 발사약 기체가 지나간 자리에 불티를 흘리며
+   올라간다. 그래서 기둥은 통짜 막대가 아니라 세 갈래로 꼬인 불줄기 + 흩날리는
+   불티로 그린다. 터진 뒤에도 기둥은 0.3초 동안 잔불처럼 남아 사라진다. */
+let fwPillars = [];    /* 아래에서 솟는 기둥 */
+
+/* 기둥 머리 위치 — 발사 직후가 가장 빠르고 꼭대기에서 멎는다(발사약 + 중력 감속) */
+function fwPillarPos(p, u) {
+  const e = Math.pow(u, p.exp === undefined ? 1.35 : p.exp);   /* 처음엔 천천히, 끝에 힘차게 */
+  const wob = Math.sin(u * 4.4 + p.ph) * p.wob * fwW * Math.sin(u * Math.PI);
+  return { x: p.x0 + (p.tx - p.x0) * e + wob,
+           y: p.y0 + (p.ty - p.y0) * e };
+}
+
+/* 기둥이 흘리는 불티 — 머리가 지나간 자리에 남아 뒤로 떨어지는 잔불 */
+function fwShed(x, y, hv, w, cols) {
+  if (fwParts.length > 760) return;          /* 60fps 예산 — 불티가 너무 많아지지 않게 */
+  const side = Math.random() < .5 ? -1 : 1, S = fwW / 1440;   /* 해상도에 맞춰 굵기 보정 */
+  fwParts.push({
+    k: 'ember', x: x + rand(-w * .62, w * .62), y: y + rand(-8, 8),
+    vx: hv.x * .04 + side * rand(8, 96) + rand(-24, 24),
+    vy: Math.min(0, hv.y * .035) + rand(-34, 26),
+    t: 0, life: rand(.45, 1.00), c: cols[(Math.random() * 3) | 0],
+    r: rand(1.4, 3.0) * S, drag: .988, g: fwH * .92, sd: rand(0, 6.28)
+  });
+}
+
+/* 기둥 하나 — 아래(x0,y0)에서 꼭대기(tx,ty)까지 dur초 동안 솟는다 */
+function fwPillar(x0, y0, tx, ty, dur, o) {
+  if (!fwCtx) return;
+  o = o || {};
+  fwPillars.push({
+    x0: x0, y0: y0, tx: tx, ty: ty, t: 0, dur: dur, hold: o.hold === undefined ? .30 : o.hold,
+    hx: x0, hy: y0,                            /* 직전 머리 — 불티 속도를 잰다 */
+    w: (o.w || .042) * fwW, len: (o.len || .40), exp: o.exp === undefined ? 1.35 : o.exp,
+    dim: o.dim === undefined ? 1 : o.dim,
+    shed: 0, shedRate: o.shed || 330, wob: o.wob === undefined ? .008 : o.wob,
+    ph: rand(0, 6.28), cols: o.cols || FW_COLS[0],
+    licks: Array.from({ length: 26 }, function () {
+      return { q: Math.random(), len: rand(.14, .40), w: rand(2.0, 4.2), dx: rand(-.5, .5),
+               a: rand(.30, .95), c: ['#ffd88a', '#fff2cf', '#ffae4a'][(Math.random() * 3) | 0] };
+    }),
+    broken: false, onBreak: o.onBreak || null
+  });
+  if (!fwRaf) { fwLast = performance.now(); fwRaf = requestAnimationFrame(fxFrame); }
+}
+
+/* ── 하늘 폭발의 별 — 꼬리가 달린 빛가닥 ─────────────────────────
+   굵기를 세 토막으로 나눠 머리에서 꼬리로 가늘어지고, 중력이 만든 포물선만큼
+   위로 휘인다. 사례(Storyblocks·Pinterest 금빛 폭발)에서 본 대로 꼬리는 짧고
+   두툼하며, 별마다 길이가 조금씩 달라 꽃잎처럼 뭉쳐 보인다. */
+const BS_SEG = [
+  { a: 1, b: .55, lw: 1.55, al: .96 },
+  { a: .55, b: .22, lw: .85, al: .52 },
+  { a: .22, b: 0, lw: .38, al: .24 }
+];
+
+/* 하늘 폭발 — 한 점에서 사방으로. 별은 공기저항으로 1초 안에 감속하고 중력에 조금씩
+   휘며 짧게 남는다(아래로 흘러내리지 않는다). 반경은 화면 폭 비율로 준다. */
+function fwSparkBurst(x, y, R, st, n, cols) {
+  if (!fwCtx) return;
+  const base = Math.min(fwW, fwH);
+  const flat = st.flat || .66;                /* 위에서 올려다본 원근 — 세로로 눌린 타원 */
+  const drag = st.drag, VF = (1 / 60) / (1 - drag);
+  const v0 = R / VF;
+  const cnt = Math.round(n || st.n);
+  const pet = st.petals || 26;                /* (미사용 — 예전 꽃잎 묶음) */
+  const S = fwW / 1440;                       /* 해상도에 맞춰 별 굵기 보정 */
+  fwParts.push({ k: 'core', x: x, y: y, t: 0, life: .38, r: base * .055, a: st.coreA, c1: cols[0], c2: cols[1] });
+  fwParts.push({ k: 'glow', x: x, y: y, t: 0, life: 1.05, r: R * .92, a: st.glowA, c1: cols[1], c2: cols[2] });
+  fwParts.push({ k: 'canopy', x: x, y: y, t: 0, life: .95, r: R * .58, a: st.canopyA, c1: cols[0], c2: cols[1] });
+  for (let L = 0; L < st.layers.length; L++) {
+    const ly = st.layers[L];
+    const m = Math.round(cnt * ly[0]);
+    for (let i = 0; i < m; i++) {
+      /* 고르게 퍼지되 별끼리 같은 선상에 줄서지 않도록 각도를 크게 흔든다 */
+      const a = (i / m) * Math.PI * 2 + rand(-.9, .9) * (Math.PI / m) + (L ? .11 : 0);
+      const v = v0 * ly[1] * rand(.70, 1.10);
+      const wq = Math.random();                     /* 가까운 별·먼 별의 굵기 차이 */
+      const wm = wq < .16 ? 1.55 : (wq < .60 ? 1.0 : .66);
+      fwParts.push({
+        k: 'bs', x: x + Math.cos(a) * 4, y: y + Math.sin(a) * 4 * flat,
+        vx: Math.cos(a) * v,
+        vy: Math.sin(a) * v * flat - (st.lift || 0) * v,
+        t: 0, life: rand(ly[2], ly[3]) * rand(.88, 1.12), c: cols[(i + L) % 3],
+        w: rand(st.ribW[0], st.ribW[1]) * ly[4] * wm * S, a: st.ribA,
+        drag: drag, g: base * st.g, tl: st.tl || .085, tr: st.tr || 8,
+        hot: cols[0], sd: rand(0, 6.28)
+      });
+    }
+  }
+  /* 반짝임 — 별들 사이에서 지글거리는 잔불 */
+  const gn = Math.round((st.glitter || 0) * cnt);
+  for (let i = 0; i < gn; i++) {
+    const a = rand(0, 6.2832), r0 = R * rand(.05, .55);
+    fwParts.push({
+      k: 'ember', x: x + Math.cos(a) * r0, y: y + Math.sin(a) * r0 * flat,
+      vx: Math.cos(a) * base * rand(.02, .10), vy: Math.sin(a) * base * rand(.02, .08),
+      t: 0, life: rand(.50, 1.25), c: cols[(Math.random() * 3) | 0],
+      r: rand(.9, 2.0), drag: .985, g: base * .32, sd: rand(0, 6.28)
+    });
+  }
+  if (!fwRaf) { fwLast = performance.now(); fwRaf = requestAnimationFrame(fxFrame); }
+}
+
+/* 세 안의 줄거리 — 모두 '기둥이 먼저, 하늘 폭발이 나중' */
+function fwShow(st) {
+  if (!fwCtx) return;
+  const bx = .5, by = st.breakY, cols0 = FW_COLS[st.col || 0];
+  if (cfReduced()) {                       /* 움직임 줄이기 — 기둥 없이 한 컷만 */
+    fwSparkBurst(fwW * bx, fwH * by, fwW * st.R * .8, st, Math.round(st.n * .3), cols0);
+    cfRain(12);
+    return;
+  }
+  fwPillar(fwW * bx, fwH * 1.02, fwW * bx, fwH * by, st.rise, {
+    w: st.colW, len: st.colLen, shed: st.shed, wob: st.wob, cols: cols0,
+    onBreak: function (bx2, by2) {
+      fwSparkBurst(bx2, by2, fwW * st.R, st, st.n, cols0);
+      fwBoom(0, st.boom.vol);
+      (st.subs || []).forEach(function (s) {
+        celTimers.push(setTimeout(function () {
+          if (!fwOn) return;
+          const sx = fwW * (bx + s.dx), sy = fwH * (by + s.dy), sc = FW_COLS[s.c];
+          /* 꼭대기에서 옆으로 작은 불덩이가 날아가 그 자리에서 또 터진다 — 연쇄 */
+          fwPillar(bx2, by2, sx, sy, s.fly || .24, {
+            w: .011, len: .20, shed: 150, wob: .004, cols: sc, hold: .10, exp: 1.0, dim: .55,
+            onBreak: function (sx2, sy2) {
+              fwSparkBurst(sx2, sy2, fwW * s.R, st, s.n, sc);
+              fwBoom(0, st.boom.vol * s.v);
+            }
+          });
+        }, (s.at || 0) * 1000));
+      });
+    }
+  });
+}
+
 /* 꽃가루 — 위에서 다발로 쏟아진다 (기존 색종이와 같은 모양·색) */
 function cfRain(n) {
   if (!fwCtx) return;
@@ -3404,6 +3640,89 @@ function fxFrame(now) {
     fwCtx.globalCompositeOperation = 'source-over';
   }
 
+  /* 1.7) 상승 기둥 — 아래에서 굵게 솟아 꼭대기에서 터진다 (2026-12-04 밤) */
+  if (fwPillars.length) {
+    fwCtx.globalCompositeOperation = 'lighter';
+    for (let i = fwPillars.length - 1; i >= 0; i--) {
+      const p = fwPillars[i];
+      p.t += dt;
+      const u = Math.min(1, p.t / p.dur);
+      const life2 = (p.broken ? Math.max(0, 1 - (p.t - p.dur) / p.hold) : 1) * Math.min(1, p.t / .05);
+      const c = fwPillarPos(p, u), c0 = fwPillarPos(p, Math.max(0, u - .16));
+      const hv = { x: (c.x - p.hx) / dt, y: (c.y - p.hy) / dt };
+      p.hx = c.x; p.hy = c.y;
+      if (!p.broken) {                     /* 아직 솟는 중 — 불티를 흘린다 */
+        p.shed += dt * p.shedRate;
+        while (p.shed >= 1) { p.shed -= 1; fwShed(c.x, c.y, hv, p.w, p.cols); }
+      }
+      /* 지나온 길 — 시작점보다 뒤로는 그리지 않는다 */
+      const dx = c.x - c0.x, dy = c.y - c0.y, dl = Math.hypot(dx, dy) || 1;
+      const trav2 = Math.hypot(c.x - p.x0, c.y - p.y0);
+      const L = Math.min(fwH * p.len, trav2);
+      const tx0 = c.x - dx / dl * L, ty0 = c.y - dy / dl * L;
+      const fl = .84 + .16 * Math.sin(p.t * 31 + p.ph);      /* 타는 불꽃의 떨림 */
+      /* 발사 불꽃 — 화면 맨 아래에서 발사약이 터지는 한 컷 */
+      if (p.t < .20) {
+        const mf = 1 - p.t / .20;
+        const mr = p.w * (1.1 + 2.4 * (1 - mf));
+        const mg = fwCtx.createRadialGradient(p.x0, fwH - 4, 0, p.x0, fwH - 4, mr);
+        mg.addColorStop(0, fwA('#fff6da', .38 * mf));
+        mg.addColorStop(.42, fwA('#ffc061', .16 * mf));
+        mg.addColorStop(1, fwA('#ff9a2e', 0));
+        fwCtx.fillStyle = mg; fwCtx.beginPath();
+        fwCtx.ellipse(p.x0, fwH - 4, mr, mr * .40, 0, 0, 6.2832); fwCtx.fill();
+      }
+      const gr = fwCtx.createLinearGradient(tx0, ty0, c.x, c.y);
+      gr.addColorStop(0, fwA('#ff8f1f', 0));
+      gr.addColorStop(.34, fwA('#ffb347', (.20 + .22 * u) * life2));
+      gr.addColorStop(.76, fwA('#ffd98a', .66 * life2));
+      gr.addColorStop(1, fwA('#fffdf1', .98 * life2));
+      fwCtx.lineCap = 'round';
+      /* ① 기둥 몸통 — 꼬리에서 머리로 가늘어지는 불줄기(스프라이트를 늘려 찍는다).
+         곧은 선·둥근 끝이 없어야 '막대기'로 보이지 않는다. */
+      const ang2 = Math.atan2(dy, dx);
+      fwCtx.save();
+      fwCtx.translate(c.x, c.y);
+      fwCtx.rotate(ang2);
+      fwCtx.globalAlpha = Math.min(1, .92 * life2 * fl * p.dim);
+      fwCtx.drawImage(fwColumnSprite(), -p.w / 2, -L, p.w, L);
+      fwCtx.globalAlpha = Math.min(1, .34 * life2 * fl * p.dim);
+      fwCtx.drawImage(fwColumnSprite(), -p.w * 1.15, -L * .92, p.w * 2.3, L * .92);
+      fwCtx.restore();
+      /* ④ 타고 오르는 불티 — 기둥 속을 위로 흐르는 짧은 빛가닥들(빗금이 아니라 흐름) */
+      for (let li = 0; li < p.licks.length; li++) {
+        const lk = p.licks[li];
+        const q = ((lk.q - p.t * .85) % 1 + 1) % 1;
+        const py2 = c.y + L * q;
+        const Lk = fwH * lk.len * (.55 + .45 * (1 - q)) * life2;
+        const al = (1 - q) * lk.a * life2 * fl;
+        if (al <= .02 || Lk < 4) continue;
+        fwCtx.save();
+        fwCtx.translate(c.x + lk.dx * p.w, py2);
+        fwCtx.rotate(-Math.PI / 2);
+        fwCtx.globalAlpha = Math.min(1, al);
+        fwCtx.drawImage(fwStreakSprite(lk.c), -Lk, -lk.w / 2, Lk, lk.w);
+        fwCtx.restore();
+      }
+      /* ⑤ 머리 불꽃 */
+      const hr = p.w * (.30 + .10 * Math.sin(p.t * 26));
+      const rg = fwCtx.createRadialGradient(c.x, c.y, 0, c.x, c.y, hr * 1.9);
+      rg.addColorStop(0, fwA('#ffffff', .98 * life2));
+      rg.addColorStop(.32, fwA('#ffe6b0', .70 * life2));
+      rg.addColorStop(.68, fwA('#ffab3e', .22 * life2));
+      rg.addColorStop(1, fwA('#ff9a2e', 0));
+      fwCtx.globalAlpha = 1; fwCtx.fillStyle = rg;
+      fwCtx.beginPath(); fwCtx.arc(c.x, c.y, hr * 1.9, 0, 6.2832); fwCtx.fill();
+      if (u >= 1 && !p.broken) {           /* 꼭대기 — 하늘 폭발 */
+        p.broken = true;
+        if (p.onBreak) p.onBreak(c.x, c.y);
+      }
+      if (p.broken && life2 <= 0) { fwPillars.splice(i, 1); continue; }
+    }
+    fwCtx.globalCompositeOperation = 'source-over';
+    fwCtx.globalAlpha = 1;
+  }
+
   /* 2) 폭죽 — 빛이라 더하기 합성으로 겹쳐 밝힌다 */
   fwCtx.globalCompositeOperation = 'lighter';
   let fwAlive = 0;
@@ -3468,7 +3787,7 @@ function fxFrame(now) {
          끝으로 갈수록 사라지는 빛가닥이 된다(2026-12-04 목사님 지시). */
       const sp = Math.hypot(p.vx, p.vy) || 1;
       const ux = p.vx / sp, uy = p.vy / sp;
-      const L = Math.min(fwW * .17, sp * dt * 13);          /* 꼬리 전체 길이 */
+      const L = Math.min(fwW * (p.tl || .17), sp * dt * (p.tr || 13));          /* 꼬리 전체 길이 */
       fwCtx.lineCap = 'butt';
       const seg = FW_RIB_SEG;
       for (let s = 0; s < seg.length; s++) {
@@ -3485,6 +3804,25 @@ function fxFrame(now) {
       }
       fwCtx.fillStyle = fwA('#ffffff', Math.pow(k, 1.4) * .90);
       fwCtx.beginPath(); fwCtx.arc(p.x, p.y, Math.max(.6, 1.7 * k), 0, 6.2832); fwCtx.fill();
+    } else if (p.k === 'bs') {
+      /* 하늘 폭발의 별 — 머리에서 꼬리로 가늘어지는 빛가닥(스프라이트를 늘려 찍는다).
+         머리는 하얗게 달아오르고, 꼬리는 뒤로 갈수록 사라진다. */
+      const sp = Math.hypot(p.vx, p.vy) || 1;
+      const L = Math.min(fwW * (p.tl || .10), sp * dt * (p.tr || 9)) * (.62 + .38 * k);
+      const tw = .86 + .14 * Math.sin(p.t * 12.5 + p.sd);
+      const hgt = Math.max(1.6, p.w * k * 0.95);
+      if (L > 3) {
+        fwCtx.save();
+        fwCtx.translate(p.x, p.y);
+        fwCtx.rotate(Math.atan2(p.vy, p.vx));
+        fwCtx.globalAlpha = Math.min(1, .18 + .82 * k) * tw;
+        fwCtx.drawImage(fwStreakSprite(p.c), -L, -hgt / 2, L, hgt);
+        fwCtx.restore();
+      }
+      if (k > .30) {                       /* 머리의 뜨거운 점 */
+        fwCtx.fillStyle = fwA('#fffdf2', .75 * (k - .30) / .70 * tw);
+        fwCtx.beginPath(); fwCtx.arc(p.x, p.y, Math.max(.5, hgt * .55), 0, 6.2832); fwCtx.fill();
+      }
     } else if (p.k === 'lum') {
       /* 빛비 — 가느다란 빛 가닥이 천천히 내려오며 서서히 사라진다 */
       const u2 = p.t / p.life;
@@ -3516,7 +3854,7 @@ function fxFrame(now) {
   if (!fwAlive) fwParts.length = 0;
   fwCtx.globalCompositeOperation = 'source-over';
 
-  if (!fwParts.length && !cfParts.length && !fwShells.length) {   /* 다 타면 캔버스를 비우고 멈춘다 */
+  if (!fwParts.length && !cfParts.length && !fwShells.length && !fwPillars.length) {   /* 다 타면 캔버스를 비우고 멈춘다 */
     fwCtx.clearRect(0, 0, fwW, fwH);
     fwRaf = null;
     return;
@@ -3536,6 +3874,13 @@ function startFx() {
   fwOn = true;
   fwSize();
   buildTwinkle();
+  if (FW.mode === 'pillar') {           /* 2026-12-04 밤 — 기둥 → 하늘 폭발 (C·D·E) */
+    FW.cf.forEach(r => {
+      celTimers.push(setTimeout(() => { if (fwOn) cfRain(r[1]); }, r[0]));
+    });
+    fwShow(FW);
+    return;
+  }
   if (cfReduced()) {                    /* 움직임 줄이기 — 상승 없이 폭발 한 컷만 */
     fwUmbrella(fwW * .5, fwH * .46, FW_COLS[0], 26, fwW * .38);
     cfRain(12);
@@ -3576,7 +3921,7 @@ function startFx() {
 function stopFx() {
   fwOn = false;
   if (fwRaf) { cancelAnimationFrame(fwRaf); fwRaf = null; }
-  fwParts.length = 0; cfParts.length = 0; fwShells.length = 0;
+  fwParts.length = 0; cfParts.length = 0; fwShells.length = 0; fwPillars.length = 0;
   if (fwCtx) {
     fwCtx.setTransform(1, 0, 0, 1, 0, 0);
     fwCtx.clearRect(0, 0, fwCv.width, fwCv.height);
