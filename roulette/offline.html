@@ -430,10 +430,10 @@ main{flex:1;display:flex;min-height:0;position:relative;z-index:1}
 .ov-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 
 /* 배경 플래시 1컷 · 골드 링 확산 · 빛줄기 */
-.ov-flash{position:absolute;inset:0;opacity:0;z-index:6;
-  background:radial-gradient(58% 58% at 50% 44%, rgba(255,240,205,.92), rgba(255,208,120,.30) 46%, transparent 74%)}
-.overlay.show .ov-flash{animation:ovflash .72s ease-out 1 both}
-@keyframes ovflash{0%{opacity:0}10%{opacity:.9}38%{opacity:.30}100%{opacity:0}}
+.ov-flash{position:absolute;inset:0;opacity:0;z-index:5;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(62% 62% at 50% 44%, rgba(255,244,214,.96), rgba(255,208,120,.42) 46%, rgba(255,196,96,.10) 74%, transparent 88%)}
+.overlay.show .ov-flash{animation:ovflash .95s cubic-bezier(.15,.7,.3,1) 1 both}
+@keyframes ovflash{0%{opacity:0}9%{opacity:1}34%{opacity:.55}100%{opacity:0}}
 .ov-ring{position:absolute;left:50%;top:calc(50% - var(--par-h)/2);width:min(62vw,660px);aspect-ratio:1;
   margin:-1px 0 0 -1px;border-radius:50%;border:2px solid rgba(247,214,140,0);opacity:0;z-index:1;
   transform:translate(-50%,-50%)}
@@ -1128,7 +1128,6 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:56}
     <div class="ov-rays"></div>
     <div class="ov-ring"></div>
     <div class="parade"><div class="parade-track" id="paradeTrack"></div></div>
-    <div class="ov-flash"></div>
   </div>
   <div class="win-card">
     <div class="win-badge">축하합니다</div>
@@ -1138,6 +1137,7 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:56}
     <div class="win-prog" id="winProg"></div>
     <div class="win-actions"><button class="btn-main" id="btnNext">확인</button></div>
   </div>
+  <div class="ov-flash" aria-hidden="true"></div>
 </div>
 
 <canvas class="confetti" id="confetti"></canvas>
