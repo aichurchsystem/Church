@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12263C">
+<title>AI 목회 도구 구독자 확인 — 목회도구 스토어</title>
+<meta name="description" content="구글 계정 이메일과 휴대폰 번호로 구독자 명단을 대조합니다. 확인되면 교회 인명부 10만 원 할인, 명단에 없으면 정가 33만 원으로 진행합니다.">
+<meta property="og:title" content="AI 목회 도구 구독자 확인 — 목회도구 스토어">
+<meta property="og:description" content="구글 계정 이메일과 휴대폰 번호로 구독자 명단을 대조합니다. 확인되면 교회 인명부 10만 원 할인, 명단에 없으면 정가 33만 원으로 진행합니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/store.css">
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">본문으로</a>
+
+<div class="ribbon"><div class="shell">
+  <span><b>교회 인명부</b> 시범 발급 중</span><span class="dot"></span>
+  <span>가상 인물 12명 <b>무료 체험</b> 공개</span><span class="dot"></span>
+  <span>1교회 1라이선스</span>
+</div></div>
+
+<header class="site-head"><div class="shell">
+  <a class="brand" href="index.html">
+    <span class="seal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M6.4 9.4h11.2" stroke="#1B2E44" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="9.2" stroke="#1B2E44" stroke-width="1.1" opacity=".45"/></svg></span>
+    <span>
+      <span class="brand-name">목회도구</span>
+      <span class="brand-sub">박재용 목사</span>
+    </span>
+  </a>
+  <nav class="nav" id="nav"><a href="directory.html">교회 인명부</a><a href="bible2027.html">성경 1년 1독</a><a href="roulette.html">추첨기</a><a href="snote.html">설교 노트</a><a href="pricing.html">요금</a></nav>
+  <div class="head-cta"><a class="btn btn-gold btn-sm" href="apply.html">도입 문의</a></div>
+  <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+</div>
+<div class="mobile-nav" id="mobileNav"><a href="directory.html">교회 인명부</a><a href="bible2027.html">성경 1년 1독</a><a href="roulette.html">추첨기</a><a href="snote.html">설교 노트</a><a href="pricing.html">요금</a><a class="btn btn-gold" href="apply.html">도입 문의</a></div>
+</header>
+
+<main id="main">
+
+<section class="page-head"><div class="shell">
+  <p class="crumb"><a href="index.html">목회도구</a> · <a href="pricing.html">요금</a> · 구독자 확인</p>
+  <h1>AI 목회 도구 구독자 확인</h1>
+  <p class="lead">구독할 때 쓴 구글 계정 이메일과 휴대폰 번호를 보내 주시면 구독자 명단과 대조합니다. 확인되면 교회 인명부 10만 원 할인이 주문서에 자동으로 잡힙니다. 명단에 없으면 정가 33만 원으로 그대로 진행하실 수 있습니다.</p>
+</div></section>
+
+<section class="section section--tight"><div class="shell">
+  <div class="note" style="margin-bottom:18px">
+    <span class="note-title">지금은 화면 확인용 시안입니다</span>
+    구독자 명단 시트와 확인 웹앱은 아직 연결하지 않았습니다. 지금 보내신 요청은 <b>확인 대기</b>로 남고, 담당이 명단을 확인한 뒤 문자로 알려드립니다.
+  </div>
+
+  <div class="grid-2 cols-form">
+    <form class="card" id="verifyForm" style="padding:24px" novalidate>
+      <div class="form-grid">
+        <div class="field full" data-field="vemail">
+          <label for="v-email">구글 계정 이메일<span class="req">*</span> <span class="hint">구독할 때 쓴 계정</span></label>
+          <input id="v-email" name="vemail" type="email" placeholder="name@gmail.com" autocomplete="email" inputmode="email">
+          <span class="err">이메일 주소를 확인해 주세요.</span>
+        </div>
+        <div class="field full" data-field="vphone">
+          <label for="v-phone">휴대폰 번호<span class="req">*</span> <span class="hint">구독 신청 때 적은 번호</span></label>
+          <input id="v-phone" name="vphone" type="tel" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel">
+          <span class="err">휴대폰 번호를 숫자로 적어 주세요. (예: 010-1234-5678)</span>
+        </div>
+        <div class="field full" data-field="vchurch">
+          <label for="v-church">교회명 <span class="hint">선택 — 명단과 함께 확인합니다</span></label>
+          <input id="v-church" name="vchurch" type="text" placeholder="○○교회" autocomplete="organization">
+          <span class="err"></span>
+        </div>
+      </div>
+
+      <div class="divider" style="margin:18px 0"></div>
+      <label class="consent">
+        <input type="checkbox" id="v-agree" name="vagree">
+        <span>구독자 확인을 위해 이메일과 휴대폰 번호를 명단과 대조하는 데 동의합니다. 확인 목적으로만 쓰고, 결과 안내 뒤에는 따로 보관하지 않습니다. (<a href="privacy.html" style="text-decoration:underline">개인정보 처리방침</a>)</span>
+      </label>
+      <p class="err" id="vAgreeErr" style="font-size:12.5px;color:#B0563C;display:none;margin-top:6px">동의에 체크해 주세요.</p>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-gold">구독 확인 요청</button>
+        <span class="form-note">확인은 영업일 기준 1~2일 걸립니다.</span>
+      </div>
+    </form>
+
+    <aside style="display:grid;gap:12px">
+      <div class="card" id="vStatus" data-state="before" style="padding:20px">
+        <p class="eyebrow">확인 상태</p>
+        <p style="margin-top:10px"><span class="vs-chip" id="vChip">확인 전</span></p>
+        <p class="vs-msg" id="vMsg">아직 확인을 요청하지 않았습니다. 위에 구독 계정을 적어 보내 주세요.</p>
+        <ul class="vs-steps" id="vSteps">
+          <li data-step="before" data-on="true"><b>확인 전</b><span>요청 전입니다. 금액은 정가 33만 원으로 계산됩니다.</span></li>
+          <li data-step="pending"><b>확인 중</b><span>명단과 대조하고 있습니다. 확인되면 문자로 알려드립니다. 그때까지는 정가로 접수됩니다.</span></li>
+          <li data-step="ok"><b>확인됨</b><span>주문서에서 구독자 할인 −10만 원이 자동으로 잡힙니다(23만 원).</span></li>
+          <li data-step="none"><b>명단에 없음</b><span>구독 기록을 찾지 못했습니다. 정가 33만 원으로 진행하시거나, 담당에게 문의해 주세요.</span></li>
+        </ul>
+      </div>
+      <div class="card" style="padding:18px 20px">
+        <h4 style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#8A6A32">미자립·개척 교회 할인</h4>
+        <p style="margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink-2)">이 할인은 구독자 확인과 따로, <b>담당이 교회명을 확인</b>해 적용합니다. 서류는 받지 않습니다. 두 할인이 함께 적용되면 13만 원입니다.</p>
+      </div>
+      <div class="card" style="padding:18px 20px">
+        <h4 style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#8A6A32">개인정보</h4>
+        <p style="margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink-2)">이메일과 휴대폰 번호는 구독 여부 확인에만 씁니다. 화면과 문서에는 <b>010-****-3683</b>처럼 가려서 남깁니다.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="card receipt" id="vReceipt" style="margin-top:22px;padding:24px;border-color:rgba(201,169,109,.7)">
+    <p class="eyebrow" style="color:#8A6A32">접수 내용</p>
+    <h2 class="sec-title" id="vReceiptTitle" style="font-size:24px;margin-top:6px">구독 확인 요청을 접수했습니다</h2>
+    <p class="sec-lead" id="vReceiptLead">시안이라 실제로 전송되지는 않았습니다. 명단 대조가 연결되면 이 화면에서 바로 결과가 나오고, 결과는 문자로도 알려드립니다.</p>
+    <div id="vReceiptBody" style="margin-top:16px"></div>
+    <div class="badge-line" style="margin-top:18px">
+      <button type="button" class="btn btn-navy btn-sm" id="vCopy">내용 복사</button>
+      <a class="btn btn-line-dark btn-sm" href="mailto:pjy53283683@gmail.com">메일로 보내기</a>
+      <a class="btn btn-line-dark btn-sm" href="order.html">주문서로 이동</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" id="states"><div class="shell">
+  <div class="sec-head"><div>
+    <p class="eyebrow">표시 예시</p>
+    <h2 class="sec-title">확인 결과는 이렇게 보입니다</h2>
+    <p class="sec-lead">주문서와 이 화면에서 같은 표시를 씁니다. 확인되지 않았는데 할인이 적용된 것처럼 보이지 않게 했습니다.</p>
+  </div></div>
+  <div class="vs-demo">
+    <div class="card" data-state="before"><span class="vs-chip">확인 전</span><p class="cap">BEFORE</p><p>요청 전입니다. 합계는 정가 <b>33만 원</b>으로 계산됩니다.</p></div>
+    <div class="card" data-state="ok"><span class="vs-chip">확인됨</span><p class="cap">CONFIRMED</p><p>명단에서 찾았습니다. 구독자 할인 <b>−10만 원</b>이 자동 적용되어 <b>23만 원</b>이 됩니다.</p></div>
+    <div class="card" data-state="none"><span class="vs-chip">명단에 없음</span><p class="cap">NOT FOUND</p><p>구독 기록을 찾지 못했습니다. <b>정가 33만 원</b>으로 진행하시거나 담당에게 문의해 주세요.</p></div>
+  </div>
+  <div class="note" style="margin-top:16px;font-size:12.5px">
+    <b>확인 중</b>은 요청을 받아 명단을 대조하는 동안의 상태입니다. 확인 중에는 할인이 잡히지 않고, 확인이 끝나야 주문서에 반영됩니다.
+  </div>
+</div></section>
+
+<section class="section section--tight"><div class="shell"><div class="grid-2" style="gap:22px">
+  <div class="note"><span class="note-title">요금으로</span>33만 → 23만 → 13만 원 사다리는 <a href="pricing.html" style="text-decoration:underline">요금 안내</a>에 있습니다.</div>
+  <div class="note"><span class="note-title">바로 주문</span>확인 없이도 정가로 주문하실 수 있습니다. <a href="order.html" style="text-decoration:underline">주문서 작성</a></div>
+</div></div></section>
+
+<script src="assets/js/verify.js"></script>
+
+</main>
+
+<footer class="site-foot"><div class="shell">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html">
+        <span class="seal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M6.4 9.4h11.2" stroke="#1B2E44" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="9.2" stroke="#1B2E44" stroke-width="1.1" opacity=".45"/></svg></span>
+        <span><span class="brand-name">목회도구</span></span>
+      </a>
+      <p>박재용 목사가 교회 현장에서 쓰려고 만들고, 함께 쓰고 있는 목회 프로그램입니다. 교회 인명부 · 성경 1년 1독 · 경품 추첨기 · 설교 노트.</p>
+      <div class="foot-biz">
+        <b>상호</b> 목회도구 (가칭) · <b>대표</b> 박재용<br>
+        <b>사업자등록·통신판매업 신고</b> 정식 판매 전 등록<br>
+        <b>입금 계좌</b> 신청 후 문자로 안내
+      </div>
+    </div>
+    <div>
+      <h4>프로그램</h4>
+      <div class="foot-links">
+        <a href="directory.html">교회 인명부</a>
+        <a href="bible2027.html">성경 1년 1독</a>
+        <a href="roulette.html">경품 추첨기</a>
+        <a href="snote.html">설교 노트</a>
+        <a href="pricing.html">요금 안내</a>
+      </div>
+    </div>
+    <div>
+      <h4>이용 안내</h4>
+      <div class="foot-links">
+        <a href="apply.html">도입 문의</a>
+        <a href="order.html">주문서 작성</a>
+        <a href="terms.html">이용약관</a>
+        <a href="privacy.html">개인정보 처리방침</a>
+        <a href="directory.html#demo">무료 체험</a>
+      </div>
+    </div>
+    <div class="foot-contact">
+      <h4>문의</h4>
+      <div class="foot-links">
+        <a href="tel:010-5328-3683">010-5328-3683</a>
+        <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a>
+        <a href="apply.html">문의 폼으로 보내기</a>
+      </div>
+      <p style="margin-top:10px;font-size:12.5px;line-height:1.65;color:rgba(232,223,203,.5)">
+        문의는 폼으로 받습니다. 접수 순서대로 담당(에스더)이 확인해 답을 드립니다.
+      </p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <span>© 2026 박재용. 목회도구 스토어.</span>
+    <span>이 사이트의 화면은 가상 인물로 만든 예시 화면입니다.</span>
+  </div>
+</div></footer>
+<script src="assets/js/store.js"></script>
+</body>
+</html>
