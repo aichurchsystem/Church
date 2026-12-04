@@ -9,6 +9,7 @@
 @media screen {
 
 :root {
+  color-scheme: dark;          /* 스크롤바·셀렉트·숫자 입력 같은 브라우저 기본 부품도 어둡게 */
   /* store.css 의 의미 변수를 흑금 값으로 바꿔 끼운다 */
   --paper: #12100C;
   --cream: #1A160F;
