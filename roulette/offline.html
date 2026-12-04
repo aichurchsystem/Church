@@ -3300,14 +3300,18 @@ function fxFrame(now) {
         continue;
       }
       const c = fwShellPath(p, u), c0 = fwShellPath(p, Math.max(0, u - .05));
-      const w = 1.5 + 6.0 * u;
+      const w = 2.0 + 7.0 * u;
       const dx = c.x - c0.x, dy = c.y - c0.y, dl = Math.hypot(dx, dy) || 1;
-      const L = 60 + 150 * u;
+      const L = 80 + 180 * u;
       const tx0 = c.x - dx / dl * L, ty0 = c.y - dy / dl * L;
       const gr = fwCtx.createLinearGradient(tx0, ty0, c.x, c.y);
       gr.addColorStop(0, fwA('#ffb84a', 0));
-      gr.addColorStop(.45, fwA('#ffcf76', .14 + .30 * u));
-      gr.addColorStop(1, fwA('#fff3d2', .85));
+      gr.addColorStop(.45, fwA('#ffcf76', .20 + .34 * u));
+      gr.addColorStop(1, fwA('#fff6e0', .95));
+      /* 바깥 번짐 — 멀리서도 빛줄기가 보이게 */
+      fwCtx.strokeStyle = fwA('#ffd98e', .10 + .16 * u);
+      fwCtx.lineWidth = w * 3.2;
+      fwCtx.beginPath(); fwCtx.moveTo(tx0, ty0); fwCtx.lineTo(c.x, c.y); fwCtx.stroke();
       fwCtx.strokeStyle = gr; fwCtx.lineWidth = w;
       fwCtx.beginPath(); fwCtx.moveTo(tx0, ty0); fwCtx.lineTo(c.x, c.y); fwCtx.stroke();
       fwCtx.strokeStyle = fwA('#ffffff', .50 + .38 * u); fwCtx.lineWidth = Math.max(1, w * .40);
