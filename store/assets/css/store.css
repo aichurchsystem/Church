@@ -103,6 +103,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .brand .seal svg { width: 21px; height: 21px; }
 .brand-name { font-family: var(--serif); font-size: 19px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
+.site-head .brand-name-lg { font-size: 25px; letter-spacing: -.02em; white-space: nowrap; }
 .brand-sub { font-size: 12.5px; color: rgba(240, 231, 210, .62); letter-spacing: .04em; line-height: 1.2; }
 .nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 .nav a {
@@ -578,6 +579,7 @@ table.tbl tbody tr.is-pick td:first-child { box-shadow: inset 3px 0 0 var(--gold
   .foot-grid .foot-contact { grid-column: 1 / -1; }
   .cta h3 { font-size: 21px; }
   .brand-sub { display: none; }
+  .site-head .brand-name-lg { font-size: 20px; }
 
   /* 표는 카드처럼 — 가로 넘침 0 */
   table.tbl thead { display: none; }
