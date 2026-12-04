@@ -2,12 +2,12 @@
 "app": "박재용 목사 목회 일지",
 "source": "google-calendar",
 "calendar": "pjy53283683@gmail.com",
-"generated": "2026-12-04T01:43:44+09:00",
+"generated": "2026-12-04T11:43:38+09:00",
 "range": {
 "from": "2026-10-20",
 "to": "2027-08-31"
 },
-"count": 181,
+"count": 182,
 "events": [
 {
 "uid": "3obv1tpuvniong3nlhvr7mkcpk",
@@ -386,6 +386,16 @@
 "summary": "이하빈 권찰 자녀 카테터 시술",
 "location": "아산병원",
 "desc": "우리 교회 성도 이하빈 권찰의 자녀 카테터 시술. 시술 시간 미정 — 확인 필요. 문병·심방 준비.",
+"allDay": true,
+"color": ""
+},
+{
+"uid": "coq3ad1o6di3gbb26cs34b9kcgsmabb16gsj4b9m64o30ob26crm2cj2co",
+"start": "2026-12-10",
+"end": "2026-12-11",
+"summary": "붕어빵 전달식",
+"location": "",
+"desc": "12월 10일\n붕어빵 전달식(오산수청교회) 참석 여부",
 "allDay": true,
 "color": ""
 },
