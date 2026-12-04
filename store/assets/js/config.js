@@ -3,4 +3,4 @@
      '확인 중(접수)'까지만 남고 할인은 잡히지 않습니다.
    · 주소가 정해지면 이 한 줄만 바꾸면 verify.html과 주문서가 함께 따라옵니다.
    · 앱스크립트 주소·시트 ID는 공개 저장소에 올리지 않습니다. (배포 뒤 주석으로만 관리) */
-window.MJ_STORE = window.MJ_STORE || { verifyEndpoint: '' };
+window.MJ_STORE = window.MJ_STORE || { verifyEndpoint: 'https://script.google.com/macros/s/AKfycbwwDuv6FR03aUWF9qBEfRSUnidnydrZHoNF0lobUxXw4JIfObZLTBjwfjWq08um0nApBQ/exec' };
