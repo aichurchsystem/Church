@@ -3134,6 +3134,37 @@ const FW_RIB_SEG = [
   { a: .60, b: .26, lw: .55, al: .40 },
   { a: .26, b: 0, lw: .22, al: .15 }
 ];
+/* ── 폭죽 은은함 설정 (2026-12-04 목사님 지시) ───────────────────
+   "폭죽은 지금 이렇게 빨리 안 터지고, 좀 은은하게 터졌으면 좋겠어."
+   예전에는 여섯 지점이 0.22초 간격으로 연달아 터져 전체 3.5초에 끝나 급했다.
+   지점 간격을 넓히고, 살이 떠오르고 흩어져 내려앉는 시간을 늘려 여유 있게 만든다.
+   빛가닥 수·굵기·밝기를 조금 낮춰 화면을 덮되 부드럽게 퍼지고, 폭발음도 낮고 여리게.
+   버드나무형(위로 솟았다가 넓게 퍼져 내려옴)·좌우 끝까지 덮는 범위·카드 뒤 비우기는 그대로.
+   B = 기본 배포판(약 6초, 많이 은은하게) · A = 선택안(약 4.5초, 지금에 조금 가깝게) */
+const FW_STYLES = {
+  A: {
+    gap: 320, rise: .66,                                  /* 발사 간격(ms) · 빛줄기 상승(초) */
+    n: [56, 60, 56, 52, 52, 52],                          /* 지점별 빛가닥 수 */
+    ribLife: [1.80, 2.10], ribW: [1.4, 2.7], ribA: .92,   /* 살 수명·굵기·밝기 배율 */
+    emberN: 20, emberLife: [1.50, 2.00],                  /* 흘러내리는 불똥 */
+    lumN: 16, lumLife: [1.55, 2.00],                      /* 빛비 */
+    coreA: .98, glowA: .94, canopyA: .95,                 /* 중심 섬광·빛무리·우산 천 밝기 배율(1=지금) */
+    boom: { vol: .062, hz: 104, lp: 1300, zing: 5, zingVol: .0085 },
+    cf: [[0, 66], [700, 50], [1500, 54]]                  /* 꽃가루 [시각, 개수] */
+  },
+  B: {
+    gap: 500, rise: .82,
+    n: [46, 50, 46, 42, 42, 42],
+    ribLife: [2.30, 2.60], ribW: [1.2, 2.3], ribA: .74,
+    emberN: 16, emberLife: [1.80, 2.50],
+    lumN: 12, lumLife: [1.90, 2.40],
+    coreA: .82, glowA: .71, canopyA: .73,
+    boom: { vol: .046, hz: 92, lp: 1050, zing: 4, zingVol: .006 },
+    cf: [[0, 60], [900, 44], [1900, 46]]
+  }
+};
+const FW_PICK = 'B';        /* 기본 배포 = B — A로 바꾸려면 이 글자만 'A'로 */
+const FW = FW_STYLES[FW_PICK];
 let fwParts = [], cfParts = [], fwRaf = null, fwLast = 0, fwW = 0, fwH = 0, fwOn = false;
 let fwShells = [];   /* 아래에서 올라가는 빛줄기 — 한 번에 한 줄기만 */
 
@@ -3210,7 +3241,7 @@ function fwLaunch(tx, ty, cols, n, spd, dur) {
 /* ── 버드나무형 폭발 (2026-12-04 목사님 지시) ───────────────────
    위로 솟았다가 아래로 길게 늘어져 떨어지는 빛비 — 목사님이 좋아하신 형태 그대로.
    살은 지금 속도 방향으로 꼬리를 끌며 움직인다(그리는 쪽은 fxFrame의 'rib').
-   살 수명은 1.65~1.95초로 두어 여러 발을 올려도 4초 안쪽에 사그라든다.
+   살 수명은 FW_STYLES가 정한다 — B 기본판은 2.3~2.6초로 길게 늘어져 천천히 사그라든다.
    R — 살이 처음 닿는 반경(px). 여러 지점에서 터뜨리므로 화면 폭의 34~40%를 쓴다. */
 function fwUmbrella(x, y, cols, n, R) {
   if (!fwCtx) return;
@@ -3218,9 +3249,9 @@ function fwUmbrella(x, y, cols, n, R) {
   n = n || 44; R = R || fwW * .21;         /* R — 살 끝이 닿는 반경(px) */
   /* drag .955 · 살 수명(약 2초) 기준: 속도 1px/s 가 실제로 가는 거리 */
   const VF = .300, v0 = R / VF;
-  fwParts.push({ k: 'core', x: x, y: y, t: 0, life: .58, r: base * .055, c1: cols[0], c2: cols[1] });
-  fwParts.push({ k: 'glow', x: x, y: y, t: 0, life: 1.05, r: R * 1.15, c1: cols[1], c2: cols[2] });
-  fwParts.push({ k: 'canopy', x: x, y: y, t: 0, life: .95, r: R * .60, c1: cols[0], c2: cols[1] });
+  fwParts.push({ k: 'core', x: x, y: y, t: 0, life: .62, r: base * .055, a: FW.coreA, c1: cols[0], c2: cols[1] });
+  fwParts.push({ k: 'glow', x: x, y: y, t: 0, life: 1.15, r: R * 1.15, a: FW.glowA, c1: cols[1], c2: cols[2] });
+  fwParts.push({ k: 'canopy', x: x, y: y, t: 0, life: 1.05, r: R * .60, a: FW.canopyA, c1: cols[0], c2: cols[1] });
   for (let i = 0; i < n; i++) {
     const q = n === 1 ? .5 : i / (n - 1);
     /* 위쪽 ±52도 안에서만 뻗어 버드나무 모양을 지키고, 좌우로 닿는 거리는 R이 정한다 */
@@ -3230,16 +3261,17 @@ function fwUmbrella(x, y, cols, n, R) {
       k: 'rib', x: x, y: y,
       vx: Math.cos(a) * v * 1.18,           /* 옆으로 뻗는 폭은 각도(±52도)로만 제한한다 */
       vy: Math.sin(a) * v,
-      t: 0, life: rand(1.65, 1.95), c: cols[i % 3], w: rand(1.5, 2.9),
+      t: 0, life: rand(FW.ribLife[0], FW.ribLife[1]), c: cols[i % 3],
+      w: rand(FW.ribW[0], FW.ribW[1]), a: FW.ribA,
       drag: .955, g: base * .70             /* 중력을 키워 꼭대기에서 아래로 돌려세운다 */
     });
   }
   /* 살 끝에서 흘러내리는 불똥 — 아래로만 떨어진다 */
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < FW.emberN; i++) {
     const a = rand(-Math.PI * .88, -Math.PI * .12), v = v0 * rand(.34, .60);
     fwParts.push({
       k: 'ember', x: x + Math.cos(a) * R * rand(.12, .42), y: y + Math.sin(a) * R * rand(.12, .42),
-      vx: Math.cos(a) * v * .22, vy: Math.sin(a) * v * .44, t: 0, life: rand(1.45, 1.95),
+      vx: Math.cos(a) * v * .22, vy: Math.sin(a) * v * .44, t: 0, life: rand(FW.emberLife[0], FW.emberLife[1]),
       c: cols[(Math.random() * 3) | 0], r: rand(1.1, 2.2), drag: .992, g: base * .46, sd: rand(0, 6.28)
     });
   }
@@ -3252,14 +3284,14 @@ function fwLumine(x, y, cols, R, cnt) {
   if (!fwCtx || cfReduced()) return;
   const base = Math.min(fwW, fwH);
   R = R || fwW * .21;
-  const N = Math.round(cnt || rand(28, 38));
+  const N = Math.round(cnt || rand(FW.lumN * .85, FW.lumN * 1.15));
   for (let i = 0; i < N; i++) {
     const a = rand(0, Math.PI * 2), r0 = R * rand(.10, .55);
     fwParts.push({
       k: 'lum',
       x: x + Math.cos(a) * r0, y: y + Math.sin(a) * r0 * .8,
       vx: Math.cos(a) * base * rand(.003, .014), vy: base * rand(.012, .040),
-      t: 0, life: rand(1.50, 1.95), c: cols[(Math.random() * 3) | 0],
+      t: 0, life: rand(FW.lumLife[0], FW.lumLife[1]), c: cols[(Math.random() * 3) | 0],
       len: rand(90, 190), w: rand(1.2, 2.6),
       drag: .997, g: base * rand(.030, .055), sd: rand(0, 6.28)
     });
@@ -3325,7 +3357,7 @@ function fxFrame(now) {
       if (u >= 1) {                       /* 꼭대기 — 우산이 터지고 빛비가 내린다 */
         fwShells.splice(i, 1);
         fwUmbrella(p.tx, p.ty, p.cols, p.n, p.spd);
-        fwLumine(p.tx, p.ty, p.cols, p.spd, 16);
+        fwLumine(p.tx, p.ty, p.cols, p.spd);
         continue;
       }
       const c = fwShellPath(p, u), c0 = fwShellPath(p, Math.max(0, u - .05));
@@ -3382,10 +3414,11 @@ function fxFrame(now) {
     const k = 1 - p.t / p.life;             /* 1 → 0 */
     if (p.k === 'core') {
       const r = p.r * (.60 + (1 - k) * 1.9);
+      const a0 = (p.a === undefined ? 1 : p.a);
       const g = fwCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
-      g.addColorStop(0, fwA('#ffffff', .98 * Math.pow(k, .55)));
-      g.addColorStop(.18, fwA(p.c1, .90 * Math.pow(k, .65)));
-      g.addColorStop(.50, fwA(p.c2, .38 * Math.pow(k, 1.1)));
+      g.addColorStop(0, fwA('#ffffff', a0 * .98 * Math.pow(k, .55)));
+      g.addColorStop(.18, fwA(p.c1, a0 * .90 * Math.pow(k, .65)));
+      g.addColorStop(.50, fwA(p.c2, a0 * .38 * Math.pow(k, 1.1)));
       g.addColorStop(1, fwA(p.c2, 0));
       fwCtx.fillStyle = g;
       fwCtx.beginPath(); fwCtx.arc(p.x, p.y, r, 0, 6.2832); fwCtx.fill();
@@ -3393,9 +3426,10 @@ function fxFrame(now) {
     }
     if (p.k === 'glow') {
       const r = p.r * (.25 + (1 - k) * .95);
+      const a0 = (p.a === undefined ? 1 : p.a);
       const g = fwCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
-      g.addColorStop(0, fwA(p.c1, .24 * k));
-      g.addColorStop(.45, fwA(p.c2, .10 * k));
+      g.addColorStop(0, fwA(p.c1, .24 * k * a0));
+      g.addColorStop(.45, fwA(p.c2, .10 * k * a0));
       g.addColorStop(1, fwA(p.c2, 0));
       fwCtx.fillStyle = g;
       fwCtx.beginPath(); fwCtx.arc(p.x, p.y, r, 0, 6.2832); fwCtx.fill();
@@ -3403,9 +3437,10 @@ function fxFrame(now) {
     }
     if (p.k === 'canopy') {                  /* 우산 천 — 위쪽 반원이 넓게 퍼진다 */
       const r = p.r * (.30 + (1 - k) * 1.00);
+      const a0 = (p.a === undefined ? 1 : p.a);
       const g = fwCtx.createRadialGradient(p.x, p.y, r * .08, p.x, p.y, r);
-      g.addColorStop(0, fwA(p.c1, .15 * k));
-      g.addColorStop(.55, fwA(p.c2, .07 * k));
+      g.addColorStop(0, fwA(p.c1, .15 * k * a0));
+      g.addColorStop(.55, fwA(p.c2, .07 * k * a0));
       g.addColorStop(1, fwA(p.c2, 0));
       fwCtx.beginPath(); fwCtx.arc(p.x, p.y, r, Math.PI, Math.PI * 2); fwCtx.closePath();
       fwCtx.fillStyle = g; fwCtx.fill();
@@ -3441,7 +3476,7 @@ function fxFrame(now) {
         /* 꼬리는 지나온 길 — 중력이 만든 포물선만큼 위로 살짝 휘여야
            물방울이 떨어지듯 보인다(직선 막대가 아니다) */
         const sa = L * q.a / sp, sb = L * q.b / sp;
-        fwCtx.strokeStyle = fwA(p.c, q.al * Math.pow(k, 1.05));
+        fwCtx.strokeStyle = fwA(p.c, q.al * Math.pow(k, 1.05) * (p.a === undefined ? 1 : p.a));
         fwCtx.lineWidth = Math.max(.5, p.w * k * q.lw * 1.7);
         fwCtx.beginPath();
         fwCtx.moveTo(p.x - ux * L * q.a, p.y - uy * L * q.a - .5 * p.g * sa * sa);
@@ -3507,32 +3542,33 @@ function startFx() {
     return;
   }
   /* 화면 전체에 넓게 — 좌·중·우, 위·중간 높이 여섯 지점 (2026-12-04 목사님 지시).
-     예전에는 가운데 한 곳에서 두 발만 올렸고 옆 퍼짐도 화면 폭의 21%로 좁혔다.
-     이제는 0.22초 간격으로 여섯 지점에서 올라가 각자 반경 34~40%로 퍼진다.
      줄기는 그대로 버드나무형 — 아래에서 빛이 솟아 꼭대기에서 우산처럼 퍼진 뒤
      아래로 길게 흘러내린다. 반경이 화면 폭의 34% 이상이라 이웃 지점끼리 겹치고,
      여섯 지점을 합치면 좌우 끝까지 화면 전체를 덮는다.
      ※ 카드는 세로 19~54% · 폭 16%로 작아져 있다. 그 바로 뒤 정면에는 발을 두지 않고
        좌우·위·아래 테두리 바깥에 배치해, 카드 글자는 잠기지 않고 폭죽만 둘레에서 보인다.
-     첫 발 0.00초 → 마지막 발 1.10초 + 상승 0.55초 + 살 1.95초 = 전체 3.6초(4초 안쪽). */
-  const shots = [
-    { at: 0,    x: .13, y: .27, c: 0, n: 58, R: .38, dur: .55 },
-    { at: 220,  x: .50, y: .12, c: 4, n: 62, R: .40, dur: .55 },
-    { at: 440,  x: .87, y: .27, c: 2, n: 58, R: .38, dur: .55 },
-    { at: 660,  x: .25, y: .58, c: 1, n: 54, R: .36, dur: .55 },
-    { at: 880,  x: .75, y: .58, c: 3, n: 54, R: .36, dur: .55 },
-    { at: 1100, x: .50, y: .76, c: 0, n: 54, R: .34, dur: .55 }
+     2026-12-04 목사님 지시로 '은은하게' — 발사 간격·상승·살 수명을 FW_STYLES가 정한다.
+     B(기본) = 마지막 발 2.5초 + 상승 0.82초 + 살 2.6초 = 전체 약 5.9초 */
+  const spots = [
+    { x: .13, y: .27, c: 0, R: .38 },
+    { x: .50, y: .12, c: 4, R: .40 },
+    { x: .87, y: .27, c: 2, R: .38 },
+    { x: .25, y: .58, c: 1, R: .36 },
+    { x: .75, y: .58, c: 3, R: .36 },
+    { x: .50, y: .76, c: 0, R: .34 }
   ];
+  const shots = spots.map((s, i) => ({ at: i * FW.gap, x: s.x, y: s.y, c: s.c,
+    n: FW.n[i] || 50, R: s.R, dur: FW.rise }));
   shots.forEach(s => celTimers.push(setTimeout(() => {
     if (!fwOn) return;
     fwLaunch(s.x, s.y, FW_COLS[s.c], s.n, fwW * s.R, s.dur);
   }, s.at)));
-  /* 폭발음 — 빛줄기가 꼭대기에 닿는 순간마다. 많이 겹치므로 한 발은 낮게. */
+  /* 폭발음 — 빛줄기가 꼭대기에 닿는 순간마다. 많이 겹치므로 한 발은 살짝만 크게. */
   shots.forEach((s, i) => celTimers.push(setTimeout(() => {
-    if (fwOn) fwBoom(0, i === 1 ? .07 : .05);
+    if (fwOn) fwBoom(0, FW.boom.vol * (i === 1 ? 1.15 : 1));
   }, s.at + s.dur * 1000)));
-  /* 꽃가루 — 지난 판보다 조금 일찍 끝나도록 수명만 짧게(전체 연출 4초 안쪽) */
-  [[0, 70], [620, 52], [1240, 58]].forEach(r => {
+  /* 꽃가루 — 폭죽이 은은해진 만큼 시각도 넓게 편다 */
+  FW.cf.forEach(r => {
     celTimers.push(setTimeout(() => { if (fwOn) cfRain(r[1]); }, r[0]));
   });
 }
@@ -3661,27 +3697,28 @@ function percussion() {
 function fwBoom(delay, vol) {
   const a = actx(); if (!a) return;
   const t = a.currentTime + (delay || 0);
-  const v = vol || .08;
+  const B = FW.boom;
+  const v = vol || B.vol;
   /* 낮은 쿵 — 사인 저음이 빠르게 떨어지며 사라진다 */
   const o = a.createOscillator(), g = a.createGain();
   o.type = 'sine';
-  o.frequency.setValueAtTime(118, t);
-  o.frequency.exponentialRampToValueAtTime(38, t + .26);
+  o.frequency.setValueAtTime(B.hz, t);
+  o.frequency.exponentialRampToValueAtTime(B.hz * .32, t + .30);
   g.gain.setValueAtTime(.0001, t);
-  g.gain.exponentialRampToValueAtTime(v, t + .012);
-  g.gain.exponentialRampToValueAtTime(.0001, t + .40);
-  o.connect(g); g.connect(master); o.start(t); o.stop(t + .44);
+  g.gain.exponentialRampToValueAtTime(v, t + .016);
+  g.gain.exponentialRampToValueAtTime(.0001, t + .46);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + .50);
   /* 터지는 숨소리 — 노이즈를 낮게 걸러 짧게 */
-  const n = Math.floor(a.sampleRate * .42), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
-  for (let i = 0; i < n; i++) { const p = i / n; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - p, 2.4); }
+  const n = Math.floor(a.sampleRate * .46), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) { const p = i / n; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - p, 2.0); }
   const src = a.createBufferSource(); src.buffer = buf;
   const lp = a.createBiquadFilter(); lp.type = 'lowpass';
-  lp.frequency.setValueAtTime(1500, t);
-  lp.frequency.exponentialRampToValueAtTime(300, t + .38);
-  const ng = a.createGain(); ng.gain.value = v * .55;
+  lp.frequency.setValueAtTime(B.lp, t);
+  lp.frequency.exponentialRampToValueAtTime(B.lp * .22, t + .44);
+  const ng = a.createGain(); ng.gain.value = v * .50;
   src.connect(lp); lp.connect(ng); ng.connect(master); src.start(t);
   /* 지글 — 아주 작은 고음 알갱이 몇 개 */
-  for (let i = 0; i < 6; i++) synth(2100 + Math.random() * 2600, .05, 'square', .010, (delay || 0) + .10 + Math.random() * .34);
+  for (let i = 0; i < B.zing; i++) synth(2100 + Math.random() * 2600, .06, 'square', B.zingVol, (delay || 0) + .12 + Math.random() * .40);
 }
 
 /* ── 당첨 순간 한 번에 터뜨리기 ───────────────────────────────── */
