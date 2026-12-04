@@ -20,6 +20,9 @@
   --cy:#3fe6e6; --cy-l:#b6fffb; --cy-d:#0b6f7c;
   --mag:#ff45cf; --amb:#ffb04a; --mnt:#43f0a8; --wht:#e8f4ff;
   --serif:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',system-ui,sans-serif;
+  /* 행사명용 명조 — 외부 폰트 파일 없이 기기에 있는 명조를 쓴다.
+     윈도우=바탕, 맥=AppleMyungjo, 리눅스·안드로이드=Noto Serif. 오프라인에서도 같다. */
+  --disp:'Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','나눔명조','본명조','Batang','바탕','AppleMyungjo','Apple SD Gothic Neo','Malgun Gothic',serif;
   --mono:'JetBrains Mono','SFMono-Regular',ui-monospace,'Roboto Mono',monospace;
   --s:640px;
   --mw:calc(var(--s)*1.14);
@@ -272,33 +275,33 @@ main{flex:1;display:flex;min-height:0;position:relative;z-index:1}
 .panel::-webkit-scrollbar-thumb{background:rgba(86,232,226,.2);border-radius:3px}
 .panel::before{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;
   background:linear-gradient(90deg,transparent,rgba(86,232,226,.5),transparent)}
-/* ── 행사명 패널 (왼쪽) — 2026-12-04 ─────────────────────
-   오른쪽은 당첨자 명단이 쓰므로 왼쪽에 행사명이 크게 들어가는 자리를 둔다.
+/* ── 행사명 (화면 가운데 위) — 2026-12-04 ──────────────────
+   왼쪽 패널을 없애고 무대 가운데 위에 행사명을 크게 놓는다.
+   오른쪽 당첨자 명단과 겹치지 않게 무대(.stage) 안에서만 자리를 잡고,
+   룰렛은 fitMachine()이 이 블록의 높이만큼 아래에서 시작한다.
    좁은·세로 화면에서는 아래 띠로 바뀐다(아래쪽 미디어 질의). */
-.evpanel{width:384px;flex:0 0 auto;align-self:flex-start;position:relative;z-index:15;
-  margin:64px 0 14px 18px;padding:26px 24px 24px;border-radius:18px;overflow:hidden;
-  background:linear-gradient(180deg, rgba(22,24,31,.95), rgba(8,10,15,.98));
-  border:1px solid rgba(240,205,130,.20);
-  box-shadow:0 26px 60px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06), 0 0 60px rgba(240,196,120,.06)}
-.evpanel::before{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(240,205,130,.65),transparent)}
-.evpanel::after{content:"";position:absolute;right:-46px;top:-40px;width:190px;height:190px;border-radius:50%;
-  pointer-events:none;background:radial-gradient(circle, rgba(240,205,130,.13), transparent 68%)}
+.evpanel{position:absolute;left:0;right:0;top:62px;z-index:15;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 34px}
 .evpanel.hide{display:none}
-.ev-kicker{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;
-  letter-spacing:.34em;text-indent:.34em;color:#e6cd96}
-.ev-kicker span{width:24px;height:1px;flex-shrink:0;text-indent:0;
-  background:linear-gradient(90deg,rgba(230,205,150,.9),rgba(230,205,150,0))}
-.ev-name{margin-top:16px;font-family:var(--serif);font-size:var(--ev-fs,44px);font-weight:800;
-  line-height:1.16;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere;
-  background:linear-gradient(180deg,#fffdf6 6%,#ffe8ba 54%,#e2ac58 100%);
+.ev-kicker{display:flex;align-items:center;justify-content:center;gap:15px;
+  font-size:11.5px;font-weight:800;letter-spacing:.46em;text-indent:.46em;color:#e3c893;
+  text-shadow:0 2px 12px rgba(0,0,0,.95);white-space:nowrap}
+.ev-kicker::before,.ev-kicker::after{content:"";width:78px;height:1px;flex-shrink:1;
+  background:linear-gradient(90deg,rgba(226,196,138,0),rgba(226,196,138,.8),rgba(226,196,138,0))}
+.ev-name{margin-top:8px;max-width:100%;font-family:var(--disp);font-weight:700;
+  font-size:var(--ev-fs,46px);line-height:1.08;letter-spacing:.005em;
+  word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  /* 금색 그라디언트 + 얇은 외곽선 + 은은한 그림자 */
+  background:linear-gradient(177deg,#fffdf5 2%,#fff3d4 24%,#f8d98f 50%,#e2ad53 74%,#b8832f 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.ev-sub{margin-top:16px;font-size:15px;line-height:1.5;color:#a9bfcc;letter-spacing:.02em;
+  -webkit-text-stroke:1px rgba(255,246,224,.26);
+  filter:drop-shadow(0 3px 14px rgba(0,0,0,.95)) drop-shadow(0 0 34px rgba(240,196,120,.22));
+  padding:0 0 .04em}
+.ev-sub{margin-top:10px;max-width:100%;font-size:15px;font-weight:700;letter-spacing:.26em;
+  text-indent:.26em;color:#cdb894;text-shadow:0 2px 12px rgba(0,0,0,.95);
   word-break:keep-all;overflow-wrap:anywhere}
 .ev-sub.hide{display:none}
-.ev-foot{margin-top:20px;height:2px;border-radius:2px;
-  background:linear-gradient(90deg,rgba(240,205,130,.6),rgba(240,205,130,0))}
 .panel-grab{display:none}
 .sec{display:flex;flex-direction:column;gap:7px;min-height:0;flex:0 0 auto}
 .sec.grow{flex:1 1 auto;min-height:170px}
@@ -407,7 +410,7 @@ main{flex:1;display:flex;min-height:0;position:relative;z-index:1}
 .overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:50;
   background:
     radial-gradient(56% 52% at 50% 42%, rgba(38,50,84,.5), transparent 70%),
-    radial-gradient(100% 100% at 50% 50%, rgba(5,7,13,.985), #020306)}
+    radial-gradient(100% 100% at 50% 50%, #05070d, #020306)}
 .overlay.show{display:flex;animation:fadein .28s ease}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 .overlay::before{content:"";position:absolute;left:50%;top:0;width:1200px;height:1100px;transform:translate(-50%,-52%);
@@ -499,12 +502,15 @@ main{flex:1;display:flex;min-height:0;position:relative;z-index:1}
   38%{opacity:.92;transform:scale(1.2)}60%{opacity:.30;transform:scale(.85)}}
 
 /* ── 당첨 화면의 행사명 한 줄 (카드 바깥 위쪽) ───────────── */
-.win-event{position:absolute;left:34px;bottom:30px;z-index:4;max-width:60%;
-  display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:21px;font-weight:700;
-  letter-spacing:.04em;color:#f0d9a8;text-shadow:0 2px 12px rgba(0,0,0,.9);
+.win-event{position:absolute;left:50%;transform:translateX(-50%);bottom:24px;z-index:4;
+  max-width:calc(100% - 70px);display:block;text-align:center;
+  font-family:var(--disp);font-size:22px;font-weight:700;letter-spacing:.10em;
+  color:#f2dcab;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 26px rgba(0,0,0,.85);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
-.win-event::before{content:"";width:26px;height:1px;flex-shrink:0;
-  background:linear-gradient(90deg,rgba(240,205,130,.9),transparent)}
+.win-event::before,.win-event::after{content:"";display:inline-block;vertical-align:middle;
+  width:32px;height:1px;margin:0 14px}
+.win-event::before{background:linear-gradient(90deg,rgba(240,205,130,0),rgba(240,205,130,.9))}
+.win-event::after{background:linear-gradient(90deg,rgba(240,205,130,.9),rgba(240,205,130,0))}
 .win-event.hide{display:none}
 
 
@@ -814,21 +820,19 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:56}
 /* ── 좁은 화면·세로 화면 — 행사명은 아래 띠로 바뀐다 (2026-12-04) ───────── */
 @media (max-aspect-ratio: 16/10), (max-width: 860px){
   main{padding-bottom:76px}
-  .evpanel{position:absolute;left:0;right:0;bottom:0;width:auto;height:70px;margin:0;
-    padding:0 20px;border-radius:0;border-left:0;border-right:0;border-bottom:0;
-    display:flex;align-items:center;gap:14px;z-index:18;overflow:hidden;
+  .evpanel{position:absolute;left:0;right:0;top:auto;bottom:-76px;height:70px;
+    padding:0 18px;flex-direction:row;align-items:center;justify-content:center;gap:12px;
+    text-align:left;z-index:18;overflow:hidden;
+    border-top:1px solid rgba(240,205,130,.22);
     background:linear-gradient(90deg, rgba(24,26,33,.97), rgba(8,10,15,.98) 62%)}
-  .evpanel::before{left:0;right:0;
-    background:linear-gradient(90deg,rgba(240,205,130,.55),rgba(240,205,130,0))}
-  .evpanel::after{display:none}
   .ev-kicker{display:none}
-  .ev-name{margin:0;flex:0 1 auto;font-size:34px;line-height:1.1;
-    -webkit-line-clamp:1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    -webkit-text-fill-color:transparent}
-  .ev-sub{margin:0;flex:0 1 auto;min-width:0;font-size:14px;white-space:nowrap;
-    overflow:hidden;text-overflow:ellipsis;color:#9fb4c2}
-  .ev-foot{display:none}
-  .win-event{font-size:17px;left:16px;bottom:12px;max-width:72%}
+  .ev-name{margin:0;flex:0 1 auto;min-width:0;font-size:30px;line-height:1.1;text-wrap:nowrap;
+    display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    -webkit-line-clamp:unset;padding:0;filter:drop-shadow(0 2px 8px rgba(0,0,0,.9))}
+  .ev-sub{margin:0;flex:0 1 auto;min-width:0;font-size:13px;letter-spacing:.10em;text-indent:0;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#a9b6c0}
+  .win-event{font-size:17px;bottom:14px;max-width:calc(100% - 36px)}
+  .win-event::before,.win-event::after{width:18px;margin:0 8px}
 }
 @media (max-width: 560px){
   .ev-name{font-size:26px}
@@ -1030,14 +1034,12 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:56}
 </header>
 
 <main>
-  <aside class="evpanel" id="evPanel" aria-label="행사명">
-    <div class="ev-kicker"><span></span>경품 추첨</div>
-    <h2 class="ev-name" id="evName">2027 제46차 청소년 바이블컨퍼런스</h2>
-    <div class="ev-sub" id="evSub">2027. 1. 14~16 · 가평 승동기도원</div>
-    <div class="ev-foot"></div>
-  </aside>
-
   <section class="stage">
+    <div class="evpanel" id="evPanel" aria-label="행사명">
+      <div class="ev-kicker">경품 추첨</div>
+      <h2 class="ev-name" id="evName">2027 제46차 청소년 바이블컨퍼런스</h2>
+      <div class="ev-sub" id="evSub">2027. 1. 14~16 · 가평 승동기도원</div>
+    </div>
     <div class="scene" id="scene">
       <div class="backdrop"><div class="beam"></div><div class="floor"></div></div>
 
@@ -1445,6 +1447,7 @@ function fitStage() {
   K = Math.max(.2, k);
   document.documentElement.style.setProperty('--k', K.toFixed(5));
   PIX = Math.max(.8, Math.min(2, (window.devicePixelRatio || 1) * K));
+  fitEventName();      /* 행사명 크기 → 그 높이만큼 룰렛 자리를 내린다 */
   fitMachine();
 }
 
@@ -1453,7 +1456,11 @@ function fitMachine() {
   const sw = sceneEl.offsetWidth, sh = sceneEl.offsetHeight;
   if (!sw || !sh) return;
   const actH = actionsEl ? actionsEl.offsetHeight : 74;
-  const padT = 58;                 // 상단 제목 띠
+  /* 상단 띠 — 행사명이 있으면 그 높이만큼 룰렛을 아래에서 시작한다 */
+  const hero = $('evPanel');
+  const padT = (hero && !hero.classList.contains('hide') && !evNarrow())
+    ? Math.max(56, Math.round(hero.offsetTop + hero.offsetHeight + 10))
+    : 58;                 // 상단 제목 띠
   sceneEl.style.paddingTop = padT + 'px';
   sceneEl.style.paddingBottom = actH + 'px';
   const availH = sh - padT - actH - 2;
@@ -2686,8 +2693,9 @@ $('btnExport').onclick = () => {
    추첨 연출
    ========================================================= */
 const wait = ms => new Promise(r => setTimeout(r, ms));
-/* 추첨 시작 직후 공을 휘젓는 시간 — 이 값 하나로 교반 길이를 조절한다 */
-const CHURN_MS = 2200;
+/* 추첨 시작 직후 공을 휘젓는 시간 — 이 값 하나로 교반 길이를 조절한다.
+   2026-12-04 목사님 지시로 2.2초 → 1.1초(절반). 연출 시간만 바뀌고 추첨 결과는 그대로다. */
+const CHURN_MS = 1100;
 const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const easeOut = t => 1 - Math.pow(1 - t, 3);
 function animate(dur, fn) {
@@ -2753,7 +2761,7 @@ async function startDraw() {
   const b0 = { x: wb.x, y: wb.y, z: wb.z };
   wb.manual = true;
   whoosh();
-  await animate(520, t => {
+  await animate(260, t => {              /* 0.52 → 0.26초 */
     const e = easeInOut(t);
     wb.x = b0.x * (1 - e);
     wb.y = b0.y * (1 - e) + (-.78) * e;
@@ -2764,7 +2772,7 @@ async function startDraw() {
   scanEl.classList.add('on');
   const holes = drumEl.querySelectorAll('.hole');
   synth(760, .14, 'square', .07, 0);
-  await animate(380, t => {
+  await animate(190, t => {              /* 0.38 → 0.19초 */
     wb.y = -.78 - .06 * easeInOut(t);
     drumEl.style.filter = `brightness(${(1 + .5 * Math.sin(t * Math.PI)).toFixed(3)})`;
   });
@@ -2783,7 +2791,7 @@ async function startDraw() {
   flightFront.appendChild(wballEl);
   wballEl.style.transform = 'translate3d(-9999px,-9999px,0)';
 
-  const DUR = 3000;
+  const DUR = 1500;                          /* 3.0 → 1.5초 (2.6바퀴는 그대로) */
   let lastTick = -1;
   await animate(DUR, t => {
     const p = helixAt(t);
@@ -2799,7 +2807,7 @@ async function startDraw() {
   const ex = helixAt(1);
   if (wballEl.parentNode !== flightFront) flightFront.appendChild(wballEl);
   const hx = HEX.cx * Spx, hy = Spx * .50;
-  await animate(620, t => {
+  await animate(310, t => {              /* 0.62 → 0.31초 */
     const e = easeOut(t);
     const x = ex.x + (hx - ex.x) * e;
     const y = ex.y + (hy - ex.y) * e;
@@ -2835,7 +2843,7 @@ async function startDraw() {
   afterChange();
   $('drawBtn').disabled = true;
 
-  await wait(1900);
+  await wait(950);                       /* 1.9 → 0.95초 */
   openOverlay(winner);
 }
 
@@ -2893,7 +2901,7 @@ function closeOverlay() {
   afterChange();
 
   if (left > 0 && activeRemaining().length) {
-    setTimeout(() => { if (state === 'idle') startDraw(); }, 420);
+    setTimeout(() => { if (state === 'idle') startDraw(); }, 240);   /* 0.42 → 0.24초 */
   } else {
     if (roundIds.length) { lastRound = roundIds.slice(); roundIds = []; }
     plan = { total: 0, done: 0 };
@@ -3105,6 +3113,7 @@ const FW_COLS = [
   ['#eafcff', '#b0f8ff', '#55e6ff']
 ];
 let fwParts = [], cfParts = [], fwRaf = null, fwLast = 0, fwW = 0, fwH = 0, fwOn = false;
+let fwShells = [];   /* 아래에서 올라가는 빛줄기 — 한 번에 한 줄기만 */
 
 function fwA(hex, a) {
   const n = parseInt(hex.slice(1), 16);
@@ -3158,6 +3167,77 @@ function fwBurst(x, y, cols, n, spd) {
   if (!fwRaf) { fwLast = performance.now(); fwRaf = requestAnimationFrame(fxFrame); }
 }
 
+/* ── 상승하는 빛줄기 ────────────────────────────────────────
+   2026-12-04 목사님 지시: 아래에서 한 줄기 빛이 쭉 올라가며 점점 굵어지고,
+   꼭대기에서 우산처럼 퍼진 뒤 빛비로 내려온다. 한 번에 한 줄기씩만 올린다. */
+function fwShellPath(p, u) {
+  const e = 1 - Math.pow(1 - u, 1.7);              /* 위로 갈수록 느려진다 */
+  const wob = Math.sin(u * Math.PI * 2.0 + p.ph) * p.wob * (1 - .4 * u);
+  return { x: p.x0 + (p.tx - p.x0) * e + wob, y: p.y0 + (p.ty - p.y0) * e };
+}
+function fwLaunch(tx, ty, cols, n, spd, dur) {
+  if (!fwCtx) return;
+  fwShells.push({
+    x0: fwW * (tx + rand(-.03, .03)), y0: fwH * 1.04,
+    tx: fwW * tx, ty: fwH * ty, cols: cols, n: n, spd: spd,
+    dur: dur || .62, t: 0, wob: rand(4, 11), ph: rand(0, 6.28)
+  });
+  if (!fwRaf) { fwLast = performance.now(); fwRaf = requestAnimationFrame(fxFrame); }
+}
+
+/* ── 우산형 폭발 ───────────────────────────────────────────
+   중심에서 위쪽 반원으로 살이 고르게 뻗고, 끝이 아래로 말려 내려온다.
+   살은 곡선(2차 베지에)으로 그려 우산 천처럼 보이게 한다. */
+function fwUmbrella(x, y, cols, n, spd) {
+  if (!fwCtx) return;
+  const base = Math.min(fwW, fwH);
+  n = n || 36; spd = spd || base * .70;
+  fwParts.push({ k: 'core', x: x, y: y, t: 0, life: .72, r: base * .085, c1: cols[0], c2: cols[1] });
+  fwParts.push({ k: 'glow', x: x, y: y, t: 0, life: 1.50, r: base * .48, c1: cols[1], c2: cols[2] });
+  fwParts.push({ k: 'canopy', x: x, y: y, t: 0, life: 1.45, r: base * .40, c1: cols[0], c2: cols[1] });
+  for (let i = 0; i < n; i++) {
+    const q = n === 1 ? .5 : i / (n - 1);
+    const a = -Math.PI / 2 + (q - .5) * Math.PI * 1.18 + rand(-.03, .03);
+    const v = spd * (.84 + .30 * Math.sin(q * Math.PI)) * rand(.94, 1.06);
+    fwParts.push({
+      k: 'rib', ox: x, oy: y, x: x, y: y,
+      vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+      t: 0, life: rand(1.35, 1.95), c: cols[i % 3], w: rand(2.4, 4.2),
+      drag: .955, g: 220, bul: rand(.10, .22)
+    });
+  }
+  /* 살 끝에서 떨어지는 불똥 */
+  for (let i = 0; i < 16; i++) {
+    const a = rand(-Math.PI * .95, -Math.PI * .05), v = spd * rand(.45, .90);
+    fwParts.push({
+      k: 'ember', x: x + Math.cos(a) * base * rand(.07, .19), y: y + Math.sin(a) * base * rand(.07, .19),
+      vx: Math.cos(a) * v * .35, vy: Math.sin(a) * v * .22, t: 0, life: rand(1.4, 2.4),
+      c: cols[(Math.random() * 3) | 0], r: rand(1.2, 2.4), drag: .990, g: 150, sd: rand(0, 6.28)
+    });
+  }
+  if (!fwRaf) { fwLast = performance.now(); fwRaf = requestAnimationFrame(fxFrame); }
+}
+
+/* ── 빛비(류미네) ──────────────────────────────────────────
+   폭발한 자리에서 가느다란 빛 가닥이 3~5초 동안 천천히 내려온다. */
+function fwLumine(x, y, cols) {
+  if (!fwCtx || cfReduced()) return;
+  const base = Math.min(fwW, fwH);
+  const N = Math.round(rand(18, 24));
+  for (let i = 0; i < N; i++) {
+    const a = rand(0, Math.PI * 2), r0 = base * rand(.03, .18);
+    fwParts.push({
+      k: 'lum',
+      x: x + Math.cos(a) * r0, y: y + Math.sin(a) * r0 * .8,
+      vx: Math.cos(a) * base * rand(.004, .020), vy: base * rand(.010, .042),
+      t: 0, life: rand(3.2, 4.8), c: cols[(Math.random() * 3) | 0],
+      len: rand(50, 130), w: rand(1.1, 2.4),
+      drag: .997, g: base * rand(.020, .040), sd: rand(0, 6.28)
+    });
+  }
+  if (!fwRaf) { fwLast = performance.now(); fwRaf = requestAnimationFrame(fxFrame); }
+}
+
 /* 꽃가루 — 위에서 다발로 쏟아진다 (기존 색종이와 같은 모양·색) */
 function cfRain(n) {
   if (!fwCtx) return;
@@ -3205,6 +3285,44 @@ function fxFrame(now) {
   }
   if (!cfAlive) cfParts.length = 0;
 
+  /* 1.5) 상승하는 빛줄기 — 1~2px에서 5~8px로 굵어지며 위로 */
+  if (fwShells.length) {
+    fwCtx.globalCompositeOperation = 'lighter';
+    fwCtx.lineCap = 'round';
+    for (let i = fwShells.length - 1; i >= 0; i--) {
+      const p = fwShells[i];
+      p.t += dt;
+      const u = p.t / p.dur;
+      if (u >= 1) {                       /* 꼭대기 — 우산이 터지고 빛비가 내린다 */
+        fwShells.splice(i, 1);
+        fwUmbrella(p.tx, p.ty, p.cols, p.n, p.spd);
+        fwLumine(p.tx, p.ty, p.cols);
+        continue;
+      }
+      const c = fwShellPath(p, u), c0 = fwShellPath(p, Math.max(0, u - .05));
+      const w = 1.5 + 6.0 * u;
+      const dx = c.x - c0.x, dy = c.y - c0.y, dl = Math.hypot(dx, dy) || 1;
+      const L = 60 + 150 * u;
+      const tx0 = c.x - dx / dl * L, ty0 = c.y - dy / dl * L;
+      const gr = fwCtx.createLinearGradient(tx0, ty0, c.x, c.y);
+      gr.addColorStop(0, fwA('#ffb84a', 0));
+      gr.addColorStop(.45, fwA('#ffcf76', .14 + .30 * u));
+      gr.addColorStop(1, fwA('#fff3d2', .85));
+      fwCtx.strokeStyle = gr; fwCtx.lineWidth = w;
+      fwCtx.beginPath(); fwCtx.moveTo(tx0, ty0); fwCtx.lineTo(c.x, c.y); fwCtx.stroke();
+      fwCtx.strokeStyle = fwA('#ffffff', .50 + .38 * u); fwCtx.lineWidth = Math.max(1, w * .40);
+      fwCtx.beginPath(); fwCtx.moveTo(c.x - dx / dl * L * .45, c.y - dy / dl * L * .45);
+      fwCtx.lineTo(c.x, c.y); fwCtx.stroke();
+      const hr = 7 + 13 * u;
+      const rg = fwCtx.createRadialGradient(c.x, c.y, 0, c.x, c.y, hr);
+      rg.addColorStop(0, 'rgba(255,255,255,.95)');
+      rg.addColorStop(.40, fwA('#ffe3a8', .45));
+      rg.addColorStop(1, fwA('#ffb84a', 0));
+      fwCtx.fillStyle = rg; fwCtx.beginPath(); fwCtx.arc(c.x, c.y, hr, 0, 6.2832); fwCtx.fill();
+    }
+    fwCtx.globalCompositeOperation = 'source-over';
+  }
+
   /* 2) 폭죽 — 빛이라 더하기 합성으로 겹쳐 밝힌다 */
   fwCtx.globalCompositeOperation = 'lighter';
   let fwAlive = 0;
@@ -3234,6 +3352,16 @@ function fxFrame(now) {
       fwCtx.beginPath(); fwCtx.arc(p.x, p.y, r, 0, 6.2832); fwCtx.fill();
       continue;
     }
+    if (p.k === 'canopy') {                  /* 우산 천 — 위쪽 반원이 넓게 퍼진다 */
+      const r = p.r * (.30 + (1 - k) * 1.00);
+      const g = fwCtx.createRadialGradient(p.x, p.y, r * .08, p.x, p.y, r);
+      g.addColorStop(0, fwA(p.c1, .15 * k));
+      g.addColorStop(.55, fwA(p.c2, .07 * k));
+      g.addColorStop(1, fwA(p.c2, 0));
+      fwCtx.beginPath(); fwCtx.arc(p.x, p.y, r, Math.PI, Math.PI * 2); fwCtx.closePath();
+      fwCtx.fillStyle = g; fwCtx.fill();
+      continue;
+    }
     const px = p.x, py = p.y;
     p.x += p.vx * dt; p.y += p.vy * dt;          /* 속도는 px/s — 초 단위로 움직인다 */
     p.vx *= Math.pow(p.drag, f);
@@ -3249,6 +3377,34 @@ function fxFrame(now) {
       fwCtx.beginPath(); fwCtx.moveTo(tx, ty); fwCtx.lineTo(p.x, p.y); fwCtx.stroke();
       fwCtx.fillStyle = fwA('#ffffff', Math.pow(k, 1.5) * .95);
       fwCtx.beginPath(); fwCtx.arc(p.x, p.y, Math.max(.8, 2.4 * k), 0, 6.2832); fwCtx.fill();
+    } else if (p.k === 'rib') {
+      /* 우산 살 — 중심에서 위로 뻗어 끝이 아래로 말려 내려오는 곡선 */
+      const dx2 = p.x - p.ox, dy2 = p.y - p.oy, dd = Math.hypot(dx2, dy2);
+      const cx2 = p.ox + dx2 * .5, cy2 = p.oy + dy2 * .5 - dd * p.bul;
+      fwCtx.strokeStyle = fwA(p.c, .13 * Math.pow(k, .6));
+      fwCtx.lineWidth = Math.max(1.8, p.w * (1.2 + 2.2 * k));
+      fwCtx.beginPath(); fwCtx.moveTo(p.ox, p.oy); fwCtx.quadraticCurveTo(cx2, cy2, p.x, p.y); fwCtx.stroke();
+      fwCtx.strokeStyle = fwA(p.c, Math.pow(k, 1.1) * .92);
+      fwCtx.lineWidth = Math.max(.9, p.w * k);
+      fwCtx.beginPath(); fwCtx.moveTo(p.ox, p.oy); fwCtx.quadraticCurveTo(cx2, cy2, p.x, p.y); fwCtx.stroke();
+      fwCtx.fillStyle = fwA('#ffffff', Math.pow(k, 1.4) * .90);
+      fwCtx.beginPath(); fwCtx.arc(p.x, p.y, Math.max(.8, 2.4 * k), 0, 6.2832); fwCtx.fill();
+    } else if (p.k === 'lum') {
+      /* 빛비 — 가느다란 빛 가닥이 천천히 내려오며 서서히 사라진다 */
+      const u2 = p.t / p.life;
+      const fade = Math.min(1, u2 / .10) * (u2 < .58 ? 1 : Math.max(0, 1 - (u2 - .58) / .42));
+      const tw = .84 + .16 * Math.sin(p.t * 8.5 + p.sd);
+      const sp2 = Math.hypot(p.vx, p.vy) || 1;
+      const ux = p.vx / sp2, uy = p.vy / sp2;
+      const L2 = p.len * (.55 + .45 * fade);
+      fwCtx.strokeStyle = fwA(p.c, .34 * fade * tw);
+      fwCtx.lineWidth = p.w * 1.8;
+      fwCtx.beginPath(); fwCtx.moveTo(p.x - ux * L2, p.y - uy * L2); fwCtx.lineTo(p.x, p.y); fwCtx.stroke();
+      fwCtx.strokeStyle = fwA('#ffffff', .62 * fade * tw);
+      fwCtx.lineWidth = Math.max(.7, p.w * .8);
+      fwCtx.beginPath(); fwCtx.moveTo(p.x - ux * L2 * .30, p.y - uy * L2 * .30); fwCtx.lineTo(p.x, p.y); fwCtx.stroke();
+      fwCtx.fillStyle = fwA('#fffdf2', .70 * fade * tw);
+      fwCtx.beginPath(); fwCtx.arc(p.x, p.y, Math.max(.6, p.w * .9), 0, 6.2832); fwCtx.fill();
     } else {
       const tw = .55 + .45 * Math.sin(p.t * 22 + p.sd);   /* 지글거리는 불똥 */
       fwCtx.strokeStyle = fwA(p.c, Math.pow(k, 1.2) * .95 * tw);
@@ -3264,7 +3420,7 @@ function fxFrame(now) {
   if (!fwAlive) fwParts.length = 0;
   fwCtx.globalCompositeOperation = 'source-over';
 
-  if (!fwParts.length && !cfParts.length) {          /* 다 타면 캔버스를 비우고 멈춘다 */
+  if (!fwParts.length && !cfParts.length && !fwShells.length) {   /* 다 타면 캔버스를 비우고 멈춘다 */
     fwCtx.clearRect(0, 0, fwW, fwH);
     fwRaf = null;
     return;
@@ -3284,23 +3440,26 @@ function startFx() {
   fwOn = true;
   fwSize();
   buildTwinkle();
-  if (cfReduced()) {                    /* 움직임 줄이기 — 한 발만 옅게, 꽃가루도 조금만 */
-    fwBurst(fwW * .5, fwH * .32, FW_COLS[0], 22, Math.min(fwW, fwH) * .20);
+  if (cfReduced()) {                    /* 움직임 줄이기 — 상승 없이 폭발 한 컷만 */
+    fwUmbrella(fwW * .22, fwH * .32, FW_COLS[0], 18, Math.min(fwW, fwH) * .18);
     cfRain(12);
     return;
   }
+  /* 한 번에 한 줄기씩 · 두 발 (2026-12-04).
+     첫 줄기: 무대 왼쪽 → 0.62초 상승 → 우산 폭발 → 빛비
+     둘째 줄기: 오른쪽 → 0.64초 상승 → 우산 폭발 → 빛비. 전체 4초 안쪽. */
   const shots = [
-    { at: 140,  x: .20, y: .31, c: 0, n: 68, s: .92 },   /* 왼쪽 위 */
-    { at: 660,  x: .80, y: .24, c: 2, n: 60, s: .80 },   /* 오른쪽 위 */
-    { at: 1280, x: .50, y: .88, c: 1, n: 72, s: .86 },   /* 아래 가운데 띠 */
-    { at: 1980, x: .12, y: .68, c: 4, n: 56, s: .72 },   /* 왼쪽 아래 */
-    { at: 2900, x: .89, y: .63, c: 3, n: 62, s: .78 }    /* 오른쪽 아래 */
+    { at: 80,   x: .20, y: .31, c: 0, n: 36, s: .70, dur: .62 },
+    { at: 1660, x: .80, y: .27, c: 2, n: 38, s: .72, dur: .64 }
   ];
   shots.forEach(s => celTimers.push(setTimeout(() => {
     if (!fwOn) return;
-    fwBurst(fwW * s.x, fwH * s.y, FW_COLS[s.c], s.n, Math.min(fwW, fwH) * s.s);
+    fwLaunch(s.x, s.y, FW_COLS[s.c], s.n, Math.min(fwW, fwH) * s.s, s.dur);
   }, s.at)));
-  [[0, 76], [560, 54], [1240, 66], [2100, 60], [3000, 46]].forEach(r => {
+  /* 폭발음은 한 발에 한 번씩 — 빛줄기가 꼭대기에 닿는 순간 */
+  celTimers.push(setTimeout(() => { if (fwOn) fwBoom(0, .075); }, 80 + 620));
+  celTimers.push(setTimeout(() => { if (fwOn) fwBoom(0, .062); }, 1660 + 640));
+  [[0, 70], [900, 52], [1700, 58]].forEach(r => {
     celTimers.push(setTimeout(() => { if (fwOn) cfRain(r[1]); }, r[0]));
   });
 }
@@ -3308,7 +3467,7 @@ function startFx() {
 function stopFx() {
   fwOn = false;
   if (fwRaf) { cancelAnimationFrame(fwRaf); fwRaf = null; }
-  fwParts.length = 0; cfParts.length = 0;
+  fwParts.length = 0; cfParts.length = 0; fwShells.length = 0;
   if (fwCtx) {
     fwCtx.setTransform(1, 0, 0, 1, 0, 0);
     fwCtx.clearRect(0, 0, fwCv.width, fwCv.height);
@@ -3460,8 +3619,7 @@ function celebrate() {
      무대 캔버스(z 56)는 카드 위로 지나가 이름을 가리므로 여기서는 쓰지 않는다 */
   fanfare(); brassFanfare(); percussion(); applause(2.4);
   synth(1318.5, .45, 'sine', .10, .12);
-  /* 폭죽 소리 4발 — 팡파르·박수에 묻히지 않게 낮게, 시차를 두고 */
-  fwBoom(0, .085); fwBoom(.62, .068); fwBoom(1.24, .060); fwBoom(2.05, .054);
+  /* 폭죽 소리는 startFx가 빛줄기가 터지는 순간에 두 번만 낸다 */
 }
 
 function tickC() {
@@ -3574,24 +3732,25 @@ function renderEvent() {
   if ($('evSub')) { $('evSub').textContent = n ? s : ''; $('evSub').classList.toggle('hide', !n || !s); }
   if ($('winEvent')) { $('winEvent').textContent = n; $('winEvent').classList.toggle('hide', !n); }
   fitEventName();
+  fitMachine();          /* 행사명 높이가 바뀌면 룰렛 자리도 따라 움직인다 */
 }
-/* 패널 폭에 맞춰 가장 큰 글씨를 고른다 — 넓은 화면은 두 줄까지, 아주 길면 세 줄까지 */
+/* 무대 폭에 맞춰 가장 큰 글씨를 고른다 — 두 줄까지, 그보다 길면 잘라 낸다.
+   16:9 넓은 화면 기준 96px에서 시작해 40px까지 줄여 본다. */
 function fitEventName() {
   const el = $('evName');
   if (!el) return;
   if (evNarrow()) { el.style.fontSize = ''; el.style.display = ''; el.style.webkitLineClamp = ''; return; }
-  const panel = $('evPanel');
-  if (!panel || panel.classList.contains('hide') || !el.clientWidth) { el.style.fontSize = ''; return; }
+  const hero = $('evPanel');
+  if (!hero || hero.classList.contains('hide') || !el.clientWidth) { el.style.fontSize = ''; return; }
   el.style.display = 'block';            /* 줄 수를 재려면 클램프를 잠시 푼다 */
   el.style.webkitLineClamp = 'unset';
-  const lines = f => {
+  const hcs = getComputedStyle(hero);
+  const maxW = Math.max(240, hero.clientWidth - parseFloat(hcs.paddingLeft) - parseFloat(hcs.paddingRight));
+  let pick = 40;
+  for (let f = 84; f >= 40; f -= 2) {
     el.style.fontSize = f + 'px';
-    return Math.max(1, Math.round(el.scrollHeight / (f * 1.16)));
-  };
-  let pick = 30;
-  for (let f = 64; f >= 30; f -= 2) {
-    const n = lines(f);
-    if (n <= (f >= 38 ? 2 : 3)) { pick = f; break; }
+    const lines = Math.max(1, Math.round(el.scrollHeight / (f * 1.08)));
+    if (lines <= 2 && el.scrollWidth <= maxW + 1) { pick = f; break; }
   }
   el.style.fontSize = pick + 'px';
   el.style.display = '';
@@ -3946,7 +4105,7 @@ $('adRows').addEventListener('click', e => {
   setTimeout(fitStage, 80);
   requestAnimationFrame(loop);
   addEventListener('resize', fitStage);
-  addEventListener('resize', () => { fitEventName(); if (fwOn) fwSize(); });
+  addEventListener('resize', () => { if (fwOn) fwSize(); });
   document.addEventListener('pointerdown', function once() {
     actx(); document.removeEventListener('pointerdown', once);
   }, { once: true });
