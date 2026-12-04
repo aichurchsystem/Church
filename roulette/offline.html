@@ -3276,6 +3276,11 @@ function fxFrame(now) {
 function startFx() {
   if (!fwCtx) return;
   stopFx();
+  /* 무대 캔버스(z 56)는 카드 위로 지나간다 — 추첨 중 뿌린 색종이가 남아 있으면
+     당첨자 이름을 가리므로 여기서 걷어 낸다. 색종이는 #ovFw(카드 아래)로만 뿌린다. */
+  parts.length = 0;
+  if (rafC) { cancelAnimationFrame(rafC); rafC = null; }
+  if (ctx) ctx.clearRect(0, 0, cvs.width, cvs.height);
   fwOn = true;
   fwSize();
   buildTwinkle();
