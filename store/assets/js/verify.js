@@ -8,7 +8,7 @@
   var form = document.getElementById('verifyForm');
   if (!form) return;
 
-  var ENDPOINT = '';                    /* 배포 뒤 Apps Script 웹앱 주소를 넣는다 */
+  var ENDPOINT = (window.MJ_STORE && window.MJ_STORE.verifyEndpoint) || '';   /* assets/js/config.js 한 곳에서 정한다 */
   var KEY = 'mjv_sub';                  /* 확인 결과를 이 기기에 남기는 키 */
   var $ = function (s) { return document.querySelector(s); };
   var val = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
@@ -65,6 +65,12 @@
   }
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+  }
+
+  /* 웹앱이 연결되면 '시안' 안내 띠는 감춘다 */
+  if (ENDPOINT) {
+    var demo = document.getElementById('vDemoNote');
+    if (demo) demo.hidden = true;
   }
 
   /* 이 기기에 남은 확인 결과가 있으면 그대로 보여 준다 */
