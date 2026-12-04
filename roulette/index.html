@@ -3075,7 +3075,7 @@ function confettiBurst() {
       vx: (side ? -1 : 1) * rand(.6, 7.5), vy: rand(-15, -6), g: rand(.16, .3),
       w: rand(4, 9), h: rand(7, 15), r: rand(0, 6.28), vr: rand(-9, 9), sw: rand(0, 6.28),
       c: isGold ? gold[(Math.random() * gold.length) | 0] : accents[(Math.random() * accents.length) | 0],
-      kind: Math.random() < .22 ? 'spark' : 'foil', l: 1
+      kind: Math.random() < .12 ? 'spark' : 'foil', l: 1
     });
   }
   if (!rafC) tickC();
