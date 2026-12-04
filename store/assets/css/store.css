@@ -751,3 +751,45 @@ section[id], article[id], [id="receipt"] { scroll-margin-top: 92px; }
   .lad-amt { font-size: 32px; }
   .vs-demo { grid-template-columns: 1fr; }
 }
+
+/* ══════════════════════════════════════════════════════════
+   AI 목회 도구 구독 안내 — 버튼 + QR
+   요금(사다리 아래)·구독자 확인(옆 카드)에서 같은 부품을 쓴다.
+   ══════════════════════════════════════════════════════════ */
+.sub-cta {
+  display: flex; align-items: center; gap: 26px; flex-wrap: wrap;
+  margin-top: 18px; padding: 20px 24px;
+  background: #FFFDF8; border: 1px solid var(--line-gold); border-radius: 15px;
+  box-shadow: var(--shadow-1);
+}
+.sub-cta-copy { flex: 1 1 340px; min-width: 0; }
+.sub-cta-title { margin-top: 6px; font-family: var(--serif); font-size: 21px; font-weight: 800; line-height: 1.35; color: var(--navy-700); }
+.sub-cta-lead { margin-top: 7px; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+.sub-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+.sub-cta-btn { min-height: 48px; }
+.sub-qr { margin: 0; flex: 0 0 auto; text-align: center; }
+.sub-qr img { display: block; width: 200px; height: 200px; margin: 0 auto; padding: 8px; background: #FFF; border-radius: 12px; box-shadow: 0 14px 30px -22px rgba(0, 0, 0, .9); }
+.sub-qr figcaption { margin: 8px auto 0; max-width: 210px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+
+/* 구독자 확인 — 옆 카드 */
+.sub-mini h4 { font-size: 13px; font-weight: 800; letter-spacing: .08em; color: var(--t-accent-link, #8A6A32); }
+.sub-mini p { margin-top: 8px; font-size: 13px; line-height: 1.65; color: var(--ink-2, var(--ink)); }
+.sub-mini .sub-cta-btn { display: flex; width: 100%; margin-top: 12px; }
+.sub-qr--mini { margin-top: 14px; }
+.sub-qr--mini img { width: 120px; height: 120px; }
+.sub-qr--mini figcaption { max-width: 220px; }
+
+/* 폰: 버튼이 먼저, 폭을 꽉 채운다. QR은 그 아래 작게 — 둘 다 남긴다. */
+@media (max-width: 720px) {
+  .sub-cta { flex-direction: column; align-items: stretch; gap: 14px; padding: 16px; margin-top: 14px; }
+  .sub-cta-copy { flex: 0 0 auto; }
+  .sub-cta-title { font-size: 18px; }
+  .sub-cta-actions { margin-top: 12px; }
+  .sub-cta-btn { display: flex; width: 100%; min-height: 52px; font-size: 15.5px; }
+  .sub-qr { display: flex; align-items: center; gap: 12px; text-align: left; }
+  .sub-qr img { width: 108px; height: 108px; margin: 0; padding: 6px; border-radius: 9px; }
+  .sub-qr figcaption { margin: 0; max-width: 170px; font-size: 12px; }
+  .sub-qr--mini { margin-top: 12px; }
+  .sub-qr--mini img { width: 108px; height: 108px; }
+}
+.sub-cta[id], .sub-mini[id] { scroll-margin-top: 92px; }

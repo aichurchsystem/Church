@@ -492,4 +492,15 @@ table.tbl tbody tr.is-pick td:first-child { box-shadow: inset 3px 0 0 var(--t-ac
   .ph-copy { border-bottom-color: var(--t-hair); }
 }
 
+/* ── AI 목회 구독 안내 (버튼 + QR) ──────────────────────── */
+.sub-cta { background: var(--t-card-bg); border-color: var(--t-card-border); box-shadow: var(--t-shadow-1), inset 0 1px 0 rgba(201, 169, 109, .06); }
+.sub-cta-title { color: var(--t-card-title); }
+.sub-cta-lead { color: var(--t-muted); }
+.sub-cta-btn { background: var(--t-btnline-bg); border-color: var(--t-btnline-border); color: var(--t-btnline-text) !important; }
+.sub-cta-btn:hover { background: rgba(201, 169, 109, .1); }
+.sub-mini h4 { color: var(--t-accent-link); }
+.sub-mini p { color: var(--t-card-body); }
+.sub-qr figcaption { color: var(--t-muted); }
+.sub-qr img { box-shadow: 0 16px 34px -22px #000, inset 0 0 0 1px rgba(0, 0, 0, .08); }
+
 } /* @media screen */
