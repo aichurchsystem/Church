@@ -86,6 +86,26 @@
 .oreceipt p { font-size: 12.5px; color: var(--t-note-text); line-height: 1.65; margin-top: 7px; }
 .oreceipt .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 11px; }
 @media (max-width: 1040px) { .ogrid { grid-template-columns: 1fr; } .osummary { position: static; } }
+/* 미자립·개척 교회 할인 코드 */
+.sronly { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ocode { border: 1px solid var(--t-input-border); border-radius: 11px; background: var(--t-input-bg); padding: 11px 13px 12px; }
+.ocode-head { display: flex; align-items: baseline; gap: 4px 9px; flex-wrap: wrap; }
+.ocode-head b { font-size: 13px; color: var(--t-card-title); font-weight: 700; }
+.ocode-head span { font-size: 12px; color: var(--t-muted); }
+.ocode-row { display: flex; gap: 8px; align-items: stretch; margin-top: 9px; }
+.ocode-row input { flex: 1 1 auto; min-width: 0; width: 100%; font: inherit; font-size: 15.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--t-card-title); background: rgba(0, 0, 0, .28); border: 1px solid var(--t-input-border); border-radius: 9px; padding: 11px 12px; min-height: 46px; }
+.ocode-row input::placeholder { color: var(--t-caption-faint); font-weight: 600; letter-spacing: .04em; }
+.ocode-row input:focus { outline: 2px solid var(--t-accent); outline-offset: 1px; }
+.ocode-row .btn { flex: 0 0 auto; min-height: 46px; padding-left: 16px; padding-right: 16px; font-size: 13px; white-space: nowrap; }
+.ocode-msg { margin-top: 8px; font-size: 12px; line-height: 1.6; color: var(--t-muted); }
+.ocode-ok { display: flex; align-items: flex-start; gap: 6px; margin-top: 8px; font-size: 13px; font-weight: 800; color: #A9E6C0; line-height: 1.5; }
+.ocode-ok .tick { flex: 0 0 auto; display: grid; place-items: center; width: 17px; height: 17px; margin-top: 1px; border-radius: 50%; font-size: 11px; font-weight: 900; color: #0F1A13; background: #A9E6C0; }
+.ocode-ok #cpnOkSub { display: block; font-size: 12px; font-weight: 600; color: var(--t-muted); margin-top: 2px; }
+.ocode[data-state="ok"] { border-color: rgba(169, 230, 192, .55); background: rgba(169, 230, 192, .07); box-shadow: inset 0 0 0 1px rgba(169, 230, 192, .18); }
+.ocode[data-state="ok"] .ocode-msg { display: none; }
+.ocode[data-state="checking"] input { opacity: .72; }
+.ocode[data-state="none"] .ocode-msg, .ocode[data-state="used"] .ocode-msg, .ocode[data-state="expired"] .ocode-msg, .ocode[data-state="error"] .ocode-msg, .ocode[data-state="offline"] .ocode-msg { color: #F2B7A9; font-weight: 700; }
+.ocode[data-state="none"] input, .ocode[data-state="used"] input, .ocode[data-state="expired"] input { border-color: rgba(242, 183, 169, .55); }
 @media (max-width: 640px) {
   .ohead { padding: 20px 0 18px; }
   .ohead h1 { font-size: 26px; }
@@ -164,9 +184,21 @@
       </div>
       <div class="ostep-list">
         <label class="ocheck"><input type="checkbox" name="suboff" id="f-suboff" disabled><b>AI 구독자 할인 −10만 원</b><span class="hint2" id="f-suboff-note">구독자로 확인된 경우에만 선택됩니다</span></label>
-        <label class="ocheck"><input type="checkbox" name="selfoff" id="f-selfoff"><b id="f-selfoff-label">미자립·개척 교회 할인 −10만 원</b><span class="hint2">담당이 교회명으로 확인합니다</span></label>
+        <div class="ocode" id="codeBox" data-state="empty">
+          <div class="ocode-head">
+            <b id="f-selfoff-label">미자립·개척 교회 할인 −10만 원</b>
+            <span>담임 목사님이 확인해 드린 코드로 적용됩니다</span>
+          </div>
+          <div class="ocode-row">
+            <label class="sronly" for="f-coupon">미자립 교회 할인 코드</label>
+            <input id="f-coupon" name="coupon" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="MJ-XXXX-XXXX" aria-describedby="cpnMsg">
+            <button type="button" class="btn btn-line-dark btn-sm" id="cpnBtn">코드 확인</button>
+          </div>
+          <p class="ocode-msg" id="cpnMsg" role="status" aria-live="polite">미자립·개척 교회는 담임 목사님이 직접 확인해 드리는 할인 코드로 10만 원을 더 깎아 드립니다. 코드는 사무실로 문의해 주세요.</p>
+          <p class="ocode-ok" id="cpnOk" hidden><span class="tick" aria-hidden="true">✓</span><span>미자립 교회 할인 10만 원 적용<span id="cpnOkSub"></span></span></p>
+        </div>
       </div>
-      <p style="margin-top:9px;font-size:12px;line-height:1.6;color:var(--muted)">두 할인이 함께 적용되면 <b>13만 원</b>입니다. 미자립·개척 교회이면서 구독자가 아니신 경우는 담당이 따로 안내드립니다.</p>
+      <p style="margin-top:9px;font-size:12px;line-height:1.6;color:var(--muted)">두 할인이 함께 적용되면 <b>13만 원</b>입니다. 미자립·개척 교회 할인 코드는 한 교회에 한 번만 쓸 수 있습니다.</p>
     </div>
 
     <div class="osec">
