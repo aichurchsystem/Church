@@ -420,5 +420,53 @@
    "note": "12-13 마감 · gvmission.org 소유자 인증 ~12-11",
    "owner": "목사님"
   }
- ]
+ ],
+ "channels": {
+  "updated": "19:21",
+  "web": {
+   "items": [
+    {
+     "t": "07:45",
+     "title": "청소년 소식 5건 — 교육부 디지털 안전망·서울 무료 겨울캠프 등",
+     "state": "게시",
+     "note": "커밋 d66adb8 · 62→67건",
+     "link": "https://gvmission.org/archive.html"
+    }
+   ]
+  },
+  "yt": [],
+  "shorts": [
+   {
+    "t": "07:50",
+    "title": "구원받지 못한 자일까요",
+    "state": "공개",
+    "link": "https://youtube.com/shorts/6mqRJr8D1W4",
+    "len": "0:35"
+   },
+   {
+    "t": "07:53",
+    "title": "구원은 예배가 아닙니다",
+    "state": "공개",
+    "link": "https://youtube.com/shorts/r1vQzkuamzs",
+    "len": "0:40"
+   },
+   {
+    "t": "19:14",
+    "title": "기도하지 않는 교회는 소망이 없습니다",
+    "state": "공개",
+    "link": "https://youtube.com/shorts/PUd0-vYE86Y",
+    "len": "0:33"
+   },
+   {
+    "t": "19:20",
+    "title": "대림절은 그리스도의 오심을 기다리는 날",
+    "state": "공개",
+    "link": "https://youtube.com/shorts/h2komnAnNds",
+    "len": "0:34"
+   }
+  ],
+  "sns": [],
+  "ads": [],
+  "site": "청소년 성교육 홈페이지"
+ }
 }

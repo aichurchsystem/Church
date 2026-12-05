@@ -543,5 +543,51 @@
       "note": "Goodstack 마감 2026-12-13 · 12-04·12-11 09:00 알림 예약됨",
       "owner": "목사님"
     }
-  ]
+  ],
+  "channels": {
+    "updated": "19:11",
+    "web": {
+      "items": [
+        {
+          "t": "06:5x",
+          "title": "청소년 소식 5건 — 강북구 유해물질 예방교육·청소년 도박 등",
+          "state": "게시",
+          "note": "커밋 40123bd · 52→57건",
+          "link": "https://gvmission.org/archive.html"
+        }
+      ]
+    },
+    "yt": [],
+    "shorts": [
+      {
+        "t": "07:09",
+        "title": "신앙의 중심은 무엇입니까",
+        "state": "공개",
+        "link": "https://youtube.com/shorts/7ZcYJJC-0iA"
+      },
+      {
+        "t": "08:42",
+        "title": "오늘 본문은 영적 예배입니다",
+        "state": "공개",
+        "link": "https://youtube.com/shorts/aGokIJs04vg"
+      },
+      {
+        "t": "19:07",
+        "title": "기도는 하나님과의 영적 교류입니다",
+        "state": "공개",
+        "link": "https://youtube.com/shorts/xNO2cdVPulQ",
+        "len": "0:42"
+      },
+      {
+        "t": "19:10",
+        "title": "하나님과의 갈급함이 있습니까",
+        "state": "공개",
+        "link": "https://youtube.com/shorts/M5wSZYuNtOI",
+        "len": "0:41"
+      }
+    ],
+    "sns": [],
+    "ads": [],
+    "site": "청소년 성교육 홈페이지"
+  }
 }

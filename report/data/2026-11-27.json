@@ -184,5 +184,72 @@
    "note": "13:00 송우교회 특강 · 14:00 가정 주일 예배·현천식품 · 17:00 평창 선발대 / 교회정보팀 최종 비밀번호·연락처",
    "owner": "목사님"
   }
- ]
+ ],
+ "channels": {
+  "updated": "19:10",
+  "web": {
+   "items": [
+    {
+     "t": "06:55",
+     "title": "청소년 소식 5건 — 2027 국가장학금·청소년건강행태조사 등",
+     "state": "게시",
+     "note": "커밋 8adb33a · 37→42건",
+     "link": "https://gvmission.org/archive.html"
+    },
+    {
+     "t": "07:13",
+     "title": "조선일보 소식 4번 제목을 원문 제목으로 정정",
+     "state": "게시",
+     "note": "커밋 c76e73b",
+     "link": "https://gvmission.org/archive.html"
+    }
+   ]
+  },
+  "yt": [
+   {
+    "t": "09:12",
+    "ch": "박재용 목사 설교",
+    "title": "듣고 싶은 말을 은혜라고 부릅니다",
+    "state": "공개",
+    "link": "https://youtu.be/mpFcOZA-7pc",
+    "len": "0:50",
+    "note": "「그 한 사람」 2편"
+   },
+   {
+    "t": "18:15",
+    "ch": "박재용 목사 설교",
+    "title": "하나님이 허락하지 않으면 허용되지 않습니다",
+    "state": "공개",
+    "link": "https://youtu.be/0OAu5x-sadY",
+    "len": "0:47",
+    "note": "「그 한 사람」 3편 · 지정 썸네일"
+   }
+  ],
+  "shorts": [
+   {
+    "t": "07:11",
+    "title": "하나님 없어도 승부는 할 수 있다는 생각",
+    "state": "공개",
+    "link": "https://youtube.com/shorts/DC5dAgxNqKo",
+    "len": "0:55"
+   },
+   {
+    "t": "08:46",
+    "title": "여리고 성공은 잊어버리십시오",
+    "state": "공개",
+    "link": "https://youtube.com/shorts/UCwoKjfCR8c",
+    "len": "0:48"
+   },
+   {
+    "t": "19:09",
+    "title": "하나님의 교회가 침노당하고 있습니다",
+    "state": "공개",
+    "link": "https://youtube.com/shorts/taImrigDxgs",
+    "len": "0:44"
+   }
+  ],
+  "sns": [],
+  "ads": [],
+  "site": "청소년 성교육 홈페이지"
+ }
 }

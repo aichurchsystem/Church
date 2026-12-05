@@ -588,5 +588,76 @@
       "note": "오늘(12-05) 중 시간표 지정 후 예매 진행 예정",
       "owner": "목사님"
     }
-  ]
+  ],
+  "channels": {
+    "updated": "19:40",
+    "web": {
+      "items": [
+        {
+          "t": "10:34",
+          "title": "청소년 소식 5건 — 꿈드림센터 QR 연계·고3 금융교육 등",
+          "state": "게시",
+          "note": "커밋 2958fcf · 72→77건",
+          "link": "https://gvmission.org/archive.html"
+        }
+      ]
+    },
+    "yt": [],
+    "shorts": [
+      {
+        "t": "08:47",
+        "title": "예수님을 만나자 삶의 가치가 바뀝니다",
+        "state": "공개",
+        "link": "https://youtube.com/shorts/XTKQM8hyydc",
+        "len": "0:45"
+      },
+      {
+        "t": "08:55",
+        "title": "이 세계는 창조주 하나님의 나라입니다",
+        "state": "공개",
+        "link": "https://youtube.com/shorts/-25W8FHmKqE",
+        "len": "0:25"
+      },
+      {
+        "t": "19:12",
+        "title": "종이라고 말할 수밖에 없는 엄청난 사건",
+        "state": "공개",
+        "link": "https://youtube.com/shorts/r9zGYoTonHU"
+      },
+      {
+        "t": "19:15",
+        "title": "듣고 싶은 설교만 요구할 때 강단이 무너집니다",
+        "state": "공개",
+        "link": "https://youtube.com/shorts/bGSPNOmx5Is"
+      }
+    ],
+    "sns": [
+      {
+        "t": "16:28",
+        "platform": "페이스북·인스타",
+        "title": "릴스 1 · 언제까지 버티면서 살아갈 건데요?",
+        "link": "https://www.facebook.com/reel/1157283836684847"
+      },
+      {
+        "t": "16:39",
+        "platform": "페이스북·인스타",
+        "title": "릴스 2 · 나보다 나를 더 잘 아시는 하나님",
+        "link": "https://www.facebook.com/reel/3086122125065255"
+      },
+      {
+        "t": "19:07",
+        "platform": "페이스북·인스타",
+        "title": "릴스 3 · 하나님의 붙드심이 없이는 자유할 수 없습니다",
+        "link": "https://www.facebook.com/reel/3397277707126058"
+      },
+      {
+        "t": "19:35",
+        "platform": "페이스북·인스타·스레드·틱톡",
+        "title": "카드뉴스 01 · 표지",
+        "link": "https://www.facebook.com/bagjaeyong.932612/posts/pfbid07XXkEUJWU8gqVpy1ZBdNCyuzYAi43BeSnMp7BN31qgn5BNkDaeZ7vKWGmKQ1kG8Xl"
+      }
+    ],
+    "ads": [],
+    "site": "청소년 성교육 홈페이지"
+  }
 }

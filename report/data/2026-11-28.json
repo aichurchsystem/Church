@@ -189,5 +189,71 @@
    "note": "배송출발 확인 후 도착 추적 중",
    "owner": "에스더"
   }
- ]
+ ],
+ "channels": {
+  "updated": "19:15",
+  "web": {
+   "items": [
+    {
+     "t": "06:32",
+     "title": "청소년 소식 후보 5건 제출 — 목사님 승인 대기",
+     "state": "대기",
+     "note": "11-29 회차 5건과 함께 10건으로 게시",
+     "link": "https://gvmission.org/archive.html"
+    }
+   ]
+  },
+  "yt": [
+   {
+    "t": "08:52",
+    "ch": "박재용 목사 설교",
+    "title": "그리스도인이 복음을 무력화시키는 시대",
+    "state": "공개",
+    "link": "https://youtu.be/RZR6H69LpBQ",
+    "len": "0:47",
+    "note": "「그 한 사람」 5편 · 지정 썸네일"
+   },
+   {
+    "t": "09:04",
+    "ch": "박재용 목사 설교",
+    "title": "복음은 그리스도의 종이 되는 것입니다",
+    "state": "공개",
+    "link": "https://youtu.be/xegi2jCQJQg",
+    "note": "「그 한 사람」 4편"
+   }
+  ],
+  "shorts": [
+   {
+    "t": "08:36",
+    "title": "돈을 얼마나 벌었어요 뭘 했어요",
+    "state": "공개",
+    "link": "https://youtube.com/shorts/B9mmddQCPR0",
+    "len": "0:36"
+   },
+   {
+    "t": "08:40",
+    "title": "왜 예배 안 드리냐고요 다른 이유가 있는 거죠",
+    "state": "공개",
+    "link": "https://youtube.com/shorts/O7k4I-n3fRU",
+    "len": "0:46"
+   },
+   {
+    "t": "19:10",
+    "title": "교회의 여성 두 사람이 싸우고 있었습니다",
+    "state": "공개",
+    "link": "https://youtube.com/shorts/iM5c39HpKTI",
+    "len": "0:49"
+   },
+   {
+    "t": "19:14",
+    "title": "교회의 모든 갈등의 100%는 자신의 의입니다",
+    "state": "공개",
+    "link": "https://youtube.com/shorts/fKnDhTM1RNI",
+    "len": "0:47"
+   }
+  ],
+  "sns": [],
+  "ads": [],
+  "site": "청소년 성교육 홈페이지"
+ }
 }

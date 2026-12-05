@@ -380,5 +380,164 @@
    "note": "다음 차례 06·08번 (오전 2·오후 2 리듬)",
    "owner": "에스더"
   }
- ]
+ ],
+ "channels": {
+  "updated": "11:41",
+  "web": {
+   "items": [
+    {
+     "t": "11:39",
+     "title": "청소년 소식 5건 — 세계 에이즈의 날·학교 보안관 배치 등",
+     "state": "게시",
+     "note": "커밋 a8367a8 · 67→72건",
+     "link": "https://gvmission.org/archive.html"
+    },
+    {
+     "t": "11:41",
+     "title": "5번 카드 원문 링크를 연합뉴스 기사로 교체",
+     "state": "게시",
+     "note": "커밋 6a07b3d",
+     "link": "https://gvmission.org/archive.html"
+    }
+   ]
+  },
+  "yt": [
+   {
+    "t": "10:15",
+    "ch": "박재용 목사 설교",
+    "title": "교회는 나오는데 하나님이 없다면",
+    "state": "공개",
+    "link": "https://youtu.be/KaIWBRpYY8k",
+    "len": "0:40",
+    "note": "성령의 힘으로 1/12"
+   },
+   {
+    "t": "10:19",
+    "ch": "박재용 목사 설교",
+    "title": "신앙생활, 왜 그렇게까지 하세요?",
+    "state": "공개",
+    "link": "https://youtu.be/nJZbLmDIgxI",
+    "len": "0:20",
+    "note": "성령의 힘으로 2/12"
+   },
+   {
+    "t": "10:25",
+    "ch": "박재용 목사 설교",
+    "title": "교회 일꾼이 되면 안 됩니다",
+    "state": "공개",
+    "link": "https://youtu.be/aZ-Vin_zNBM",
+    "len": "0:25",
+    "note": "성령의 힘으로 3/12"
+   },
+   {
+    "t": "10:33",
+    "ch": "박재용 목사 설교",
+    "title": "찬양이 20대 에너지라면 30대엔 못 합니다",
+    "state": "공개",
+    "link": "https://youtu.be/ky2O0-LvtCs",
+    "len": "0:39",
+    "note": "성령의 힘으로 4/12"
+   },
+   {
+    "t": "10:40",
+    "ch": "박재용 목사 설교",
+    "title": "언제까지 찬양할 건가요?",
+    "state": "공개",
+    "link": "https://youtu.be/MxcQR3Oq9I4",
+    "len": "0:24",
+    "note": "성령의 힘으로 5/12"
+   },
+   {
+    "t": "10:43",
+    "ch": "박재용 목사 설교",
+    "title": "어둠의 권세가 하는 일",
+    "state": "공개",
+    "link": "https://youtu.be/BPNY5zwNToQ",
+    "len": "0:32",
+    "note": "성령의 힘으로 6/12"
+   },
+   {
+    "t": "10:47",
+    "ch": "박재용 목사 설교",
+    "title": "포기하는 게 아니라 간구가 나옵니다",
+    "state": "공개",
+    "link": "https://youtu.be/pWdwaIj1bKw",
+    "len": "0:31",
+    "note": "성령의 힘으로 7/12"
+   },
+   {
+    "t": "10:50",
+    "ch": "박재용 목사 설교",
+    "title": "예배가 무너지는 건 딱 한 가지",
+    "state": "공개",
+    "link": "https://youtu.be/RfVom8iWiSA",
+    "len": "0:42",
+    "note": "성령의 힘으로 8/12"
+   },
+   {
+    "t": "10:53",
+    "ch": "박재용 목사 설교",
+    "title": "잠이 안 와서 나온 새벽예배",
+    "state": "공개",
+    "link": "https://youtu.be/HshSM3OWsIg",
+    "len": "0:33",
+    "note": "성령의 힘으로 9/12"
+   },
+   {
+    "t": "10:56",
+    "ch": "박재용 목사 설교",
+    "title": "하나님을 안다는 것, 지식이 아닙니다",
+    "state": "공개",
+    "link": "https://youtu.be/IufNh2HSdaI",
+    "len": "0:53",
+    "note": "성령의 힘으로 10/12"
+   },
+   {
+    "t": "10:59",
+    "ch": "박재용 목사 설교",
+    "title": "골리앗을 맞힌 건 다윗이 아닙니다",
+    "state": "공개",
+    "link": "https://youtu.be/e8J057NdO0E",
+    "len": "0:36",
+    "note": "성령의 힘으로 11/12"
+   },
+   {
+    "t": "11:02",
+    "ch": "박재용 목사 설교",
+    "title": "교회 밖에서 크리스천인 게 더 중요합니다",
+    "state": "공개",
+    "link": "https://youtu.be/bvCj_nZAmCA",
+    "len": "0:36",
+    "note": "성령의 힘으로 12/12 · 재생목록 완성"
+   }
+  ],
+  "yt_note": "재생목록 「성령의 힘으로」 12편 완성",
+  "shorts": [
+   {
+    "t": "07:46",
+    "title": "그리스도의 오심을 기쁨으로 영접하라",
+    "state": "공개",
+    "link": "https://youtube.com/shorts/f3toFkAvmfE",
+    "len": "0:40",
+    "note": "지정 썸네일"
+   },
+   {
+    "t": "08:44",
+    "title": "누가 나의 주인이냐",
+    "state": "공개",
+    "link": "https://youtube.com/shorts/ijdPU6v4KCg",
+    "len": "0:38"
+   },
+   {
+    "t": "08:47",
+    "title": "기도하지 않는 게 얼마나 큰 죄냐면요",
+    "state": "공개",
+    "link": "https://youtube.com/shorts/1W-3isl81iw",
+    "len": "0:32"
+   }
+  ],
+  "sns": [],
+  "ads": [],
+  "site": "청소년 성교육 홈페이지"
+ }
 }

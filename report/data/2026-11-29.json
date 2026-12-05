@@ -176,5 +176,70 @@
       "note": "오전 7시 점검·승인 후 게시",
       "owner": "에스더"
     }
-  ]
+  ],
+  "channels": {
+    "updated": "19:16",
+    "web": {
+      "items": [
+        {
+          "t": "12:20",
+          "title": "청소년 소식 10건 게시 — 11-28·11-29 두 회차분",
+          "state": "게시",
+          "note": "커밋 e409898 · 42→52건",
+          "link": "https://gvmission.org/archive.html"
+        }
+      ]
+    },
+    "yt": [
+      {
+        "t": "12:16",
+        "ch": "박재용 목사 설교",
+        "title": "예배는 내 마음입니다｜반주기가 아니라 인격으로",
+        "state": "공개",
+        "link": "https://youtu.be/jWFky6LPqzk",
+        "len": "0:39",
+        "note": "예배와 성장 2편"
+      }
+    ],
+    "shorts": [
+      {
+        "t": "07:20",
+        "title": "아버지의 나라가 보이면 다툼은 없습니다",
+        "state": "공개",
+        "link": "https://youtube.com/shorts/VkfOcyHyf_M",
+        "len": "0:47"
+      },
+      {
+        "t": "08:37",
+        "title": "너의 관용을 모든 사람에게 알게 하라",
+        "state": "공개",
+        "link": "https://youtube.com/shorts/hNy-1DRmDHg",
+        "len": "0:47"
+      },
+      {
+        "t": "08:44",
+        "title": "아무것도 염려하지 말고",
+        "state": "공개",
+        "link": "https://youtube.com/shorts/lTeQt5MXTU0",
+        "len": "0:47"
+      },
+      {
+        "t": "19:11",
+        "title": "신앙이 무너지는 가장 큰 이유",
+        "state": "공개",
+        "link": "https://youtube.com/shorts/hKa0qasKgno",
+        "len": "0:52"
+      },
+      {
+        "t": "19:15",
+        "title": "이스라엘이 처음으로 패망을 당한 이유",
+        "state": "공개",
+        "link": "https://youtube.com/shorts/l3lzwrjGnDc",
+        "len": "0:45"
+      }
+    ],
+    "sns": [],
+    "ads": [],
+    "site": "청소년 성교육 홈페이지"
+  }
 }
