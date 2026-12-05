@@ -3,33 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>설교 노트 — 박재용 목사</title>
-<meta name="robots" content="noindex,nofollow">
+<title>설교 노트</title>
+<meta name="description" content="본문을 적으면 개역한글이 펼쳐지고, 개요와 원고를 한 화면에서 씁니다. 예배별로 쌓인 설교를 다시 찾고, 강단에서는 원고를 그대로 읽습니다.">
+<meta property="og:title" content="설교 노트">
+<meta property="og:description" content="본문에서 강단까지 — 설교 준비와 낭독을 한 곳에서">
 <meta name="theme-color" content="#0a1017">
-<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
+<meta name="app-version" content="20261205a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="설교 노트">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-180.png">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="sermon-notes.css">
+<script>window.APP_VERSION='20261205a';</script>
 <script>
-/* 설교 노트 짧은 주소 — 목회일지(PWA) 화면 안 설교 노트 허브로 바로 넘긴다.
-   서비스워커·설치 앱 범위는 journal/ 그대로 두기 위해 여기서는 넘기기만 한다. (2026-11-29) */
+/* ── 설치 신호를 가장 먼저 받아 둔다 ────────────────────────────── */
+window.__snBIP=null;window.__snInstalled=false;
+window.addEventListener('beforeinstallprompt',function(e){
+  try{e.preventDefault()}catch(err){}
+  window.__snBIP=e;document.documentElement.classList.add('caninstall');
+});
+window.addEventListener('appinstalled',function(){window.__snInstalled=true});
+</script>
+</head>
+<body class="is-app">
+<header class="topbar">
+  <button class="icon-btn nav-back" id="btnBack" title="설교 노트 메인" aria-label="설교 노트 메인으로">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+  </button>
+  <div class="brand">
+    <span class="mark" aria-hidden="true">
+      <img src="icons/icon-192.png" alt="" width="28" height="28" style="border-radius:8px;display:block">
+    </span>
+    <div>
+      <h1><span class="appname">설교 노트</span></h1>
+      <span class="sub" id="barDate">오늘</span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="btnInstall" title="홈 화면에 추가" aria-label="홈 화면에 추가" hidden
+      data-action="install-app">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v9M8.5 9l3.5 3.5L15.5 9"/><path d="M4.5 14.5v4a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></svg>
+    </button>
+    <button class="icon-btn" id="btnBackup" title="백업" aria-label="설교 노트 백업" data-action="sn-backup">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v12M7.5 11l4.5 4.5 4.5-4.5M4.5 20.5h15"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section class="screen on" id="sc-sermons"></section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<div class="toast" id="toast"></div>
+
+<script src="seed-topics.js"></script>
+<script src="core.js"></script>
+<script src="view-sermon-notes.js"></script>
+<script src="view-snote-blocks.js"></script>
+<script src="view-snote-study.js"></script>
+<script src="view-recorder.js"></script>
+<script>
+/* ── 서비스워커 ──────────────────────────────────────────────
+   새 버전이 준비되면 한 번만 새로고침하고, sw.js 자체는 늘 새로 확인한다. */
 (function(){
-  var to = '../journal/?go=snote';
-  try{ location.replace(to); }catch(e){ location.href = to; }
+  if(!('serviceWorker' in navigator))return;
+  var reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(reloaded)return;reloaded=true;location.reload();
+  });
+  try{
+    navigator.serviceWorker.register('sw.js?v=20261205a',{updateViaCache:'none'})
+      .then(function(r){try{r.update()}catch(e){}}).catch(function(){});
+  }catch(e){}
+})();
+
+/* ── 머리줄 버튼 ───────────────────────────────────────────── */
+(function(){
+  function bind(){
+    var b=document.getElementById('btnBack');
+    if(b)b.onclick=function(){
+      var d=window.App&&App.D;
+      if(d&&d.ui&&d.ui.sermonPage!=='hub'&&window.App.ACT['sn-hub']){App.ACT['sn-hub']();return}
+      window.scrollTo({top:0,behavior:'smooth'});
+    };
+    var ins=document.getElementById('btnInstall');
+    if(ins&&!window.App.standalone()){
+      if(window.__snBIP||/iphone|ipad|ipod/i.test(navigator.userAgent))ins.hidden=false;
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);
+  else bind();
+  window.addEventListener('beforeinstallprompt',function(){
+    var ins=document.getElementById('btnInstall');if(ins)ins.hidden=false;
+  });
+  window.addEventListener('appinstalled',function(){
+    var ins=document.getElementById('btnInstall');if(ins)ins.hidden=true;
+  });
+})();
+
+/* ── 빈 화면 감시기 ──────────────────────────────────────────
+   스크립트 하나가 늦거나 실패해 화면이 비면, 다시 열 수 있는 안내를 대신 그린다. */
+(function(){
+  function drawFallback(){
+    if(window.__snBooted)return;
+    var el=document.getElementById('sc-sermons');
+    if(!el||el.innerHTML.trim().length>0)return;
+    el.innerHTML='<div class="mn-boot"><b>설교 노트를 불러오는 중입니다</b>'
+      +'<span>잠시만 기다려 주세요. 계속 이러면 아래 「다시 열기」를 눌러 주세요.</span>'
+      +'<div class="mn-boot-b"><button class="btn sm primary" data-action="reload">다시 열기</button></div></div>';
+  }
+  setTimeout(drawFallback,1800);
+  document.addEventListener('DOMContentLoaded',function(){setTimeout(drawFallback,1200)});
+  window.addEventListener('error',function(){setTimeout(drawFallback,300)},true);
 })();
 </script>
-<style>
-  html,body{margin:0;height:100%;background:#0a1017;color:#f7d189;
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-  .w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
-  .t{font-size:15px;font-weight:800;letter-spacing:.01em}
-  .s{font-size:12px;color:#7f8ea3;line-height:1.7}
-  a{color:#e8b04b;font-weight:800;text-decoration:none;border-bottom:1px solid rgba(232,176,75,.5);padding-bottom:2px}
-</style>
-</head>
-<body>
-<div class="w">
-  <div class="t">설교 노트로 들어갑니다</div>
-  <div class="s">잠시만 기다려 주세요.<br>넘어가지 않으면 <a href="../journal/?go=snote">여기를 눌러 주세요</a>.</div>
-</div>
 </body>
 </html>

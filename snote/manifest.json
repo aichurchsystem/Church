@@ -1,0 +1,31 @@
+{
+  "id": "/Church/snote/pwa1",
+  "name": "설교 노트",
+  "short_name": "설교 노트",
+  "description": "본문에서 강단까지 — 설교 준비와 원고 낭독을 한 곳에서. 개역한글 66권, 성구 사전, 예배별 분류, 녹음과 백업.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/Church/snote/index.html?src=pwa",
+  "scope": "/Church/snote/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "any",
+  "background_color": "#0a1017",
+  "theme_color": "#0a1017",
+  "categories": [
+    "productivity",
+    "education",
+    "lifestyle"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
