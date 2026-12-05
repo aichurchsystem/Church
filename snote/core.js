@@ -7,7 +7,7 @@
 const KEY='sn.v1';
 const App={};
 window.App=App;
-App.VERSION='20261205a';
+App.VERSION='20261205b';
 /* 구매자 기기에서 옛 판 화면이 남지 않게, index.html 의 <meta name="app-version"> 과 맞춘다 */
 
 /* ── 상태 이름 ─────────────────────────────────────────────── */

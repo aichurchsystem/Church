@@ -240,6 +240,7 @@ function renderHub(){
       + '<button class="sn-back" type="button" data-action="sn-bible">본문 검색</button>'
       + '<button class="sn-back" type="button" data-action="sn-topic">성구 사전</button>'
       + '<button class="sn-back" type="button" data-action="sn-backup">백업</button>'
+      + '<button class="sn-back" type="button" data-action="sn-manual">사용 안내</button>'
       + '<span class="pb">' + (d.snotes.length) + '편</span>'
     + '</div>'
     + '<div class="sn-hero">'
@@ -1883,6 +1884,8 @@ A['sn-season-add'] = function(el){
 
 /* 백업 */
 A['sn-backup'] = function(){ SN.backupSheet() };
+A['sn-manual'] = function(){ SN.openManual && SN.openManual() };
+A['sn-manual-close'] = function(){ SN.closeManual && SN.closeManual() };
 A['sn-backup-save'] = function(){ SN.backupSave() };
 A['sn-backup-share'] = function(){ SN.backupShare() };
 A['sn-backup-copy'] = function(){ SN.backupCopy() };

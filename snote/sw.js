@@ -2,13 +2,13 @@
    ─ 앱 셸을 담아 두고, 늘 네트워크를 먼저 본다(옛 화면이 남지 않게).
    ─ 개역한글 본문(4.4MB)은 따로 담는다 — 이 덩어리가 실패해도 화면 캐시는 그대로 남는다.
    ─ 범위(scope)는 /Church/snote/ 안이다. 목회일지(journal/)·다른 앱 파일은 건드리지 않는다. */
-const V='20261205a';
-const CACHE='sn-v1';
+const V='20261205b';
+const CACHE='sn-v2';
 const BIBLE_CACHE='sn-bible-v1';
 const BIBLE_FILES=['./assets/bible/krv.json'];
 const FILES=['./','./index.html','./base.css','./sermon-notes.css',
   './core.js?v='+V,'./seed-topics.js?v='+V,
-  './view-sermon-notes.js?v='+V,'./view-snote-blocks.js?v='+V,'./view-snote-study.js?v='+V,'./view-recorder.js?v='+V,
+  './view-sermon-notes.js?v='+V,'./view-snote-blocks.js?v='+V,'./view-snote-study.js?v='+V,'./view-recorder.js?v='+V,'./manual.js?v='+V,
   './manifest.json',
   './assets/sermon-notes-cover.webp',
   './icons/icon-192.png','./icons/icon-512.png','./icons/maskable-192.png','./icons/maskable-512.png',

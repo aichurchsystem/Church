@@ -34,7 +34,7 @@
 .sn-back{flex:0 0 auto;height:29px;padding:0 10px;border-radius:9px;border:1px solid var(--line-2);
   background:rgba(255,255,255,.05);color:var(--ink-2);font-size:12px;font-weight:700;white-space:nowrap}
 .sn-back:active{background:rgba(232,176,75,.16);color:var(--amber-2)}
-.sn-hubbar .pb{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--ink-3)}
+.sn-hubbar .pb{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--ink-3);white-space:nowrap}
 
 .sn-hero{position:relative;border-radius:18px;overflow:hidden;margin-bottom:12px;
   border:1px solid rgba(232,176,75,.22);box-shadow:0 14px 32px rgba(0,0,0,.42);
@@ -1053,3 +1053,42 @@
 .bk-scr .sn-dual-grid{align-items:start}
 .bk-scr .sn-dual-empty{min-height:0;max-height:none;padding:10px 8px;font-size:10.5px}
 .snb-light .bk-scr .sn-verses{max-height:none}
+
+/* ── 사용 안내 (앱 안 설명서 · 2026-12-05 목사님 지시 "설명서도 같이 앱에 넣어줘") ── */
+.sn-manual{z-index:74}
+.sn-manual .sn-ov-btn.ghost{opacity:.5;pointer-events:none;font-size:11px}
+/* 도구줄이 넷이 되어 320px 에서 「4편」이 두 줄로 접히던 것 — 좁은 폭에서만 간격을 줄인다 */
+@media(max-width:360px){
+  .sn-hubbar{gap:6px}
+  .sn-hubbar .sn-back{padding:0 8px;font-size:11.5px}
+  .sn-hubbar .pb{font-size:11px}
+}
+.sn-mn-scroll{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+.sn-mn-doc{max-width:640px;margin:0 auto}
+.sn-mn-hero{padding:4px 2px 16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.sn-mn-hero .kick{display:block;font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--amber)}
+.sn-mn-hero h1{margin:5px 0 5px;font-size:21px;font-weight:850;letter-spacing:-.03em;color:var(--ink)}
+.sn-mn-hero p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-3)}
+.sn-mn-sec{margin:0 0 18px;padding:13px 14px 14px;border-radius:14px;
+  border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
+.sn-mn-sec h2{margin:0 0 8px;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--amber-2);
+  display:flex;align-items:center;gap:7px}
+.sn-mn-sec h2::before{content:'';width:3px;height:12px;border-radius:2px;background:var(--amber);flex:0 0 3px}
+.sn-mn-sec p{margin:0 0 8px;font-size:12.5px;line-height:1.68;color:var(--ink-2)}
+.sn-mn-sec p:last-child{margin-bottom:0}
+.sn-mn-sec b{color:var(--ink);font-weight:750}
+.sn-mn-sec ul{margin:6px 0 0;padding:0;list-style:none}
+.sn-mn-sec li{position:relative;padding:0 0 0 11px;margin:0 0 6px;
+  font-size:12.5px;line-height:1.62;color:var(--ink-2)}
+.sn-mn-sec li:last-child{margin-bottom:0}
+.sn-mn-sec li::before{content:'';position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:99px;background:var(--ink-3)}
+.sn-mn-steps{display:flex;flex-direction:column;gap:8px}
+.sn-mn-step{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:11px;
+  background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.sn-mn-step .n{flex:0 0 21px;height:21px;border-radius:99px;display:grid;place-items:center;
+  font-size:11px;font-weight:850;color:#1a1206;background:linear-gradient(160deg,var(--amber-2),var(--amber))}
+.sn-mn-step .tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sn-mn-step .tx b{font-size:12.5px;font-weight:800;color:var(--ink)}
+.sn-mn-step .tx i{font-style:normal;font-size:11.5px;line-height:1.55;color:var(--ink-3)}
+.sn-mn-end{margin:6px 0 0;text-align:center;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--ink-3);opacity:.75}

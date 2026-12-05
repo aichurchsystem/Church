@@ -8,7 +8,7 @@
 <meta property="og:title" content="설교 노트">
 <meta property="og:description" content="본문에서 강단까지 — 설교 준비와 낭독을 한 곳에서">
 <meta name="theme-color" content="#0a1017">
-<meta name="app-version" content="20261205a">
+<meta name="app-version" content="20261205b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-180.png">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="sermon-notes.css">
-<script>window.APP_VERSION='20261205a';</script>
+<script>window.APP_VERSION='20261205b';</script>
 <script>
 /* ── 설치 신호를 가장 먼저 받아 둔다 ────────────────────────────── */
 window.__snBIP=null;window.__snInstalled=false;
@@ -68,6 +68,7 @@ window.addEventListener('appinstalled',function(){window.__snInstalled=true});
 <script src="view-snote-blocks.js"></script>
 <script src="view-snote-study.js"></script>
 <script src="view-recorder.js"></script>
+<script src="manual.js"></script>
 <script>
 /* ── 서비스워커 ──────────────────────────────────────────────
    새 버전이 준비되면 한 번만 새로고침하고, sw.js 자체는 늘 새로 확인한다. */
@@ -78,7 +79,7 @@ window.addEventListener('appinstalled',function(){window.__snInstalled=true});
     if(reloaded)return;reloaded=true;location.reload();
   });
   try{
-    navigator.serviceWorker.register('sw.js?v=20261205a',{updateViaCache:'none'})
+    navigator.serviceWorker.register('sw.js?v=20261205b',{updateViaCache:'none'})
       .then(function(r){try{r.update()}catch(e){}}).catch(function(){});
   }catch(e){}
 })();
