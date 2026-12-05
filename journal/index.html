@@ -9,7 +9,7 @@
 <meta property="og:description" content="구글 캘린더와 자동으로 맞춰지는 목회 일지 — 일지·스케줄·상담·캘린더·목회 메모·설교 준비">
 <meta property="og:site_name" content="목회일지">
 <meta name="theme-color" content="#0a1017">
-<meta name="app-version" content="20261204b">
+<meta name="app-version" content="20261205b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,11 +18,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-180.png">
-<link rel="stylesheet" href="styles.css?v=20261201b">
+<link rel="stylesheet" href="styles.css?v=20261205b">
 <link rel="stylesheet" href="workout.css?v=20261130e">
 <link rel="stylesheet" href="sermon-notes.css?v=20261130e">
 <link rel="stylesheet" href="youth-news.css?v=20261204b">
-<script>window.APP_VERSION='20261205a';</script>
+<script>window.APP_VERSION='20261205b';</script>
 <script>
 /* ── 설치 신호를 가장 먼저 받아 둔다 ────────────────────────────────
    크롬이 "이 앱은 홈 화면에 깔 수 있다"고 알려 주는 순간(beforeinstallprompt)은
@@ -100,12 +100,12 @@ window.addEventListener('appinstalled',function(){window.__mjInstalled=true});
 <script src="seed-verses.js?v=20261205a"></script>
 <script src="seed-church-calendar.js?v=20261130e"></script>
 <script src="seed-sermons.js?v=20261130e"></script>
-<script src="core.js?v=20261205a"></script>
+<script src="core.js?v=20261205b"></script>
 <script src="text.js?v=20261130e"></script>
 <script src="icons.js?v=20261130e"></script>
 <script src="gcal.js?v=20261201b"></script>
 <script src="view-cover.js?v=20261130e"></script>
-<script src="view-home.js?v=20261204b"></script>
+<script src="view-home.js?v=20261205c"></script>
 <script src="view-journal.js?v=20261130e"></script>
 <script src="view-schedule.js?v=20261201b"></script>
 <script src="view-counsel.js?v=20261130e"></script>
@@ -123,7 +123,7 @@ window.addEventListener('appinstalled',function(){window.__mjInstalled=true});
 <script src="view-vehicle.js?v=20261130e"></script>
 <script src="view-car-diary.js?v=20261130e"></script>
 <script src="view-food.js?v=20261202b"></script>
-<script src="view-report.js?v=20261204b"></script>
+<script src="view-report.js?v=20261205b"></script>
 <script src="view-youthnews.js?v=20261204b"></script>
 <script src="view-workout.js?v=20261130e"></script>
 <script src="view-admin.js?v=20261130e"></script>
@@ -137,7 +137,7 @@ window.addEventListener('appinstalled',function(){window.__mjInstalled=true});
     if(reloaded)return;reloaded=true;location.reload();
   });
   try{
-    navigator.serviceWorker.register('sw.js?v=20261204b',{updateViaCache:'none'}).then(function(r){      try{r.update()}catch(e){}
+    navigator.serviceWorker.register('sw.js?v=20261205b',{updateViaCache:'none'}).then(function(r){      try{r.update()}catch(e){}
     }).catch(function(){});
   }catch(e){}
 })();
@@ -146,7 +146,7 @@ window.addEventListener('appinstalled',function(){window.__mjInstalled=true});
    스크립트 하나가 늦거나 실패해 메인이 비어 있으면, 손으로 눌러 들어갈 수 있는
    타일 메뉴를 즉시 대신 그린다. (앱이 아무것도 안 보이는 일은 없게) */
 (function(){
-  var TILES=[['report','에스더 보고'],['journal','오늘 일지'],['schedule','스케줄'],['counsel','상담 일지'],
+  var TILES=[['report','에스더 보고'],['schedule','스케줄'],['journal','오늘 일지'],['counsel','상담 일지'],
              ['sermons','설교 노트'],['vehicle','차량 관리'],['food','다녀온 곳'],['workout','운동일지']];
   function drawFallback(){
     if(window.__mjBooted)return;

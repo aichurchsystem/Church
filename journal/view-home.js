@@ -4,9 +4,10 @@
 /* 2026-11-26 목사님 지시: 캘린더·메모 타일을 내리고, 그 자리에 운동일지를 넣었다 */
 var MN_TILES=[
   /* 2026-11-30 목사님 지시 — 「목회다이어리」를 다시 만들어 맨 앞에 세운다 */
+  /* 2026-12-05 목사님 지시 — 스케줄을 맨 위로 올린다 */
+  {tab:'schedule',name:'스케줄',   color:'#82a9e6', icon:'schedule',hint:'앞으로의 일정'},
   {tab:'calendar',name:'목회다이어리', color:'#b79cff', icon:'calendar', hint:'한 달 교회력·일정'},
   {tab:'journal', name:'오늘 일지', color:'#57ce93', icon:'journal', hint:'오늘 한 일 한눈에'},
-  {tab:'schedule',name:'스케줄',   color:'#82a9e6', icon:'schedule',hint:'앞으로의 일정'},
   {tab:'counsel', name:'상담 일지', color:'#6fd2d2', icon:'counsel', hint:'성도·심방 기록'},
   /* 2026-11-29 「설교 준비」·「설교 노트」를 한 화면으로 합쳤다 — 타일도 하나로,
      아이콘은 가죽 성경 표지 그림. 비워진 자리에는 예배 일지(한 달 달력)를 세운다. */
