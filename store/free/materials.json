@@ -1,0 +1,45 @@
+{
+  "updated": "2026-12-07",
+  "intro": "목사님이 교회들을 위해 무료로 나눕니다. 로그인 없이 바로 받아 가세요.",
+  "items": [
+    {
+      "id": "christmas-banner",
+      "title": "성탄절 배너 이미지 4장",
+      "desc": "평화 · 사랑 · 소망 · 기쁨 네 장입니다. 교회 화면에 띄우거나 인쇄해 쓰세요.",
+      "preview": "free/성탄배너-미리보기.jpg",
+      "file": "free/성탄배너-4장.zip",
+      "format": "JPG 4장 · ZIP",
+      "size": "0.9MB",
+      "date": "2026-12-04",
+      "cta": "내려받기",
+      "featured": true
+    },
+    {
+      "id": "goldenbell-demo",
+      "title": "성경 골든벨 체험판",
+      "desc": "진행자 화면을 열어 방을 만들고, 참가자는 QR·방 코드로 들어와 함께 풀어 봅니다.",
+      "preview": "assets/img/goldenbell-04-question.jpg",
+      "href": "https://aichurchsystem.github.io/goldenbell/",
+      "format": "웹 링크",
+      "size": "설치 없음",
+      "date": "2026-12-04",
+      "cta": "열어 보기"
+    },
+    {
+      "id": "cardnews-template",
+      "title": "카드뉴스 템플릿",
+      "desc": "준비 중 — 곧 올라갑니다.",
+      "placeholder": true,
+      "format": "—",
+      "size": "—"
+    },
+    {
+      "id": "sermon-sheet",
+      "title": "설교 노트 양식",
+      "desc": "준비 중 — 곧 올라갑니다.",
+      "placeholder": true,
+      "format": "—",
+      "size": "—"
+    }
+  ]
+}

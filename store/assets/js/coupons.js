@@ -104,6 +104,10 @@
       if (f) f.hidden = false;
       setSync(false, '웹앱 주소가 아직 없습니다');
     }
+    var skRow = $('#serverKeyRow');
+    if (skRow) skRow.hidden = !!read(KEY_STORE);
+    var skInput = $('#serverKeyInput');
+    if (skInput) skInput.value = '';
     var input = $('#keyInput');
     if (input) { input.value = ''; input.focus(); }
   }
@@ -116,29 +120,46 @@
     if (list) list.hidden = false;
   }
 
+  /* 2026-12-07 — 관리자 입구는 비밀번호 하나(Church0515). 서버 키(32자리)는 기기에 있으면 그대로 쓰고,
+     없으면 이 화면에서 한 번만 받아 이 기기에만 남깁니다. 공개 코드에는 키를 두지 않습니다. */
+  var ADMIN_PW = 'Church0515';
   function saveKey() {
     var input = $('#keyInput');
-    var v = input ? input.value.trim() : '';
+    var pw = input ? input.value.trim() : '';
+    var errBox = $('#keyErr');
+    function fail(msg, focus) {
+      if (errBox) { errBox.textContent = msg; errBox.classList.add('is-on'); }
+      if (focus) focus.focus();
+    }
+    if (pw !== ADMIN_PW) { fail('비밀번호가 맞지 않습니다.', input); return; }
+
     var apiInput = $('#apiInput');
     if (!endpoint) {
       var addr = apiInput ? apiInput.value.trim() : '';
       if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(addr)) {
-        var errBox = $('#keyErr');
-        if (errBox) { errBox.textContent = '웹앱 주소(/exec)를 확인해 주세요.'; errBox.classList.add('is-on'); }
+        fail('웹앱 주소(/exec)를 확인해 주세요.', apiInput);
         return;
       }
       endpoint = addr;
       store(API_STORE, endpoint);
     }
-    if (v.length < 8) {
-      var e2 = $('#keyErr');
-      if (e2) { e2.textContent = '관리자 키를 확인해 주세요.'; e2.classList.add('is-on'); }
+
+    var skEl = $('#serverKeyInput');
+    var typed = skEl ? skEl.value.trim() : '';
+    var k = typed || key || read(KEY_STORE);
+    if (!k || k.length < 8) {
+      var row = $('#serverKeyRow');
+      if (row) row.hidden = false;
+      fail('서버 키를 한 번 넣어 주세요. (기기에만 남습니다)', skEl);
       return;
     }
-    key = v;
+    key = k;
     store(KEY_STORE, key);
+    var row2 = $('#serverKeyRow');
+    if (row2) row2.hidden = true;
     loadList(true);
   }
+
 
   var keySave = $('#keySave');
   if (keySave) keySave.addEventListener('click', saveKey);
@@ -179,6 +200,7 @@
   }
 
   function d(v) { return String(v || ''); }
+  function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원'; }
 
   function render() {
     var tbody = $('#rows');
@@ -205,14 +227,14 @@
       if (state.st === 'used' && !c.used) return false;
       if (state.st === 'unused' && c.used) return false;
       if (!state.q) return true;
-      return (c.church + ' ' + c.code + ' ' + (c.pastor || '')).toLowerCase().indexOf(state.q) > -1;
+      return (c.church + ' ' + c.code + ' ' + (c.pastor || '') + ' ' + (c.product || '')).toLowerCase().indexOf(state.q) > -1;
     });
 
     var empty = $('#emptyBox');
     if (empty) empty.classList.toggle('is-on', list.length === 0 && total === 0);
 
     if (list.length === 0 && total > 0) {
-      tbody.innerHTML = '<tr><td colspan="5" class="none" style="padding:26px 16px;text-align:center">조건에 맞는 코드가 없습니다.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="7" class="none" style="padding:26px 16px;text-align:center">조건에 맞는 코드가 없습니다.</td></tr>';
       return;
     }
 
@@ -227,6 +249,8 @@
         '<td class="code-cell" data-l="코드">' + esc(c.code) + '</td>' +
         '<td class="ch" data-l="교회명"><b>' + esc(c.church || '—') + '</b>' +
           (c.pastor || c.presbytery ? '<span>' + esc([c.pastor, c.presbytery].filter(Boolean).join(' · ')) + '</span>' : '') + '</td>' +
+        '<td class="pr" data-l="상품">' + esc(c.product || '—') + '</td>' +
+        '<td class="amt" data-l="할인 금액">' + (c.discount ? esc(won(c.discount)) : '—') + '</td>' +
         '<td class="date" data-l="발급일">' + esc(dateText(c.issued)) +
           (c.expires ? '<span>' + esc(dateText(c.expires)) + '까지</span>' : '') + '</td>' +
         '<td class="st-cell" data-l="사용">' + badge + when + '</td>' +
@@ -281,7 +305,8 @@
     var lead = $('#issuedLead');
     var when = $('#issuedWhen');
     if (code) code.textContent = res.code;
-    if (lead) lead.innerHTML = '<b>' + esc(res.church) + '</b> 담임 목사님께 이 번호를 알려 주세요.';
+    var what = (res.product || '') + ' · ' + (res.discount ? won(res.discount) + ' 할인' : '할인');
+    if (lead) lead.innerHTML = '<b>' + esc(res.church) + '</b> 담임 목사님께 이 번호를 알려 주세요. <span style="color:rgba(246,238,220,.8);font-size:12.5px">(' + esc(what) + ')</span>';
     if (when) when.textContent = '발급 ' + dateText(res.issued) + ' · ' + dateText(res.expires) + '까지';
     if (box) {
       box.classList.add('is-on');
@@ -314,7 +339,9 @@
     var btn = $('#issueBtn');
     if (btn) { btn.disabled = true; btn.textContent = '발급 중…'; }
 
-    api({ action: 'couponIssue', church: church, pastor: pastor, presbytery: presbytery }).then(function (res) {
+    var productEl = $('#iProduct');
+    var product = productEl ? productEl.value : '';
+    api({ action: 'couponIssue', church: church, pastor: pastor, presbytery: presbytery, product: product }).then(function (res) {
       if (res && res.ok) {
         showIssued(res);
         loadList(false);
@@ -368,8 +395,9 @@
   var msgBtn = $('#msgBtn');
   if (msgBtn) msgBtn.addEventListener('click', function () {
     if (!issued) return;
+    var amount = issued.discount ? won(issued.discount) : '';
     var text = issued.church + ' 담임 목사님, 미자립 교회 할인 코드입니다: ' + issued.code +
-      '\n목회도구 주문서의 [미자립 교회 할인 코드]에 넣으시면 10만 원이 빠집니다. 한 교회에 한 번 쓸 수 있습니다.';
+      '\n목회도구 주문서의 [미자립 교회 할인 코드]에 넣으시면 ' + amount + '이(가) 빠집니다. 한 교회에 한 번 쓸 수 있습니다.';
     copyText(text, function () {
       say('안내 문구까지 복사했습니다');
       msgBtn.textContent = '복사했습니다';

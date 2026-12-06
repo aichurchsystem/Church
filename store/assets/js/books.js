@@ -20,25 +20,57 @@
     });
   }
 
-  /* ── 서재 그리기 ───────────────────────────────────────────── */
-  shelf.innerHTML = BOOKS.map(function (b) {
+  /* ── 서재 그리기 ─────────────────────────────────────────────
+     책장이 왼쪽으로 계속 흐릅니다(2026-12-07 목사님 지시).
+     끊김 없이 이어지도록 목록을 두 벌 그립니다 — 두 번째 벌은 화면 읽기·탭 이동에서 뺍니다.
+     움직임 줄이기(prefers-reduced-motion) 설정이면 한 벌만 그리고 손으로 넘기게 둡니다. */
+  var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function bookHTML(b, dup) {
     var cover = '<img src="' + esc(b.cover) + '" alt="‘' + esc(b.title) + '’ 표지" ' +
       'width="' + (b.coverW || 704) + '" height="' + (b.coverH || 1000) + '" loading="lazy" decoding="async">';
     return '' +
-      '<a class="ibook" href="#book-' + esc(b.id) + '" data-book="' + esc(b.id) + '" role="listitem">' +
+      '<a class="ibook"' + (dup ? ' aria-hidden="true" tabindex="-1"' : ' role="listitem"') +
+        ' href="#book-' + esc(b.id) + '" data-book="' + esc(b.id) + '">' +
         '<span class="ib-cover">' + cover + '</span>' +
         '<span class="ib-body">' +
           '<span class="ib-t">' + esc(b.title) + '</span>' +
           '<span class="ib-s bk-badge is-' + esc(b.statusKind) + '">' + esc(b.status) + '</span>' +
         '</span>' +
       '</a>';
-  }).join('');
-
-  if (dots) {
-    dots.innerHTML = BOOKS.map(function (b, i) {
-      return '<span class="shelf-dot' + (i === 0 ? ' is-on' : '') + '"></span>';
-    }).join('');
   }
+
+  var setHTML = BOOKS.map(function (b) { return bookHTML(b, false); }).join('');
+  shelf.innerHTML = setHTML + (REDUCE ? '' : BOOKS.map(function (b) { return bookHTML(b, true); }).join(''));
+
+  /* 두 벌의 폭이 정확히 같아야 이음매가 보이지 않습니다. 한 바퀴 시간은 폭에 맞춰 정합니다. */
+  (function flow() {
+    var stage = shelf.parentNode;
+    if (!stage || REDUCE) return;
+    var half = shelf.scrollWidth / 2;
+    if (!half) return;
+    var speed = window.innerWidth <= 640 ? 34 : 46;      /* 1초에 흐르는 거리(px) */
+    shelf.style.animationDuration = Math.max(18, Math.round(half / speed)) + 's';
+
+    function pause() { shelf.classList.add('is-paused'); }
+    function play() { shelf.classList.remove('is-paused'); }
+    var timer = null;
+    function playSoon() { clearTimeout(timer); timer = setTimeout(play, 900); }
+
+    ['pointerenter', 'mouseenter', 'mouseover'].forEach(function (ev) {
+      stage.addEventListener(ev, pause, { passive: true });
+    });
+    ['pointerleave', 'mouseleave'].forEach(function (ev) {
+      stage.addEventListener(ev, playSoon, { passive: true });
+    });
+    stage.addEventListener('focusin', pause);
+    stage.addEventListener('focusout', function () { playSoon(); });
+    stage.addEventListener('touchstart', pause, { passive: true });
+    stage.addEventListener('touchend', playSoon, { passive: true });
+    stage.addEventListener('touchcancel', playSoon, { passive: true });
+  })();
+
+  if (dots) dots.innerHTML = '';
 
   var countEl = document.getElementById('bookCount');
   if (countEl) countEl.textContent = String(BOOKS.length);
@@ -52,18 +84,14 @@
     });
   });
 
-  /* 옆으로 넘길 때 점 표시 따라가기 */
-  var dotEls = dots ? Array.prototype.slice.call(dots.children) : [];
-  function syncDots() {
-    if (!dotEls.length) return;
-    var w = shelf.scrollWidth - shelf.clientWidth;
-    if (w <= 2) { dotEls.forEach(function (d, i) { d.classList.toggle('is-on', i === 0); }); return; }
-    var step = shelf.scrollWidth / BOOKS.length;
-    var idx = Math.min(BOOKS.length - 1, Math.round(shelf.scrollLeft / step));
-    dotEls.forEach(function (d, i) { d.classList.toggle('is-on', i === idx); });
-  }
-  shelf.addEventListener('scroll', syncDots, { passive: true });
-  window.addEventListener('resize', syncDots);
+  /* 흐르는 책장이라 아래 점 표시는 쓰지 않습니다. 화면 폭이 바뀌면 한 바퀴 시간만 다시 잡습니다. */
+  window.addEventListener('resize', function () {
+    if (REDUCE) return;
+    var half = shelf.scrollWidth / 2;
+    if (!half) return;
+    var speed = window.innerWidth <= 640 ? 34 : 46;
+    shelf.style.animationDuration = Math.max(18, Math.round(half / speed)) + 's';
+  });
 
   /* ── 상세 모달 ─────────────────────────────────────────────── */
   var modal = document.createElement('div');
@@ -205,5 +233,4 @@
   }
   window.addEventListener('hashchange', fromHash);
   fromHash();
-  syncDots();
 })();

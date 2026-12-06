@@ -40,6 +40,11 @@ table.ct { width: 100%; border-collapse: collapse; font-size: 13px; }
 .ct .ord-no b { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 700; color: #17293C; white-space: nowrap; }
 .ct .ord-no span, .ct .ch span { display: block; font-size: 11.5px; color: #93A1AE; font-variant-numeric: tabular-nums; }
 .ct .ch b { display: block; font-weight: 700; color: #17293C; }
+.ct .ch .addr { display: block; font-size: 11px; color: #7C8A96; margin-top: 1px; max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct .ch .warn { display: inline-block; margin-top: 4px; font-size: 10.5px; font-weight: 800; color: #8A3B27; background: #FBEAE4; border: 1px solid #E5C2B8; border-radius: 5px; padding: 2px 6px; }
+.ct .ch .self-ok { display: inline-block; margin-top: 4px; font-size: 10.5px; font-weight: 700; color: #2F6B4A; background: #EDF6F0; border: 1px solid #C9E2D3; border-radius: 5px; padding: 2px 6px; }
+.ct tbody tr.is-selfwarn { background: #FEF8F5; }
+.st--special { margin-left: 4px; color: #8A4B12; background: #FDEFD9; border: 1px solid #EBCB9C; }
 .ct .tel { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ct .pr b { display: block; font-weight: 600; color: #2A3E51; }
 .ct .amt { text-align: right; font-weight: 700; color: #17293C; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -68,6 +73,10 @@ table.ct { width: 100%; border-collapse: collapse; font-size: 13px; }
 .done .meta { margin-top: 5px; font-size: 12.5px; color: rgba(246, 238, 220, .82); line-height: 1.6; }
 .done .meta b { color: #F6E3B4; font-weight: 700; }
 .done .lic { margin-top: 8px; font-size: 12.5px; color: rgba(246, 238, 220, .82); }
+.done .room { margin-top: 12px; padding: 12px 14px; border-radius: 11px; background: rgba(9, 20, 33, .3); border: 1px solid rgba(201, 169, 109, .4); }
+.done .room .lbl { margin-top: 0; }
+.done .room-url { margin-top: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 700; line-height: 1.5; color: #F8E7BC; word-break: break-all; user-select: all; }
+.done .room-code { margin-top: 3px; font-size: 12.5px; color: rgba(246, 238, 220, .82); }
 .done .lic span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 19px; font-weight: 800; letter-spacing: .05em; color: #F8E7BC;
   display: inline-block; margin-left: 6px; user-select: all; }
 .done .lbl { margin-top: 13px; font-size: 12.5px; font-weight: 700; color: #F2E4C4; }
@@ -106,6 +115,7 @@ table.ct { width: 100%; border-collapse: collapse; font-size: 13px; }
 .gate.is-on { display: block; }
 .gate .lead { font-size: 13px; color: #4A5C6E; line-height: 1.65; margin-top: 4px; }
 .gate-row { display: flex; gap: 8px; margin-top: 11px; flex-wrap: wrap; }
+.gate-row[hidden] { display: none; }
 .gate-row input { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 15px; color: #17293C; background: #FFF; border: 1px solid rgba(27, 53, 85, .18); border-radius: 9px; padding: 11px 12px; min-height: 48px; font-family: ui-monospace, Menlo, monospace; }
 .gate-row input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 169, 109, .18); }
 .gate .fine { margin-top: 9px; font-size: 11.5px; color: #93A1AE; line-height: 1.6; }
@@ -184,7 +194,7 @@ table.ct { width: 100%; border-collapse: collapse; font-size: 13px; }
 
       <div class="adm-note">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.6v.2M12 11v6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-        <span><b>입금은 통장에서 확인하신 뒤 눌러 주세요.</b> 카카오뱅크 개인 계좌는 입금 내역을 자동으로 읽을 수 없습니다. 주문 목록에서 <b>입금 확인</b>을 한 번 누르면 라이선스가 만들어지고, 구매자 이메일로 안내가 나가며, 문자로 보낼 문구가 아래에 크게 뜹니다.</span>
+        <span><b>입금은 통장에서 확인하신 뒤 눌러 주세요.</b> 카카오뱅크 개인 계좌는 입금 내역을 자동으로 읽을 수 없습니다. 주문 목록에서 <b>입금 확인</b>을 한 번 누르면 라이선스가 만들어지고, 카카오톡에 그대로 붙일 안내 문구와 (성경 1년 1독은) 교회 방 주소가 아래에 크게 뜹니다. 이메일은 자동으로 보내지 않습니다.</span>
       </div>
 
       <div class="adm-head">
@@ -197,11 +207,15 @@ table.ct { width: 100%; border-collapse: collapse; font-size: 13px; }
 
       <section class="gate card" id="gate">
         <div class="card-head"><h2>관리자 키</h2><span>이 화면은 목사님만 씁니다</span></div>
-        <p class="lead">관리자 키를 한 번 넣으면 이 기기에만 남습니다. 키는 화면에 다시 보이지 않고, 다른 사람에게 보내지 마세요.</p>
+        <p class="lead">비밀번호 하나로 들어갑니다. 처음 한 번은 서버 키(32자리)도 함께 넣어 주세요. 둘 다 이 기기에만 남고 화면에 다시 보이지 않습니다.</p>
         <div class="gate-row">
           <label class="sronly" for="keyInput" style="position:absolute;left:-9999px">관리자 키</label>
-          <input type="password" id="keyInput" placeholder="관리자 키 32자리" autocomplete="off" spellcheck="false">
+          <input type="password" id="keyInput" placeholder="비밀번호" autocomplete="off" spellcheck="false">
           <button type="button" class="btn btn-navy btn-sm" id="keySave" style="min-height:48px;padding:0 20px">들어가기</button>
+        </div>
+        <div class="gate-row" id="serverKeyRow" hidden>
+          <label class="sronly" for="serverKeyInput" style="position:absolute;left:-9999px">서버 키</label>
+          <input type="password" id="serverKeyInput" placeholder="서버 키 32자리 (처음 한 번만)" autocomplete="off" spellcheck="false">
         </div>
         <div class="api-field" id="apiField" hidden>
           <div class="fld">
@@ -209,22 +223,31 @@ table.ct { width: 100%; border-collapse: collapse; font-size: 13px; }
             <input type="text" id="apiInput" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false">
           </div>
         </div>
-        <p class="err" id="keyErr">키가 맞지 않습니다. 다시 확인해 주세요.</p>
-        <p class="fine">키는 브라우저에만 저장되고 서버로는 확인 요청 때만 함께 갑니다. 공용 컴퓨터에서는 쓰신 뒤 [키 다시 넣기]를 눌러 지워 주세요.</p>
+        <p class="err" id="keyErr">비밀번호가 맞지 않습니다.</p>
+        <p class="fine">비밀번호와 서버 키는 이 브라우저에만 저장되고, 서버로는 확인 요청 때만 함께 갑니다. 공용 컴퓨터에서는 쓰신 뒤 [키 다시 넣기]를 눌러 지워 주세요.</p>
       </section>
 
       <div class="done" id="done" aria-live="polite">
         <p class="lead" id="doneLead">—</p>
         <p class="meta" id="doneMeta">—</p>
         <p class="lic">라이선스 <span id="doneLic">—</span></p>
-        <p class="lbl">문자로 보낼 안내 — 아래 문구를 복사해 문자에 붙여넣으세요</p>
+        <div class="room" id="doneRoom" hidden>
+          <p class="lbl">교회 방 주소 · 방 코드</p>
+          <p class="room-url" id="doneRoomUrl">—</p>
+          <p class="room-code">방 코드 <span id="doneRoomCode">—</span> · 라이선스 <span id="doneRoomLic">—</span></p>
+          <div class="acts">
+            <button type="button" class="btn btn-line btn-sm" id="roomCopy">방 주소 복사</button>
+            <button type="button" class="btn btn-line btn-sm" id="codeCopy">방 코드 복사</button>
+          </div>
+        </div>
+        <p class="lbl">카카오톡으로 보낼 안내 — 아래 문구를 복사해 그대로 붙여넣으세요</p>
         <pre id="doneSms">—</pre>
         <div class="acts">
           <button type="button" class="btn btn-gold btn-sm" id="smsCopy">안내 문구 복사</button>
           <a class="btn btn-line btn-sm" id="smsGo" href="#">문자 앱으로 열기</a>
           <button type="button" class="btn btn-line btn-sm" id="doneClose">닫기</button>
         </div>
-        <p class="fine">전용 주소와 관리자 계정은 사람이 만들어야 합니다. 아래 <b>발급 대기</b>에서 이어서 해 주세요.</p>
+        <p class="fine">이메일은 자동으로 나가지 않습니다. 위 문구를 카톡으로 보내 주세요.</p>
       </div>
 
       <section class="card" id="waitCard" hidden>
@@ -267,7 +290,7 @@ table.ct { width: 100%; border-collapse: collapse; font-size: 13px; }
             </tr></thead>
             <tbody id="rows"></tbody>
           </table>
-          <p class="ct-note" id="listNote">금액은 주문서에서 계산된 값입니다. 금액이 빈 주문(가격 문의)은 입금 확인 때 금액을 적어 주세요.</p>
+          <p class="ct-note" id="listNote">금액은 주문서에서 계산된 값입니다. 금액이 빈 주문(가격 문의)은 입금 확인 때 금액을 적어 주세요. <b>1만원 발급</b> — 어려운 교회나 목사님이 대납하실 때 씁니다. 상품·수량과 상관없이 10,000원으로 발급되고 [되돌리기]로 취소할 수 있습니다.</p>
         </div>
         <div class="empty-box" id="emptyBox">
           <b>아직 주문이 없습니다</b>

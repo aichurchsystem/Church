@@ -33,14 +33,15 @@
 .card-head .right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 
 /* 발급 서식 */
-.iss-form { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 10px; align-items: end; margin-top: 12px; }
+.iss-form { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, .9fr) auto; gap: 10px; align-items: end; margin-top: 12px; }
 .fld { min-width: 0; }
 .fld label { display: block; font-size: 12px; font-weight: 700; color: #4A5C6E; margin-bottom: 5px; }
 .fld label .req { color: #A8422F; margin-left: 2px; }
 .fld label .opt { color: #93A1AE; font-weight: 600; margin-left: 3px; }
 .fld input { width: 100%; font: inherit; font-size: 15px; font-weight: 600; color: #17293C; background: #FFF; border: 1px solid rgba(27, 53, 85, .18); border-radius: 9px; padding: 11px 12px; min-height: 48px; }
 .fld input::placeholder { color: #A9B5C0; font-weight: 500; }
-.fld input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 169, 109, .18); }
+.fld input:focus, .fld select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 169, 109, .18); }
+.fld select { width: 100%; font: inherit; font-size: 14px; font-weight: 600; color: #17293C; background: #FFF; border: 1px solid rgba(27, 53, 85, .18); border-radius: 9px; padding: 11px 32px 11px 12px; min-height: 48px; appearance: none; background-image: linear-gradient(45deg, transparent 50%, #6E6151 50%), linear-gradient(135deg, #6E6151 50%, transparent 50%); background-position: calc(100% - 17px) 22px, calc(100% - 12px) 22px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
 .fld.is-bad input { border-color: #C26A55; background: #FDF4F1; }
 .iss-form .btn { min-height: 48px; padding: 0 20px; font-size: 14px; }
 .iss-err { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #A8422F; display: none; }
@@ -95,6 +96,7 @@ table.ct { width: 100%; border-collapse: collapse; font-size: 13px; }
 .gate.is-on { display: block; }
 .gate .lead { font-size: 13px; color: #4A5C6E; line-height: 1.65; margin-top: 4px; }
 .gate-row { display: flex; gap: 8px; margin-top: 11px; flex-wrap: wrap; }
+.gate-row[hidden] { display: none; }
 .gate-row input { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 15px; color: #17293C; background: #FFF; border: 1px solid rgba(27, 53, 85, .18); border-radius: 9px; padding: 11px 12px; min-height: 48px; font-family: ui-monospace, Menlo, monospace; }
 .gate-row input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 169, 109, .18); }
 .gate .fine { margin-top: 9px; font-size: 11.5px; color: #93A1AE; line-height: 1.6; }
@@ -170,7 +172,7 @@ table.ct { width: 100%; border-collapse: collapse; font-size: 13px; }
 
       <div class="adm-note">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.6v.2M12 11v6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-        <span><b>미자립·개척 교회 확인은 목사님이 직접 하십니다.</b> 교회를 확인하신 뒤 여기서 코드를 만들어 담임 목사님께 문자로 보내 주세요. 구매자가 주문서에 그 코드를 넣으면 10만 원이 더 빠집니다. 코드는 <b>한 교회에 한 번</b>, 발급일부터 <b>1년</b>입니다.</span>
+        <span><b>미자립·개척 교회 확인은 목사님이 직접 하십니다.</b> 교회를 확인하신 뒤 여기서 코드를 만들어 담임 목사님께 문자로 보내 주세요. 구매자가 주문서에 그 코드를 넣으면 <b>상품마다 정한 금액</b>이 더 빠집니다(인명부·성경 1년 1독·골든벨 10만 원, 경품 추첨기·설교 노트 2만 원). 코드는 <b>한 교회에 한 번</b>, 발급일부터 <b>1년</b>입니다.</span>
       </div>
 
       <div class="adm-head">
@@ -183,18 +185,22 @@ table.ct { width: 100%; border-collapse: collapse; font-size: 13px; }
 
       <div class="how" aria-hidden="true">
         <span><b>1</b>교회 확인</span><i>›</i>
-        <span><b>2</b>코드 발급</span><i>›</i>
-        <span><b>3</b>문자로 전달</span><i>›</i>
-        <span><b>4</b>주문서에서 10만 원 할인</span>
+        <span><b>2</b>상품 고르고 코드 발급</span><i>›</i>
+        <span><b>3</b>문자·카톡으로 전달</span><i>›</i>
+        <span><b>4</b>주문서에서 상품별 할인</span>
       </div>
 
       <section class="gate card" id="gate">
         <div class="card-head"><h2>관리자 키</h2><span>이 화면은 목사님만 씁니다</span></div>
-        <p class="lead">관리자 키를 한 번 넣으면 이 기기에만 남습니다. 키는 화면에 다시 보이지 않고, 다른 사람에게 보내지 마세요.</p>
+        <p class="lead">비밀번호 하나로 들어갑니다. 처음 한 번은 서버 키(32자리)도 함께 넣어 주세요. 둘 다 이 기기에만 남고 화면에 다시 보이지 않습니다.</p>
         <div class="gate-row">
           <label class="sronly" for="keyInput" style="position:absolute;left:-9999px">관리자 키</label>
-          <input type="password" id="keyInput" placeholder="관리자 키 32자리" autocomplete="off" spellcheck="false">
+          <input type="password" id="keyInput" placeholder="비밀번호" autocomplete="off" spellcheck="false">
           <button type="button" class="btn btn-navy btn-sm" id="keySave" style="min-height:48px;padding:0 20px">들어가기</button>
+        </div>
+        <div class="gate-row" id="serverKeyRow" hidden>
+          <label class="sronly" for="serverKeyInput" style="position:absolute;left:-9999px">서버 키</label>
+          <input type="password" id="serverKeyInput" placeholder="서버 키 32자리 (처음 한 번만)" autocomplete="off" spellcheck="false">
         </div>
         <div class="api-field" id="apiField" hidden>
           <div class="fld">
@@ -202,16 +208,26 @@ table.ct { width: 100%; border-collapse: collapse; font-size: 13px; }
             <input type="text" id="apiInput" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false" style="font-family:ui-monospace,Menlo,monospace;font-size:13px">
           </div>
         </div>
-        <p class="err" id="keyErr">키가 맞지 않습니다. 다시 확인해 주세요.</p>
-        <p class="fine">키는 브라우저에만 저장되고 서버로는 확인 요청 때만 함께 갑니다. 공용 컴퓨터에서는 쓰신 뒤 [키 다시 넣기]를 눌러 지워 주세요.</p>
+        <p class="err" id="keyErr">비밀번호가 맞지 않습니다.</p>
+        <p class="fine">비밀번호와 서버 키는 이 브라우저에만 저장되고, 서버로는 확인 요청 때만 함께 갑니다. 공용 컴퓨터에서는 쓰신 뒤 [키 다시 넣기]를 눌러 지워 주세요.</p>
       </section>
 
       <section class="card" id="issueCard" hidden>
         <div class="card-head">
           <h2>코드 발급</h2>
-          <span>교회명만 있으면 됩니다 · 담임·노회는 적으시면 함께 남습니다</span>
+          <span>상품과 교회명을 고르면 그 상품에만 쓰는 금액 코드가 나옵니다 · 담임·노회는 적으시면 함께 남습니다</span>
         </div>
         <form class="iss-form" id="issueForm" novalidate>
+          <div class="fld">
+            <label for="iProduct">상품<span class="req">*</span></label>
+            <select id="iProduct" name="product">
+              <option value="교회 인명부">교회 인명부 · 10만 원</option>
+              <option value="성경 1년 1독">성경 1년 1독 · 10만 원</option>
+              <option value="성경 골든벨">성경 골든벨 · 10만 원</option>
+              <option value="경품 추첨기">경품 추첨기 · 2만 원</option>
+              <option value="설교 노트">설교 노트 · 2만 원</option>
+            </select>
+          </div>
           <div class="fld" id="fldChurch">
             <label for="iChurch">교회명<span class="req">*</span></label>
             <input id="iChurch" name="church" type="text" placeholder="○○교회" autocomplete="organization" enterkeyhint="done">
@@ -239,7 +255,7 @@ table.ct { width: 100%; border-collapse: collapse; font-size: 13px; }
             </div>
           </div>
           <p class="when" id="issuedWhen"></p>
-          <p class="fine">이 번호는 한 교회에 한 번만 쓸 수 있습니다. 사용되면 다시 쓰지 못하고, 잘못 쓰인 경우 아래 목록에서 취소할 수 있습니다.</p>
+          <p class="fine">이 번호는 한 교회에 한 번만 쓸 수 있습니다. 상품을 골라 발급하면 그 상품에만 쓸 수 있고, 「모든 상품」은 주문한 상품의 할인액이 적용됩니다. 사용되면 다시 쓰지 못하고, 잘못 쓰인 경우 아래 목록에서 취소할 수 있습니다.</p>
         </div>
       </section>
 
@@ -260,7 +276,7 @@ table.ct { width: 100%; border-collapse: collapse; font-size: 13px; }
         </div>
         <div class="ct-wrap">
           <table class="ct">
-            <thead><tr><th>코드</th><th>교회명</th><th>발급일</th><th>사용 여부</th><th style="text-align:right">사용취소</th></tr></thead>
+            <thead><tr><th>코드</th><th>교회명</th><th>상품</th><th>할인 금액</th><th>발급일</th><th>사용 여부</th><th style="text-align:right">사용취소</th></tr></thead>
             <tbody id="rows"></tbody>
           </table>
           <p class="ct-note" id="listNote">사용취소는 잘못 쓴 코드를 되살리는 일입니다. 누르면 그 코드는 다시 쓸 수 있게 됩니다.</p>

@@ -6,10 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#12100C">
 <title>AI 목회 도구 구독자 확인 — 목회도구 스토어</title>
-<meta name="description" content="구글 계정 이메일과 휴대폰 번호로 구독자 명단을 대조합니다. 확인되면 교회 인명부 10만 원 할인, 명단에 없으면 정가 33만 원으로 진행합니다.">
+<meta name="description" content="구글 계정 이메일과 휴대폰 번호로 구독자 명단을 대조합니다. 확인되면 상품별 구독자 할인, 명단에 없으면 정가로 진행합니다.">
 <meta property="og:title" content="AI 목회 도구 구독자 확인 — 목회도구 스토어">
-<meta property="og:description" content="구글 계정 이메일과 휴대폰 번호로 구독자 명단을 대조합니다. 확인되면 교회 인명부 10만 원 할인, 명단에 없으면 정가 33만 원으로 진행합니다.">
+<meta property="og:description" content="구글 계정 이메일과 휴대폰 번호로 구독자 명단을 대조합니다. 확인되면 상품별 구독자 할인, 명단에 없으면 정가로 진행합니다.">
 <meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="목회도구">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/store.css">
 <link rel="stylesheet" href="assets/css/store-gold.css">
@@ -44,7 +49,7 @@
 <section class="page-head"><div class="shell">
   <p class="crumb"><a href="index.html">목회도구</a> · <a href="pricing.html">요금</a> · 구독자 확인</p>
   <h1>AI 목회 도구 구독자 확인</h1>
-  <p class="lead">구독할 때 쓴 구글 계정 이메일과 휴대폰 번호를 보내 주시면 구독자 명단과 대조합니다. 확인되면 교회 인명부 10만 원 할인이 주문서에 자동으로 잡힙니다. 명단에 없으면 정가 33만 원으로 그대로 진행하실 수 있습니다.</p>
+  <p class="lead">구독할 때 쓴 구글 계정 이메일과 휴대폰 번호를 보내 주시면 구독자 명단과 대조합니다. 확인되면 상품별 구독자 할인이 주문서에 자동으로 잡힙니다(인명부·성경 10만 원, 추첨기·설교 노트 5만 원, 골든벨 5만 원). 명단에 없으면 정가로 그대로 진행하실 수 있습니다.</p>
 </div></section>
 
 <section class="section section--tight"><div class="shell">
@@ -92,10 +97,10 @@
         <p style="margin-top:10px"><span class="vs-chip" id="vChip">확인 전</span></p>
         <p class="vs-msg" id="vMsg">아직 확인을 요청하지 않았습니다. 위에 구독 계정을 적어 보내 주세요.</p>
         <ul class="vs-steps" id="vSteps">
-          <li data-step="before" data-on="true"><b>확인 전</b><span>요청 전입니다. 금액은 정가 33만 원으로 계산됩니다.</span></li>
+          <li data-step="before" data-on="true"><b>확인 전</b><span>요청 전입니다. 금액은 정가로 계산됩니다.</span></li>
           <li data-step="pending"><b>확인 중</b><span>명단과 대조하고 있습니다. 확인되면 문자로 알려드립니다. 그때까지는 정가로 접수됩니다.</span></li>
-          <li data-step="ok"><b>확인됨</b><span>주문서에서 구독자 할인 −10만 원이 자동으로 잡힙니다(23만 원).</span></li>
-          <li data-step="none"><b>명단에 없음</b><span>구독 기록을 찾지 못했습니다. 정가 33만 원으로 진행하시거나, 담당에게 문의해 주세요.</span></li>
+          <li data-step="ok"><b>확인됨</b><span>주문서에서 구독자 할인이 자동으로 잡힙니다(인명부 30만 원, 추첨기·설교 노트 5만 원).</span></li>
+          <li data-step="none"><b>명단에 없음</b><span>구독 기록을 찾지 못했습니다. 정가로 진행하시거나, 담당에게 문의해 주세요.</span></li>
         </ul>
       </div>
       <div class="card sub-mini" id="subscribe">
@@ -109,7 +114,7 @@
       </div>
       <div class="card" style="padding:18px 20px">
         <h4 style="font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--t-accent-link)">미자립·개척 교회 할인</h4>
-        <p style="margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink-2)">이 할인은 구독자 확인과 따로, <b>담당이 교회명을 확인</b>해 적용합니다. 서류는 받지 않습니다. 두 할인이 함께 적용되면 13만 원입니다.</p>
+        <p style="margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink-2)">이 할인은 구독자 확인과 따로, <b>담당이 교회명을 확인</b>해 적용합니다. 서류는 받지 않습니다. 두 할인이 함께 적용되면 상품마다 정한 금액(인명부 20만 원, 추첨기·설교 노트 3만 원)이 됩니다.</p>
       </div>
       <div class="card" style="padding:18px 20px">
         <h4 style="font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--t-accent-link)">개인정보</h4>
@@ -138,9 +143,9 @@
     <p class="sec-lead">주문서와 이 화면에서 같은 표시를 씁니다. 확인되지 않았는데 할인이 적용된 것처럼 보이지 않게 했습니다.</p>
   </div></div>
   <div class="vs-demo">
-    <div class="card" data-state="before"><span class="vs-chip">확인 전</span><p class="cap">BEFORE</p><p>요청 전입니다. 합계는 정가 <b>33만 원</b>으로 계산됩니다.</p></div>
-    <div class="card" data-state="ok"><span class="vs-chip">확인됨</span><p class="cap">CONFIRMED</p><p>명단에서 찾았습니다. 구독자 할인 <b>−10만 원</b>이 자동 적용되어 <b>23만 원</b>이 됩니다.</p></div>
-    <div class="card" data-state="none"><span class="vs-chip">명단에 없음</span><p class="cap">NOT FOUND</p><p>구독 기록을 찾지 못했습니다. <b>정가 33만 원</b>으로 진행하시거나 담당에게 문의해 주세요.</p></div>
+    <div class="card" data-state="before"><span class="vs-chip">확인 전</span><p class="cap">BEFORE</p><p>요청 전입니다. 합계는 정가로 계산됩니다.</p></div>
+    <div class="card" data-state="ok"><span class="vs-chip">확인됨</span><p class="cap">CONFIRMED</p><p>명단에서 찾았습니다. 구독자 할인이 자동 적용되어 정가에서 상품별 금액만큼 빠집니다.</p></div>
+    <div class="card" data-state="none"><span class="vs-chip">명단에 없음</span><p class="cap">NOT FOUND</p><p>구독 기록을 찾지 못했습니다. <b>정가</b>로 진행하시거나 담당에게 문의해 주세요.</p></div>
   </div>
   <div class="note" style="margin-top:16px;font-size:12.5px">
     <b>확인 중</b>은 요청을 받아 명단을 대조하는 동안의 상태입니다. 확인 중에는 할인이 잡히지 않고, 확인이 끝나야 주문서에 반영됩니다.
@@ -148,7 +153,7 @@
 </div></section>
 
 <section class="section section--tight"><div class="shell"><div class="grid-2" style="gap:22px">
-  <div class="note"><span class="note-title">요금으로</span>33만 → 23만 → 13만 원 사다리는 <a href="pricing.html" style="text-decoration:underline">요금 안내</a>에 있습니다.</div>
+  <div class="note"><span class="note-title">요금으로</span>상품별 정가·구독자·미자립 금액은 <a href="pricing.html" style="text-decoration:underline">요금 안내</a>에 있습니다.</div>
   <div class="note"><span class="note-title">바로 주문</span>확인 없이도 정가로 주문하실 수 있습니다. <a href="order.html" style="text-decoration:underline">주문서 작성</a></div>
 </div></div></section>
 
@@ -210,5 +215,7 @@
   </div>
 </div></footer>
 <script src="assets/js/store.js"></script>
+<script src="assets/js/admin-gate.js?v=20261207a"></script>
+<script src="assets/js/pwa.js?v=20261207a"></script>
 </body>
 </html>

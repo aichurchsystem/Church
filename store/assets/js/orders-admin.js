@@ -107,6 +107,10 @@
       if (f) f.hidden = false;
       setSync(false, '웹앱 주소가 아직 없습니다');
     }
+    var skRow = $('#serverKeyRow');
+    if (skRow) skRow.hidden = !!read(KEY_STORE);
+    var skInput = $('#serverKeyInput');
+    if (skInput) skInput.value = '';
     var input = $('#keyInput');
     if (input) { input.value = ''; input.focus(); }
   }
@@ -118,29 +122,46 @@
     if (list) list.hidden = false;
   }
 
+  /* 2026-12-07 — 관리자 입구는 비밀번호 하나(Church0515). 서버 키(32자리)는 기기에 있으면 그대로 쓰고,
+     없으면 이 화면에서 한 번만 받아 이 기기에만 남깁니다. 공개 코드에는 키를 두지 않습니다. */
+  var ADMIN_PW = 'Church0515';
   function saveKey() {
     var input = $('#keyInput');
-    var v = input ? input.value.trim() : '';
+    var pw = input ? input.value.trim() : '';
+    var errBox = $('#keyErr');
+    function fail(msg, focus) {
+      if (errBox) { errBox.textContent = msg; errBox.classList.add('is-on'); }
+      if (focus) focus.focus();
+    }
+    if (pw !== ADMIN_PW) { fail('비밀번호가 맞지 않습니다.', input); return; }
+
+    var apiInput = $('#apiInput');
     if (!endpoint) {
-      var apiInput = $('#apiInput');
       var addr = apiInput ? apiInput.value.trim() : '';
       if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(addr)) {
-        var errBox = $('#keyErr');
-        if (errBox) { errBox.textContent = '웹앱 주소(/exec)를 확인해 주세요.'; errBox.classList.add('is-on'); }
+        fail('웹앱 주소(/exec)를 확인해 주세요.', apiInput);
         return;
       }
       endpoint = addr;
       store(API_STORE, endpoint);
     }
-    if (v.length < 8) {
-      var e2 = $('#keyErr');
-      if (e2) { e2.textContent = '관리자 키를 확인해 주세요.'; e2.classList.add('is-on'); }
+
+    var skEl = $('#serverKeyInput');
+    var typed = skEl ? skEl.value.trim() : '';
+    var k = typed || key || read(KEY_STORE);
+    if (!k || k.length < 8) {
+      var row = $('#serverKeyRow');
+      if (row) row.hidden = false;
+      fail('서버 키를 한 번 넣어 주세요. (기기에만 남습니다)', skEl);
       return;
     }
-    key = v;
+    key = k;
     store(KEY_STORE, key);
+    var row2 = $('#serverKeyRow');
+    if (row2) row2.hidden = true;
     load(true);
   }
+
 
   var keySave = $('#keySave');
   if (keySave) keySave.addEventListener('click', saveKey);
@@ -185,7 +206,7 @@
     return ORDERS.filter(function (o) {
       if (state.st !== 'all' && o.code !== state.st) return false;
       if (!state.q) return true;
-      var hay = [o.no, o.church, o.name, o.phone, o.deposit, o.product].join(' ').toLowerCase();
+      var hay = [o.no, o.church, o.name, o.phone, o.deposit, o.product, o.denom, o.address, o.coupon].join(' ').toLowerCase();
       return hay.indexOf(state.q) > -1;
     });
   }
@@ -229,11 +250,13 @@
     }
 
     tbody.innerHTML = list.map(function (o) {
-      var badge = '<span class="st ' + (BADGE[o.code] || 'st--wait') + '">' + esc(LABEL[o.code] || o.state || '접수') + '</span>';
+      var badge = '<span class="st ' + (BADGE[o.code] || 'st--wait') + '">' + esc(LABEL[o.code] || o.state || '접수') + '</span>' +
+        (o.special ? '<span class="st st--special">특별가 10,000원</span>' : '');
       var when = o.code === 'paid' && o.paidAt ? '<span class="when-mini">' + esc(timeText(o.paidAt)) + '</span>' : '';
       var act = '';
       if (o.code === 'received') {
-        act = '<button type="button" class="btn btn-gold btn-sm" data-act="ask-deposit" data-no="' + esc(o.no) + '">입금 확인</button>';
+        act = '<button type="button" class="btn btn-line-dark btn-sm" data-act="ask-special" data-no="' + esc(o.no) + '">1만원 발급</button>' +
+              '<button type="button" class="btn btn-gold btn-sm" data-act="ask-deposit" data-no="' + esc(o.no) + '">입금 확인</button>';
       } else if (o.code === 'paid') {
         act = '<button type="button" class="btn btn-line-dark btn-sm" data-act="ask-undo" data-no="' + esc(o.no) + '">되돌리기</button>';
       } else if (o.code === 'issued') {
@@ -241,9 +264,13 @@
       } else {
         act = '<span class="none">—</span>';
       }
-      var row = '<tr>' +
+      var selfWarn = (o.selfDeclared && !o.coupon)
+        ? '<span class="warn">미자립 · 쿠폰 없음</span>'
+        : (o.selfDeclared ? '<span class="self-ok">미자립 · 쿠폰 확인</span>' : '');
+      var row = '<tr' + (o.selfDeclared && !o.coupon ? ' class="is-selfwarn"' : '') + '>' +
         '<td class="ord-no" data-l="주문"><b>' + esc(o.no) + '</b><span>' + esc(timeText(o.ts)) + '</span></td>' +
-        '<td class="ch" data-l="교회"><b>' + esc(o.church || '—') + '</b><span>' + esc(o.name || '—') + '</span></td>' +
+        '<td class="ch" data-l="교회"><b>' + esc(o.church || '—') + '</b><span>' + esc([o.name, o.denom && o.denom !== '미기재' ? o.denom : ''].filter(Boolean).join(' · ') || '—') + '</span>' +
+          (o.address && o.address !== '미기재' ? '<span class="addr">' + esc(o.address) + '</span>' : '') + selfWarn + '</td>' +
         '<td class="tel" data-l="연락처">' + esc(o.phone || '—') + '</td>' +
         '<td class="pr" data-l="상품"><b>' + esc(o.product || '—') + '</b></td>' +
         '<td class="amt" data-l="금액">' + esc(won(o.amount)) + '</td>' +
@@ -271,9 +298,15 @@
       : '<div class="amt-in"><label class="sronly" for="cfAmt" style="position:absolute;left:-9999px">금액</label>' +
         '<input type="text" id="cfAmt" inputmode="numeric" placeholder="금액(원) — 예: 230000" aria-label="금액">' +
         '<span style="font-size:12.5px;color:#5E6D7A">가격 문의 주문이라 금액이 비어 있습니다.</span></div>';
+    var facts = [
+      '교단 ' + esc(o.denom || '미기재'),
+      '주소 ' + esc(o.address || '미기재'),
+      '미자립 ' + (o.selfDeclared ? '예' : '아니오') + (o.selfDeclared && !o.coupon ? ' · <b style="color:#A8422F">쿠폰 없음(할인 없이 접수)</b>' : (o.coupon ? ' · 쿠폰 ' + esc(o.coupon) : ''))
+    ].join(' · ');
     return '<tr class="cf-row"><td colspan="8"><div class="cf">' +
       '<p><b>입금 확인</b> — ' + esc(o.no) + ' · ' + esc(o.church) + ' · ' + esc(o.name) + '</p>' +
-      '<p class="sub">상태를 <b>입금확인</b>으로 바꾸고, 라이선스를 만들어 구매자 이메일 <b>' + esc(maskEmail(o.email)) + '</b> 로 안내를 바로 보냅니다. 문자 안내 문구도 아래에 뜹니다.</p>' +
+      '<p class="sub">' + facts + '</p>' +
+      '<p class="sub">상태를 <b>입금확인</b>으로 바꾸고, 라이선스와 카카오톡에 붙일 안내 문구를 만들어 드립니다. <b>이메일은 자동으로 보내지 않습니다.</b>' + (o.product === '성경 1년 1독' ? ' 성경 1년 1독은 우리 교회 <b>방 주소와 방 코드</b>까지 함께 나옵니다.' : '') + '</p>' +
       amt +
       '<div class="acts">' +
         '<button type="button" class="btn btn-gold btn-sm" data-do="deposit" data-no="' + esc(o.no) + '">입금 확인하고 안내 보내기</button>' +
@@ -352,6 +385,27 @@
   });
 
   /* ── 입금 확인 · 되돌리기 ── */
+  /* 1만원 발급 — 상품·수량과 상관없이 10,000원으로 발급합니다. */
+  document.addEventListener('click', function (e) {
+    var ask = e.target.closest('[data-act="ask-special"]');
+    if (!ask) return;
+    var no = ask.getAttribute('data-no');
+    var o = ORDERS.filter(function (x) { return x.no === no; })[0] || {};
+    if (!window.confirm('이 주문을 10,000원으로 발급합니다. 계속할까요?\n\n' + (o.church || '') + ' · ' + (o.product || '') + ' · ' + (o.name || ''))) return;
+    ask.disabled = true;
+    ask.textContent = '발급 중…';
+    api({ action: 'confirmDeposit', no: no, special: true }).then(function (res) {
+      if (res && res.ok) {
+        state.open = '';
+        showDone(o, res);
+        say('10,000원으로 발급했습니다 — 아래 안내 문구를 카톡으로 보내 주세요');
+        load(false);
+      } else if (res && res.code === 'auth') { openGate(true); }
+      else { say((res && res.message) || '발급하지 못했습니다'); }
+    }).catch(function () { say('발급하지 못했습니다. 잠시 뒤 다시 눌러 주세요.'); })
+      .then(function () { ask.disabled = false; ask.textContent = '1만원 발급'; });
+  });
+
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-do]');
     if (!btn) return;
@@ -395,15 +449,8 @@
     });
   });
 
-  /* ── 결과 — 안내 문구를 크게 ── */
+  /* ── 결과 — 방 주소와 카톡 안내 문구를 크게 ── */
   var LAST_SMS = '';
-  function showSms(o, license, amount) {
-    return '[목회도구] ' + (o.name || '목사님') + ' 목사님, 입금 확인되었습니다.\n' +
-      '주문 ' + o.no + ' · ' + (o.product || '') + ' · ' + comma(amount || o.amount) + '원\n' +
-      '라이선스 ' + license + '\n' +
-      '전용 주소와 관리자 계정은 준비되는 대로 다시 안내드리겠습니다.';
-  }
-
   function showDone(o, res) {
     var box = $('#done');
     if (!box) return;
@@ -411,17 +458,26 @@
     var amount = res.amount || o.amount;
     var lead = $('#doneLead');
     if (lead) lead.innerHTML = '<b>' + esc(o.church || '') + ' ' + esc(o.name || '') + '</b> 목사님 · 입금 확인했습니다';
-    var mail = res.mail || {};
     var meta = $('#doneMeta');
     if (meta) {
-      meta.innerHTML = mail.ok
-        ? '안내 메일을 <b>' + esc(o.email || '') + '</b> 로 보냈습니다 · ' + esc(o.product) + ' · ' + esc(won(amount))
-        : '<b>이메일 안내는 나가지 못했습니다</b> — 아래 문구를 문자로 보내 주세요.' + (o.email ? ' (이메일 ' + esc(o.email) + ')' : '');
+      meta.innerHTML = esc(o.product) + ' · ' + (res.special ? '<b>특별가 10,000원</b>' : esc(won(amount))) + ' · ' +
+        (res.roomUrl ? '교회 방 주소를 만들었습니다. 아래 문구를 <b>카카오톡</b>으로 보내 주세요.'
+                     : '아래 문구를 <b>카카오톡</b>으로 보내 주세요. 이메일은 보내지 않았습니다.');
     }
     var lic = $('#doneLic');
     if (lic) lic.textContent = license || '—';
 
-    LAST_SMS = showSms(o, license, amount);
+    var roomBox = $('#doneRoom');
+    if (roomBox) {
+      roomBox.hidden = !res.roomUrl;
+      if (res.roomUrl) {
+        var url = $('#doneRoomUrl'); if (url) url.textContent = res.roomUrl;
+        var code = $('#doneRoomCode'); if (code) code.textContent = res.room || '—';
+        var rl = $('#doneRoomLic'); if (rl) rl.textContent = license || '—';
+      }
+    }
+
+    LAST_SMS = res.notice || ('[목회도구] ' + (o.name || '목사님') + ' 목사님, 주문 ' + o.no + ' 입금 확인되었습니다. 라이선스 ' + license);
     var pre = $('#doneSms');
     if (pre) pre.textContent = LAST_SMS;
 
@@ -441,6 +497,23 @@
     box.classList.add('is-on');
     box.scrollIntoView({ block: 'nearest' });
   }
+
+  function copyBy(sel, getText) {
+    var b = $(sel);
+    if (!b) return;
+    var label = b.textContent;
+    b.addEventListener('click', function () {
+      var text = getText();
+      if (!text) return;
+      copyText(text, function () {
+        say('복사했습니다 — 카톡에 붙여넣으세요');
+        b.textContent = '복사했습니다';
+        setTimeout(function () { b.textContent = label; }, 2200);
+      });
+    });
+  }
+  copyBy('#roomCopy', function () { var el = $('#doneRoomUrl'); return el ? el.textContent : ''; });
+  copyBy('#codeCopy', function () { var el = $('#doneRoomCode'); return el ? el.textContent : ''; });
 
   var smsCopy = $('#smsCopy');
   if (smsCopy) smsCopy.addEventListener('click', function () {
