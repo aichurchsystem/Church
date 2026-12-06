@@ -4,17 +4,19 @@
    화면(index.html)은 이 배열을 그대로 그리므로, 값을 고칠 때는 여기만 고치면 됩니다.
 
    · 표지 파일 이름은 책 id로 고정했습니다 → assets/books/{id}.jpg
-     재출간으로 표지가 바뀌면 같은 이름의 파일만 덮어쓰면 화면이 따라 바뀝니다.
+     재출간으로 표지가 바뀌면 같은 이름의 파일만 덮어쓰고, 아래 cover 주소의
+     ?v= 날짜를 오늘 날짜로 올리면 폰에 남은 옛 표지 캐시까지 바로 바뀝니다.
    · ISBN은 넣지 않았습니다. 재출간 뒤 새 번호가 나오면 그때 이 파일에 항목을 더합니다.
    · 가격은 확정된 책만 적습니다. 확정 전에는 '가격 미정'.
-   마지막 정리: 2026-12-04
+   마지막 정리: 2026-12-07 (표지 4권 교체 — 하나님의 창·21세기 미운 오리 새끼·
+   하나님의 빅 픽처·AI 시대의 설교자를 인쇄용 최종 표지에서 다시 뽑아 넣음)
    ══════════════════════════════════════════════════════════════ */
 window.MOKOE_BOOKS = [
   {
     id: 'window-of-god',
     title: '하나님의 창',
     subtitle: 'The Window of God — 알기 쉬운 조직신학',
-    cover: 'assets/books/window-of-god.jpg',
+    cover: 'assets/books/window-of-god.jpg?v=20261207',
     coverW: 704, coverH: 1000,
     status: '개정판 준비 중', statusKind: 'rev',
     pages: '416쪽', format: 'A5 148×210', price: '가격 미정',
@@ -36,7 +38,7 @@ window.MOKOE_BOOKS = [
     id: 'ugly-duckling',
     title: '21세기 미운 오리 새끼',
     subtitle: '오리인 줄 알았는데, 하나님의 백조였어',
-    cover: 'assets/books/ugly-duckling.jpg',
+    cover: 'assets/books/ugly-duckling.jpg?v=20261207',
     coverW: 704, coverH: 1000,
     status: '출간 예정', statusKind: 'soon',
     pages: '320쪽', format: 'A5 148×210', price: '15,000원', priceStrong: true,
@@ -76,7 +78,7 @@ window.MOKOE_BOOKS = [
     id: 'big-picture',
     title: '하나님의 빅 픽처',
     subtitle: '단숨에 꿰뚫는 스토리 성경 내비게이션',
-    cover: 'assets/books/big-picture.jpg',
+    cover: 'assets/books/big-picture.jpg?v=20261207',
     coverW: 704, coverH: 1000,
     status: '판매 중', statusKind: 'on',
     pages: '185쪽', format: 'A5 148×210', price: '가격 미정',
@@ -113,8 +115,8 @@ window.MOKOE_BOOKS = [
     id: 'ai-preacher',
     title: 'AI 시대의 설교자',
     subtitle: 'The Preacher in the Age of AI',
-    cover: 'assets/books/ai-preacher.jpg',
-    coverW: 1442, coverH: 2048,
+    cover: 'assets/books/ai-preacher.jpg?v=20261207',
+    coverW: 704, coverH: 1000,
     status: '시리즈 확인 중', statusKind: 'prep',
     pages: '미정', format: '미정', price: '가격 미정',
     blurb: '프롬프트에서 에이전트까지, AI 시대에 무엇을 맡기고 무엇을 지킬 것인가를 다루는 책입니다. 표지에 적은 대로 ‘AI에게는 입을 막고, 설교자는 소명을 쥐다’가 이 책의 자리입니다. 판형·쪽수·정가는 출간과 함께 확정됩니다.'
