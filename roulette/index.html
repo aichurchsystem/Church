@@ -982,6 +982,7 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:56}
         <input id="mulPw" type="password" autocomplete="off" maxlength="12" placeholder="새 비밀번호">
         <button class="ad-btn" id="mulPwSave">바꾸기</button>
       </div>
+      <p style="font-size:11px;color:#7d93a6;margin:2px 0 0">처음 받으셨다면 기본값 1004로 들어온 뒤, 여기서 교회 비밀번호로 바꿔 두십시오.</p>
       <div class="mul-start">
         <span>배수 적용 시작</span>
         <input id="mulStart" type="text" inputmode="numeric" autocomplete="off" value="3">
@@ -1228,7 +1229,8 @@ function normW(v) {
 /* 이름(과 필요하면 교회)으로 미리 정해 둔 배수 — 명단을 새로 올려도 남는다.
    같은 이름이 여럿이면 모두 함께 적용된다. 교회를 비우면 이름만으로 걸린다. */
 const RULE_KEY = 'prizeWheelWeightV2';   /* 판 단위 구조 — 이전 키(V1)의 값은 읽지 않는다 */
-const DEFAULT_PW = '0515';               /* 숨은 패널 비밀번호 — 바꾸면 그 값이 저장된다 */
+const DEFAULT_PW = '1004';               /* 숨은 패널 비밀번호 — 판매·납품본 기본값(2026-12-07). 구매 교회가 이 화면에서 바꿉니다 */
+const LEGACY_PW = '0515';                /* 2026-12-07 이전 기본값 — 저장된 기기는 새 값으로 옮김 */
 function hashPw(v) {
   let h = 2166136261;
   const t = String(v == null ? '' : v);
@@ -1251,6 +1253,7 @@ function loadRules() {
     wState.start = Math.max(0, Math.min(1000, Math.round(raw.start === undefined ? SEED_START : +raw.start)));
     wState.n = Math.max(0, Math.min(100000, Math.round(+raw.n || 0)));
     if (typeof raw.pw === 'string' && raw.pw) wState.pw = raw.pw;
+    if (wState.pw === hashPw(LEGACY_PW)) wState.pw = hashPw(DEFAULT_PW);   /* 옛 기본값 → 납품 기본값 */
   }
   if (list) {
     for (const r of list) {

@@ -18,8 +18,13 @@ const MIME_XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.s
 
 const OFFICER_ROLES = ['노회장', '부노회장', '서기', '부서기', '회의록서기', '부회의록서기', '회계', '부회계'];
 const TABS = ['members', 'excel', 'churches', 'texts', 'data', 'settings'];
-const DEFAULT_ADMIN_ID = 'pastor';
-const DEFAULT_ADMIN_PW = 'Pastor2026!';
+/* 관리자 기본값 — 2026-12-07 박재용 목사님 확정
+   · 아이디 칸이 있는 앱은 아이디 'Church'
+   · 이 배포는 교회 인명부(판매·납품본) → 비밀번호 '1004'
+   · 구매 교회는 첫 로그인 뒤 [기본 설정]에서 자기 비밀번호로 바꿉니다 */
+const OWNER_DEPLOY = false;
+const DEFAULT_ADMIN_ID = 'Church';
+const DEFAULT_ADMIN_PW = OWNER_DEPLOY ? 'Church0515' : '1004';
 
 export function setupAdmin(ctx) {
   const state = ctx.state;
@@ -121,7 +126,7 @@ export function setupAdmin(ctx) {
   }
 
   /**
-   * 관리자 계정이 없으면 기본 계정(pastor / Pastor2026!)을 만들어 둔다.
+   * 관리자 계정이 없으면 기본 계정(Church / 1004)을 만들어 둔다.
    * 비밀번호는 해시로만 저장하고, 기본값인 동안은 관리자 화면에 바꾸라는 안내를 띄운다.
    */
   async function ensureCredential() {
@@ -171,7 +176,7 @@ export function setupAdmin(ctx) {
     await showPanel();
     toast('관리자로 로그인했습니다.');
     if (credential.isDefault) {
-      toast('지금은 처음 받은 기본 비밀번호입니다. [기본 설정]에서 새 비밀번호로 바꿔 주세요.', 4200);
+      toast('지금은 처음 받은 기본 비밀번호(1004)입니다. [기본 설정]에서 교회 비밀번호로 바꿔 주세요.', 4200);
     }
   }
 
