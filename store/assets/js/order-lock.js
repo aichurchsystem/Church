@@ -133,10 +133,8 @@ const ORDER_LOCKED = false;   /* 2026-12-07 00:33 서버(Apps Script) 버전 3 �
     hint.hidden = true;
   }
 
-  /* 쿠폰 [코드 확인] — 비활성으로 두면 눌러도 아무 말이 없어서, 누르면 안내를 띄웁니다.
-     (단추는 살아 있지만 클릭을 여기서 잡아 서버로 보내지 않습니다) */
-  var cpnBtn = document.getElementById('cpnBtn');
-  if (cpnBtn) cpnBtn.setAttribute('aria-disabled', 'true');
+  /* 쿠폰 [코드 확인] — disabled 로 막으면 눌러도 아무 말이 없어서, 단추는 두고
+     클릭을 여기서 잡아 안내만 띄웁니다(서버로 보내지 않음). */
 
   /* 버튼이 비활성이어도 Enter·다시 보내기 같은 길로 접수되지 않게 막습니다.
      order.js 가 먼저 붙어 있어도 잡히도록 document 캡처 단계에서 막습니다. */
