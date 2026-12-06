@@ -32,6 +32,7 @@
     + '.ag-card h2{font-family:var(--serif,"Noto Serif KR",serif);font-size:21px;font-weight:800;margin-top:4px;color:#FBF5E6}'
     + '.ag-lead{margin-top:5px;font-size:12.5px;line-height:1.6;color:rgba(246,238,220,.68)}'
     + '.ag-form{margin-top:14px;display:grid;gap:8px}'
+    + '.ag-form[hidden]{display:none}'
     + '.ag-form label{font-size:12px;font-weight:700;color:#EADCC0}'
     + '.ag-form input{width:100%;min-height:48px;border-radius:10px;border:1px solid rgba(201,169,109,.38);background:rgba(0,0,0,.34);color:#FBF5E6;font:inherit;font-size:15px;padding:11px 13px}'
     + '.ag-form input:focus{outline:2px solid rgba(201,169,109,.6);outline-offset:1px}'
