@@ -33,18 +33,19 @@ const ORDER_LOCKED = true;
     st.id = 'orderLockStyle';
     st.textContent = [
       '.olk-bar{background:linear-gradient(90deg,#12263C,#1B3555 55%,#12263C);border-bottom:1px solid rgba(201,169,109,.45);color:#F0E3C4;font-family:var(--sans,"Pretendard",system-ui,sans-serif);font-size:13px;line-height:1.6;letter-spacing:.01em}',
-      '.olk-in{max-width:1180px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;justify-content:center;gap:8px 11px;flex-wrap:wrap;text-align:center}',
-      '.olk-tag{flex:0 0 auto;display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:#1A1408;background:linear-gradient(180deg,#F0E3C4,#C9A96D);border-radius:999px;padding:2px 8px}',
+      '.olk-in{max-width:1180px;margin:0 auto;padding:10px 24px;text-align:center}',
+      '.olk-tag{display:inline-block;vertical-align:1px;margin-right:7px;white-space:nowrap;flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.06em;color:#1A1408;background:linear-gradient(180deg,#F0E3C4,#C9A96D);border-radius:999px;padding:2px 8px}',
       '.olk-msg{margin:0;color:#E8DFCB}',
       '.olk-msg b{color:#F6E7C2;font-weight:700}',
       '.olk-sms{color:#E2CB97;font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}',
-      '.olk-note{margin:8px 0 0;font-size:12px;line-height:1.6;color:#9A5F4E;font-weight:600;text-align:center}',
-      '.olk-note a{color:#8A4B39;text-decoration:underline;text-underline-offset:2px}',
-      '.olk-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%) translateY(-10px);z-index:9999;width:max-content;max-width:min(92vw,540px);background:rgba(14,31,51,.97);color:#F0E3C4;border:1px solid rgba(201,169,109,.5);border-radius:13px;box-shadow:0 20px 48px -20px rgba(0,0,0,.65);padding:12px 13px 12px 15px;display:flex;align-items:flex-start;gap:10px;font-family:var(--sans,"Pretendard",system-ui,sans-serif);font-size:13px;line-height:1.65;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}',
+      '.olk-note{margin:9px 0 0;font-size:12px;line-height:1.65;color:#D8C49A;font-weight:600;text-align:center}',
+      '.olk-note a{color:#F0E3C4;text-decoration:underline;text-underline-offset:2px}',
+      '.osubmit-col #orderSubmit[disabled]{filter:saturate(.8);opacity:.6;box-shadow:none;cursor:not-allowed}',
+      '.olk-toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));top:auto;transform:translateX(-50%) translateY(12px);z-index:9999;width:max-content;max-width:min(92vw,540px);background:rgba(14,31,51,.97);color:#F0E3C4;border:1px solid rgba(201,169,109,.5);border-radius:13px;box-shadow:0 20px 48px -20px rgba(0,0,0,.65);padding:12px 13px 12px 15px;display:flex;align-items:flex-start;gap:10px;font-family:var(--sans,"Pretendard",system-ui,sans-serif);font-size:13px;line-height:1.65;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}',
       '.olk-toast.on{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}',
       '.olk-toast .olk-msg{color:#E8DFCB}',
       '.olk-toast .olk-close{flex:0 0 auto;width:26px;height:26px;margin:-2px -3px 0 0;border:0;border-radius:50%;background:rgba(240,227,196,.12);color:#F0E3C4;font-size:15px;line-height:1;cursor:pointer}',
-      '@media (max-width:560px){.olk-in{padding:9px 16px}.olk-msg{font-size:12.5px}}'
+      '@media (max-width:560px){.olk-in{padding:9px 16px}.olk-msg{font-size:12.5px}.olk-bar .olk-tag{display:block;width:max-content;margin:0 auto 4px}.olk-toast{font-size:12.5px;gap:8px;padding:11px 11px 11px 13px}}'
     ].join('');
     document.head.appendChild(st);
   }
@@ -61,9 +62,8 @@ const ORDER_LOCKED = true;
     bar.setAttribute('aria-live', 'polite');
     bar.innerHTML =
       '<div class="olk-in">' +
-        '<span class="olk-tag">정비 중</span>' +
-        '<p class="olk-msg"><b>' + esc(MSG) + '</b></p>' +
-        '<a class="olk-sms" href="sms:01053283683">급하시면 ' + esc(PHONE) + '으로 문자</a>' +
+        '<p class="olk-msg"><span class="olk-tag">정비 중</span><b>' + esc(MSG) + '</b> ' +
+        '<a class="olk-sms" href="sms:01053283683">급하시면 ' + esc(PHONE) + '으로 문자</a></p>' +
       '</div>';
     document.body.insertBefore(bar, document.body.firstChild);
   }
@@ -128,15 +128,15 @@ const ORDER_LOCKED = true;
   if (hint) {
     var note = document.createElement('p');
     note.className = 'olk-note';
-    note.innerHTML = '새 가격표로 서버를 정비하는 동안 접수를 잠시 멈췄습니다.<br>급하시면 <a href="sms:01053283683">' + esc(PHONE) + '으로 문자</a>를 주세요.';
-    hint.parentNode.insertBefore(note, hint.nextSibling);
+    note.innerHTML = '새 가격표로 정비하는 동안 주문 접수를 잠시 멈췄습니다.<br>급하시면 <a href="sms:01053283683">' + esc(PHONE) + '으로 문자</a>를 주세요.';
+    hint.parentNode.insertBefore(note, hint);
+    hint.hidden = true;
   }
 
+  /* 쿠폰 [코드 확인] — 비활성으로 두면 눌러도 아무 말이 없어서, 누르면 안내를 띄웁니다.
+     (단추는 살아 있지만 클릭을 여기서 잡아 서버로 보내지 않습니다) */
   var cpnBtn = document.getElementById('cpnBtn');
-  if (cpnBtn) {
-    cpnBtn.disabled = true;
-    cpnBtn.textContent = '정비 중';
-  }
+  if (cpnBtn) cpnBtn.setAttribute('aria-disabled', 'true');
 
   /* 버튼이 비활성이어도 Enter·다시 보내기 같은 길로 접수되지 않게 막습니다.
      order.js 가 먼저 붙어 있어도 잡히도록 document 캡처 단계에서 막습니다. */
