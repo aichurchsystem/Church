@@ -269,31 +269,48 @@
   var exGo = $('#exGo');
   if (exGo) exGo.addEventListener('click', function () {
     var maskOn = $('#exMask') && $('#exMask').checked;
+    var stName = { all: '전체 상태', wait: '입금대기', paid: '입금확인', done: '배포완료', void: '취소·환불' }[state.st];
+    var pName = { all: '전체 기간', month: '이번 달', '30': '최근 30일', '90': '최근 3개월' }[state.period];
     var rows = $$('tr', tbody).filter(function (r) { return r.style.display !== 'none'; })
       .map(function (r) { return byNo[r.getAttribute('data-no')]; })
       .filter(Boolean);
     var head = ['주문번호', '접수시각', '이름', '교회', '연락처', '이메일', '상품', '수량', '금액', '입금자명', '입금상태', '입금확인시각', '배포방식', '배포링크', '라이선스키', '사용기간', '요청사항', '메모'];
     var depName = { wait: '입금대기', paid: '입금확인', done: '배포완료', void: '취소·환불' };
     var dvName = { wait: '', link: '전용 주소', file: '파일 전달', none: '' };
-    var lines = [head].concat(rows.map(function (o) {
+    var lines = rows.map(function (o) {
       return [o.no, o.ts, o.name, o.church, (maskOn ? maskTel(o.tel) : o.tel), o.email, o.product, o.qty,
-        o.amount, o.deposit || '', depName[o.pay], o.pay_at || '', dvName[o.deploy], o.link || '',
+        Number(o.amount) || 0, o.deposit || '', depName[o.pay], o.pay_at || '', dvName[o.deploy], o.link || '',
         o.license || '', o.end ? (o.start + ' ~ ' + o.end) : '', o.request || '', o.memo || ''];
-    }));
-    var cell = function (c) {
-      var t = String(c == null ? '' : c);
-      if (/^[=+\-@]/.test(t)) t = "'" + t;          /* 엑셀이 수식으로 읽지 않게 */
-      return '"' + t.replace(/"/g, '""') + '"';
-    };
-    var csv = '\ufeff' + lines.map(function (r) { return r.map(cell).join(','); }).join('\r\n');
-    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = '목회도구-구매자-' + new Date().toISOString().slice(0, 10) + '.csv';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    });
+    if (!window.XlsxExport) { say('엑셀 저장 부품을 찾지 못했습니다. 새로고침해 주세요'); return; }
+    var total = lines.reduce(function (a, r) { return a + (r[8] || 0); }, 0);
+    XlsxExport.save({
+      filename: '목회도구-구매자-' + new Date().toISOString().slice(0, 10) + '.xlsx',
+      sheets: [
+        {
+          name: '주문',
+          title: '목회도구 스토어 · 주문 ' + lines.length + '건' + (maskOn ? ' (연락처 가림)' : ''),
+          header: head,
+          rows: lines,
+          numColumns: [7, 8],
+          dateColumns: [1, 11],
+          widths: [14, 17, 12, 20, 15, 24, 24, 6, 11, 12, 10, 17, 12, 30, 20, 24, 30, 26]
+        },
+        {
+          name: '요약',
+          title: '주문 요약 · ' + pName + ' · ' + stName,
+          header: ['항목', '값'],
+          rows: [
+            ['주문', lines.length + '건'],
+            ['합계 금액', total + '원'],
+            ['입금 확인', lines.filter(function (r) { return r[10] === '입금확인'; }).length + '건'],
+            ['배포 완료', lines.filter(function (r) { return r[10] === '배포완료'; }).length + '건'],
+            ['내보낸 시각', new Date().toLocaleString('ko-KR')]
+          ],
+          widths: [16, 26]
+        }
+      ]
+    });
     closeExport();
     say(rows.length + '건을 내보냈습니다 · ' + (maskOn ? '연락처 가림' : '연락처 포함'));
   });

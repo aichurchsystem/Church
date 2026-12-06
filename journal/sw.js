@@ -1,4 +1,5 @@
 /* 목회 일지 서비스워커 — 앱 셸 캐시 + 새 버전 자동 반영
+   2026-12-06 23:1x 내보내기를 진짜 엑셀(.xlsx)로 — 운동일지·상담 기록, xlsx-export.js 추가: V=20261206b, CACHE=mj-v64
    2026-12-06 다녀온 곳에 「행복한동상교회」 카드 1장을 더함 — 사진 없는 명소 카드, 방문일 2026-12-06,
      한 줄 평(장로 취임·임직 예배 참석 · 오후 3시 본당 2층), 1~4부 순서 메모: V=20261206a, CACHE=mj-v63
    2026-12-04 20:2x 「청소년 뉴스 활성화 방안」 리포트 화면 추가 — view-youthnews.js·youth-news.css,
@@ -36,8 +37,8 @@
    2026-11-27 13:2x 차량 정보 링크(?car=) 채우기 추가: V=20261127L, CACHE=mj-v26
    2026-11-26: 네비게이션·앱 셸은 HTTP 캐시를 건너뛰고 늘 새로 받는다.
    (옛 화면이 남거나 304가 섞여 빈 화면이 되던 문제를 막는다) */
-const V='20261206a';
-const CACHE='mj-v63';
+const V='20261206b';
+const CACHE='mj-v64';
 /* 성경 본문(개역한글 4.4MB)은 따로 담는다 — 이 덩어리가 실패해도 앱 화면 캐시는 그대로 남는다 */
 const BIBLE_CACHE='mj-bible-v1';
 const BIBLE_FILES=['./assets/bible/krv.json'];
@@ -52,7 +53,7 @@ const FILES=['./','./index.html','./styles.css?v='+V,'./core.js?v='+V,
   './view-snote-blocks.js?v='+V,'./view-snote-study.js?v='+V,'./view-recorder.js?v='+V,
   './view-vehicle.js?v='+V,'./view-car-diary.js?v='+V,'./view-food.js?v='+V,'./view-report.js?v='+V,
   './view-youthnews.js?v='+V,'./youth-news.css?v='+V,'./data/청소년-뉴스-활성화-방안.json',
-  './view-workout.js?v='+V,'./workout.css?v='+V,'./mjauto.js?v='+V,
+  './view-workout.js?v='+V,'./workout.css?v='+V,'./mjauto.js?v='+V,'./xlsx-export.js?v='+V,
   './view-admin.js?v='+V,
   './manifest.json','./calendar.json',
   './assets/carnival.jpg','./assets/cover-stand.jpg','./assets/cover-desk.jpg','./assets/journal-mark.png','./assets/pastor-photo.jpg',

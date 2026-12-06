@@ -192,7 +192,38 @@ function recordEdit(id){
 
 function exportCounsel(){
   const D=App.D;
-  const payload={exported:new Date().toISOString(),kind:'상담일지',people:D.people.map(p=>Object.assign({},p,{records:App.personRecords(p.id)}))};
-  App.download(`상담일지-${App.todayKey()}.json`,JSON.stringify(payload,null,1));
-  App.toast('상담 기록을 파일로 내보냈습니다');
+  if(!D.records.length&&!D.people.length){App.toast('내보낼 상담 기록이 없습니다');return}
+  if(!window.XlsxExport){App.toast('엑셀 저장 부품을 찾지 못했습니다. 앱을 새로 열어 주세요.');return}
+  const who=id=>{const p=D.people.find(x=>x.id===id);return p?p.name:''};
+  const records=D.records.slice().sort((a,b)=>(a.date<b.date?1:-1)).map(r=>[
+    r.date, who(r.personId), App.PCAT(D.people.find(p=>p.id===r.personId)?.category).name,
+    r.topic||'상담', r.content||'', r.next||''
+  ]);
+  const people=D.people.map(p=>{
+    const rs=App.personRecords(p.id);
+    return [p.name, App.PCAT(p.category).name, p.contact||'', p.note||'', rs.length, rs[0]?rs[0].date:''];
+  });
+  XlsxExport.save({
+    filename:'상담일지-'+App.todayKey()+'.xlsx',
+    sheets:[
+      {
+        name:'상담 기록',
+        title:'상담 일지 · 기록 '+records.length+'건',
+        header:['날짜','대상자','구분','주제','상담 내용','다음 약속'],
+        rows:records,
+        dateColumns:[0],
+        widths:[12,14,10,20,64,20]
+      },
+      {
+        name:'상담 대상자',
+        title:'상담 대상자 '+people.length+'명',
+        header:['이름','구분','연락처','메모','기록 수','최근 상담'],
+        rows:people,
+        numColumns:[4],
+        dateColumns:[5],
+        widths:[14,10,18,34,8,12]
+      }
+    ]
+  });
+  App.toast('상담 기록을 엑셀 파일로 내보냈습니다');
 }

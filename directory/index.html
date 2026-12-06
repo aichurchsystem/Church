@@ -363,7 +363,6 @@
           <p class="panel-note">양식은 <b>이름·시찰·직분·교회직책·소속교회·휴대전화·유선전화·생년월일·회원 구분·전도사합격일·강도사합격일·목사임직일·노회전입일·학교·학위·주소·노회직책·기타·정보동의</b> 19항목입니다. 3번째 줄의 '홍길동' 예시는 등록되지 않습니다.</p>
           <div class="row-btns">
             <button type="button" class="btn-primary sm" id="template-xlsx">엑셀 양식 내려받기</button>
-            <button type="button" class="btn-ghost sm" id="template-csv">CSV 양식 내려받기</button>
           </div>
         </div>
 
@@ -371,7 +370,7 @@
           <h2 class="card-title">2. 작성한 양식 올리기</h2>
           <label class="file-drop">
             <input type="file" id="excel-file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
-            <span id="excel-file-label">엑셀(.xlsx) 또는 CSV 파일 고르기</span>
+            <span id="excel-file-label">엑셀(.xlsx) 파일 고르기</span>
           </label>
           <p class="panel-note dim">이미 있는 분(같은 이름+전화번호)은 빈 칸만 채워 갱신하고, 없는 교회는 교회 관리에 자동으로 등록됩니다.</p>
           <p class="form-error" id="excel-error" hidden></p>
@@ -520,9 +519,9 @@
         </div>
 
         <div class="card">
-          <h2 class="card-title">CSV 내보내기</h2>
+          <h2 class="card-title">엑셀 내보내기</h2>
           <p class="panel-note">엑셀에서 바로 열립니다. 사진은 빠지고 21개 항목이 나옵니다.</p>
-          <div class="row-btns"><button type="button" class="btn-primary sm" id="export-csv">CSV 내려받기</button></div>
+          <div class="row-btns"><button type="button" class="btn-primary sm" id="export-csv">엑셀 내려받기</button></div>
           <p class="panel-note dim" id="meta-note"></p>
           <p class="panel-note dim" id="app-version"></p>
         </div>
@@ -858,6 +857,7 @@
 
 <div id="toast" class="toast" role="status" hidden></div>
 
+<script src="js/xlsx-export.js"></script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

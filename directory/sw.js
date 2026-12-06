@@ -3,7 +3,7 @@
  * 앱 껍데기와 자료 파일을 미리 담아 두고, 사진은 따로 담아 두었다가 나중에 오래된 것부터 지운다.
  */
 
-const VERSION = 'directory-v10';
+const VERSION = 'directory-v11';
 const PHOTO_CACHE = 'directory-photos-v1';
 const PHOTO_LIMIT = 400;
 
@@ -18,6 +18,7 @@ const SHELL = [
   './js/storage.js',
   './js/csv.js',
   './js/xlsx.js',
+  './js/xlsx-export.js',
   './js/offline.js',
   './js/util.js',
   './data/locks.json',

@@ -835,15 +835,24 @@ function renderStat(){
 }
 function exportFile(){
   if(!data.length){alert('내보낼 기록이 없어요.');return;}
-  let csv='날짜,부위,종목,세트별,세트수,총볼륨,최고무게,메모\n';
-  data.slice().sort((a,b)=>(a.date<b.date?-1:1)).forEach(x=>{
+  if(!window.XlsxExport){alert('엑셀 저장 부품을 찾지 못했어요. 앱을 새로 열어 주세요.');return;}
+  const rows=data.slice().sort((a,b)=>(a.date<b.date?-1:1)).map(x=>{
     const list=recSetList(x);
     const detail=list.map((s,i)=>(i+1)+'세트 '+s.kg+'kg×'+s.reps).join(' / ');
-    csv+=[x.date,x.part,'"'+x.ex.replace(/"/g,'')+'"','"'+detail+'"',list.length,recVol(x),recKg(x),'"'+(x.m||'').replace(/"/g,'')+'"'].join(',')+'\n';
+    return [x.date,x.part,x.ex,detail,list.length,recVol(x),recKg(x),x.m||''];
   });
-  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download='운동일지_'+todayStr()+'.csv';a.click();
+  XlsxExport.save({
+    filename:'운동일지-'+todayStr()+'.xlsx',
+    sheets:[{
+      name:'운동 기록',
+      title:'운동일지 · '+rows.length+'회 기록',
+      header:['날짜','부위','종목','세트별','세트수','총볼륨(kg)','최고무게(kg)','메모'],
+      rows:rows,
+      numColumns:[4,5,6],
+      dateColumns:[0],
+      widths:[13,10,22,54,8,13,13,28]
+    }]
+  });
 }
 $('save').onclick=addItem;
 $('addSet').onclick=addSetRow;
