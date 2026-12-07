@@ -18,7 +18,8 @@ var CK={'선교':'mis','교육':'edu','교회행사':'evt','교역자':'per'};
 var LS='mj_church_history_v1';
 var PKID='622b8f07-46fc-4568-bce3-64e3a7045515';
 var PK='pickle://mini-app?id='+PKID;
-var MAX_EDGE=1200,QUAL=0.72;
+var MAX_EDGE=1080,QUAL=0.7;      /* 사진은 긴 변 1080px·품질 0.70 으로 줄여 담는다 */
+var MIN_EDGE=800,MIN_Q=0.6;        /* 기기 저장 자리가 모자라면 한 번 더 줄여 본다 */
 var MAX_FILES=12;
 
 var I={
@@ -201,7 +202,7 @@ function shell(){
 
   h+='<div class="ch-foot">'
     +'<b>자료</b> · 교회 홈페이지 「교회 연혁」, 주보 아카이브 2016. 4. ~ 2026. 12.<br>'
-    +'<b>사진·새 기록</b> · 이 기기 브라우저에 저장됩니다. 앱을 지우면 함께 지워지니, 오래 남길 사진은 <a class="ch-pk" href="'+PK+'">피클 연혁 앱</a>에도 올려 두세요.<br>'
+    +'<b>사진·새 기록</b> · 이 기기 브라우저에 저장됩니다(사진은 긴 변 1080px로 줄여 담습니다). 앱을 지우면 함께 지워지니, 오래 남길 사진은 <a class="ch-pk" href="'+PK+'">피클 연혁 앱</a>에도 올려 두세요.<br>'
     +'<b>비어 있는 해</b> · 1998~2004, 2006~2007 (자료에 기록이 없어 비워 두었습니다)'
     +'</div>';
   h+='</div>';
@@ -660,11 +661,18 @@ async function addPhotos(itemId,files){
   var n=0,i;
   for(i=0;i<files.length;i++){
     setBusy(true,'사진 넣는 중 '+(i+1)+' / '+files.length);
+    var pid='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
     var r=await shrink(files[i],MAX_EDGE,QUAL);
-    arr.push({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d:r.d,w:r.w,h:r.h});
+    arr.push({id:pid,d:r.d,w:r.w,h:r.h});
     if(!save()){
+      /* 자리가 모자라면 한 번 더 줄여서 다시 넣어 본다 */
       arr.pop();
-      throw new Error('저장 공간이 부족합니다. 사진을 줄이거나 지운 뒤 다시 해 보세요.');
+      var r2=await shrink(files[i],MIN_EDGE,MIN_Q);
+      arr.push({id:pid,d:r2.d,w:r2.w,h:r2.h});
+      if(!save()){
+        arr.pop();
+        throw new Error('저장 공간이 부족합니다. 사진 몇 장을 지운 뒤 다시 해 보세요.');
+      }
     }
     n++;
   }
