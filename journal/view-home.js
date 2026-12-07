@@ -16,6 +16,8 @@ var MN_TILES=[
     hint:'한 달 예배·설교 달력', action:'sj-page'},
   {tab:'vehicle', name:'차량 관리', color:'#f0a86b', icon:'car',     hint:'주유·정비·보험'},
   {tab:'food',    name:'다녀온 곳', color:'#a9b6d4', icon:'food',    hint:'식당·숙소 기록'},
+  /* 2026-12-07 목사님 지시 — 「교회연혁」 (홈페이지 연혁 + 주보로 정리한 1997~2026년 기록) */
+  {tab:'history', name:'교회연혁',  color:'#e8b04b', icon:'history', hint:'1997~2026년 교회 기록'},
   {tab:'workout', name:'운동일지',  color:'#f0564a', icon:'dumbbell',hint:'종목·세트·무게'}
 ];
 
@@ -91,6 +93,7 @@ function mnTileSub(tab,d){
     case 'notes':   return d.notes+'개 메모';
     case 'food':    return d.food+'곳 등록';
     case 'report':  return '명령·수행·보류 한눈에';
+    case 'history': return '1997~2026년 · 138건';
     default:        return '열기';
   }
 }
@@ -263,7 +266,7 @@ App.ACT['journal-cal']=function(){
 /* ── 관리자 화면에 올릴 메인 문구 등록 (2026-11-26: 타일 이름·부제도 고칠 수 있게) ── */
 (function(){
   if(!window.App||!App.txDef)return;
-  App.txSection('tiles','메인 타일','큰 타일 9개의 이름과 부제');
+  App.txSection('tiles','메인 타일','큰 타일 10개의 이름과 부제');
   MN_TILES.forEach(function(t){
     App.txDef('tile.'+t.tab+'.name',t.name,t.name+' · 이름','tiles');
     App.txDef('tile.'+t.tab+'.hint',t.hint,t.name+' · 부제','tiles');

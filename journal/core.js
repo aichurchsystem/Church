@@ -4,7 +4,7 @@ const KEY='mj.v1';
 const App={};
 window.App=App;
 /* 빌드 표시 — index.html의 <meta name="app-version"> 값과 다르면 옛 화면이므로 한 번 새로 연다 */
-App.VERSION='20261206a';
+App.VERSION='20261207b';
 /* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
 const SEED_VER_V='20261205a';
 /* 주일 예배 설교 163편(seed-sermons.js)을 심은 표시 — 같은 날짜가 있으면 건드리지 않는다 */
@@ -325,7 +325,7 @@ App.TABS=[
   {id:'schedule',name:'스케줄'},
   {id:'counsel',name:'상담'},{id:'sermons',name:'설교'},
   {id:'vehicle',name:'차량'},{id:'food',name:'다녀온 곳'},{id:'report',name:'보고'},
-  {id:'workout',name:'운동'}
+  {id:'history',name:'교회연혁'},{id:'workout',name:'운동'}
 ];
 /* 탭에서 내렸지만 화면·자료는 살려 두는 것 (다시 올릴 때 여기서 꺼내 쓴다)
    2026-11-30 목사님 지시로 「목회다이어리」(calendar)를 다시 탭에 올렸다 — 월간 교회력·일정 */
@@ -334,9 +334,9 @@ App.HIDDEN=[{id:'notes',name:'메모'},
   {id:'youthnews',name:'청소년 뉴스'} ];
 App.TAB=id=>App.TABS.find(t=>t.id===id)||App.HIDDEN.find(t=>t.id===id)||App.TABS[0];
 /* 하단 바 탭 — 폰에서는 가로로 밀어서 본다(더보기 없음) */
-App.PRIMARY=['home','calendar','journal','schedule','counsel','sermons','vehicle','food','report','workout'];
+App.PRIMARY=['home','calendar','journal','schedule','counsel','sermons','vehicle','food','report','history','workout'];
 App.MORE=[];
-App.TABICON={home:'home',journal:'journal',schedule:'schedule',counsel:'counsel',calendar:'calendar',notes:'notes',sermons:'sermons',vehicle:'car',food:'food',report:'report',workout:'dumbbell'};
+App.TABICON={home:'home',journal:'journal',schedule:'schedule',counsel:'counsel',calendar:'calendar',notes:'notes',sermons:'sermons',vehicle:'car',food:'food',report:'report',workout:'dumbbell',history:'history'};
 /* 탭이 아닌 화면 — 표지(첫 화면)와 관리자, 그리고 내려 둔 화면 */
 App.EXTRA=['cover','admin','youthnews'];   /* 메모는 화면에서 완전히 내렸다(자료는 보존) */
 App.isScreen=function(tab){return App.TABS.some(t=>t.id===tab)||App.EXTRA.indexOf(tab)>=0};
@@ -392,7 +392,7 @@ App.render=function(){
   const t=D.ui.tab;
   const names={cover:'renderCover',home:'renderHome',journal:'renderJournal',schedule:'renderSchedule',counsel:'renderCounsel',
     calendar:'renderCalendar',notes:'renderNotes',sermons:'renderSermons',vehicle:'renderVehicle',food:'renderFood',
-    report:'renderReport',workout:'renderWorkout',youthnews:'renderYouthnews',admin:'renderAdmin'};
+    report:'renderReport',workout:'renderWorkout',youthnews:'renderYouthnews',admin:'renderAdmin',history:'renderHistory'};
   let err=null;
   try{
     const fn=window[names[t]||''];
@@ -412,7 +412,7 @@ App.homeFallback=function(){
   if(!el)return;
   try{document.body.classList.add('is-home');if(App.D&&App.D.ui)App.D.ui.tab='home'}catch(e){}
   const tiles=[['report','에스더 보고'],['journal','오늘 일지'],['schedule','스케줄'],['counsel','상담 일지'],
-    ['sermons','설교 노트'],['vehicle','차량 관리'],['food','다녀온 곳'],['workout','운동일지']];
+    ['sermons','설교 노트'],['history','교회연혁'],['vehicle','차량 관리'],['food','다녀온 곳'],['workout','운동일지']];
   el.innerHTML=`<div class="mnhome"><div class="mntiles">${tiles.map(([id,name])=>
     `<button class="mtile" type="button" data-action="tab" data-tab="${id}" style="--c:#82a9e6">
       <b>${name}</b><span class="mt-sub">열기</span></button>`).join('')}</div>
