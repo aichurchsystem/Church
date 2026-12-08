@@ -558,6 +558,7 @@ function dvItem(v, cls){
   var note = String(v.note || '').trim();
   var gae = String(v.gae || '').trim();
   var sermon = String(v.sermon || '').trim();
+  var stitle = String(v.title || '').trim();
 
   var body = '';
   if(note){
@@ -605,6 +606,9 @@ function dvItem(v, cls){
     + '<div class="p">' + esc(v.passage || '') + '</div>'
     + (gaeHTML ? '<div class="fold gae' + (isOn ? ' open' : '') + '" data-dv="gae">' + gaeHTML + '</div>' : '')
     + (body ? '<div class="n">' + body + '</div>' : '<div class="n none">묵상이 아직 없습니다.</div>')
+    /* 설교문 제목 — 설교문 본문 안에는 제목이 없어 따로 "설교문 · 제목" 줄로 세운다 */
+    + (serHTML ? '<div class="sttl"><i>설교문</i>'
+        + (stitle ? '<b>' + esc(stitle) + '</b>' : '') + '</div>' : '')
     + (serHTML ? '<div class="fold sermon" data-dv="sermon">' + serHTML + '</div>' : '')
     + (toggles ? '<div class="tgrow">' + toggles + '</div>' : '')
   + '</div>';

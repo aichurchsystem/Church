@@ -1109,6 +1109,10 @@
 .sn-dv-it .sh:first-child{margin-top:0}
 .sn-dv-it .sp{margin:0 0 7px;font-size:13px;line-height:1.8;color:var(--ink-2);word-break:keep-all}
 .sn-dv-it .sp:last-child{margin-bottom:0}
+/* 설교문 제목 줄 — "설교문 · 〈제목〉" */
+.sn-dv-it .sttl{display:flex;align-items:baseline;gap:6px;margin-top:9px}
+.sn-dv-it .sttl i{flex:0 0 auto;font-style:normal;font-size:10px;font-weight:800;color:var(--amber);letter-spacing:.02em}
+.sn-dv-it .sttl b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
 /* 펴기/접기 단추 */
 .sn-dv-it .tgrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .sn-dv-tg{height:29px;padding:0 12px;border-radius:9px;border:1px solid rgba(232,176,75,.32);
