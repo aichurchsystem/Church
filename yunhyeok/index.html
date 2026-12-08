@@ -187,6 +187,7 @@ main{padding:4px 16px 104px;min-height:50vh}
 /* ── 바닥 안내 ────────────────────────── */
 .foot{margin:4px 16px 0;padding:14px 2px 90px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink3);line-height:1.65}
 .foot b{color:var(--ink2);font-weight:600}
+.foot .syncin{color:var(--ink2);font-weight:600}
 .foot a{color:var(--gold)}
 
 /* ── 아래 단추 ────────────────────────── */
@@ -400,8 +401,9 @@ main{padding:4px 16px 104px;min-height:50vh}
 
   <div class="foot" id="foot">
     <b>자료</b> · 교회 홈페이지 「교회 연혁」, 주보 아카이브 2016. 4. ~ 2026. 12.<br>
-    <b>목회일지와 연동</b> · 새 기록과 사진은 목회일지 앱(<a href="https://aichurchsystem.github.io/Church/journal/?tab=history">Church/journal</a>)의 연혁과 같은 자리에 담겨, 두 앱이 같은 기록을 봅니다.<br>
-    <b>보관</b> · 사진은 긴 변 1080px로 줄여 이 기기에 담습니다(인터넷이 없어도 열립니다). 두 앱이 같은 자리를 쓰므로 <b>앱을 지우면 목회일지 쪽 연혁에서도 함께 지워집니다</b>.
+    <b>목회일지와 연동</b> · 새 기록과 사진은 목회일지 앱(<a href="https://aichurchsystem.github.io/Church/journal/?tab=history">Church/journal</a>)의 연혁과 같은 <b>서버 자리</b>에 담겨, 두 앱과 다른 기기가 같은 기록을 봅니다.<br>
+    <b>보관</b> · 사진은 긴 변 1080px로 줄여 담고, 서버(구글 파이어베이스)에 올린 뒤 이 기기에도 남깁니다 — 인터넷이 없어도 그대로 열립니다.<br>
+    <b>서버 저장</b> · <span class="syncin" data-ch-sync>연결하는 중…</span>
   </div>
 
   <div class="bottom">
@@ -508,6 +510,7 @@ main{padding:4px 16px 104px;min-height:50vh}
 <input type="file" id="fileEdit" accept="image/*" multiple hidden>
 
 <script src="seed-church-history.js"></script>
+<script src="../church-history-sync.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

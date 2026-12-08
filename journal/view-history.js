@@ -202,7 +202,8 @@ function shell(){
 
   h+='<div class="ch-foot">'
     +'<b>자료</b> · 교회 홈페이지 「교회 연혁」, 주보 아카이브 2016. 4. ~ 2026. 12.<br>'
-    +'<b>사진·새 기록</b> · 이 기기 브라우저에 저장됩니다(사진은 긴 변 1080px로 줄여 담습니다). 앱을 지우면 함께 지워지니, 오래 남길 사진은 <a class="ch-pk" href="'+PK+'">피클 연혁 앱</a>에도 올려 두세요.<br>'
+    +'<b>사진·새 기록</b> · 서버(구글 파이어베이스)에 저장됩니다 — 사진은 긴 변 1080px로 줄여 담습니다. 설치판 「교회연혁」 앱과 같은 기록을 보며, 인터넷이 없어도 이 기기에 남아 있어 그대로 열립니다.<br>'
+    +'<b>서버 저장</b> · <span class="ch-sync" data-ch-sync>연결하는 중…</span><br>'
     +'<b>비어 있는 해</b> · 1998~2004, 2006~2007 (자료에 기록이 없어 비워 두었습니다)'
     +'</div>';
   h+='</div>';
@@ -225,6 +226,8 @@ function renderHistory(){
   var q=$('chQ');
   if(q)q.addEventListener('input',function(e){U.q=e.target.value;paintList()});
   paintList();
+  /* 서버 저장 상태(연결됨·오프라인·마지막 동기화) — church-history-sync.js 가 글자를 채운다 */
+  try{if(window.CHURCH_HISTORY_SYNC)CHURCH_HISTORY_SYNC.paint()}catch(e){}
 }
 
 function syncHead(){
@@ -934,6 +937,8 @@ window.addEventListener('storage',function(e){if(e.key===LS||e.key===null)refres
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshFromStore()});
 window.addEventListener('focus',refreshFromStore);
 setInterval(function(){if(!document.hidden)refreshFromStore()},2500);
+/* 서버에서 내려온 기록이 이 기기에 담기면 바로 화면에 반영한다(church-history-sync.js) */
+window.addEventListener('church-history:changed',function(){lastRaw=null;refreshFromStore()});
 
 window.renderHistory=renderHistory;
 })();

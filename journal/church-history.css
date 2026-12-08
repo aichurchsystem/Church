@@ -141,6 +141,7 @@
   font-size:12.5px;line-height:1.7;color:var(--ink-3);word-break:keep-all}
 .ch-foot b{color:var(--ink-2);font-weight:800}
 .ch-foot .ch-pk{color:var(--amber-2);text-decoration:none;border-bottom:1px solid rgba(232,176,75,.4)}
+.ch-foot .ch-sync{color:var(--ink-2);font-weight:600}
 
 /* ── 전체 화면 판(시트) ────────────────────────────────── */
 .ch-sheet{position:fixed;top:0;bottom:0;left:50%;width:100%;max-width:780px;z-index:92;

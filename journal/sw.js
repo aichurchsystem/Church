@@ -39,8 +39,8 @@
    2026-11-27 13:2x 차량 정보 링크(?car=) 채우기 추가: V=20261127L, CACHE=mj-v26
    2026-11-26: 네비게이션·앱 셸은 HTTP 캐시를 건너뛰고 늘 새로 받는다.
    (옛 화면이 남거나 304가 섞여 빈 화면이 되던 문제를 막는다) */
-const V='20261208d';
-const CACHE='mj-v65';
+const V='20261208e';
+const CACHE='mj-v68';
 /* 성경 본문(개역한글 4.4MB)은 따로 담는다 — 이 덩어리가 실패해도 앱 화면 캐시는 그대로 남는다 */
 const BIBLE_CACHE='mj-bible-v1';
 const BIBLE_FILES=['./assets/bible/krv.json'];
@@ -56,6 +56,7 @@ const FILES=['./','./index.html','./styles.css?v='+V,'./core.js?v='+V,
   './view-vehicle.js?v='+V,'./view-car-diary.js?v='+V,'./view-food.js?v='+V,'./view-report.js?v='+V,
   './view-youthnews.js?v='+V,'./youth-news.css?v='+V,'./data/청소년-뉴스-활성화-방안.json',
   './seed-church-history.js?v='+V,'./view-history.js?v='+V,'./church-history.css?v='+V,'./data/church-history.json',
+  './../church-history-sync.js?v='+V,
   './view-workout.js?v='+V,'./workout.css?v='+V,'./mjauto.js?v='+V,
   './view-admin.js?v='+V,
   './manifest.json','./calendar.json',
@@ -71,7 +72,10 @@ const FILES=['./','./index.html','./styles.css?v='+V,'./core.js?v='+V,
   './assets/workout/rower.png','./assets/workout/bodyweight.png'];
 
 self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES).catch(()=>{})).then(()=>self.skipWaiting()));
+  /* 한 파일이 늦게 올라와 못 받아도 나머지는 담는다(addAll 은 하나만 실패해도 통째로 비었다) */
+  e.waitUntil(caches.open(CACHE).then(c=>Promise.all(FILES.map(f=>
+    c.add(new Request(f,{cache:'reload'})).catch(()=>{})
+  ))).then(()=>self.skipWaiting()));
   /* 성경 본문은 한 번 더 담아 둔다(오프라인 조회). 실패해도 설치는 계속된다. */
   e.waitUntil((async()=>{
     try{
@@ -99,7 +103,9 @@ self.addEventListener('fetch',e=>{
   const url=new URL(e.request.url);
   if(url.origin!==self.location.origin)return;
   const base=new URL(self.registration.scope).pathname;
-  if(!url.pathname.startsWith(base))return;
+  /* 두 앱이 함께 쓰는 서버 저장 코드는 이 폴더 밖(../)에 있다 — 오프라인에도 열리게 담아 둔다 */
+  const isShared=url.pathname.endsWith('/church-history-sync.js');
+  if(!url.pathname.startsWith(base)&&!isShared)return;
   const isNav=e.request.mode==='navigate';
   const isData=url.pathname.endsWith('/calendar.json');
   const isBible=url.pathname.indexOf('/assets/bible/')>=0;   /* 따로 담는 성경 본문은 CACHE에 겹쳐 넣지 않는다 */

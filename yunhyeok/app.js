@@ -731,6 +731,8 @@ document.addEventListener('visibilitychange',function(){
   if(document.visibilityState==='visible') reread();
 });
 window.addEventListener('focus',function(){ reread(); });
+/* 서버에서 내려온 기록이 담기면 바로 화면에 반영한다(church-history-sync.js) */
+window.addEventListener('church-history:changed',function(){ reread(); });
 
 /* ── 설치 ─────────────────────────────────────────── */
 (function install(){
@@ -782,6 +784,7 @@ window.addEventListener('focus',function(){ reread(); });
       navigator.serviceWorker.register('sw.js').catch(function(e){ console.warn('[yh] sw',e); });
     });
   }
+  if(window.CHURCH_HISTORY_SYNC){ try{ window.CHURCH_HISTORY_SYNC.paint(); }catch(e){} }
 })();
 
 })();
