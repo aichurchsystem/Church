@@ -6,7 +6,7 @@ window.App=App;
 /* 빌드 표시 — index.html의 <meta name="app-version"> 값과 다르면 옛 화면이므로 한 번 새로 연다 */
 App.VERSION='20261207c';
 /* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
-const SEED_VER_V='20261205a';
+const SEED_VER_V='20261209a';
 /* 주일 예배 설교 163편(seed-sermons.js)을 심은 표시 — 같은 날짜가 있으면 건드리지 않는다 */
 const SEED_SUN_V='20261129a';
 
@@ -734,7 +734,11 @@ App.versionCheck=function(){
     const k='mj.reload.'+App.VERSION;
     if(sessionStorage.getItem(k))return false;
     sessionStorage.setItem(k,'1');
-    location.replace(location.pathname+'?v='+App.VERSION+'&t='+Date.now());
+    /* 주소에 붙어 온 화면 지정(?tab=report)을 버리지 않는다 — 2026-12-05
+       새 판으로 한 번 새로 열 때 ?tab=report·?tab=youthnews 가 사라져 표지로 떨어지던 것을 고침 */
+    const q=new URLSearchParams(location.search);
+    q.set('v',App.VERSION);q.set('t',Date.now());
+    location.replace(location.pathname+'?'+q.toString()+(location.hash||''));
     return true;
   }catch(e){return false}
 };
