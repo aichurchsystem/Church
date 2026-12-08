@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>빛을 삼킨 소년</title>
+<meta name="theme-color" content="#0b0b0d">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#0b0b0d;color:#efe7d6;
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Serif KR","Apple SD Gothic Neo",serif}
+#app{max-width:820px;margin:0 auto}
+/* 목록 */
+#list{padding:34px 22px 60px}
+.cover{text-align:center;padding:26px 0 30px;border-bottom:1px solid #262628}
+.cover .t1{font-size:13px;letter-spacing:.34em;color:#c9a961;margin-bottom:16px}
+.cover h1{font-size:31px;margin:0 0 10px;letter-spacing:.04em;font-weight:600}
+.cover .t2{font-size:13px;color:#9a9285;letter-spacing:.16em}
+.eps{margin-top:22px}
+.ep{display:flex;align-items:center;gap:14px;padding:17px 4px;border-bottom:1px solid #1d1d20;
+  text-decoration:none;color:inherit}
+.ep .no{font-size:12px;letter-spacing:.14em;color:#c9a961;min-width:52px}
+.ep .ti{flex:1;font-size:16px}
+.ep .ar{color:#6d6759;font-size:15px}
+.ep.off{opacity:.42}
+.ep .badge{font-size:10px;letter-spacing:.1em;color:#0b0b0d;background:#c9a961;border-radius:9px;padding:2px 7px}
+.note{margin-top:26px;font-size:12px;line-height:1.8;color:#7d7768}
+/* 읽기 */
+#read{display:none}
+#bar{position:fixed;top:0;left:0;right:0;height:50px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 12px;background:rgba(11,11,13,.92);
+  backdrop-filter:blur(8px);border-bottom:1px solid #1d1d20;z-index:10}
+#bar button{background:none;border:0;color:#efe7d6;font-size:15px;padding:10px 12px;font-family:inherit}
+#bar .mid{font-size:12px;letter-spacing:.18em;color:#c9a961}
+#panel{padding-top:0}
+#panel img{display:block;width:100%;height:auto;margin:0;vertical-align:top}
+#end{padding:36px 20px 70px;text-align:center;color:#9a9285;font-size:13px;line-height:2}
+#end a{color:#c9a961;text-decoration:none;border-bottom:1px solid #4a4335}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;background:#1b1b1f;
+  color:#efe7d6;font-size:13px;padding:10px 16px;border-radius:20px;opacity:0;
+  transition:opacity .3s;pointer-events:none;z-index:20}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <section id="list">
+    <div class="cover">
+      <div class="t1">장편 웹툰</div>
+      <h1>빛을 삼킨 소년</h1>
+      <div class="t2">원작 · 박재용</div>
+    </div>
+    <div class="eps" id="eps"></div>
+    <div class="note">
+      읽던 자리는 회차별로 기억됩니다.<br>
+      홈 화면에 추가하면 앱처럼 바로 열립니다.
+    </div>
+  </section>
+
+  <section id="read">
+    <div id="bar">
+      <button id="back">‹ 목록</button>
+      <div class="mid" id="barTitle"></div>
+      <button id="next">다음 ›</button>
+    </div>
+    <div id="panel"></div>
+    <div id="end">
+      <div id="endMsg"></div>
+      <div style="margin-top:14px"><a href="./index.html">회차 목록으로</a></div>
+    </div>
+  </section>
+
+</div>
+<div id="toast"></div>
+
+<script>
+const EPS = [
+  {no:1, title:"제1화", ready:false},
+  {no:2, title:"제2화", ready:false},
+  {no:3, title:"제3화", ready:false},
+  {no:4, title:"제4화", ready:false},
+  {no:5, title:"제5화", ready:true, pages:3},
+  {no:6, title:"제6화", ready:true, pages:3},
+  {no:7, title:"제7화", ready:false}
+];
+const $ = s => document.querySelector(s);
+
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on");
+  clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("on"),1600); }
+
+function renderList(){
+  $("#eps").innerHTML = EPS.map(e=>{
+    if(!e.ready) return `<div class="ep off"><span class="no">${String(e.no).padStart(2,"0")}</span>
+      <span class="ti">${e.title}</span><span class="ar">준비 중</span></div>`;
+    const pos = localStorage.getItem("wt_pos_"+e.no);
+    const badge = pos && Number(pos)>300 ? `<span class="badge">이어보기</span>` : "";
+    return `<a class="ep" href="#ep${e.no}"><span class="no">${String(e.no).padStart(2,"0")}</span>
+      <span class="ti">${e.title} ${badge}</span><span class="ar">›</span></a>`;
+  }).join("");
+}
+
+let cur = null;
+function openEp(no){
+  const e = EPS.find(x=>x.no===no && x.ready);
+  if(!e){ toast("아직 준비 중인 회차입니다"); location.hash=""; return; }
+  cur = e;
+  $("#list").style.display="none";
+  $("#read").style.display="block";
+  $("#barTitle").textContent = e.title;
+  const panel = $("#panel");
+  panel.innerHTML = "";
+  for(let i=1;i<=e.pages;i++){
+    const img = document.createElement("img");
+    img.src = `./ep${String(no).padStart(2,"0")}-${i}.jpg`;
+    img.alt = `${e.title} ${i}`;
+    img.loading = i===1 ? "eager" : "lazy";
+    panel.appendChild(img);
+  }
+  const nxt = EPS.find(x=>x.no>no && x.ready);
+  $("#next").style.visibility = nxt ? "visible" : "hidden";
+  $("#next").onclick = ()=> nxt ? (location.hash="#ep"+nxt.no) : null;
+  $("#endMsg").innerHTML = nxt ? `다음 화가 준비되면 이어집니다.` : `다음 화를 준비하고 있습니다.<br>조금만 기다려 주세요.`;
+
+  const saved = Number(localStorage.getItem("wt_pos_"+no) || 0);
+  window.scrollTo(0,0);
+  if(saved>300){
+    setTimeout(()=>{ window.scrollTo(0, saved); toast("읽던 자리로 이동했습니다"); }, 260);
+  }
+}
+
+function closeEp(){
+  $("#read").style.display="none";
+  $("#list").style.display="block";
+  cur=null; renderList(); window.scrollTo(0,0);
+}
+
+function route(){
+  const m = location.hash.match(/^#ep(\d+)/);
+  if(m) openEp(Number(m[1])); else closeEp();
+}
+
+let saveT=null;
+addEventListener("scroll", ()=>{
+  if(!cur) return;
+  clearTimeout(saveT);
+  saveT = setTimeout(()=> localStorage.setItem("wt_pos_"+cur.no, String(Math.round(scrollY))), 400);
+}, {passive:true});
+
+$("#back").onclick = ()=> location.hash="";
+addEventListener("hashchange", route);
+
+renderList(); route();
+
+if("serviceWorker" in navigator){
+  addEventListener("load", ()=> navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
