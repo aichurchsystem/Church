@@ -319,11 +319,12 @@ App.ask=function(msg,okLabel){
 
 /* ── navigation ── */
 /* 2026-11-26 목사님 지시로 탭 구성 정리 → 2026-11-30 「목회다이어리」를 홈 다음에 다시 올림
-   순서: 홈·목회다이어리·일지·스케줄·상담·설교·차량·다녀온 곳·보고·운동 */
+   순서: 홈·목회다이어리·일지·스케줄·상담·대본·설교·차량·다녀온 곳·보고·운동
+   2026-12-09 「대본」(청소년 상담 쇼츠 대본 읽기)을 상담 바로 뒤에 더함 */
 App.TABS=[
   {id:'home',name:'홈'},{id:'calendar',name:'목회다이어리'},{id:'journal',name:'일지'},
   {id:'schedule',name:'스케줄'},
-  {id:'counsel',name:'상담'},{id:'sermons',name:'설교'},
+  {id:'counsel',name:'상담'},{id:'script',name:'대본'},{id:'sermons',name:'설교'},
   {id:'vehicle',name:'차량'},{id:'food',name:'다녀온 곳'},{id:'report',name:'보고'},
   {id:'history',name:'교회연혁'},{id:'workout',name:'운동'}
 ];
@@ -334,9 +335,9 @@ App.HIDDEN=[{id:'notes',name:'메모'},
   {id:'youthnews',name:'청소년 뉴스'} ];
 App.TAB=id=>App.TABS.find(t=>t.id===id)||App.HIDDEN.find(t=>t.id===id)||App.TABS[0];
 /* 하단 바 탭 — 폰에서는 가로로 밀어서 본다(더보기 없음) */
-App.PRIMARY=['home','calendar','journal','schedule','counsel','sermons','vehicle','food','report','history','workout'];
+App.PRIMARY=['home','calendar','journal','schedule','counsel','script','sermons','vehicle','food','report','history','workout'];
 App.MORE=[];
-App.TABICON={home:'home',journal:'journal',schedule:'schedule',counsel:'counsel',calendar:'calendar',notes:'notes',sermons:'sermons',vehicle:'car',food:'food',report:'report',workout:'dumbbell',history:'history'};
+App.TABICON={home:'home',journal:'journal',schedule:'schedule',counsel:'counsel',script:'notes',calendar:'calendar',notes:'notes',sermons:'sermons',vehicle:'car',food:'food',report:'report',workout:'dumbbell',history:'history'};
 /* 탭이 아닌 화면 — 표지(첫 화면)와 관리자, 그리고 내려 둔 화면 */
 App.EXTRA=['cover','admin','youthnews'];   /* 메모는 화면에서 완전히 내렸다(자료는 보존) */
 App.isScreen=function(tab){return App.TABS.some(t=>t.id===tab)||App.EXTRA.indexOf(tab)>=0};
@@ -391,6 +392,7 @@ App.syncNav=function(){
 App.render=function(){
   const t=D.ui.tab;
   const names={cover:'renderCover',home:'renderHome',journal:'renderJournal',schedule:'renderSchedule',counsel:'renderCounsel',
+    script:'renderScript',
     calendar:'renderCalendar',notes:'renderNotes',sermons:'renderSermons',vehicle:'renderVehicle',food:'renderFood',
     report:'renderReport',workout:'renderWorkout',youthnews:'renderYouthnews',admin:'renderAdmin',history:'renderHistory'};
   let err=null;

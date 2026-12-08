@@ -2514,3 +2514,71 @@ body:not(.is-cover) .nav-back{display:grid}
 @media(max-height:520px){
   .pcd--home .pcd-cell{min-height:62px}
 }
+
+/* ──────────────────────────────────────────────────────────
+   2026-12-09 「대본」 화면 — 청소년 상담 쇼츠 대본 읽기
+   (목록 카드 · 줄 단위 큰 본문 · 강조 단어 칩 · 본문 복사)
+   ────────────────────────────────────────────────────────── */
+.sc{display:flex;flex-direction:column;gap:8px}
+.sc-bar{display:flex;align-items:center;gap:7px;padding:8px 10px 8px 11px;border-radius:14px;
+  border:1px solid var(--line);background:linear-gradient(160deg,#16202e,#101925);
+  box-shadow:0 6px 16px rgba(0,0,0,.24)}
+.sc-bar .k{display:flex;align-items:center;gap:6px;min-width:0;font-size:12.5px;font-weight:800;
+  color:#cfe0f5;letter-spacing:-.01em}
+.sc-bar .k svg{width:15px;height:15px;flex:0 0 auto;color:var(--violet)}
+.sc-bar .n{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.sc-bar .btn{flex:0 0 auto;height:28px;font-size:12px;padding:0 9px}
+.sc-list{display:flex;flex-direction:column;gap:7px}
+.sc-it{display:flex;align-items:flex-start;gap:10px;width:100%;padding:11px 12px;text-align:left;
+  border-radius:13px;border:1px solid var(--line);
+  background:linear-gradient(150deg,var(--panel-2),var(--panel));
+  box-shadow:0 4px 14px rgba(0,0,0,.2);transition:.15s}
+.sc-it:hover{border-color:var(--line-2);transform:translateY(-1px)}
+.sc-dt{flex:0 0 42px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 0;
+  border-radius:9px;background:rgba(130,169,230,.10);border:1px solid rgba(130,169,230,.26)}
+.sc-dt b{font-size:12.5px;font-weight:800;color:#a9c6ff;font-variant-numeric:tabular-nums}
+.sc-dt i{font-size:10px;font-style:normal;font-weight:700;color:var(--ink-3)}
+.sc-dt.today{background:rgba(232,176,75,.14);border-color:rgba(232,176,75,.42)}
+.sc-dt.today b{color:var(--amber-2)}
+.sc-tx{flex:1;min-width:0;display:block}
+.sc-tx b{display:block;font-size:15px;font-weight:750;color:#fff;letter-spacing:-.015em;word-break:keep-all}
+.sc-tx i{display:block;margin-top:3px;font-size:12px;font-style:normal;color:var(--ink-3);
+  word-break:keep-all}
+.sc-it .chip{flex:0 0 auto;margin-top:1px;height:22px;padding:0 8px;font-size:11px;font-weight:700}
+.sc-head{padding:11px 13px 12px;border-radius:15px;border:1px solid rgba(232,176,75,.24);
+  background:linear-gradient(165deg,rgba(232,176,75,.10),rgba(255,255,255,.02) 62%)}
+.sc-head .row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sc-head .row .chip{margin-left:auto}
+.sc-head h2{margin:8px 0 0;font-size:19px;font-weight:800;line-height:1.3;
+  letter-spacing:-.02em;color:#fff;word-break:keep-all}
+.sc-head .meta{margin-top:5px;font-size:12.5px;line-height:1.45;color:var(--ink-2)}
+.sc-body{padding:13px 14px 8px;border-radius:15px;border:1px solid var(--line);
+  background:linear-gradient(170deg,#101a26,#0d151f)}
+.sc-l{margin:0 0 9px;font-size:19px;line-height:1.62;font-weight:600;
+  letter-spacing:-.012em;color:#f2f6fb;word-break:keep-all;overflow-wrap:break-word}
+.sc-l b{font-weight:800;color:var(--amber-2)}
+.sc-l.sc-li{padding-left:13px;position:relative}
+.sc-l.sc-li::before{content:"·";position:absolute;left:2px;color:var(--amber);font-weight:800}
+.sc-gap{height:9px}
+.sc-hr{height:1px;margin:10px 0;background:var(--line-2)}
+.sc-h{margin:15px 0 8px;font-size:16px;font-weight:800;line-height:1.4;
+  letter-spacing:-.015em;color:var(--amber-2);word-break:keep-all}
+.sc-h:first-child{margin-top:1px}
+.sc-kw{padding:9px 12px 11px;border-radius:13px;border:1px dashed rgba(255,255,255,.14);
+  background:rgba(255,255,255,.02)}
+.sc-kw>b{display:block;margin-bottom:7px;font-size:11.5px;font-weight:800;color:var(--ink-3)}
+.sc-kw .chip{font-size:12.5px}
+.sc-act{display:flex;gap:7px}
+.sc-act .btn{flex:1;height:42px;font-size:14px;font-weight:700}
+.sc-state{padding:24px 16px;border-radius:14px;border:1px dashed rgba(255,255,255,.14);
+  text-align:center;background:rgba(255,255,255,.02)}
+.sc-state b{display:block;font-size:13.5px;font-weight:700;line-height:1.5;color:var(--ink-2);
+  word-break:keep-all}
+.sc-state span{display:block;margin-top:5px;font-size:12.5px;line-height:1.5;color:var(--ink-3)}
+.sc-state .btn{margin-top:11px}
+@media(min-width:760px){
+  .sc-l{font-size:21px;line-height:1.7}
+  .sc-head h2{font-size:21px}
+  .sc-body{padding:16px 20px 10px}
+  .sc-it{padding:13px 14px}
+}
