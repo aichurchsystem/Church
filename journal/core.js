@@ -4,9 +4,9 @@ const KEY='mj.v1';
 const App={};
 window.App=App;
 /* 빌드 표시 — index.html의 <meta name="app-version"> 값과 다르면 옛 화면이므로 한 번 새로 연다 */
-App.VERSION='20261209r';
+App.VERSION='20261209s';
 /* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
-const SEED_VER_V='20261209r';
+const SEED_VER_V='20261209s';
 /* 주일 예배 설교 163편(seed-sermons.js)을 심은 표시 — 같은 날짜가 있으면 건드리지 않는다 */
 const SEED_SUN_V='20261129a';
 
