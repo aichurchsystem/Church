@@ -2,12 +2,12 @@
 "app": "박재용 목사 목회 일지",
 "source": "google-calendar",
 "calendar": "pjy53283683@gmail.com",
-"generated": "2026-12-08T14:08:34+09:00",
+"generated": "2026-12-09T08:05:44+09:00",
 "range": {
-"from": "2026-10-24",
-"to": "2027-09-04"
+"from": "2026-10-25",
+"to": "2027-09-05"
 },
-"count": 270,
+"count": 271,
 "events": [
 {
 "uid": "i5le3mvcad74482ggjvgtcs78o",
@@ -2708,6 +2708,16 @@
 "desc": "매월 첫째 주 금요일 오후 5시, 포천 현천식품 사업장 예배",
 "allDay": false,
 "color": ""
+},
+{
+"uid": "s0ohtvt7h8gv65k61hjm1l03f8_20270903T203000Z",
+"start": "2027-09-04T05:30:00",
+"end": "2027-09-04T06:30:00",
+"summary": "줌 새벽 예배 (9월 첫 주)",
+"location": "줌 (글로벌비전교회)",
+"desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
+"allDay": false,
+"color": "11"
 }
 ]
 }
