@@ -13,6 +13,7 @@
 var CATS=['선교','교육','교회행사','교역자'];
 var CATKEY={'선교':'mission','교육':'edu','교회행사':'event','교역자':'worker'};
 var LS='mj_church_history_v1';
+var MINE='yh_mine_v1';        /* 이 앱에서 넣은 기록의 보관본 — 목회일지가 옛 화면을 그대로 저장해 덮어써도 되살린다 */
 var UIKEY='yunhyeok_ui_v1';
 var MAX_EDGE=1080, QUAL=0.70;
 var MIN_EDGE=800,  MIN_Q=0.60;
@@ -48,10 +49,60 @@ function read(){
   return st;
 }
 function store(){ if(!STORE) STORE=read(); return STORE; }
-function save(){
-  var st=store();
-  try{ localStorage.setItem(LS,JSON.stringify(st)); return true; }
+function write(st){
+  try{ localStorage.setItem(LS,JSON.stringify(st)); STORE=st; return true; }
   catch(e){ console.warn('[yh] 쓰기',e); return false; }
+}
+/* 고칠 때는 늘 저장된 최신 것을 다시 읽어 고친다 — 다른 쪽(목회일지)이 그새 넣은 기록을 잃지 않게 */
+function update(fn){
+  var st=read();
+  if(fn(st)===false){ STORE=st; return false; }
+  return write(st);
+}
+
+/* ── 보관본(거울) ──────────────────────────────────── */
+function readMine(){
+  try{
+    var p=JSON.parse(localStorage.getItem(MINE)||'null');
+    if(p&&Array.isArray(p.items)) return {v:1,items:p.items,photos:(p.photos&&typeof p.photos==='object')?p.photos:{}};
+  }catch(e){}
+  return {v:1,items:[],photos:{}};
+}
+function writeMine(m){
+  try{ localStorage.setItem(MINE,JSON.stringify(m)); return true; }
+  catch(e){ console.warn('[yh] 보관본',e); return false; }
+}
+/* ① 공용 자리에서 내 기록이 사라졌으면 되살린다(사진은 자리를 아끼려 보관본에 담지 않는다)
+   ② 새로 넣은 내 기록은 보관본에 담는다 */
+function mirrorSync(){
+  var st=store(), m=readMine(), known={}, restored=0;
+  m.items.forEach(function(r){ known[r.id]=1; });
+  m.items.forEach(function(r){
+    var hit=false,i;
+    for(i=0;i<st.items.length;i++) if(st.items[i].id===r.id){ hit=true; break; }
+    if(!hit){ st.items.push(r); restored++; }
+  });
+  if(restored) write(st);
+  st.items.forEach(function(x){
+    if(String(x.id).charAt(0)!=='n'||known[x.id]) return;
+    m.items.push(x); known[x.id]=1;
+  });
+  writeMine({v:1,items:m.items,photos:{}});
+  return restored;
+}
+/* 사진 한 장을 담는다 — 그새 다른 쪽이 저장했어도 잃지 않게 매번 최신 것을 읽어 붙인다 */
+function appendPhoto(itemId,obj,small){
+  return update(function(st){
+    var arr=st.photos[itemId]||(st.photos[itemId]=[]);
+    arr.push(obj);
+    if(write(st)) return true;
+    arr.pop();
+    if(!small) return false;
+    arr.push(small);
+    if(write(st)) return true;
+    arr.pop();
+    return false;
+  });
 }
 
 /* ── 자료 ─────────────────────────────────────────── */
@@ -272,8 +323,6 @@ function shrink(file,maxEdge,q){
   });
 }
 function addPhotos(itemId,files){
-  var st=store();
-  var arr=st.photos[itemId]||(st.photos[itemId]=[]);
   var i=0;
   function step(){
     if(i>=files.length) return Promise.resolve(i);
@@ -281,16 +330,13 @@ function addPhotos(itemId,files){
     setBusy(true,'사진 넣는 중 '+(n+1)+' / '+files.length);
     return shrink(f,MAX_EDGE,QUAL).then(function(r){
       var pid='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-      arr.push({id:pid,d:r.d,w:r.w,h:r.h});
-      if(!save()){
-        arr.pop();
-        return shrink(f,MIN_EDGE,MIN_Q).then(function(r2){
-          arr.push({id:pid,d:r2.d,w:r2.w,h:r2.h});
-          if(!save()){ arr.pop(); throw new Error('저장 자리가 모자랍니다. 사진 몇 장을 지운 뒤 다시 해 보세요.'); }
-          i++; return step();
-        });
-      }
-      i++; return step();
+      var big={id:pid,d:r.d,w:r.w,h:r.h};
+      if(appendPhoto(itemId,big)){ mirrorSync(); i++; return step(); }
+      return shrink(f,MIN_EDGE,MIN_Q).then(function(r2){
+        var small={id:pid,d:r2.d,w:r2.w,h:r2.h};
+        if(!appendPhoto(itemId,big,small)) throw new Error('저장 자리가 모자랍니다. 사진 몇 장을 지운 뒤 다시 해 보세요.');
+        mirrorSync(); i++; return step();
+      });
     });
   }
   return step().then(function(n){ setBusy(false); return n; });
@@ -448,16 +494,15 @@ function saveRecord(){
   if(!title){ toast('제목을 적어 주세요.'); $('#fTitle').focus(); return; }
   var note=$('#fNote').value.trim();
 
-  var st=store();
   var rec={id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
     date:date,dateLabel:label(date),category:editor.cat,title:title,note:note,source:'',
     createdAt:new Date().toISOString()};
-  st.items.push(rec);
-  if(!save()){
-    st.items.pop();
+  var ok=update(function(st){ st.items.push(rec); });
+  if(!ok){
     toast('저장 자리가 모자랍니다. 쓰지 않던 기록·사진을 정리한 뒤 다시 해 보세요.');
     return;
   }
+  mirrorSync();
   var files=editor.files.slice(0,MAX_FILES);
   var done=function(){
     closeSheet('#editSheet');
@@ -516,25 +561,32 @@ function onFilesPicked(files){
     .then(function(){ pendingItem=null; });
 }
 function movePhoto(pid,d){
-  var it=findItem(ui.detailId), st=store();
+  var it=findItem(ui.detailId);
   if(!it||!it.photos) return;
-  var arr=st.photos[it.id]||[];
-  var i=arr.findIndex(function(p){return p.id===pid}), j=i+d;
-  if(i<0||j<0||j>=arr.length) return;
-  var t=arr[i]; arr[i]=arr[j]; arr[j]=t;
-  if(!save()){ var a=arr[i]; arr[i]=arr[j]; arr[j]=a; toast('옮기지 못했습니다.'); return; }
-  drawDetail(); paint();
+  var ok=update(function(st){
+    var arr=st.photos[it.id]||[];
+    var i=-1,k;
+    for(k=0;k<arr.length;k++) if(arr[k].id===pid){ i=k; break; }
+    var j=i+d;
+    if(i<0||j<0||j>=arr.length) return false;
+    var t=arr[i]; arr[i]=arr[j]; arr[j]=t;
+  });
+  if(!ok){ toast('옮기지 못했습니다.'); return; }
+  mirrorSync(); drawDetail(); paint();
 }
 function deletePhoto(pid){
-  var it=findItem(ui.detailId), st=store();
+  var it=findItem(ui.detailId);
   if(!it||!pid) return;
-  var arr=st.photos[it.id]||[];
-  var i=arr.findIndex(function(p){return p.id===pid});
-  if(i<0) return;
-  var back=arr.splice(i,1)[0];
   ui.confirmDel=null;
-  if(!save()){ arr.splice(i,0,back); toast('지우지 못했습니다.'); drawDetail(); return; }
-  drawDetail(); paint();
+  var ok=update(function(st){
+    var arr=st.photos[it.id]||[];
+    var i=-1,k;
+    for(k=0;k<arr.length;k++) if(arr[k].id===pid){ i=k; break; }
+    if(i<0) return false;
+    arr.splice(i,1);
+  });
+  if(!ok){ toast('지우지 못했습니다.'); drawDetail(); return; }
+  mirrorSync(); drawDetail(); paint();
   toast('사진을 지웠습니다.');
 }
 
@@ -664,7 +716,10 @@ document.addEventListener('keydown',function(ev){
 function reread(){
   if(busy) return;
   STORE=null;
+  var back=0;
+  try{ back=mirrorSync(); }catch(e){ console.warn('[yh] 보관본',e); }
   paint();
+  if(back) toast('목회일지 쪽 저장으로 사라졌던 기록 '+back+'건을 되살렸습니다.');
   if(ui.detailId&&$('#detailSheet').classList.contains('open')){
     if(findItem(ui.detailId)) drawDetail(); else { closeSheet('#detailSheet'); ui.detailId=null; }
   }
@@ -717,6 +772,7 @@ window.addEventListener('focus',function(){ reread(); });
 /* ── 시작 ─────────────────────────────────────────── */
 (function boot(){
   uiLoad();
+  try{ mirrorSync(); }catch(e){ console.warn('[yh] 보관본',e); }
   paint();
   if(!seed().length){
     $('#list').innerHTML='<div class="empty-note">연혁 자료를 불러오지 못했습니다.<br>인터넷이 되는 곳에서 한 번 열어 주세요.</div>';
