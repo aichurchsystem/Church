@@ -462,9 +462,9 @@ function saveRecord(){
   var done=function(){
     closeSheet('#editSheet');
     ui.open=new Set([Number(String(date).slice(0,4))]);
+    ui.q=''; $('#q').value='';
     uiSave();
     paint();
-    ui.q=''; $('#q').value='';
     toast(files.length?'기록과 사진을 넣었습니다.':'기록을 넣었습니다.');
     setTimeout(function(){ openDetail(rec.id); },120);
     editor.files=[];
