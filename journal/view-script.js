@@ -49,6 +49,7 @@ function scLoad(force){
   }).catch(function(){
     SC.loading=false;
     SC.err='net';
+    SC.at=Date.now();        /* 다시 받기까지 1분을 쉰다 — 실패할 때마다 곧바로 다시 부르면 고리가 된다 */
     renderScript();
   });
 }
@@ -223,7 +224,7 @@ function renderScript(){
   el.innerHTML='<div class="sc">'+scBarHTML()+(SC.open?scDetailHTML():scListHTML())+'</div>';
   if(!SC.items&&!SC.err&&!SC.loading)scLoad();
   /* 화면에 다시 들어오면 1분이 지난 목록은 조용히 새로 받는다(목사님이 index.json 을 고쳐도 바로 반영) */
-  else if(SC.items&&!SC.loading&&Date.now()-SC.at>60000)scLoad(true);
+  else if(SC.items&&!SC.loading&&!SC.err&&Date.now()-SC.at>60000)scLoad(true);
 }
 
 /* 기존 클릭 위임(App.ACT)에 대본 동작을 더한다 */

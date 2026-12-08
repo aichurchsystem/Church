@@ -2519,7 +2519,7 @@ body:not(.is-cover) .nav-back{display:grid}
    2026-12-09 「대본」 화면 — 청소년 상담 쇼츠 대본 읽기
    (목록 카드 · 줄 단위 큰 본문 · 강조 단어 칩 · 본문 복사)
    ────────────────────────────────────────────────────────── */
-.sc{display:flex;flex-direction:column;gap:8px}
+.sc{display:flex;flex-direction:column;gap:8px;max-width:860px;margin:0 auto}
 .sc-bar{display:flex;align-items:center;gap:7px;padding:8px 10px 8px 11px;border-radius:14px;
   border:1px solid var(--line);background:linear-gradient(160deg,#16202e,#101925);
   box-shadow:0 6px 16px rgba(0,0,0,.24)}
