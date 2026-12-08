@@ -2,7 +2,7 @@
    앱 껍데기(HTML·JS·글꼴·아이콘)를 폰에 담아 두어 인터넷이 없어도 열린다.
    기록과 사진은 앱이 localStorage 에 담으므로 여기서 다루지 않는다.
    앱을 새로 배포하면 CACHE 이름을 올려 폰이 새 판으로 바뀌게 한다. */
-var CACHE='yh-v1-20261208e';
+var CACHE='yh-v1-20261208f';
 var FILES=[
   './',
   './index.html',
