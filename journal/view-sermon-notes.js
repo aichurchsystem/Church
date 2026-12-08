@@ -549,20 +549,64 @@ function dvDayText(k){
   return (o.getFullYear() !== t.getFullYear() ? o.getFullYear() + '년 ' : '')
     + (o.getMonth()+1) + '월 ' + o.getDate() + '일 (' + App.DW[o.getDay()] + ')';
 }
+/* 본문 한 날 — ① 날짜 ② 본문 구절 ③ 개역개정 전문(gae) ④ 묵상(배경·묵상) ⑤ 설교문(sermon)
+   · gae·sermon 은 다른 작업이 seed-verses.js 에 채워 주는 필드다. 없으면 그 줄만 빠진다.
+   · 오늘은 개역개정 본문을 펼쳐 두고, 다른 날짜는 「본문 전문 보기」로 펴게 한다.
+   · 설교문은 폰에서 길어 늘 접어 두고 「설교문 보기」로 펴게 한다. */
 function dvItem(v, cls){
+  var isOn = cls === 'on';
   var note = String(v.note || '').trim();
+  var gae = String(v.gae || '').trim();
+  var sermon = String(v.sermon || '').trim();
+
   var body = '';
   if(note){
     body = note.split(/\r?\n/).map(function(line){
       return esc(line).replace(/^(배경|묵상)\s*·\s*/, function(m, k){ return '<b>' + k + ' ·</b> ' });
     }).join('<br>');
   }
+
+  /* 개역개정 — 절마다 한 줄, "1 야곱의 집이여…" 의 절 번호를 앞에 따로 세운다 */
+  var gaeHTML = '';
+  if(gae){
+    gaeHTML = gae.split(/\r?\n/).map(function(line){
+      var t = line.trim(); if(!t) return '';
+      var m = t.match(/^(\d+)\s+([\s\S]+)$/);
+      return '<div class="gv">'
+        + (m ? '<b>' + esc(m[1]) + '</b><span>' + esc(m[2]) + '</span>'
+             : '<span>' + esc(t) + '</span>')
+      + '</div>';
+    }).join('');
+  }
+
+  /* 설교문 — '### 소제목' 줄은 소제목, 나머지는 문단 (마크다운 렌더러를 쓰지 않는다) */
+  var serHTML = '';
+  if(sermon){
+    serHTML = sermon.split(/\r?\n/).map(function(line){
+      var t = line.trim(); if(!t) return '';
+      if(t.indexOf('### ') === 0) return '<div class="sh">' + esc(t.slice(4).trim()) + '</div>';
+      if(t.indexOf('## ') === 0) return '<div class="sh">' + esc(t.slice(3).trim()) + '</div>';
+      if(t.indexOf('# ') === 0) return '<div class="sh">' + esc(t.slice(2).trim()) + '</div>';
+      return '<p class="sp">' + esc(t) + '</p>';
+    }).join('');
+  }
+
+  var toggles = '';
+  if(gae) toggles += '<button class="sn-dv-tg" type="button" data-dvfold="gae"'
+    + ' data-lb-closed="본문 전문 보기" data-lb-open="본문 접기">'
+    + (isOn ? '본문 접기' : '본문 전문 보기') + '</button>';
+  if(sermon) toggles += '<button class="sn-dv-tg' + (isOn ? ' main' : '') + '" type="button" data-dvfold="sermon"'
+    + ' data-lb-closed="설교문 보기" data-lb-open="설교문 접기">설교문 보기</button>';
+
   return '<div class="sn-dv-it ' + cls + '">'
     + '<div class="dh"><b>' + esc(dvDayText(v.date)) + '</b>'
-      + (cls === 'on' ? '<i class="now">오늘</i>' : '')
+      + (isOn ? '<i class="now">오늘</i>' : '')
     + '</div>'
     + '<div class="p">' + esc(v.passage || '') + '</div>'
+    + (gaeHTML ? '<div class="fold gae' + (isOn ? ' open' : '') + '" data-dv="gae">' + gaeHTML + '</div>' : '')
     + (body ? '<div class="n">' + body + '</div>' : '<div class="n none">묵상이 아직 없습니다.</div>')
+    + (serHTML ? '<div class="fold sermon" data-dv="sermon">' + serHTML + '</div>' : '')
+    + (toggles ? '<div class="tgrow">' + toggles + '</div>' : '')
   + '</div>';
 }
 function dawnBlockHTML(){
@@ -612,6 +656,21 @@ function bindDawn(el){
       if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
     });
   });
+  /* 본문 전문·설교문 펴기/접기 — 목록을 다시 그려도 한 번만 걸리게 el 에 표시를 둔다 */
+  if(el._dvFold) return;
+  el._dvFold = function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-dvfold]') : null;
+    if(!b) return;
+    var it = b.closest('.sn-dv-it'); if(!it) return;
+    var box = it.querySelector('[data-dv="' + b.getAttribute('data-dvfold') + '"]');
+    if(!box) return;
+    var open = !box.classList.contains('open');
+    box.classList.toggle('open', open);
+    var closed = b.getAttribute('data-lb-closed') || '펴기';
+    var opened = b.getAttribute('data-lb-open') || '접기';
+    b.textContent = open ? opened : closed;
+  };
+  el.addEventListener('click', el._dvFold);
 }
 
 function renderList(){
