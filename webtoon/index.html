@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=6, user-scalable=yes">
+<meta name="theme-color" content="#07070a">
+<meta name="color-scheme" content="dark">
+<title>빛을 삼킨 소년 — 웹툰</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #07070a; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: hidden; scroll-behavior: auto; }
+  body { width: 100%; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+  img { display: block; width: 100%; height: auto; margin: 0; padding: 0; border: 0;
+         vertical-align: top; background: #07070a; }
+  #ep06 { display: block; width: 100%; height: 0; margin: 0; padding: 0; }
+</style>
+</head>
+<body>
+  <img src="./ep05-1.jpg" width="1200" height="19938" alt="" loading="lazy" decoding="async">
+  <img src="./ep05-2.jpg" width="1200" height="18996" alt="" loading="lazy" decoding="async">
+  <img src="./ep05-3.jpg" width="1200" height="19272" alt="" loading="lazy" decoding="async">
+  <div id="ep06"></div>
+  <img src="./ep06-1.jpg" width="1200" height="17474" alt="" decoding="async">
+  <img src="./ep06-2.jpg" width="1200" height="17474" alt="" loading="lazy" decoding="async">
+  <img src="./ep06-3.jpg" width="1200" height="17472" alt="" loading="lazy" decoding="async">
+<script>
+  // 5화는 위로 스크롤하면 나온다. 열면 6화 첫 컷에서 시작한다(높이는 img width/height로 미리 잡혀 있다).
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  (function () {
+    if (location.hash === '#5') return;
+    var go = function () {
+      var m = document.getElementById('ep06');
+      if (m) window.scrollTo(0, m.getBoundingClientRect().top + window.scrollY);
+    };
+    go();
+    window.addEventListener('load', go);
+    window.addEventListener('pageshow', go);
+    setTimeout(function () { if (window.scrollY < 400) go(); }, 400);
+  })();
+</script>
+</body>
+</html>
