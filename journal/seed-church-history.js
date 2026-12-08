@@ -2,10 +2,10 @@
    앱은 인터넷이 없어도 열려야 해서 JSON 대신 이 파일로 함께 싣는다.
    자료를 고칠 때는 data/church-history.json 과 이 파일을 함께 새로 만든다
    (python3 _시안/build-history.py → python3 _시안/make-seed.py). */
-window.SEED_CHURCH_HISTORY_V='20261207a';
+window.SEED_CHURCH_HISTORY_V='20261207b';
 window.SEED_CHURCH_HISTORY={
  "church": "글로벌비전교회",
- "range": "1997-03-23 ~ 2026-10-25",
+ "range": "1997-03-23 ~ 2026-12-08",
  "categories": [
   "선교",
   "교육",
@@ -13,7 +13,7 @@ window.SEED_CHURCH_HISTORY={
   "교역자"
  ],
  "generatedAt": "2026-12-07",
- "count": 138,
+ "count": 139,
  "items": [
   {
    "year": 1997,
@@ -547,6 +547,16 @@ window.SEED_CHURCH_HISTORY={
   },
   {
    "year": 2017,
+   "date": "2017-02-19",
+   "sort": "2017-02-19",
+   "dateLabel": "2017. 2. 19",
+   "category": "교역자",
+   "title": "최경애 목사 사임",
+   "note": "2016년 12월 18일 부임(유초등부·전도 담당) 후 사역을 마침",
+   "source": "목사님 확인"
+  },
+  {
+   "year": 2017,
    "date": "2017-03",
    "sort": "2017-03",
    "dateLabel": "2017. 3.",
@@ -870,8 +880,8 @@ window.SEED_CHURCH_HISTORY={
    "date": "2021-03",
    "sort": "2021-03",
    "dateLabel": "2021. 3.",
-   "category": "교육",
-   "title": "웨스트민스터 소요리문답 제7기 교육 개강",
+   "category": "교회행사",
+   "title": "매월 첫 주 전교인 ZOOM 작정새벽예배 시작",
    "note": "(월까지 확인)",
    "source": "홈페이지 연혁"
   },
@@ -880,8 +890,8 @@ window.SEED_CHURCH_HISTORY={
    "date": "2021-03",
    "sort": "2021-03",
    "dateLabel": "2021. 3.",
-   "category": "교회행사",
-   "title": "매월 첫 주 전교인 ZOOM 작정새벽예배 시작",
+   "category": "교육",
+   "title": "웨스트민스터 소요리문답 제7기 교육 개강",
    "note": "(월까지 확인)",
    "source": "홈페이지 연혁"
   },
@@ -1139,21 +1149,21 @@ window.SEED_CHURCH_HISTORY={
    "year": 2024,
    "date": "2024-03-31",
    "sort": "2024-03-31",
-   "dateLabel": "2024. 3. 31~4. 6",
-   "category": "교육",
-   "title": "필리핀 딸락 Whitestone 신학교 조직신학 강의",
-   "note": "한 주간 조직신학을 강의한 교육 선교",
-   "source": "주보 2024-03-31"
-  },
-  {
-   "year": 2024,
-   "date": "2024-03-31",
-   "sort": "2024-03-31",
    "dateLabel": "2024. 3. 31",
    "category": "교회행사",
    "title": "세례식 (문영순·손주하) 및 유아세례 (채예나)",
    "note": "",
    "source": "홈페이지 연혁"
+  },
+  {
+   "year": 2024,
+   "date": "2024-03-31",
+   "sort": "2024-03-31",
+   "dateLabel": "2024. 3. 31~4. 6",
+   "category": "교육",
+   "title": "필리핀 딸락 Whitestone 신학교 조직신학 강의",
+   "note": "한 주간 조직신학을 강의한 교육 선교",
+   "source": "주보 2024-03-31"
   },
   {
    "year": 2024,
