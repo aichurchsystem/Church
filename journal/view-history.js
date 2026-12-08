@@ -911,5 +911,29 @@ if(window.App){
   }
 }
 
+/* ── 교회연혁 설치판과 저절로 맞추기 (2026-12-08 목사님 지시) ──────────
+   두 앱은 같은 저장 자리(localStorage 'mj_church_history_v1')를 함께 쓴다.
+   설치판에서 기록·사진을 넣거나 고치면, 목회일지를 꺼다 켜지 않아도
+   바로 여기에 나타나게 저장 자리를 지켜보고 스스로 다시 읽는다. */
+var lastRaw=null;
+function rawNow(){try{return localStorage.getItem(LS)||''}catch(e){return ''}}
+function refreshFromStore(){
+  var raw=rawNow();
+  if(raw===lastRaw)return;
+  lastRaw=raw;
+  S=null;
+  if(anyOpen())return;                    /* 창이 떠 있으면 방해하지 않는다 */
+  var el=$('sc-history');
+  if(!el||!el.innerHTML.trim())return;    /* 연혁 화면을 아직 열지 않았으면 그냥 둔다 */
+  var y=window.scrollY||document.documentElement.scrollTop||0;
+  try{load();renderHistory();}catch(e){console.warn('[ch] 새로 읽기',e);return}
+  window.scrollTo(0,y);
+}
+try{lastRaw=rawNow()}catch(e){}
+window.addEventListener('storage',function(e){if(e.key===LS||e.key===null)refreshFromStore()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshFromStore()});
+window.addEventListener('focus',refreshFromStore);
+setInterval(function(){if(!document.hidden)refreshFromStore()},2500);
+
 window.renderHistory=renderHistory;
 })();
