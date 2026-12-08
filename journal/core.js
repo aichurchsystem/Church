@@ -4,9 +4,9 @@ const KEY='mj.v1';
 const App={};
 window.App=App;
 /* 빌드 표시 — index.html의 <meta name="app-version"> 값과 다르면 옛 화면이므로 한 번 새로 연다 */
-App.VERSION='20261209h';
+App.VERSION='20261209i';
 /* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
-const SEED_VER_V='20261209h';
+const SEED_VER_V='20261209i';
 /* 주일 예배 설교 163편(seed-sermons.js)을 심은 표시 — 같은 날짜가 있으면 건드리지 않는다 */
 const SEED_SUN_V='20261129a';
 
@@ -236,6 +236,13 @@ App.load=function(){
         if(!_haveV[v.date]&&!_goneV[v.id]){D.verses.push(Object.assign({},v));_haveV[v.date]=1;_addedV++}
         /* 날짜는 그대로 두고, 묵상(note)이 비어 있을 때만 채운다 — 목사님이 고친 묵상은 덮지 않는다 */
         else if(_haveV[v.date]&&v.note&&!String((_byV[v.date]||{}).note||'').trim()){_byV[v.date].note=v.note;_addedV++}
+        /* 2026-12-09: 기기에 이미 있는 날짜에도 개역개정 본문(gae)·결단 제목(title)·원포인트 설교문(sermon)을
+           비어 있을 때만 채운다(목사님이 앱에서 고친 값은 그대로 둔다). */
+        if(_haveV[v.date]&&_byV[v.date]){
+          ['gae','title','sermon'].forEach(function(k){
+            if(v[k]&&!String(_byV[v.date][k]||'').trim()){_byV[v.date][k]=v[k];_addedV++}
+          });
+        }
       });
       try{localStorage.setItem('mj.seedVerses',SEED_VER_V)}catch(e){}
       if(_addedV)try{App.save()}catch(e){console.warn(e)}
