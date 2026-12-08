@@ -531,6 +531,89 @@ function shortCat(n){
   return c.name.replace(/\s*예배$/, '');
 }
 
+/* ── 새벽 예배 본문·묵상 (2026-12-09 목사님 지시) ─────────────────
+   "「새벽 예배」 칸을 눌러도 아무것도 안 나온다 — 이거 다 뜨게 하고."
+   매일성경 본문·묵상(seed-verses.js → App.D.verses)을 「새벽 예배」 칸 맨 위에
+   날짜별로 전부 보여 준다. 오늘을 맨 위에 크게, 그 아래 «지난 본문», 그 아래 «앞으로».
+   · 본문·묵상 자료는 읽기만 한다 — 새로 쓰거나 고치지 않는다.
+   · 지난것도 접지 않는다(목사님 지시). 대신 위의 바로가기로 오늘·지난·앞으로·원고로 건너뛴다.
+   · 목사님이 쓴 새벽예배 설교 원고 목록은 이 묶음 아래에 그대로 이어진다. */
+function dawnVerses(){
+  var d = ensure(); if(!d) return [];
+  var arr = Array.isArray(d.verses) ? d.verses : [];
+  if(!arr.length && window.SEED_VERSES) arr = window.SEED_VERSES;   /* 심기 전 첫 화면 */
+  return arr.filter(function(v){ return v && v.date && v.passage });
+}
+function dvDayText(k){
+  var o = App.dateObj(k), t = App.dateObj(today());
+  return (o.getFullYear() !== t.getFullYear() ? o.getFullYear() + '년 ' : '')
+    + (o.getMonth()+1) + '월 ' + o.getDate() + '일 (' + App.DW[o.getDay()] + ')';
+}
+function dvItem(v, cls){
+  var note = String(v.note || '').trim();
+  var body = '';
+  if(note){
+    body = note.split(/\r?\n/).map(function(line){
+      return esc(line).replace(/^(배경|묵상)\s*·\s*/, function(m, k){ return '<b>' + k + ' ·</b> ' });
+    }).join('<br>');
+  }
+  return '<div class="sn-dv-it ' + cls + '">'
+    + '<div class="dh"><b>' + esc(dvDayText(v.date)) + '</b>'
+      + (cls === 'on' ? '<i class="now">오늘</i>' : '')
+    + '</div>'
+    + '<div class="p">' + esc(v.passage || '') + '</div>'
+    + (body ? '<div class="n">' + body + '</div>' : '<div class="n none">묵상이 아직 없습니다.</div>')
+  + '</div>';
+}
+function dawnBlockHTML(){
+  var all = dawnVerses();
+  if(!all.length) return '';
+  var t = today(), tod = null, past = [], fut = [];
+  all.slice().sort(function(a,b){ return String(a.date).localeCompare(String(b.date)) }).forEach(function(v){
+    if(v.date === t) tod = v;
+    else if(v.date < t) past.push(v);
+    else fut.push(v);
+  });
+  past.reverse();          /* 최근 것부터 */
+
+  var html = '<div class="sn-dv" id="snDv">'
+    + '<div class="sn-dv-h"><span class="tt">새벽 예배 본문</span>'
+      + '<span class="ct">매일성경 · ' + all.length + '일</span></div>'
+    + '<div class="sn-dv-jump">'
+      + '<button class="on" type="button" data-vj="today">오늘</button>'
+      + '<button type="button" data-vj="past">지난 본문 ' + past.length + '</button>'
+      + '<button type="button" data-vj="future">앞으로 ' + fut.length + '</button>'
+      + '<button type="button" data-vj="notes">설교 원고</button>'
+    + '</div>'
+    + '<div class="sn-dv-grp" id="snDv_today">'
+      + (tod ? dvItem(tod, 'on')
+             : '<div class="sn-dv-none">오늘(' + esc(dvDayText(t)) + ') 본문은 아직 없습니다. 아침 6시 자동 업데이트에서 채워집니다.</div>')
+    + '</div>';
+
+  if(past.length){
+    html += '<div class="sn-dv-grp" id="snDv_past">'
+      + '<div class="gh"><b>지난 본문</b><i>' + past.length + '일 · 최근 것부터</i></div>'
+      + past.map(function(v){ return dvItem(v, 'past') }).join('')
+    + '</div>';
+  }
+  if(fut.length){
+    html += '<div class="sn-dv-grp" id="snDv_future">'
+      + '<div class="gh"><b>앞으로</b><i>' + fut.length + '일 · 가까운 날부터</i></div>'
+      + fut.map(function(v){ return dvItem(v, 'future') }).join('')
+    + '</div>';
+  }
+  return html + '</div>';
+}
+/* 바로가기 — 오늘·지난·앞으로·설교 원고 자리로만 스크롤한다(접거나 숨기지 않는다) */
+function bindDawn(el){
+  Array.prototype.forEach.call(el.querySelectorAll('[data-vj]'), function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById('snDv_' + b.getAttribute('data-vj'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+}
+
 function renderList(){
   var d = ensure();
   var el = document.getElementById('sc-sermons'); if(!el) return;
@@ -583,9 +666,13 @@ function renderList(){
     + '</div>'
     + '<div class="sn-listhead">'
       + '<span class="tt" style="color:'+cat.color+'">'+esc(cat.name)+'</span>'
-      + '<span class="ct">'+list.length+'편</span>'
+      + '<span class="ct">'+(catId === 'dawn' ? list.length+'편 원고' : list.length+'편')+'</span>'
       + '<button class="sn-back add" type="button" data-action="sn-new" data-cat="'+catId+'">＋ 설교 준비 추가</button>'
     + '</div>'
+
+    /* 새벽 예배 — 매일성경 본문·묵상을 이 칸 맨 위에 전부 (2026-12-09) */
+    + (catId === 'dawn' ? dawnBlockHTML() : '')
+    + (catId === 'dawn' ? '<div class="sn-dv-sep" id="snDv_notes"><span>설교 원고</span><i>'+all.length+'편</i></div>' : '')
 
     /* 다음 설교 D-day 카드 — 설교 준비 화면에서 옮겨 왔다 */
     + (nx ? '<div class="next-card mb12">'
@@ -655,6 +742,7 @@ function renderList(){
   html += '</div>';
 
   el.innerHTML = html;
+  if(catId === 'dawn') bindDawn(el);
 
   var q = document.getElementById('snQ');
   if(q){
