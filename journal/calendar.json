@@ -2,7 +2,7 @@
 "app": "박재용 목사 목회 일지",
 "source": "google-calendar",
 "calendar": "pjy53283683@gmail.com",
-"generated": "2026-12-09T14:03:36+09:00",
+"generated": "2026-12-09T20:11:50+09:00",
 "range": {
 "from": "2026-10-25",
 "to": "2027-09-05"
@@ -420,13 +420,13 @@
 "color": ""
 },
 {
-"uid": "coq3ad1o6di3gbb26cs34b9kcgsmabb16gsj4b9m64o30ob26crm2cj2co",
-"start": "2026-12-10",
-"end": "2026-12-11",
-"summary": "붕어빵 전달식",
-"location": "",
-"desc": "12월 10일\n붕어빵 전달식(오산수청교회) 참석 여부",
-"allDay": true,
+"uid": "euae605mv47v07p5baasqrk9jc",
+"start": "2026-12-10T10:00:00",
+"end": "2026-12-10T12:00:00",
+"summary": "붕어빵 전달식 (오산수청교회)",
+"location": "경기 오산시 매홀로 89-7 (오산수청교회)",
+"desc": "고영철 목사 010-6591-1188 / 승합차 필요(기계·천막 적재) / 교회 출발 54.6km, 09:50 도착 기준 08:31 출발(약 79분)",
+"allDay": false,
 "color": ""
 },
 {
