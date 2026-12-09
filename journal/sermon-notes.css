@@ -403,6 +403,8 @@
 .sn-bk .row .btn{flex:1;min-width:110px}
 
 @media(max-width:360px){
+  /* 아주 좁은 화면(320px)에서 표지의 최소 높이가 가로 폭을 밀어내지 않게 (2026-12-05) */
+  .sn-hero{min-height:0}
   .sn-hero h2{font-size:20px}
   .sn-gcard .nm{font-size:12.5px}
   .sn-r-scroll{padding-left:16px;padding-right:16px}

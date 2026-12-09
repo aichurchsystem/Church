@@ -2702,7 +2702,7 @@ body:not(.is-cover) .nav-back{display:grid}
   .rpa-list b{font-size:11px}
 }
 /* 메인 — 정기 업로드 한 줄 입구 */
-.mn-auto{grid-column:1/-1;display:flex;align-items:center;gap:7px;width:100%;margin-top:2px;
+.mn-auto{display:flex;align-items:center;gap:7px;width:100%;margin:0 0 2px;
   padding:7px 10px;border-radius:12px;border:1px solid rgba(236,201,112,.24);
   background:rgba(236,201,112,.07);color:var(--ink-2);font:inherit;text-align:left;cursor:pointer}
 .mn-auto .ma-k{flex:0 0 auto;font-style:normal;font-size:11px;font-weight:800;color:#ecc970;white-space:nowrap}

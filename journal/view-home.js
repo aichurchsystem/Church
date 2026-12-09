@@ -201,9 +201,9 @@ function mnShellHTML(){
     + mnCalHTML()
     +'<div class="mntiles">'
       + mnReportHTML()
-      + mnAutoHTML()
       + MN_TILES.map(mnTileHTML).join('')
     +'</div>'
+    + mnAutoHTML()
     + mnPastHTML()
     + mnYouthHTML()
     +'<div class="mn-foot2">'+App.esc(App.tx('home.foot','박재용 목사 · 글로벌비전교회 담임 · GV청소년선교회 대표'))+'</div>'
