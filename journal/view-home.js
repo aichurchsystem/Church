@@ -184,12 +184,24 @@ function mnYouthHTML(){
   +'</button>';
 }
 
+/* 정기 업로드 한 줄 — 메인에서 바로 보이고, 누르면 에스더 보고 일지의 세부 목록으로 간다 (2026-12-09 목사님 지시) */
+function mnAutoHTML(){
+  var list=window.RP_AULOAD||[];
+  if(!list.length)return '';
+  return '<button class="mn-auto" type="button" data-action="tab" data-tab="report" aria-label="정기 업로드 전체 보기">'
+    +'<i class="ma-k">🔁 정기 업로드</i>'
+    +'<span class="ma-n">'+list.map(function(x){return App.esc(x.n)}).join(' · ')+'</span>'
+    +'<i class="mp-ar" aria-hidden="true">›</i>'
+  +'</button>';
+}
+
 function mnShellHTML(){
   return '<div class="mnhome">'
     + mnHeroHTML()
     + mnCalHTML()
     +'<div class="mntiles">'
       + mnReportHTML()
+      + mnAutoHTML()
       + MN_TILES.map(mnTileHTML).join('')
     +'</div>'
     + mnPastHTML()
