@@ -347,7 +347,22 @@ function notesOf(cat){
   return d.snotes.filter(function(n){return (n.cat||'sun') === cat}).sort(byDateDesc);
 }
 function countOf(cat){
-  try{ return notesOf(cat).length }catch(e){ return 0 }
+  try{
+    var list = notesOf(cat);
+    if(cat !== 'dawn') return list.length;
+    /* 새벽 예배 편수 (2026-12-09 목사님 지시) — 「새벽 예배」 칸이 0편으로 보이던 문제.
+       목사님이 쓴 노트(D.snotes)만 세면 0이 되는데, 새벽 설교문 70편은 매일성경 본문
+       (seed-verses.js → dawnVerses() 의 sermon)에 들어 있다. 둘을 날짜로 겹치지 않게 합쳐 센다. */
+    var have = {}, n = 0;
+    list.forEach(function(x){ if(x && x.date) have[x.date] = 1; n++ });
+    dawnVerses().forEach(function(v){
+      if(!v || !String(v.sermon || '').trim()) return;
+      if(v.date && have[v.date]) return;          /* 같은 날짜의 노트가 있으면 한 편으로 */
+      if(v.date) have[v.date] = 1;
+      n++;
+    });
+    return n;
+  }catch(e){ return 0 }
 }
 function findNote(id){
   var d = ensure();
@@ -725,17 +740,17 @@ function renderList(){
   var html = ''
     + '<div class="sn-hubbar">'
       + '<button class="sn-back" type="button" data-action="sn-back">‹ 설교 노트</button>'
-      + '<span class="pb">'+all.length+'편</span>'
+      + '<span class="pb">'+(catId === 'dawn' ? countOf(catId) : all.length)+'편</span>'
     + '</div>'
     + '<div class="sn-listhead">'
       + '<span class="tt" style="color:'+cat.color+'">'+esc(cat.name)+'</span>'
-      + '<span class="ct">'+(catId === 'dawn' ? list.length+'편 원고' : list.length+'편')+'</span>'
+      + '<span class="ct">'+(catId === 'dawn' ? countOf(catId)+'편 원고' : list.length+'편')+'</span>'
       + '<button class="sn-back add" type="button" data-action="sn-new" data-cat="'+catId+'">＋ 설교 준비 추가</button>'
     + '</div>'
 
     /* 새벽 예배 — 매일성경 본문·묵상을 이 칸 맨 위에 전부 (2026-12-09) */
     + (catId === 'dawn' ? dawnBlockHTML() : '')
-    + (catId === 'dawn' ? '<div class="sn-dv-sep" id="snDv_notes"><span>설교 원고</span><i>'+all.length+'편</i></div>' : '')
+    + (catId === 'dawn' ? '<div class="sn-dv-sep" id="snDv_notes"><span>설교 원고</span><i>'+countOf('dawn')+'편</i></div>' : '')
 
     /* 다음 설교 D-day 카드 — 설교 준비 화면에서 옮겨 왔다 */
     + (nx ? '<div class="next-card mb12">'
@@ -796,7 +811,10 @@ function renderList(){
   }
 
   html += '<div class="sn-notes" id="snNotes">';
-  if(!list.length){
+  if(!list.length && catId === 'dawn' && countOf('dawn')){
+    /* 새벽 예배 — 노트는 없어도 매일성경 본문에 설교문이 들어 있다. 위 묶음을 가리킨다 */
+    html += '<div class="sn-dv-none" style="margin:10px 14px 4px">새벽 예배 설교문은 위 「새벽 예배 본문」에 날짜별로 있습니다 — 날짜를 찾아 「설교문 보기」를 누르시면 원고가 펴집니다.</div>';
+  }else if(!list.length){
     html += App.empty(isSeason&&sid ? '이 절기에 아직 노트가 없습니다' : '아직 설교가 없습니다',
       isSeason ? '절기를 골라 그 안에 설교를 넣어 보세요.' : cat.name+' 설교를 새로 써 보세요.') ;
   }else{
