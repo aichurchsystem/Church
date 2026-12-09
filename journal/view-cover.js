@@ -22,6 +22,25 @@ function cvTv(key,autoHTML){
 }
 function cvT(key,auto){return (window.App&&App.tx)?App.tx(key,auto):auto}
 
+/* 내 유튜브 채널 — 표지 사진 오른쪽 빈자리에 바로가기 (2026-12-09 목사님 지시)
+   "처음 표지 페이지"에 넣으시라고 하셔서 메인 인사 띠에서는 뺐다. VM 강사 채널은 빼라고 하셨다. */
+var CV_YT=[
+  {n:'AI 목회 도구', u:'https://www.youtube.com/@aichurchsystem'},
+  {n:'목사 설교', u:'https://www.youtube.com/channel/UCrI-ZEvslejdMfQlIOCE_ng'},
+  {n:'청소년 사역', u:'https://www.youtube.com/channel/UCIG4wkJus-Dno66H5za-UaA'},
+  {n:'청소년 나라', u:'https://www.youtube.com/@cheongsonyeonnara'}
+];
+function cvYTHTML(){
+  if(!CV_YT.length)return '';
+  var logo='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.6" width="21" height="14.8" rx="4.6" fill="#ff2f2f"/><path d="M10.2 9.1v5.8l5-2.9z" fill="#fff"/></svg>';
+  return '<div class="cv-yt" aria-label="내 유튜브 채널">'
+    + CV_YT.map(function(c){
+        return '<a href="'+c.u+'" data-action="yt-open" data-href="'+c.u+'" target="_blank" rel="noopener" title="'+cvEsc(c.n)+' 채널 열기">'
+          +logo+'<span>'+cvEsc(c.n)+'</span></a>';
+      }).join('')
+  +'</div>';
+}
+
 /* 표지에 들어갈 오늘 숫자 — 하나씩 따로 계산해서 하나가 틀려도 나머지는 나온다 */
 function cvData(){
   var o={}, D=(window.App&&App.D)||{}, today='';
@@ -72,6 +91,7 @@ function cvHTML(){
         +'<h1>'+cvEsc(cvT('cover.title'))+'</h1>'
         +'<p>'+cvEsc(cvT('cover.sub'))+'</p>'
       +'</div>'
+      + cvYTHTML()
     +'</div>'
     /* ── 문서 표 + 들어가기 + 로고 ── */
     +'<div class="cv-body">'

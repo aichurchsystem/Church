@@ -580,7 +580,9 @@ App.ACT={
   'lecture-edit':el=>lectureEdit(el.dataset.ev),
   'go-cal-day':el=>{App.D.ui.calDate=el.dataset.date;App.D.ui.calMonth=(el.dataset.date||'').slice(0,7);App.save();App.go('schedule')},
   'ics':()=>openIcs(),
-  'food-open':el=>{App.go('food');setTimeout(()=>foodDetail(el.dataset.food),120)}
+  'food-open':el=>{App.go('food');setTimeout(()=>foodDetail(el.dataset.food),120)},
+  /* 표지 사진 오른쪽 유튜브 채널 — 표지(.cv)의 'enter'로 새지 않게 따로 받는다 (2026-12-09) */
+  'yt-open':el=>{const u=el.dataset.href||el.getAttribute('href');if(u)window.open(u,'_blank','noopener')}
 };
 document.addEventListener('click',function(e){
   const el=e.target.closest('[data-action]');
