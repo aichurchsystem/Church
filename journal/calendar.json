@@ -2,12 +2,12 @@
 "app": "박재용 목사 목회 일지",
 "source": "google-calendar",
 "calendar": "pjy53283683@gmail.com",
-"generated": "2026-12-09T20:11:50+09:00",
+"generated": "2026-12-10T08:06:28+09:00",
 "range": {
-"from": "2026-10-25",
-"to": "2027-09-05"
+"from": "2026-10-26",
+"to": "2027-09-06"
 },
-"count": 271,
+"count": 272,
 "events": [
 {
 "uid": "i5le3mvcad74482ggjvgtcs78o",
@@ -536,6 +536,16 @@
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "6grj8cr3cko38b9mcpgjab9k64ojeb9ocgrm4b9ichgmao9nchh34e9n74",
+"start": "2026-12-20T17:00:00",
+"end": "2026-12-20T18:00:00",
+"summary": "아들 박주찬 생일 가족식사",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
