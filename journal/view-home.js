@@ -184,15 +184,22 @@ function mnYouthHTML(){
   +'</button>';
 }
 
-/* 정기 업로드 한 줄 — 메인에서 바로 보이고, 누르면 에스더 보고 일지의 세부 목록으로 간다 (2026-12-09 목사님 지시) */
+/* 정기 업로드 — 에스더 보고 바로 위에 같은 두께의 판으로 놓고, 안에 항목을 적금색으로 늘어놓는다 (2026-12-09 목사님 지시) */
 function mnAutoHTML(){
   var list=window.RP_AULOAD||[];
   if(!list.length)return '';
-  return '<button class="mn-auto" type="button" data-action="tab" data-tab="report" aria-label="정기 업로드 전체 보기">'
-    +'<i class="ma-k">🔁 정기 업로드</i>'
-    +'<span class="ma-n">'+list.map(function(x){return App.esc(x.n)}).join(' · ')+'</span>'
-    +'<i class="mp-ar" aria-hidden="true">›</i>'
-  +'</button>';
+  var icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.6 4.2v4.6h-4.6"/><path d="M12 8v4.4l3 1.8"/></svg>';
+  return '<section class="mtile mtile-feature mtile-auto" aria-label="정기 업로드">'
+    +'<button class="ma-hd" type="button" data-action="tab" data-tab="report" aria-label="정기 업로드 자세히 보기">'
+      +'<span class="mt-ico">'+icon+'</span>'
+      +'<span class="mtf-t"><b>정기 업로드</b><span class="mt-sub">시키지 않아도 매일 올라갑니다</span></span>'
+      +'<i class="mt-arrow" aria-hidden="true">›</i>'
+    +'</button>'
+    +'<ul class="ma-list">'+list.map(function(x){
+      return '<li><button type="button" data-action="tab" data-tab="report">'
+        +'<b>'+App.esc(x.n)+'</b><em>'+App.esc(x.c)+'</em></button></li>';
+    }).join('')+'</ul>'
+  +'</section>';
 }
 
 function mnShellHTML(){
@@ -200,10 +207,10 @@ function mnShellHTML(){
     + mnHeroHTML()
     + mnCalHTML()
     +'<div class="mntiles">'
+      + mnAutoHTML()
       + mnReportHTML()
       + MN_TILES.map(mnTileHTML).join('')
     +'</div>'
-    + mnAutoHTML()
     + mnPastHTML()
     + mnYouthHTML()
     +'<div class="mn-foot2">'+App.esc(App.tx('home.foot','박재용 목사 · 글로벌비전교회 담임 · GV청소년선교회 대표'))+'</div>'

@@ -1396,7 +1396,7 @@ body:not(.is-home) .home-back{display:inline-flex}
 
 /* ── 큰 타일 격자 (2026-11-26: 에스더 보고 일지 넓은 타일이 맨 위 한 줄) ── */
 .mntiles{flex:1 1 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  grid-template-rows:minmax(72px,.6fr) repeat(4,minmax(0,1fr));gap:9px;min-height:0}
+  grid-template-rows:auto auto repeat(4,minmax(0,1fr));gap:9px;min-height:0}
 .mtile{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
   gap:2px;padding:12px 13px 12px;border-radius:18px;text-align:left;overflow:hidden;
   border:1px solid color-mix(in srgb,var(--c) 34%,rgba(255,255,255,.09));
@@ -1479,7 +1479,7 @@ body:not(.is-home) .home-back{display:inline-flex}
 /* ── 넓은 화면은 4열로 ── */
 @media(min-width:1000px){
   .mnhome{max-width:1040px}
-  .mntiles{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(84px,.55fr) minmax(0,1fr) minmax(0,1fr);gap:12px;
+  .mntiles{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr);gap:12px;
     max-height:min(620px,calc(100svh - 250px));align-self:center;width:100%}
 }
 /* 가로로 눕힌 화면: 높이가 짧으니 타일을 낮추고 글자를 줄인다 */
@@ -1491,8 +1491,9 @@ body:not(.is-home) .home-back{display:inline-flex}
   .mnh-hello{font-size:16.5px}
   .mnh-ph{width:48px;height:48px;border-radius:13px}
   .mnh-now{margin-top:4px;font-size:12px}
-  .mntiles{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);
+  .mntiles{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr);
     gap:7px}
+  .ma-list{display:none}
   .mtile{padding:9px 10px;border-radius:14px}
   .mt-ico{width:30px;height:30px;border-radius:10px;margin-bottom:5px}
   .mt-ico svg{width:17px;height:17px}
@@ -2701,11 +2702,21 @@ body:not(.is-cover) .nav-back{display:grid}
   .rpa{padding:9px 10px 10px}
   .rpa-list b{font-size:11px}
 }
-/* 메인 — 정기 업로드 한 줄 입구 */
-.mn-auto{display:flex;align-items:center;gap:7px;width:100%;margin:0 0 2px;
-  padding:7px 10px;border-radius:12px;border:1px solid rgba(236,201,112,.24);
-  background:rgba(236,201,112,.07);color:var(--ink-2);font:inherit;text-align:left;cursor:pointer}
-.mn-auto .ma-k{flex:0 0 auto;font-style:normal;font-size:11px;font-weight:800;color:#ecc970;white-space:nowrap}
-.mn-auto .ma-n{flex:1 1 auto;min-width:0;font-size:11px;font-weight:650;color:var(--ink-3);
+/* 메인 — 정기 업로드 판 (2026-12-09 목사님 지시: 에스더 보고와 같은 두께·같은 글씨, 속은 금색 목록) */
+.mtile-auto{flex-wrap:wrap;flex-direction:row;align-items:stretch;gap:0;padding:0;overflow:hidden}
+.ma-hd{display:flex;align-items:center;gap:11px;width:100%;padding:9px 13px 9px;
+  border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ma-hd:active{opacity:.82}
+.ma-list{flex:1 0 100%;list-style:none;margin:0;padding:0 6px 7px;
+  display:flex;flex-direction:column;gap:1px}
+.ma-list li{margin:0}
+.ma-list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center;
+  width:100%;padding:4px 7px;border-radius:8px;border:0;background:none;font:inherit;
+  text-align:left;cursor:pointer;border-top:1px solid rgba(232,176,75,.16)}
+.ma-list li:first-child button{border-top:0}
+.ma-list button:active{background:rgba(232,176,75,.12)}
+.ma-list b{font-size:11.5px;font-weight:800;color:#f6e2b4;letter-spacing:-.01em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mn-auto .mp-ar{flex:0 0 auto;font-style:normal;color:var(--ink-3)}
+.ma-list em{font-style:normal;font-size:10px;font-weight:800;color:#e8b04b;
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+
