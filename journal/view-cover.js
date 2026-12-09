@@ -90,8 +90,8 @@ function cvHTML(){
       +'<div class="cv-ttl">'
         +'<h1>'+cvEsc(cvT('cover.title'))+'</h1>'
         +'<p>'+cvEsc(cvT('cover.sub'))+'</p>'
+        + cvYTHTML()
       +'</div>'
-      + cvYTHTML()
     +'</div>'
     /* ── 문서 표 + 들어가기 + 로고 ── */
     +'<div class="cv-body">'
