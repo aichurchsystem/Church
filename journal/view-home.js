@@ -162,6 +162,26 @@ function mnHeroHTML(){
       +'<h2 class="mnh-hello" id="mnhHello">목사님, 오늘도 평안하시지요</h2>'
       +'<div class="mnh-now" id="mnhNow"><span class="lb">오늘</span><span class="tx">일정을 확인하고 있습니다</span></div>'
     +'</div>'
+    + mnYT()
+  +'</div>';
+}
+
+/* 내 유튜브 채널 바로가기 — 인사 띠 오른쪽 빈자리에 (2026-12-09 목사님 지시) */
+var MN_YT=[
+  {n:'AI 목회 도구', u:'https://www.youtube.com/@aichurchsystem'},
+  {n:'목사 설교', u:'https://www.youtube.com/channel/UCrI-ZEvslejdMfQlIOCE_ng'},
+  {n:'청소년 사역', u:'https://www.youtube.com/channel/UCIG4wkJus-Dno66H5za-UaA'},
+  {n:'청소년 나라', u:'https://www.youtube.com/@cheongsonyeonnara'},
+  {n:'VM 강사', u:'https://www.youtube.com/@vm7490'}
+];
+function mnYT(){
+  if(!MN_YT.length)return '';
+  var logo='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.6" width="21" height="14.8" rx="4.6" fill="#ff2f2f"/><path d="M10.2 9.1v5.8l5-2.9z" fill="#fff"/></svg>';
+  return '<div class="mnh-yt" aria-label="내 유튜브 채널">'
+    + MN_YT.map(function(c){
+        return '<a href="'+c.u+'" target="_blank" rel="noopener" title="'+App.esc(c.n)+' 채널 열기">'
+          +logo+'<span>'+App.esc(c.n)+'</span></a>';
+      }).join('')
   +'</div>';
 }
 
