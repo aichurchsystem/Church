@@ -8,15 +8,16 @@
      ?v= 날짜를 오늘 날짜로 올리면 폰에 남은 옛 표지 캐시까지 바로 바뀝니다.
    · ISBN은 넣지 않았습니다. 재출간 뒤 새 번호가 나오면 그때 이 파일에 항목을 더합니다.
    · 가격은 확정된 책만 적습니다. 확정 전에는 '가격 미정'.
-   마지막 정리: 2026-12-07 (표지 4권 교체 — 하나님의 창·21세기 미운 오리 새끼·
-   하나님의 빅 픽처·AI 시대의 설교자를 인쇄용 최종 표지에서 다시 뽑아 넣음)
+   마지막 정리: 2026-12-09 (표지 4권을 work/책-표지-픽스/의 픽스본으로 교체 —
+   하나님의 창·하나님의 빅 픽처·21세기 미운 오리 새끼·380년의 지혜.
+   AI 시대의 설교자는 2026-12-07 픽스본 그대로 둠)
    ══════════════════════════════════════════════════════════════ */
 window.MOKOE_BOOKS = [
   {
     id: 'window-of-god',
     title: '하나님의 창',
     subtitle: 'The Window of God — 알기 쉬운 조직신학',
-    cover: 'assets/books/window-of-god.jpg?v=20261207',
+    cover: 'assets/books/window-of-god.jpg?v=20261209',
     coverW: 704, coverH: 1000,
     status: '개정판 준비 중', statusKind: 'rev',
     pages: '416쪽', format: 'A5 148×210', price: '가격 미정',
@@ -38,7 +39,7 @@ window.MOKOE_BOOKS = [
     id: 'ugly-duckling',
     title: '21세기 미운 오리 새끼',
     subtitle: '오리인 줄 알았는데, 하나님의 백조였어',
-    cover: 'assets/books/ugly-duckling.jpg?v=20261207',
+    cover: 'assets/books/ugly-duckling.jpg?v=20261209',
     coverW: 704, coverH: 1000,
     status: '출간 예정', statusKind: 'soon',
     pages: '320쪽', format: 'A5 148×210', price: '15,000원', priceStrong: true,
@@ -57,7 +58,7 @@ window.MOKOE_BOOKS = [
     id: 'wisdom-380',
     title: '380년의 지혜, 오늘을 답하다',
     subtitle: 'Westminster Shorter Catechism',
-    cover: 'assets/books/wisdom-380.jpg',
+    cover: 'assets/books/wisdom-380.jpg?v=20261209',
     coverW: 704, coverH: 1000,
     status: '판매 중', statusKind: 'on',
     pages: '443쪽', format: 'A5 148×210', price: '가격 미정',
@@ -78,7 +79,7 @@ window.MOKOE_BOOKS = [
     id: 'big-picture',
     title: '하나님의 빅 픽처',
     subtitle: '단숨에 꿰뚫는 스토리 성경 내비게이션',
-    cover: 'assets/books/big-picture.jpg?v=20261207',
+    cover: 'assets/books/big-picture.jpg?v=20261209',
     coverW: 704, coverH: 1000,
     status: '판매 중', statusKind: 'on',
     pages: '185쪽', format: 'A5 148×210', price: '가격 미정',
