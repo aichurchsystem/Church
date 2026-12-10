@@ -1,7 +1,7 @@
-const CACHE = "wt-app-v9";
+const CACHE = "wt-app-v10";
 const CORE = ["./", "./index.html", "./manifest.json", "./cover.jpg",
   "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./apple-touch-icon.png"];
-// 회차 그림(ep01~ep48, 174장·약 396MB)은 install 때 미리 받지 않는다 —
+// 회차 그림(ep01~ep49, 178장·약 396MB)은 install 때 미리 받지 않는다 —
 // 처음 본 회차만 아래 fetch 핸들러가 캐시에 넣어 오프라인에서도 열린다.
 
 self.addEventListener("install", e => {
