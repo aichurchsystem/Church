@@ -1184,3 +1184,19 @@ html.sp-lock,html.sp-lock body{overflow:hidden}
 .sp-page.dn{bottom:calc(20px + env(safe-area-inset-bottom))}
 .sp-page:active{background:#2b3441}
 @media (max-width:400px){.sp-body{padding:18px 16px 120px}}
+
+/* ── 원고 읽기 화면의 강단 모드 (2026-12-11) — 주일·수요·철야 등 모든 설교 원고 ── */
+.sn-read.pulpit .sn-r-cat{display:none}
+.sn-read.pulpit .sn-r-scroll{padding:10px 14px calc(96px + env(safe-area-inset-bottom))}
+.sn-read.pulpit .sn-r-doc{max-width:none;margin:0}
+.sn-read.pulpit .sn-r-doc h1{font-size:.92em;line-height:1.34;margin:0 0 6px;letter-spacing:-.02em}
+.sn-read.pulpit .sn-r-meta{font-size:.5em;gap:3px 8px;margin-bottom:10px}
+.sn-read.pulpit .sn-r-big,.sn-read.pulpit .sn-r-key{font-size:.56em;padding:9px 11px;margin:0 0 10px}
+.sn-read.pulpit .sn-r-body{line-height:1.8;letter-spacing:-.01em;word-break:keep-all}
+.sn-read.pulpit .sn-r-body p{margin:0 0 .7em}
+.sn-read.pulpit .sn-r-scr{font-size:.62em}
+.sn-read.pulpit .sn-r-tools{padding-left:8px;padding-right:8px;gap:4px;opacity:.55;transition:opacity .2s}
+.sn-read.pulpit .sn-r-tools:focus-within,
+.sn-read.pulpit .sn-r-tools:active{opacity:1}
+.sn-read.pulpit .sn-tbtn{height:32px;font-size:11.5px;padding:0 9px}
+.sn-read.pulpit .sn-r-tools .sn-tbtn:not(.sz):not([data-action="sn-pulpit"]){opacity:.72}

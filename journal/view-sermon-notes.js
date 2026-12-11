@@ -1098,7 +1098,7 @@ function readEl(){
   }
   return el;
 }
-var CUR = {note:null, pos:{}, auto:0, wake:null, focus:false, lastTap:0};
+var CUR = {note:null, pos:{}, auto:0, wake:null, focus:false, lastTap:0, pulp:0};
 
 SN.openRead = function(id, opt){
   var n = findNote(id); if(!n) return;
@@ -1114,7 +1114,7 @@ SN.openRead = function(id, opt){
     ? SNBK.readBody(n, RS.lines)
     : renderBody(field(n,'body'), RS.lines);
 
-  el.className = 'sn-ov sn-read ' + (RS.theme==='light'?'light':'dark');
+  el.className = 'sn-ov sn-read ' + (RS.theme==='light'?'light':'dark') + (CUR.pulp?' pulpit':'');
   el.innerHTML = ''
     + '<div class="sn-ov-h">'
       + '<button class="sn-ov-btn" type="button" data-action="sn-read-exit">✕</button>'
@@ -1123,7 +1123,7 @@ SN.openRead = function(id, opt){
     + '</div>'
     + '<span class="sn-auto-dot" id="snAutoDot">자동 ▼</span>'
     + '<div class="sn-r-scroll" id="snRScroll">'
-      + '<div class="sn-r-doc" id="snRDoc" style="font-size:'+base+'px">'
+      + '<div class="sn-r-doc" id="snRDoc" style="font-size:'+(CUR.pulp?spFont():base)+'px">'
         + '<span class="sn-r-cat" style="color:'+c.color+'">'+esc(c.name)+'</span>'
         + '<h1>'+esc(field(n,'title')||'제목 없음')+'</h1>'
         + '<div class="sn-r-meta">'
@@ -1143,13 +1143,15 @@ SN.openRead = function(id, opt){
     + '</div>'
     + '<div class="sn-r-tools">'
       + '<button class="sn-tbtn sz" type="button" data-action="sn-size" data-d="-1">가−</button>'
-      + '<span class="sn-tsize" id="snSizeLb">'+base+'</span>'
+      + '<span class="sn-tsize" id="snSizeLb">'+(CUR.pulp?spFont():base)+'</span>'
       + '<button class="sn-tbtn sz" type="button" data-action="sn-size" data-d="1">가+</button>'
       + '<span class="sn-tdiv"></span>'
       + '<button class="sn-tbtn" type="button" data-action="sn-font">'+(RS.font==='serif'?'명조':'고딕')+'</button>'
       + '<button class="sn-tbtn" type="button" data-action="sn-theme">'+(RS.theme==='light'?'어둡게':'밝게')+'</button>'
       + '<button class="sn-tbtn'+(RS.lines?' on':'')+'" type="button" data-action="sn-lines">줄 표시</button>'
       + '<button class="sn-tbtn'+(RS.auto?' on':'')+'" type="button" data-action="sn-auto">자동</button>'
+      + '<span class="sn-tdiv"></span>'
+      + '<button class="sn-tbtn'+(CUR.pulp?' on':'')+'" type="button" data-action="sn-pulpit">강단</button>'
     + '</div>';
 
   el.hidden = false;
@@ -2399,12 +2401,32 @@ A['sn-fmt'] = function(el){ applyFormat(el) };
 A['sn-read-exit'] = function(){ SN.closeRead() };
 A['sn-size'] = function(el){
   var d = +(el.getAttribute('data-d') || 1);
+  var lb = document.getElementById('snSizeLb');
+  var doc = document.getElementById('snRDoc');
+  if(CUR.pulp){                       /* 강단 모드 — 강단 화면과 같은 글씨 크기를 쓴다 */
+    spSetFont(spFont() + d * 2);
+    if(doc) doc.style.fontSize = spFont() + 'px';
+    if(lb) lb.textContent = spFont();
+    return;
+  }
   RS.size = Math.max(14, Math.min(40, RS.size + d));
   saveSettings();
-  var doc = document.getElementById('snRDoc');
   if(doc) doc.style.fontSize = RS.size + 'px';
-  var lb = document.getElementById('snSizeLb');
   if(lb) lb.textContent = RS.size;
+};
+/* 강단 — 원고를 화면 가득 큰 글씨로. 한 번 누르면 강단 모드, 다시 누르면 원래 크기로 (2026-12-11) */
+A['sn-pulpit'] = function(el){
+  CUR.pulp = CUR.pulp ? 0 : 1;
+  var rd = document.getElementById('snRead');
+  var doc = document.getElementById('snRDoc');
+  var lb = document.getElementById('snSizeLb');
+  if(rd) rd.classList.toggle('pulpit', !!CUR.pulp);
+  if(doc) doc.style.fontSize = (CUR.pulp ? spFont() : RS.size) + 'px';
+  if(lb) lb.textContent = CUR.pulp ? spFont() : RS.size;
+  if(el) el.classList.toggle('on', !!CUR.pulp);
+  var sc = document.getElementById('snRScroll');
+  if(sc) sc.scrollTop = 0;
+  wakeOn();
 };
 A['sn-font'] = function(el){
   RS.font = RS.font === 'serif' ? 'sans' : 'serif';
