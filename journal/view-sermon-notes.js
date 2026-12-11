@@ -39,7 +39,9 @@ var CATS = [
   {id:'celebrate', name:'축하', color:'#9bc4b0'},
   {id:'season',name:'절기 설교',        color:'#c9a227'},
   /* 2026-12-11 목사님 지시 — 분류에 「강해 설교」 추가 */
-  {id:'expo',  name:'강해 설교',        color:'#c58fd6'}
+  {id:'expo',  name:'강해 설교',        color:'#c58fd6'},
+  /* 2026-12-11 목사님 지시 — 「사업장예배」 폴더 하나 더 (주일·수요·새벽과 별개) */
+  {id:'site',  name:'사업장예배',        color:'#7fb2a0'}
 ];
 SN.CATS = CATS;
 var CATBY = {}; CATS.forEach(function(c){CATBY[c.id]=c});
@@ -93,7 +95,7 @@ var NOTE_SEED_DATE = '2026-11-29T00:00:00.000Z';
 var MERGE_V = '20261129m1';
 var MERGE_BK = 'mj.snoteMergeBackup';        /* 통합 직전 sermons·snotes 사본 */
 var CAT2THEME = {dawn:'dawn',sun:'sun',dream:'dream',staff:'staff',wed:'wed',night:'night',
-  focus:'focus',ext:'ext',bible:'ext',vision:'ext',step:'ext',funeral:'ext',wedding:'ext',celebrate:'ext',season:'ext'};
+  focus:'focus',ext:'ext',bible:'ext',vision:'ext',step:'ext',funeral:'ext',wedding:'ext',celebrate:'ext',season:'ext',expo:'ext',site:'ext'};
 var THEME2CAT = {dawn:'dawn',sun:'sun',dream:'dream',staff:'staff',wed:'wed',night:'night',focus:'focus',ext:'ext'};
 var SLOT_IDS = {dawn:1,sun:1,wed:1,night:1,staff:1,focus:1};
 
@@ -107,7 +109,7 @@ function ensure(){
   d.ui = d.ui || {};
   if(!CATBY[d.ui.snoteCat]) d.ui.snoteCat = 'sun';
   /* 「설교」 탭을 누르면 곧바로 설교 노트 허브가 뜬다 — 설교 준비 화면은 없앴다 */
-  if(['hub','list','diary'].indexOf(d.ui.sermonPage) < 0) d.ui.sermonPage = 'hub';
+  if(['hub','list','diary','struct'].indexOf(d.ui.sermonPage) < 0) d.ui.sermonPage = 'hub';
   if(!d.ui.snSeason) d.ui.snSeason = '';
   if(!d.ui.snQ) d.ui.snQ = '';
   return d;
@@ -410,7 +412,8 @@ function hasBody(n){
   if(!n) return false;
   if(Array.isArray(n.blocks) && n.blocks.length){
     return n.blocks.some(function(b){
-      if(!b || !b.type) return false;
+      /* 기본 구조 골격(소제목)만 있는 새 노트는 「원고 비어 있음」으로 본다 */
+      if(!b || !b.type || b.tpl) return false;
       if(b.type === 'hr') return true;
       if(b.type === 'scr') return !!(b.ref || String(b.text||'').replace(/<[^>]*>/g,'').trim());
       return !!String(b.text||'').replace(/<[^>]*>/g,'').trim();
@@ -446,6 +449,7 @@ SN.render = function(){
   var d = ensure(); if(!d) return;
   try{ seed() }catch(e){ console.warn('[snote] seed', e) }
   try{ mergeNotes() }catch(e){ console.warn('[snote] merge', e) }
+  if(d.ui.sermonPage === 'struct') return renderStruct();
   if(d.ui.sermonPage === 'hub') return renderHub();
   return renderList();
 };
@@ -503,6 +507,12 @@ function renderHub(){
         + '<span class="sub">박재용 목사 · 설교 준비부터 현장 낭독까지 한 곳에서</span></div>'
       + '<span class="rule"></span>'
     + '</div>'
+    /* 설교 기본 구조 — 여섯 단계 안내로 가는 한 줄 (2026-12-11 목사님 지시) */
+    + '<button class="sn-structrow" type="button" data-action="sn-struct">'
+      + '<span class="n">6</span>'
+      + '<span class="tx"><b>설교 기본 구조</b><i>단락 → 대지 → FCF → 그리스도 연결, 여섯 단계</i></span>'
+      + '<span class="go">보기 ›</span>'
+    + '</button>'
     /* 서버 저장 상태 — 폰에서 쓴 설교문이 태블릿·PC 에도 맞춰지는지 (journal-sync.js 가 글자를 채운다) */
     + '<div class="sn-syncrow"><span data-jsync data-state="idle"></span></div>'
     /* 전체 찾기 — 대상·키워드·시간·제목으로 모든 분류에서 찾는다 */
@@ -1435,6 +1445,7 @@ function editEl(){
 SN.newNote = function(cat, preset){
   var d = ensure();
   var rec = newRec(cat || d.ui.snoteCat, preset||{});
+  structSkeleton(rec);
   d.snotes.push(rec);
   App.save();
   SN.openEditor(rec.id, {isNew:true});
@@ -1551,6 +1562,9 @@ SN.saveEditor = function(quiet){
   if((v = g('snEPass')) !== null) n.passage = v.trim();
   if((v = g('snEBig')) !== null) n.big = v.trim();
   if((v = g('snEKey')) !== null) n.key = v.trim();
+  /* 설교 기본 구조 — FCF · 그리스도 연결 (2026-12-11 목사님 지시) */
+  if((v = g('snEFcf')) !== null) n.fcf = v.trim();
+  if((v = g('snEChrist')) !== null) n.christ = v.trim();
   /* 설교 준비에서 옮겨 온 값 — 같은 설교가 예배 일지·D-day에도 반영된다 */
   if((v = g('snEDate')) !== null) n.date = v || n.date || '';
   if((v = g('snETime')) !== null) n.time = v || '';
@@ -1586,7 +1600,9 @@ SN.closeEditor = function(opt){
   if(n){
     if(!opt.discard) SN.saveEditor(true);
     var empty = !n.title && !n.audience && !n.passage && !n.big && !n.key &&
-                !String(n.scripture||'').trim() && !String(n.body||'').trim();
+                !String(n.fcf||'').trim() && !String(n.christ||'').trim() &&
+                !String(n.scripture||'').trim() &&
+                (!String(n.body||'').trim() || onlySkeleton(n));
     if(ED.isNew && empty){
       var d = ensure();
       d.snotes = d.snotes.filter(function(x){ return x.id !== n.id });
@@ -2220,9 +2236,204 @@ SN.bibInsert = function(){
 };
 
 /* ══════════════════════════════════════════════════════════
+   설교 기본 구조 — 안내 화면 · 새 설교 골격 (2026-12-11 목사님 지시)
+   "그 구조를 내 설교 노트에 기본 구조로 잡고, 그 구조에 대한 이야기를
+    설명을 해주고, 난 이 구조로 설교를 썼다."
+   기준 문서: work/52주-강해설교/설교-기본구조.md (2026-12-11 확정)
+   ─ 여섯 단계와 체크리스트는 그 문서를 그대로 옮겼다.
+   ─ 새 설교에는 여섯 칸 소제목(서론·본문 강해·복음·적용·결론)을 미리 넣는다(tpl).
+     기존 설교의 원고·필드는 건드리지 않는다 — 빈 새 노트에만. */
+var STRUCT = {
+  head:'그레이다너스의 본문 구분과 그리스도 중심 틀 위에, 로빈슨의 ‘대지 하나’와 채펠의 ‘FCF’를 얹었습니다. 모든 강해 설교는 이 구조로 씁니다.',
+  steps:[
+    { t:'본문 단락 정하기', tag:'그레이다너스',
+      p:['절 수가 아니라 <b>단락(pericope)</b> 단위로 나눕니다. 서사는 장면에서 끊습니다 — 장면 전환 · 인물 이동 · 대화의 시작.',
+         '한 단락이 한 편의 설교입니다. 52주 편성표에서 미리 정해 둡니다 — 창세기는 평균 한 장에 한 주 꼴, 원시사는 더 짧게.'] },
+    { t:'대지 하나 잡기', tag:'로빈슨',
+      p:['본문에서 <b>하나의 대지</b>를 뽑습니다. 대지는 ‘본문이 말하는 주어 + 그 주어에 대해 말하는 술어’ 한 문장입니다.',
+         '소제목은 모두 이 대지를 받치도록만 둡니다. 대지가 둘이면 설교를 나누거나 단락을 자릅니다.'] },
+    { t:'타락한 상태의 초점 — FCF', tag:'채펠',
+      p:['이 본문이 겨누는 <b>인간의 깨어진 상태와 필요</b>를 한 문장으로 적습니다. “이 본문이 없으면 무너지는 것은 무엇인가.”',
+         '적용은 여기서 출발합니다. 교훈적인 ‘더 잘하라’로 끝나지 않게 합니다.'] },
+    { t:'그리스도 중심 연결', tag:'그레이다너스',
+      p:['본문이 구속사 안에서 그리스도를 어떻게 가리키는지 <b>한 줄로</b> 적습니다. 알레고리로 억지 연결하지 않습니다.',
+         '길은 정해진 것만 씁니다 — 구속사적 진전 · 약속-성취 · 유형 · 종적 주제 · 대조 · 신약의 인용.',
+         'FCF(3)와 이 연결(4)이 만나는 자리가 곧 복음이 선포되는 자리입니다.'] },
+    { t:'설교문 쓰기 — 여섯 칸', tag:'설교문',
+      six:[
+        ['제목·본문','제목은 대지를 회중의 말로 옮긴 것'],
+        ['서론','회중을 본문 앞에 세운다 (2~4문단). 이야기라면 장면을 먼저 보여 준다'],
+        ['본문 강해','소제목 2~4개. 관찰 → 해석. 원어는 괄호로 짧게만'],
+        ['복음','FCF를 드러내고 그리스도 안에서 주시는 은혜를 선포한다'],
+        ['적용','오늘의 삶·가정·교회·직분으로. 한두 가지로 좁게, 구체적으로'],
+        ['결론','대지로 돌아와 한 번 더 조이고 기도로 넘긴다']
+      ],
+      note:'4,000~5,000자 · 낭독 20~25분 · 담백한 문어체, ‘여러분’, 개혁주의. 인용은 “ ”. 1인칭 체험담은 실제로 겪으신 일에만.' },
+    { t:'마무리 메모', tag:'메모',
+      p:['글 끝에 「설교 메모」 3줄 — 대지 · FCF · 그리스도 연결. 그리고 「다음 주 본문」 1줄.'] }
+  ],
+  checks:[
+    '단락 확정 (편성표와 대조)',
+    '대지 한 문장',
+    'FCF 한 문장',
+    '그리스도 연결 한 문장 (길 표시 — 구속사 · 약속-성취 · 유형 · 종적 주제 · 대조 · 신약 인용)',
+    '여섯 칸 채우기',
+    '소제목이 모두 대지를 받치고 있는지 확인',
+    '적용이 ‘더 잘하라’로 끝나지 않는지 확인',
+    '분량 · 인용부호 · 오타 확인'
+  ]
+};
+
+/* 새 설교의 본문 골격 — 소제목 다섯 개와 각 칸의 안내 문구.
+   tpl:1 은 «기본 구조가 넣은 줄»이라는 표시 — 원고가 빈 새 노트로 판단할 때 쓴다. */
+function structSkeleton(n){
+  if(!n) return n;
+  if(Array.isArray(n.blocks) && n.blocks.length) return n;
+  if(String(n.body||'').replace(/<[^>]*>/g,'').trim()) return n;
+  var head = function(t){ return {id:uid('b'), type:'h2', text:t, tpl:1} };
+  var line = function(ph){ return {id:uid('b'), type:'p', text:'', tpl:1, ph:ph} };
+  n.blocks = [
+    head('서론'),       line('회중을 본문 앞에 세운다 — 2~4문단'),
+    head('본문 강해'),  line('소제목 2~4개 · 관찰 → 해석'),
+    head('복음'),       line('FCF를 드러내고 그리스도의 은혜를 선포'),
+    head('적용'),       line('삶 · 가정 · 교회 · 직분으로 — 구체적으로'),
+    head('결론'),       line('대지로 돌아와 기도로 넘긴다')
+  ];
+  return n;
+}
+/* 골격만 있고 쓴 것이 없는가 — 새 노트를 닫을 때 지울지 정한다 */
+function onlySkeleton(n){
+  var bl = (n && Array.isArray(n.blocks)) ? n.blocks : null;
+  if(!bl) return false;
+  return bl.every(function(b){
+    if(!b || b.tpl) return true;
+    if(b.type === 'hr' || b.type === 'scr') return false;
+    return !String(b.text||'').replace(/<[^>]*>/g,'').trim();
+  });
+}
+
+/* 편집 화면 — 대지 · FCF · 그리스도 연결 (블록 편집기에서 부른다) */
+function structFieldsHTML(n){
+  n = n || {};
+  return '<div class="snb-struct" id="snbStruct">'
+    + '<div class="snb-sh"><span class="lb">설교 기본 구조</span>'
+      + '<button class="lnk" type="button" data-action="sn-struct-ov">여섯 단계 ›</button></div>'
+    + '<div class="snb-sr"><label for="snEBig">대지</label>'
+      + '<input class="sn-in" id="snEBig" value="'+esc(n.big||'')+'" placeholder="본문이 말하는 주어 + 술어 한 문장" autocomplete="off"></div>'
+    + '<div class="snb-sr"><label for="snEFcf">FCF</label>'
+      + '<input class="sn-in" id="snEFcf" value="'+esc(n.fcf||'')+'" placeholder="이 본문이 없으면 무너지는 것" autocomplete="off"></div>'
+    + '<div class="snb-sr"><label for="snEChrist">그리스도 연결</label>'
+      + '<input class="sn-in" id="snEChrist" value="'+esc(n.christ||'')+'" placeholder="구속사 · 약속-성취 · 유형 · 종적 주제 · 대조 · 인용" autocomplete="off"></div>'
+  + '</div>';
+}
+
+/* 안내 화면 내용 — o.checks 를 넘기면 체크리스트를 그 설교에 대고 다시 볼 수 있다 */
+function structHTML(o){
+  o = o || {};
+  var checks = Array.isArray(o.checks) ? o.checks : null;
+  var done = 0;
+  if(checks) checks.forEach(function(v){ if(v) done++ });
+  var html = '<div class="st-hero"><span class="kick">SERMON STRUCTURE</span>'
+    + '<h2>설교 기본 구조</h2><p>'+STRUCT.head+'</p></div>'
+    + '<div class="st-steps">';
+  STRUCT.steps.forEach(function(s, i){
+    html += '<article class="st-step"><span class="no">'+(i+1)+'</span><div class="bd">'
+      + '<div class="hd"><b>'+s.t+'</b><em>'+s.tag+'</em></div>'
+      + (s.p||[]).map(function(t){ return '<p>'+t+'</p>' }).join('');
+    if(s.six){
+      html += '<div class="st-six">' + s.six.map(function(r, k){
+        return '<div class="r"><i>'+(k+1)+'</i><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';
+      }).join('') + '</div>';
+      if(s.note) html += '<div class="st-note">'+s.note+'</div>';
+    }
+    html += '</div></article>';
+  });
+  html += '</div>';
+  html += '<div class="st-checks"><div class="st-checks-h"><b>쓰는 순서</b><span>'
+    + (checks ? done+' / '+STRUCT.checks.length : '확인 '+STRUCT.checks.length) + '</span></div>';
+  STRUCT.checks.forEach(function(t, i){
+    var on = !!(checks && checks[i]);
+    html += checks
+      ? '<button class="st-check'+(on?' on':'')+'" type="button" data-action="sn-struct-check" data-i="'+i+'"><i>'+(on?'✓':'')+'</i><span>'+t+'</span></button>'
+      : '<div class="st-check"><i></i><span>'+t+'</span></div>';
+  });
+  html += '</div>';
+  if(o.cta){
+    html += '<div class="sn-newwrap"><button class="sn-newbtn" type="button" data-action="sn-struct-new">'
+      + App.icon('plus') + ' 이 구조로 새 설교 쓰기</button></div>'
+      + '<div class="st-foot">새 설교를 열면 본문에 서론 · 본문 강해 · 복음 · 적용 · 결론 다섯 소제목이 미리 들어가고, 대지 · FCF · 그리스도 연결 칸이 함께 나옵니다. 쓰면서 하나씩 짚으려면 그 노트에서 「설교 기본 구조 › 여섯 단계」를 펴세요 — 이 설교의 체크리스트가 됩니다.</div>';
+  }
+  return html;
+}
+
+function renderStruct(){
+  var d = ensure();
+  var el = document.getElementById('sc-sermons'); if(!el) return;
+  var back = d.ui.snStructFrom === 'list' ? '설교 목록' : '설교 노트';
+  el.innerHTML = '<div class="sn-hubbar">'
+    + '<button class="sn-back" type="button" data-action="sn-struct-back">‹ ' + back + '</button>'
+    + '<span class="pb">6단계 · 확인 ' + STRUCT.checks.length + '</span>'
+  + '</div>' + structHTML({cta:true});
+}
+
+/* 설교를 쓰다가 그 위에서 구조를 펴 본다 — 이 설교의 체크리스트 */
+SN.openStructOv = function(){
+  var n = ED.rec; if(!n) return;
+  var el = document.getElementById('snStructOv');
+  if(!el){
+    el = document.createElement('div');
+    el.id = 'snStructOv'; el.className = 'sn-ov snb-light sn-struct-ov';
+  }
+  document.body.appendChild(el);
+  el.innerHTML = '<div class="snb-h">'
+    + '<button class="snb-hb" type="button" data-action="sn-struct-ov-close">닫기</button>'
+    + '<span class="tt">설교 기본 구조 — 이 설교 점검</span>'
+    + '<button class="snb-hb strong" type="button" data-action="sn-struct-ov-close">확인</button>'
+  + '</div><div class="snb-scroll"><div class="snb-doc">' + structHTML({checks:Array.isArray(n.checks) ? n.checks : []}) + '</div></div>';
+  el.hidden = false;
+  var sc = el.querySelector('.snb-scroll'); if(sc) sc.scrollTop = 0;
+};
+
+/* ══════════════════════════════════════════════════════════
    동작 등록 — 화면을 다시 그려도 살아 있게 App.ACT 에 건다
    ══════════════════════════════════════════════════════════ */
 var A = App.ACT = App.ACT || {};
+
+/* 설교 기본 구조 화면 */
+A['sn-struct'] = function(){
+  var d = ensure();
+  d.ui.snStructFrom = (d.ui.sermonPage === 'list') ? 'list' : 'hub';
+  d.ui.sermonPage = 'struct'; App.save(); SN.render();
+  window.scrollTo({top:0, behavior:'instant'});
+};
+A['sn-struct-back'] = function(){
+  var d = ensure();
+  d.ui.sermonPage = d.ui.snStructFrom === 'list' ? 'list' : 'hub';
+  App.save(); SN.render();
+  window.scrollTo({top:0, behavior:'instant'});
+};
+A['sn-struct-new'] = function(){
+  var d = ensure();
+  SN.newNote(d.ui.snoteCat || 'sun', {});
+};
+A['sn-struct-ov'] = function(){ SN.openStructOv() };
+A['sn-struct-ov-close'] = function(){
+  var el = document.getElementById('snStructOv');
+  if(el){ el.hidden = true; el.innerHTML = '' }
+};
+/* 이 설교의 「쓰는 순서」 — 짚은 대로 기기에 저장된다 */
+A['sn-struct-check'] = function(el){
+  var n = ED.rec; if(!n) return;
+  var i = parseInt(el.getAttribute('data-i'), 10);
+  if(!(i >= 0)) return;
+  if(!Array.isArray(n.checks)) n.checks = [];
+  n.checks[i] = !n.checks[i];
+  el.classList.toggle('on', !!n.checks[i]);
+  var box = el.querySelector('i'); if(box) box.textContent = n.checks[i] ? '✓' : '';
+  var cnt = el.parentNode.querySelector('.st-checks-h span');
+  if(cnt) cnt.textContent = n.checks.filter(Boolean).length + ' / ' + STRUCT.checks.length;
+  try{ SN.saveEditorNow() }catch(e){ App.save() }
+};
 
 A['sn-hub'] = function(){
   var d = ensure();
@@ -2922,7 +3133,8 @@ window.SNCORE = {
   kr2Of:kr2Of, kr2LineList:kr2LineList, kr2LineInfo:kr2LineInfo, dualHTML:dualHTML,
   noteRefs:noteRefs, loadKRV:loadKRV, queueSave:queueSave, saveSettings:saveSettings,
   scriptureHTML:scriptureHTML, renderBody:renderBody,
-  askText:askText, ED:ED, RS:RS, CUR:CUR, BIBLE:BIBLE, CATS:CATS, SUBS:SUBS
+  askText:askText, ED:ED, RS:RS, CUR:CUR, BIBLE:BIBLE, CATS:CATS, SUBS:SUBS, STRUCT:STRUCT,
+  structFieldsHTML:structFieldsHTML
 };
 
 })();

@@ -1209,3 +1209,120 @@ html.sp-lock,html.sp-lock body{overflow:hidden}
 .sn-read.pulpit .sn-r-tools:active{opacity:1}
 .sn-read.pulpit .sn-tbtn{height:32px;font-size:11.5px;padding:0 9px}
 .sn-read.pulpit .sn-r-tools .sn-tbtn:not(.sz):not([data-action="sn-pulpit"]){opacity:.72}
+
+/* ══════════════════════════════════════════════════════════════════════
+   설교 기본 구조 (2026-12-11 목사님 지시)
+   허브 한 줄 · 안내 화면(어두운 탭) · 편집 화면의 세 칸(밝은 종이)
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* 허브 — 표지 아래 한 줄 */
+.sn-structrow{display:flex;align-items:center;gap:9px;width:100%;text-align:left;margin:0 0 10px;
+  padding:8px 11px;border-radius:13px;border:1px solid rgba(232,176,75,.3);
+  background:linear-gradient(110deg,rgba(232,176,75,.14),rgba(232,176,75,.03) 62%,rgba(255,255,255,.02))}
+.sn-structrow:active{border-color:rgba(232,176,75,.6);background:rgba(232,176,75,.2)}
+.sn-structrow .n{flex:0 0 27px;width:27px;height:27px;border-radius:8px;display:grid;place-items:center;
+  font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;font-size:13px;font-weight:800;
+  color:#231a08;background:linear-gradient(160deg,#f3c976,#d99a2f);box-shadow:0 4px 10px rgba(217,154,47,.25)}
+.sn-structrow .tx{flex:1;min-width:0}
+.sn-structrow .tx b{display:block;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.sn-structrow .tx i{display:block;font-style:normal;font-size:10.5px;color:var(--ink-3);margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sn-structrow .go{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--amber-2)}
+
+/* 안내 화면 — 머리 */
+.st-hero{position:relative;border-radius:16px;border:1px solid rgba(232,176,75,.26);overflow:hidden;
+  padding:13px 14px 12px;margin:0 0 10px;
+  background:radial-gradient(260px 120px at 102% -30%,rgba(232,176,75,.2),transparent 72%),
+    linear-gradient(155deg,#17212d,#101923 88%)}
+.st-hero .kick{display:block;font-size:9.5px;font-weight:800;letter-spacing:.16em;color:rgba(247,209,137,.85)}
+.st-hero h2{margin:3px 0 0;font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;
+  font-size:21px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.st-hero p{margin:6px 0 0;font-size:11.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+
+/* 안내 화면 — 여섯 단계 */
+.st-steps{display:flex;flex-direction:column;gap:8px}
+.st-step{display:flex;gap:9px;padding:11px 12px 11px 11px;border-radius:13px;border:1px solid var(--line);
+  background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.018))}
+.st-step .no{flex:0 0 22px;height:22px;border-radius:7px;display:grid;place-items:center;
+  font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;font-size:12px;font-weight:800;
+  color:var(--amber-2);background:rgba(232,176,75,.12);border:1px solid rgba(232,176,75,.3)}
+.st-step .bd{flex:1;min-width:0}
+.st-step .hd{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.st-step .hd b{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;word-break:keep-all}
+.st-step .hd em{flex:0 0 auto;font-style:normal;font-size:9.5px;font-weight:750;color:var(--amber);
+  padding:2px 5px;border-radius:5px;background:rgba(232,176,75,.1);border:1px solid rgba(232,176,75,.22)}
+.st-step p{margin:4px 0 0;font-size:11.5px;line-height:1.58;color:var(--ink-2);word-break:keep-all}
+.st-step p b{color:var(--amber-2);font-weight:750}
+
+/* 여섯 칸 */
+.st-six{margin:7px 0 0}
+.st-six .r{display:flex;gap:7px;padding:4px 0;border-top:1px dashed rgba(255,255,255,.08);
+  font-size:11.5px;line-height:1.5}
+.st-six .r:first-child{border-top:1px solid rgba(232,176,75,.22)}
+.st-six .r i{flex:0 0 14px;font-style:normal;font-weight:800;color:var(--amber);font-size:10px;padding-top:2px;
+  font-variant-numeric:tabular-nums}
+.st-six .r b{flex:0 0 52px;font-weight:800;color:var(--ink);font-size:11.5px;word-break:keep-all}
+.st-six .r span{flex:1;min-width:0;color:var(--ink-2);word-break:keep-all}
+.st-note{margin-top:7px;padding:7px 9px;border-radius:9px;border:1px solid rgba(232,176,75,.18);
+  background:rgba(232,176,75,.06);font-size:10.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+
+/* 쓰는 순서 — 체크리스트 */
+.st-checks{margin-top:10px;padding:9px 11px 5px;border-radius:13px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03)}
+.st-checks-h{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.st-checks-h b{font-size:12.5px;font-weight:800;color:var(--ink)}
+.st-checks-h span{margin-left:auto;font-size:10.5px;font-weight:750;color:var(--amber-2);
+  font-variant-numeric:tabular-nums}
+.st-check{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;padding:5px 0;
+  font-size:11.5px;line-height:1.45;color:var(--ink-2);border-top:1px solid rgba(255,255,255,.06);
+  word-break:keep-all}
+.st-check:first-of-type{border-top:0}
+button.st-check:active{color:var(--amber-2)}
+.st-check i{flex:0 0 15px;width:15px;height:15px;margin-top:1px;border-radius:5px;
+  border:1.5px solid rgba(255,255,255,.28);display:grid;place-items:center;
+  font-size:9px;font-style:normal;color:#231a08;font-weight:800;line-height:1}
+.st-check.on i{background:linear-gradient(160deg,#f3c976,#d99a2f);border-color:#d99a2f}
+.st-check.on span{color:var(--ink-3)}
+
+/* 구조 화면 아래 */
+.st-foot{margin:8px 2px 0;font-size:10.5px;line-height:1.55;color:var(--ink-3);word-break:keep-all}
+
+/* 편집 화면 — 세 칸 (밝은 종이) */
+.snb-struct{margin:8px 0 2px;padding:8px 10px 7px;border-radius:12px;border:1px solid rgba(176,125,34,.26);
+  background:linear-gradient(180deg,#fffdf8,#fbf7ee)}
+.snb-sh{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.snb-sh .lb{font-size:10.5px;font-weight:800;color:#8e6116;letter-spacing:.01em}
+.snb-sh .lnk{margin-left:auto;font-size:10.5px;font-weight:750;color:#8e6116;padding:2px 6px;border-radius:6px;
+  border:1px solid rgba(176,125,34,.28);background:rgba(176,125,34,.07)}
+.snb-sh .lnk:active{background:rgba(176,125,34,.18)}
+.snb-sr{display:flex;align-items:center;gap:7px;margin-top:5px}
+.snb-sr label{flex:0 0 58px;width:58px;font-size:10px;font-weight:800;color:#8b7a5c;letter-spacing:-.01em;
+  line-height:1.2}
+.snb-sr .sn-in{flex:1;min-width:0;height:30px;padding:0 9px;font-size:12.5px}
+.snb-struct + .snb-info{margin-top:8px}
+
+/* 안내 화면을 설교 위에 펐을 때 (밝은 종이 위) */
+.sn-struct-ov{z-index:78}
+.sn-struct-ov .st-hero{border-color:rgba(176,125,34,.3);
+  background:radial-gradient(260px 120px at 102% -30%,rgba(176,125,34,.18),transparent 72%),
+    linear-gradient(155deg,#fffdf8,#f6f0e3)}
+.sn-struct-ov .st-hero .kick{color:#a97f2a}
+.sn-struct-ov .st-hero h2{color:#221a0b}
+.sn-struct-ov .st-hero p{color:#5c5f66}
+.sn-struct-ov .st-step{background:#fff;border-color:rgba(32,30,26,.11)}
+.sn-struct-ov .st-step .no{background:rgba(176,125,34,.1);border-color:rgba(176,125,34,.3);color:#8e6116}
+.sn-struct-ov .st-step .hd b{color:#20232a}
+.sn-struct-ov .st-step p{color:#5c5f66}
+.sn-struct-ov .st-step p b{color:#8e6116}
+.sn-struct-ov .st-step .hd em{color:#8e6116;background:rgba(176,125,34,.09);border-color:rgba(176,125,34,.24)}
+.sn-struct-ov .st-six .r{border-top-color:rgba(32,30,26,.08)}
+.sn-struct-ov .st-six .r:first-child{border-top-color:rgba(176,125,34,.3)}
+.sn-struct-ov .st-six .r i{color:#b07d22}
+.sn-struct-ov .st-six .r b{color:#20232a}
+.sn-struct-ov .st-six .r span{color:#5c5f66}
+.sn-struct-ov .st-note{background:rgba(176,125,34,.07);border-color:rgba(176,125,34,.22);color:#5c5f66}
+.sn-struct-ov .st-checks{background:#fff;border-color:rgba(32,30,26,.11)}
+.sn-struct-ov .st-checks-h b{color:#20232a}
+.sn-struct-ov .st-checks-h span{color:#8e6116}
+.sn-struct-ov .st-check{color:#5c5f66;border-top-color:rgba(32,30,26,.08)}
+.sn-struct-ov .st-check i{border-color:rgba(32,30,26,.24)}

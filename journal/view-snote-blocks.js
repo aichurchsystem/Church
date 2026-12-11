@@ -18,7 +18,7 @@ var esc = SNC.esc, sanitize = SNC.sanitize, uid = SNC.uid, today = SNC.today, en
     kr2Of = SNC.kr2Of, kr2LineList = SNC.kr2LineList, kr2LineInfo = SNC.kr2LineInfo, dualHTML = SNC.dualHTML,
     noteRefs = SNC.noteRefs, loadKRV = SNC.loadKRV, queueSave = SNC.queueSave, saveSettings = SNC.saveSettings,
     askText = SNC.askText, scriptureHTML = SNC.scriptureHTML, renderBody = SNC.renderBody, ED = SNC.ED, RS = SNC.RS, CUR = SNC.CUR, BIBLE = SNC.BIBLE,
-    CATS = SNC.CATS, SUBS = SNC.SUBS;
+    CATS = SNC.CATS, SUBS = SNC.SUBS, structFieldsHTML = SNC.structFieldsHTML;
 
 
 var SNBK = {};
@@ -248,6 +248,8 @@ SNBK.editorHTML = function(n, o){
       + '<div class="snb-props" id="snbProps">' + bkPropsHTML(n)
         + '<button class="snb-more" type="button" data-action="snb-info">정보 고치기</button>'
       + '</div>'
+      /* 설교 기본 구조 — 대지 · FCF · 그리스도 연결 (2026-12-11 목사님 지시) */
+      + structFieldsHTML(n)
       + '<div class="snb-info' + (open ? ' open' : '') + '" id="snbInfo">'
         + '<div class="snb-row"><div class="fld"><label class="sn-lb" for="snEDate">설교 날짜</label>'
             + '<input class="sn-in" id="snEDate" type="date" value="' + bEsc(n.date || '') + '"></div>'
@@ -301,8 +303,6 @@ SNBK.editorHTML = function(n, o){
         + '<div class="snb-row"><div class="fld"><label class="sn-lb" for="snEAud">대상 직접 적기</label>'
             + '<input class="sn-in" id="snEAud" value="' + bEsc(n.audience || '') + '" placeholder="청소년 · 성도" list="snAudList"></div></div>'
         + '<datalist id="snAudList">' + auds.map(function(a){ return '<option value="' + bEsc(a) + '">' }).join('') + '</datalist>'
-        + '<div class="snb-row"><div class="fld"><label class="sn-lb" for="snEBig">빅 아이디어</label>'
-            + '<input class="sn-in" id="snEBig" value="' + bEsc(n.big || '') + '" placeholder="이 설교를 한 문장으로"></div></div>'
         + '<div class="snb-row"><div class="fld"><label class="sn-lb" for="snEKey">핵심 문장</label>'
             + '<input class="sn-in" id="snEKey" value="' + bEsc(n.key || '') + '" placeholder="가장 세게 남길 한 문장"></div></div>'
         + '<div class="fld"><label class="sn-lb" for="snEScr">성경 말씀 <i>인용할 본문</i></label>'
@@ -333,7 +333,7 @@ SNBK.bindEditor = function(){
   var n = ED.rec;
   if(!el || !n) return;
   /* 위쪽 칸 — 지금 있던 것 그대로, 밝은 바탕에 맞춰 색만 */
-  ['snETitle','snEAud','snEPass','snEBig','snEKey','snEScr','snEDate','snETime','snEPlace'].forEach(function(id){
+  ['snETitle','snEAud','snEPass','snEBig','snEFcf','snEChrist','snEKey','snEScr','snEDate','snETime','snEPlace'].forEach(function(id){
     var f = document.getElementById(id);
     if(!f) return;
     f.addEventListener('input', function(){
@@ -392,7 +392,7 @@ function bkBlockHTML(b, i){
     inner = '<div class="bk-todo"><button class="bk-cb' + (b.checked ? ' on' : '') + '" type="button" data-action="snb-check" data-bid="' + b.id + '" aria-label="체크">' + (b.checked ? '✓' : '') + '</button>'
       + '<div class="bk-t' + (b.checked ? ' done' : '') + '" contenteditable="true" data-bid="' + b.id + '" data-ph="' + bEsc(ph) + '">' + t + '</div></div>';
   }else{
-    inner = '<div class="bk-t" contenteditable="true" data-bid="' + b.id + '" data-ph="' + bEsc(ph) + '">' + t + '</div>';
+    inner = '<div class="bk-t" contenteditable="true" data-bid="' + b.id + '" data-ph="' + bEsc(b.ph || ph) + '">' + t + '</div>';
   }
   return '<div class="bk t-' + type + (type === 'todo' && b.checked ? ' done' : '') + '" data-bid="' + b.id + '" data-type="' + type + '" data-i="' + i + '">'
     + '<div class="bk-g"><button class="bk-h" type="button" data-action="snb-menu" data-bid="' + b.id + '" aria-label="블록 설정">⋮</button></div>'
