@@ -1408,6 +1408,11 @@ body:not(.is-home) .home-back{display:inline-flex}
   transition:transform .12s ease, box-shadow .12s ease;
   touch-action:manipulation;-webkit-user-select:none;user-select:none;min-width:0}
 .mtile:active{transform:scale(.972);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+/* 타일 순서 바꾸기 — 길게 눌러 끄는 동안 (2026-12-11) */
+body.mn-rg{-webkit-user-select:none;user-select:none}
+body.mn-rg .mtile:not(.mn-rg-el){transition:transform .12s ease,box-shadow .12s ease;opacity:.72}
+body.mn-rg .mtile.mn-rg-el{transition:none!important;z-index:80;opacity:1;cursor:grabbing;
+  box-shadow:0 22px 46px rgba(0,0,0,.55), 0 0 0 2px color-mix(in srgb,var(--c) 82%,#fff) inset}
 .mt-ico{position:relative;width:44px;height:44px;border-radius:14px;margin-bottom:9px;
   display:grid;place-items:center;color:var(--c);
   background:color-mix(in srgb,var(--c) 19%,transparent);

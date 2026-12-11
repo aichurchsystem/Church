@@ -21,6 +21,28 @@ var MN_TILES=[
   {tab:'workout', name:'운동일지',  color:'#f0564a', icon:'dumbbell',hint:'종목·세트·무게'}
 ];
 
+/* ── 타일 순서 (2026-12-11 목사님 지시 "그 칸을 누른 다음에 이동을 하면 순서를 바꾸게")
+   타일을 길게(0.32초) 누른 채 끌어 옮기면 자리가 바뀌고, 그 순서를 이 기기에 저장한다.
+   저장은 탭 이름 배열 하나뿐이라, 나중에 타일이 늘거나 줄어도 안전하게 합쳐 쓴다. */
+var MN_ORDER_KEY='mj.tileOrder.v1';
+function mnOrderLoad(){
+  try{
+    var raw=localStorage.getItem(MN_ORDER_KEY);
+    if(!raw)return MN_TILES.slice();
+    var list=JSON.parse(raw)||[], out=[];
+    list.forEach(function(k){
+      for(var i=0;i<MN_TILES.length;i++){
+        if(MN_TILES[i].tab===k&&out.indexOf(MN_TILES[i])<0)out.push(MN_TILES[i]);
+      }
+    });
+    MN_TILES.forEach(function(t){if(out.indexOf(t)<0)out.push(t)});
+    return out.length?out:MN_TILES.slice();
+  }catch(e){return MN_TILES.slice()}
+}
+function mnOrderSave(tabs){
+  try{localStorage.setItem(MN_ORDER_KEY,JSON.stringify(tabs))}catch(e){}
+}
+
 function mnSafe(fn,alt){try{var v=fn();return (v===0||v)?v:alt}catch(e){return alt}}
 
 /* 타일 이름·부제 — 관리자에서 고친 문구가 있으면 그것을 먼저 쓴다 */
@@ -209,7 +231,7 @@ function mnShellHTML(){
     +'<div class="mntiles">'
       + mnAutoHTML()
       + mnReportHTML()
-      + MN_TILES.map(mnTileHTML).join('')
+      + mnOrderLoad().map(mnTileHTML).join('')
     +'</div>'
     + mnPastHTML()
     + mnYouthHTML()
@@ -262,10 +284,105 @@ function mnRefresh(){
   }
 }
 
+/* 타일 순서 바꾸기 — 길게 눌러 끌기 (터치·마우스 모두)
+   짧게 누르면 지금처럼 타일이 열리고, 길게 누른 뒤에만 끌기가 시작된다.
+   끌기가 끝나면 그 자리에서 순서를 저장하고, 뒤따라오는 클릭 한 번은 먹지 않는다. */
+function mnReorderInit(root){
+  var box=root&&root.querySelector('.mntiles');
+  if(!box||box._mnrg)return;
+  box._mnrg=1;
+  var HOLD=320, st=null, lp=null, sx=0, sy=0;
+
+  function tileOf(t){
+    var el=t&&t.closest?t.closest('.mtile[data-tab]'):null;
+    return (el&&box.contains(el))?el:null;
+  }
+  function tiles(){
+    return Array.prototype.slice.call(box.querySelectorAll('.mtile[data-tab]'));
+  }
+  function stopHold(){if(lp){clearTimeout(lp);lp=null}}
+
+  function begin(el,x,y){
+    var r=el.getBoundingClientRect();
+    st={el:el,gx:x-r.left,gy:y-r.top};
+    document.body.classList.add('mn-rg');
+    el.classList.add('mn-rg-el');
+    el.style.pointerEvents='none';   /* elementFromPoint가 밑에 있는 타일을 집도록 */
+    try{if(navigator.vibrate)navigator.vibrate(10)}catch(e){}
+    try{
+      if(!localStorage.getItem('mj.rgTip')){
+        localStorage.setItem('mj.rgTip','1');
+        if(App.toast)App.toast('끌어서 자리를 옮기면 순서가 바뀝니다');
+      }
+    }catch(e){}
+  }
+  function move(x,y){
+    if(!st)return;
+    var el=st.el;
+    el.style.transform='none';
+    var r=el.getBoundingClientRect();          /* 옮겨진 뒤의 제자리(변형 전) */
+    el.style.transform='translate('+((x-st.gx)-r.left)+'px,'+((y-st.gy)-r.top)+'px) scale(1.03)';
+    var tgt=tileOf(document.elementFromPoint(x,y));
+    if(!tgt||tgt===el)return;
+    var all=tiles(), i=all.indexOf(el), j=all.indexOf(tgt);
+    if(i<0||j<0||i===j)return;
+    if(i<j)box.insertBefore(el,tgt.nextSibling);
+    else box.insertBefore(el,tgt);
+  }
+  function end(keep){
+    stopHold();
+    if(!st)return;
+    var el=st.el;
+    st=null;
+    el.style.transform='';
+    el.style.pointerEvents='';
+    el.classList.remove('mn-rg-el');
+    document.body.classList.remove('mn-rg');
+    if(keep){
+      mnOrderSave(tiles().map(function(t){return t.dataset.tab}));
+      box._mnSkip=Date.now();   /* 바로 뒤따르는 클릭은 타일을 열지 않는다 */
+    }
+  }
+
+  box.addEventListener('click',function(e){
+    if(box._mnSkip&&Date.now()-box._mnSkip<600){e.preventDefault();e.stopPropagation()}
+  },true);
+  box.addEventListener('contextmenu',function(e){if(st||lp)e.preventDefault()});
+
+  box.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1)return stopHold();
+    var t=e.touches[0], el=tileOf(e.target);
+    if(!el)return;
+    sx=t.clientX; sy=t.clientY;
+    stopHold();
+    lp=setTimeout(function(){lp=null;begin(el,sx,sy)},HOLD);
+  },{passive:true});
+  box.addEventListener('touchmove',function(e){
+    var t=e.touches[0]; if(!t)return;
+    if(st){ if(e.cancelable)e.preventDefault(); move(t.clientX,t.clientY); return }
+    if(lp&&(Math.abs(t.clientX-sx)>8||Math.abs(t.clientY-sy)>8))stopHold();
+  },{passive:false});
+  box.addEventListener('touchend',function(){if(st)end(true);else stopHold()},{passive:true});
+  box.addEventListener('touchcancel',function(){end(false)});
+
+  box.addEventListener('mousedown',function(e){
+    if(e.button!==0)return;
+    var el=tileOf(e.target); if(!el)return;
+    sx=e.clientX; sy=e.clientY; stopHold();
+    lp=setTimeout(function(){lp=null;begin(el,sx,sy)},HOLD);
+  });
+  document.addEventListener('mousemove',function(e){
+    if(st){move(e.clientX,e.clientY);return}
+    if(lp&&(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8))stopHold();
+  });
+  document.addEventListener('mouseup',function(){if(st)end(true);else stopHold()});
+}
+
 function renderHome(){
   var el=document.getElementById('sc-home');
   if(!el)return;
   el.innerHTML=mnShellHTML();   /* 1) 골격 먼저 — 무슨 일이 있어도 타일 8개가 그려진다 */
+  try{mnReorderInit(el)}catch(e){console.warn('[home] 순서 바꾸기',e)}   /* 1-1) 길게 눌러 순서 바꾸기 */
   try{if(window.pcdHomeRender)window.pcdHomeRender()}catch(e){console.warn('[home] 목회다이어리',e)}  /* 2) 교회력 달력 */
   try{mnRefresh()}catch(e){console.warn('[home] 숫자 채우기',e)}  /* 3) 숫자는 따로 */
 }
