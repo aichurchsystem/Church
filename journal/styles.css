@@ -1810,8 +1810,9 @@ body.is-home .cover-back{display:grid}
   font-size:16px;font-weight:800;letter-spacing:-.02em;color:#24180a;
   background:linear-gradient(150deg,#f9dda3,#e6ae43 70%,#d99a2f);
   box-shadow:0 14px 28px rgba(224,166,60,.3), inset 0 1px 0 rgba(255,255,255,.6);
-  transition:transform .12s ease}
-.cv-go:active{transform:scale(.985)}
+  transition:transform .05s ease,filter .05s ease,box-shadow .05s ease}
+.cv-go:active,.cv-go.is-press{transform:scale(.96);filter:brightness(.9);
+  box-shadow:0 6px 14px rgba(224,166,60,.24), inset 0 1px 0 rgba(255,255,255,.5)}
 .cv-go svg{width:17px;height:17px}
 .cv-hint{margin:-2px 0 0;text-align:center;font-size:11px;font-weight:600;color:#8a99ae}
 .cv-brand{display:flex;align-items:center;justify-content:center;gap:11px;padding-top:4px}

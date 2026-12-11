@@ -58,6 +58,17 @@ var CV_GH={k:'GitHub', v:'깃허브 페이지 aichurchsystem.github.io — 모�
      '사이트 1GB · 한 시간 열 번 · 한 달 100GB 전송까지 무료',
      '작업 시간은 공개 저장소 무제한, 비공개는 한 달 2,000분']};
 var cvOpsOpen=false;
+/* 들어가기 — 노란 버튼을 누르면 0.05초 눌린 모양을 보여 주고 목회 일지로 들어간다 (2026-12-11) */
+function cvGoTap(ev){
+  if(ev&&ev.stopPropagation)ev.stopPropagation();
+  if(ev&&ev.preventDefault)ev.preventDefault();
+  var b=document.querySelector('.cv-go');
+  if(b)b.classList.add('is-press');
+  setTimeout(function(){
+    if(b)b.classList.remove('is-press');
+    try{if(App.ACT&&App.ACT.enter)App.ACT.enter();else App.go('home')}catch(e){}
+  },60);
+}
 function cvGhToggle(ev){
   if(ev&&ev.stopPropagation)ev.stopPropagation();
   cvOpsOpen=!cvOpsOpen;
@@ -147,7 +158,7 @@ function cvHTML(){
           +'<div class="cv-r"><dt>'+cvEsc(cvT('cover.l.rec'))+'</dt><dd>'+vRec+'</dd></div>'
         +'</dl>'
       +'</div>'
-      +'<button class="cv-go" type="button" data-action="enter">'
+      +'<button class="cv-go" type="button" onclick="cvGoTap(event)">'
         +'<span>'+cvEsc(cvT('cover.btn'))+'</span>'
         +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5 15 12l-6.5 6.5"/></svg>'
       +'</button>'
