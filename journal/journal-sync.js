@@ -454,11 +454,11 @@ function flushDeletes(){
     });
   });
 }
-function push(){
+function push(force){
   var s=state(),base=s.base||{},now=Date.now();
   var its=items(); if(!its)return Promise.resolve(0);
   var jobs=[],nowIds={},i,pending=0,dels=[];
-  mem.big=0;
+  mem.big=0; mem.rebuild=false;
 
   var hold=s.hold||{};
   for(i=0;i<its.length;i++){
@@ -471,7 +471,7 @@ function push(){
       if(hold[it.doc].u>it.u)continue;
       delete hold[it.doc];
     }
-    if(b&&!b.del&&b.h===it.h)continue;           /* 서버와 같은 것 */
+    if(b&&!b.del&&b.h===it.h&&!force)continue;   /* 서버와 같은 것 */
     if(b&&b.del&&b.u>it.u)continue;              /* 지운 쪽이 더 새것 */
     jobs.push(it);
   }
@@ -562,9 +562,9 @@ function afterLocalChange(remote){
 function meta(){
   return api(COL).then(function(j){
     var f=decFields(j.fields||{});
-    return {updatedAt:Number(f.updatedAt||0)||0,n:Number(f.n||0)||0};
+    return {updatedAt:Number(f.updatedAt||0)||0,n:Number(f.n||0)||0,exists:true};
   }).catch(function(e){
-    if(e&&e.status===404)return {updatedAt:0,n:0};
+    if(e&&e.status===404)return {updatedAt:0,n:0,exists:false};
     throw e;
   });
 }
@@ -598,6 +598,14 @@ function run(){
     .then(function(){ return meta() })
     .then(function(m){
       var s=state();
+      /* 서버 자리(기준 문서)가 아예 없다면 — 처음 쓰는 기기이거나, 서버가 비워졌거나.
+         목록도 비어 있으면 이 기기 것을 다시 올린다(서버가 지워져도 이 기기 것이 살아난다). */
+      if(!m.exists){
+        return listDocs().then(function(docs){
+          if(!docs.length){ mem.rebuild=true; return; }
+          return pull();            /* 문서는 있는데 기준 문서만 없는 경우 — 먼저 받아 온다 */
+        });
+      }
       /* 서버에 새 것이 있으면 먼저 받아 온다 — 이 기기 옛 내용으로 덮어쓰지 않게 */
       if(m.updatedAt>(s.meta||0)||!s.pulled){
         return pull().then(function(){
@@ -608,7 +616,7 @@ function run(){
         });
       }
     })
-    .then(function(){ return push() })
+    .then(function(){ return push(mem.rebuild) })
     .then(function(){
       mem.mode='ok';mem.at=Date.now();
       var st=state();

@@ -62,7 +62,12 @@ function catsOrdered(){
 }
 
 /* 하위 항목 — 「축하」 안의 권면·축사 (없는 분류에는 선택 줄이 나오지 않는다) */
-var SUBS = {celebrate:['권면','축사']};
+/* 강해 설교 — 구약 39권·신약 27권을 하위 항목으로 (2026-12-11 목사님 지시) */
+var BOOK_OT = ['창세기','출애굽기','레위기','민수기','신명기','여호수아','사사기','룻기','사무엘상','사무엘하','열왕기상','열왕기하','역대상','역대하','에스라','느헤미야','에스더','욥기','시편','잠언','전도서','아가','이사야','예레미야','예레미야애가','에스겔','다니엘','호세아','요엘','아모스','오바댜','요나','미가','나훔','하박국','스바냐','학개','스가랴','말라기'];
+var BOOK_NT = ['마태복음','마가복음','누가복음','요한복음','사도행전','로마서','고린도전서','고린도후서','갈라디아서','에베소서','빌립보서','골로새서','데살로니가전서','데살로니가후서','디모데전서','디모데후서','디도서','빌레몬서','히브리서','야고보서','베드로전서','베드로후서','요한1서','요한2서','요한3서','유다서','요한계시록'];
+SN.BOOKS = {ot:BOOK_OT, nt:BOOK_NT};
+SN.bookTest = function(name){ return BOOK_NT.indexOf(name)>=0 ? 'nt' : (BOOK_OT.indexOf(name)>=0 ? 'ot' : '') };
+var SUBS = {celebrate:['권면','축사'], expo:BOOK_OT.concat(BOOK_NT)};
 SN.SUBS = SUBS;
 
 /* ── 대상 대분류 · 핵심 키워드 (2026-11-29 목사님 지시) ─────────────
@@ -864,9 +869,12 @@ function renderList(){
 
   /* 하위 항목 — 「축하」의 권면·축사 (하위가 없는 분류에는 이 줄이 없다) */
   var subs = SUBS[catId] || null;
+  var isExpo = catId === 'expo';
+  var testSel = isExpo ? (d.ui.snTest || '') : '';
   var subSel = subs ? (d.ui.snSub || '') : '';
   if(subs && subSel && subs.indexOf(subSel) < 0) subSel = '';
   if(subSel) list = list.filter(function(n){ return (n.sub || '') === subSel });
+  else if(isExpo && testSel) list = list.filter(function(n){ return SN.bookTest(n.sub || '') === testSel });
 
   /* ── 대상 · 키워드 · 설교 시간 칩으로 걸러 보기 (2026-11-29 목사님 지시) ──
      이 분류에 실제로 있는 값만 칩으로 내보낸다 — 빈 줄이 생겨 목록이 길어지지 않게. */
@@ -935,14 +943,31 @@ function renderList(){
           + '<span class="dt"></span>'+esc(c.name)+'</button>';
       }).join('') + '</div>';
 
-  /* 하위 항목 선택 — 전체 · 권면 · 축사 */
+  /* 하위 항목 선택 — 전체 · 권면 · 축사 / 강해 설교는 구약·신약 다음에 책 66권 */
   if(subs){
-    html += '<div class="sn-subs">'
-      + '<button class="sn-sub'+(subSel?'':' sel')+'" type="button" data-action="sn-sub" data-v="">전체</button>'
-      + subs.map(function(v){
-          return '<button class="sn-sub'+(subSel===v?' sel':'')+'" type="button" data-action="sn-sub" data-v="'+esc(v)+'">'+esc(v)+'</button>';
-        }).join('')
-    + '</div>';
+    if(isExpo){
+      var tBtn = function(k, label){
+        return '<button class="sn-sub'+(testSel===k?' sel':'')+'" type="button" data-action="sn-test" data-v="'+k+'">'+label+'</button>';
+      };
+      html += '<div class="sn-subs">'
+        + tBtn('', '전체') + tBtn('ot', '구약 39권') + tBtn('nt', '신약 27권')
+      + '</div>';
+      if(testSel){
+        html += '<div class="sn-books">'
+          + '<button class="sn-sub'+(subSel?'':' sel')+'" type="button" data-action="sn-sub" data-v="">권 전체</button>'
+          + SN.BOOKS[testSel].map(function(v){
+              return '<button class="sn-sub'+(subSel===v?' sel':'')+'" type="button" data-action="sn-sub" data-v="'+esc(v)+'">'+esc(v)+'</button>';
+            }).join('')
+        + '</div>';
+      }
+    } else {
+      html += '<div class="sn-subs">'
+        + '<button class="sn-sub'+(subSel?'':' sel')+'" type="button" data-action="sn-sub" data-v="">전체</button>'
+        + subs.map(function(v){
+            return '<button class="sn-sub'+(subSel===v?' sel':'')+'" type="button" data-action="sn-sub" data-v="'+esc(v)+'">'+esc(v)+'</button>';
+          }).join('')
+      + '</div>';
+    }
   }
 
   if(isSeason) html += seasonBar(all, sid);
@@ -2223,14 +2248,22 @@ A['sn-cat'] = function(el){
   d.ui.snSub = '';
   d.ui.snQ = '';
   /* 분류를 옮기면 앞 분류의 필터는 풀어 준다 (빈 목록으로 들어가지 않게) */
-  d.ui.snAud = []; d.ui.snTag = []; d.ui.snMin = [];
+  d.ui.snAud = []; d.ui.snTag = []; d.ui.snMin = []; d.ui.snSub = ''; d.ui.snTest = '';
   App.save(); SN.render();
   window.scrollTo({top:0, behavior:'instant'});
 };
-/* 하위 항목 (축하 → 권면·축사) */
+/* 하위 항목 (축하 → 권면·축사 / 강해 설교 → 성경 66권) */
 A['sn-sub'] = function(el){
   var d = ensure();
   d.ui.snSub = el.getAttribute('data-v') || '';
+  App.save(); SN.render();
+  window.scrollTo({top:0, behavior:'instant'});
+};
+/* 강해 설교 — 구약·신약 고르기 */
+A['sn-test'] = function(el){
+  var d = ensure();
+  d.ui.snTest = el.getAttribute('data-v') || '';
+  d.ui.snSub = '';
   App.save(); SN.render();
   window.scrollTo({top:0, behavior:'instant'});
 };

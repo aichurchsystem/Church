@@ -263,13 +263,25 @@ SNBK.editorHTML = function(n, o){
             return '<button class="sn-cat' + (c.id === cat ? ' sel' : '') + '" type="button" style="--c:' + c.color + '" data-action="sn-ed-cat" data-cat="' + c.id + '"><span class="dt"></span>' + bEsc(c.name) + '</button>';
           }).join('') + '</div>'
         + (cat === 'season' ? seasonPickHTML(n) : '')
-        + (SUBS[cat] ? '<div class="fld" style="margin-top:8px"><div class="sn-lb">' + bEsc(SN.CAT(cat).name) + ' — 하위 항목</div>'
+        + (cat === 'expo' ? '<div class="fld" style="margin-top:8px"><div class="sn-lb">강해 설교 — 구약 39권</div>'
+            + '<div class="sn-subs" style="margin:0">'
+              + '<button class="sn-sub' + ((n.sub || '') ? '' : ' sel') + '" type="button" data-action="sn-ed-sub" data-v="">전체</button>'
+              + SN.BOOKS.ot.map(function(v){
+                  return '<button class="sn-sub' + ((n.sub || '') === v ? ' sel' : '') + '" type="button" data-action="sn-ed-sub" data-v="' + bEsc(v) + '">' + bEsc(v) + '</button>';
+                }).join('')
+            + '</div><div class="sn-lb" style="margin-top:6px">신약 27권</div>'
+            + '<div class="sn-subs" style="margin:0">'
+              + SN.BOOKS.nt.map(function(v){
+                  return '<button class="sn-sub' + ((n.sub || '') === v ? ' sel' : '') + '" type="button" data-action="sn-ed-sub" data-v="' + bEsc(v) + '">' + bEsc(v) + '</button>';
+                }).join('')
+            + '</div></div>'
+          : (SUBS[cat] ? '<div class="fld" style="margin-top:8px"><div class="sn-lb">' + bEsc(SN.CAT(cat).name) + ' — 하위 항목</div>'
             + '<div class="sn-subs" style="margin:0">'
               + '<button class="sn-sub' + ((n.sub || '') ? '' : ' sel') + '" type="button" data-action="sn-ed-sub" data-v="">전체</button>'
               + SUBS[cat].map(function(v){
                   return '<button class="sn-sub' + ((n.sub || '') === v ? ' sel' : '') + '" type="button" data-action="sn-ed-sub" data-v="' + bEsc(v) + '">' + bEsc(v) + '</button>';
                 }).join('')
-            + '</div></div>' : '')
+            + '</div></div>' : ''))
         + '<div class="snb-lb">상태</div>'
         + '<div class="sn-statpick" id="snEStat">'
           + ['prep','done','hold'].map(function(k){

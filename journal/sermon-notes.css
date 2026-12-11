@@ -481,6 +481,9 @@ body.rg-drag .sn-gcard.rg-el{transition:none!important;z-index:80;opacity:1;touc
 .sn-sub{flex:0 0 auto;height:26px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);
   background:rgba(255,255,255,.045);font-size:11px;font-weight:750;color:var(--ink-2);white-space:nowrap}
 .sn-sub.sel{background:rgba(232,176,75,.16);border-color:rgba(232,176,75,.5);color:var(--amber-2)}
+/* 강해 설교 — 66권은 옆으로 밀지 않고 줄바꿈해 한눈에 보이게 (2026-12-11) */
+.sn-books{display:flex;flex-wrap:wrap;gap:5px;padding:0 0 10px}
+.sn-books .sn-sub{height:24px;padding:0 8px;font-size:10.5px}
 
 /* 허브 전체 찾기 */
 .sn-hq-n{font-size:11px;font-weight:750;color:var(--ink-3);margin:0 0 6px}
