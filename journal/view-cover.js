@@ -51,7 +51,7 @@ var CV_OPS=[
   {k:'녹음 받아쓰기', v:'오픈AI gpt-transcribe',                 m:'분당 약 6원 · 60분 약 370원 · 40분 설교 약 250원'}
 ];
 /* GitHub 한 줄 — 한 줄로 나오고, 누르면 펼쳐진다 (2026-12-11 목사님 지시) */
-var CV_GH={k:'GitHub', v:'깃허브 페이지 aichurchsystem.github.io',
+var CV_GH={k:'GitHub', v:'깃허브에 올려 배포 · 무료',
   m:['앱 화면은 깃허브 저장소 aichurchsystem/Church 에서 나옵니다',
      '목회 일지 주소 aichurchsystem.github.io/Church/journal — 다른 앱도 모두 같은 곳에서 나옵니다',
      '사이트 1GB · 한 시간 열 번 · 한 달 100GB 전송까지 무료',
