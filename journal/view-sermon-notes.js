@@ -1178,6 +1178,9 @@ SN.openRead = function(id, opt){
         + '</div>'
         + (n.big ? '<div class="sn-r-big"><span class="lb">빅 아이디어</span>'+esc(n.big)+'</div>' : '')
         + (n.key ? '<div class="sn-r-key"><span class="lb">핵심 문장</span>'+esc(n.key)+'</div>' : '')
+        /* 2026-12-11 목사님 지시 — 강단 화면에도 FCF·그리스도 연결을 보이게 */
+        + (n.fcf ? '<div class="sn-r-big"><span class="lb">FCF · 타락한 상태의 초점</span>'+esc(n.fcf)+'</div>' : '')
+        + (n.christ ? '<div class="sn-r-key"><span class="lb">그리스도 연결</span>'+esc(n.christ)+'</div>' : '')
         + scriptureHTML(n)
         + '<div class="sn-r-body sn-body sn-doc'+(RS.font==='sans'?' sans':' serif')+'">'
           + (bodyHTML || '<div class="sn-r-empty">아직 원고가 없습니다.<br>오른쪽 위 <b>편집</b>을 눌러 써 넣으세요.</div>')
