@@ -60,8 +60,8 @@
    2026-11-27 13:2x 차량 정보 링크(?car=) 채우기 추가: V=20261127L, CACHE=mj-v26
    2026-11-26: 네비게이션·앱 셸은 HTTP 캐시를 건너뛰고 늘 새로 받는다.
    (옛 화면이 남거나 304가 섞여 빈 화면이 되던 문제를 막는다) */
-const V='20261211A';
-const CACHE='mj-v124';
+const V='20261211B';
+const CACHE='mj-v125';
 /* 성경 본문(개역한글 4.4MB)은 따로 담는다 — 이 덩어리가 실패해도 앱 화면 캐시는 그대로 남는다 */
 const BIBLE_CACHE='mj-bible-v1';
 const BIBLE_FILES=['./assets/bible/krv.json'];

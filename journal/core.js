@@ -590,7 +590,8 @@ App.ACT={
 App.dragOrder=function(box,itemSel,keyAttr,onEnd){
   if(!box||box._rg)return;
   box._rg=1;
-  var HOLD=2000, st=null, lp=null, sx=0, sy=0, pend=null, armT=null;
+  /* 2026-12-11 목사님이 아직 길다고 하셔서 1.2초로 (이전 2초) */
+  var HOLD=1200, st=null, lp=null, sx=0, sy=0, pend=null, armT=null;
   function itemOf(t){var el=t&&t.closest?t.closest(itemSel):null;return (el&&box.contains(el))?el:null}
   function items(){return Array.prototype.slice.call(box.querySelectorAll(itemSel))}
   function stopHold(){if(lp){clearTimeout(lp);lp=null}if(armT){clearTimeout(armT);armT=null}if(pend)pend.classList.remove('rg-arm');pend=null}
