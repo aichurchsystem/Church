@@ -640,6 +640,8 @@ function dvItem(v, cls){
     + (isOn ? '본문 접기' : '본문 전문 보기') + '</button>';
   if(sermon) toggles += '<button class="sn-dv-tg' + (isOn ? ' main' : '') + '" type="button" data-dvfold="sermon"'
     + ' data-lb-closed="설교문 보기" data-lb-open="설교문 접기">설교문 보기</button>';
+  /* 강단 화면 — 화면 가득 큰 글씨로 원고를 띄운다 (2026-12-11 목사님 지시) */
+  if(sermon || gae) toggles += '<button class="sn-dv-tg pulpit" type="button" data-pulpit="' + esc(v.date) + '">강단 화면</button>';
 
   return '<div class="sn-dv-it ' + cls + '">'
     + '<div class="dh"><b>' + esc(dvDayText(v.date)) + '</b>'
@@ -717,6 +719,132 @@ function bindDawn(el){
     b.textContent = open ? opened : closed;
   };
   el.addEventListener('click', el._dvFold);
+  bindPulpit(el);
+}
+
+/* ── 강단 화면 (2026-12-11) ─────────────────────────────────────────
+   설교 노트의 「설교문 보기」는 폰에서 글씨가 작아 강단에 들고 갈 수 없다.
+   그래서 그 원고를 화면 가득 큰 글씨로 띄우는 화면을 따로 둔다.
+   · 위 도구줄: 닫기 · 글씨 크기(가− 가+) · 본문/설교문 바꾸기
+   · 아래: 이전/다음 쪽으로 넘기는 큰 버튼 (한 번에 화면만큼)
+   · 글씨 크기는 폰에 기억한다 (mj.pulpitFont.v1) */
+var SP_MAX = 44, SP_MIN = 16;
+function spFont(){
+  var v = 0;
+  try{ v = parseInt(localStorage.getItem('mj.pulpitFont.v1'), 10) }catch(e){}
+  return (!v || v < SP_MIN || v > SP_MAX) ? 27 : v;
+}
+function spSetFont(px){
+  px = Math.max(SP_MIN, Math.min(SP_MAX, px));
+  try{ localStorage.setItem('mj.pulpitFont.v1', String(px)) }catch(e){}
+  var b = document.getElementById('spBody');
+  if(b) b.style.fontSize = px + 'px';
+  var n = document.getElementById('spSize');
+  if(n) n.textContent = Math.round(px * 0.75) + 'pt';
+}
+function spFind(date){
+  var arr = dawnVerses();
+  for(var i=0;i<arr.length;i++) if(arr[i].date === date) return arr[i];
+  return null;
+}
+/* 원고 한 줄 한 줄을 강단용으로 — 소제목은 크게, 문단은 그대로 */
+function spSermonHTML(v){
+  var t = String(v.sermon || '').trim();
+  if(!t) return '<div class="sp-none">이 날 설교문이 아직 없습니다.</div>';
+  return t.split(/\r?\n/).map(function(line){
+    var s = line.trim(); if(!s) return '';
+    if(/^#{1,3}\s/.test(s)) return '<div class="sp-h">' + esc(s.replace(/^#{1,3}\s+/, '')) + '</div>';
+    return '<p class="sp-p">' + esc(s) + '</p>';
+  }).join('');
+}
+function spBodyHTML(v){
+  var t = String(v.gae || '').trim();
+  if(!t) return '<div class="sp-none">이 날 본문 전문이 아직 없습니다.</div>';
+  return t.split(/\r?\n/).map(function(line){
+    var s = line.trim(); if(!s) return '';
+    var m = s.match(/^(\d+)\s+([\s\S]+)$/);
+    return m ? '<p class="sp-p"><b class="sp-vn">' + esc(m[1]) + '</b>' + esc(m[2]) + '</p>'
+             : '<p class="sp-p">' + esc(s) + '</p>';
+  }).join('');
+}
+function spRender(v, mode){
+  var box = document.getElementById('spBody'); if(!box) return;
+  box.setAttribute('data-mode', mode);
+  box.innerHTML = mode === 'gae' ? spBodyHTML(v) : spSermonHTML(v);
+  box.scrollTop = 0;
+  var tb = document.getElementById('spMode');
+  if(tb) tb.textContent = mode === 'gae' ? '설교문' : '본문';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sp-page]'), function(b){ b.style.display = 'flex' });
+  spSetFont(spFont());
+}
+function spOpen(date){
+  var v = spFind(date); if(!v) return;
+  var old = document.getElementById('snPulpit'); if(old) old.parentNode.removeChild(old);
+  var d = App.dateObj(date);
+  var html = '<div class="sn-pulpit" id="snPulpit">'
+    + '<div class="sp-top">'
+      + '<button class="sp-x" type="button" data-sp="close" aria-label="닫기">×</button>'
+      + '<div class="sp-meta"><b>' + esc(String(v.passage || '')) + '</b>'
+        + '<i>' + esc(dvDayText(date)) + (String(v.title||'').trim() ? ' · ' + esc(String(v.title).trim()) : '') + '</i></div>'
+      + '<div class="sp-tool">'
+        + '<button type="button" data-sp="minus" aria-label="글씨 작게">가−</button>'
+        + '<span id="spSize">' + Math.round(spFont()*0.75) + 'pt</span>'
+        + '<button type="button" data-sp="plus" aria-label="글씨 크게">가+</button>'
+        + '<button type="button" id="spMode" data-sp="mode">' + (v.sermon ? '본문' : '설교문') + '</button>'
+      + '</div>'
+    + '</div>'
+    + '<div class="sp-body" id="spBody"></div>'
+    + '<button class="sp-page up" type="button" data-sp-page="-1" aria-label="위로">▲</button>'
+    + '<button class="sp-page dn" type="button" data-sp-page="1" aria-label="아래로">▼</button>'
+  + '</div>';
+  var wrap = document.createElement('div');
+  wrap.innerHTML = html;
+  var ov = wrap.firstChild;
+  document.body.appendChild(ov);
+  document.documentElement.classList.add('sp-lock');
+  spRender(v, v.sermon ? 'sermon' : 'gae');
+  ov.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-sp],[data-sp-page]') : null;
+    if(!b){ return }
+    var pg = b.getAttribute('data-sp-page');
+    if(pg){
+      var box = document.getElementById('spBody');
+      if(box) box.scrollBy({top: (box.clientHeight - 40) * (+pg), behavior: 'smooth'});
+      return;
+    }
+    var k = b.getAttribute('data-sp');
+    if(k === 'close') { spClose(); return }
+    if(k === 'minus') { spSetFont(spFont() - 2); return }
+    if(k === 'plus')  { spSetFont(spFont() + 2); return }
+    if(k === 'mode')  { spRender(v, document.getElementById('spBody').getAttribute('data-mode') === 'gae' ? 'sermon' : 'gae'); return }
+  });
+  /* 화면 꺼짐 방지 — 강단에서는 손대지 않고 세워 둔다 */
+  try{
+    if(navigator.wakeLock && navigator.wakeLock.request){
+      navigator.wakeLock.request('screen').then(function(l){ ov._wl = l }).catch(function(){});
+    }
+  }catch(e){}
+}
+function spClose(){
+  var ov = document.getElementById('snPulpit');
+  if(ov){
+    try{ if(ov._wl) ov._wl.release() }catch(e){}
+    ov.parentNode.removeChild(ov);
+  }
+  document.documentElement.classList.remove('sp-lock');
+}
+function bindPulpit(){
+  if(window._spBound) return;
+  window._spBound = true;
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-pulpit]') : null;
+    if(!b) return;
+    e.preventDefault();
+    spOpen(b.getAttribute('data-pulpit'));
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') spClose();
+  });
 }
 
 function renderList(){

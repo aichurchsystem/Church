@@ -1148,3 +1148,39 @@ body.rg-drag .sn-gcard.rg-el{transition:none!important;z-index:80;opacity:1;touc
   .sn-dv-it .gv b{flex:0 0 13px;font-size:10px;padding-top:5px}
   .sn-dv-it .sp{font-size:12.5px}
 }
+
+/* ── 강단 화면 (2026-12-11) — 화면 가득 큰 글씨로 원고를 띄운다 ── */
+html.sp-lock,html.sp-lock body{overflow:hidden}
+.sn-dv-tg.pulpit{border-color:rgba(232,176,75,.62);background:rgba(232,176,75,.2);color:#ffe1a4;font-weight:800}
+.sn-pulpit{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;
+  background:#0b0e13;color:#f2f5f8;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.sp-top{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 12px;
+  padding-top:calc(10px + env(safe-area-inset-top));background:#12161d;border-bottom:1px solid #232a35}
+.sp-top .sp-x{flex:0 0 auto;width:36px;height:36px;border-radius:10px;border:1px solid #2c343f;
+  background:#1a2029;color:#cfd8e3;font-size:22px;line-height:1;font-weight:700}
+.sp-top .sp-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;overflow:hidden}
+.sp-top .sp-meta b{font-size:14px;font-weight:800;color:#ffe1a4;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-top .sp-meta i{font-style:normal;font-size:10.5px;font-weight:700;color:#8d9aab;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-tool{flex:0 0 auto;display:flex;align-items:center;gap:5px}
+.sp-tool button{height:34px;min-width:34px;padding:0 9px;border-radius:9px;border:1px solid #2c343f;
+  background:#1a2029;color:#dbe4ef;font-size:13px;font-weight:800}
+.sp-tool button:active{background:#242c37}
+.sp-tool #spSize{min-width:38px;text-align:center;font-size:11px;font-weight:800;color:#9aa7b7;
+  font-variant-numeric:tabular-nums}
+.sp-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:22px 20px 120px;font-size:27px;line-height:1.72;letter-spacing:-.01em;word-break:keep-all;
+  color:#f4f7fa;overscroll-behavior:contain}
+.sp-body .sp-p{margin:0 0 .72em;font-weight:500}
+.sp-body .sp-h{margin:1.1em 0 .5em;font-size:.86em;font-weight:800;color:#f0c168;letter-spacing:-.02em}
+.sp-body .sp-h:first-child{margin-top:0}
+.sp-body .sp-vn{display:inline-block;min-width:1.5em;margin-right:.35em;color:#f0c168;
+  font-size:.62em;font-weight:800;vertical-align:.18em;font-variant-numeric:tabular-nums}
+.sp-body .sp-none{font-size:.62em;color:#7d8a9b;line-height:1.8}
+.sp-page{position:fixed;right:12px;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid #2c343f;background:rgba(26,32,41,.86);
+  color:#cfd8e3;font-size:16px;z-index:9001;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.sp-page.up{bottom:calc(84px + env(safe-area-inset-bottom))}
+.sp-page.dn{bottom:calc(20px + env(safe-area-inset-bottom))}
+.sp-page:active{background:#2b3441}
+@media (max-width:400px){.sp-body{padding:18px 16px 120px}}
