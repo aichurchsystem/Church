@@ -1,9 +1,11 @@
 /* 미운 오리 오디오북 — 서비스워커
    · 앱 화면(첫 화면·표지·아이콘)은 미리 받아 두어 오프라인에서도 목록이 뜬다.
-   · 음원은 처음 들은 트랙을 받으면서 그대로 저장해, 다음부터는 데이터 없이도 들린다. */
-const V = "v1";
+   · 음원은 그대로 네트워크로 흘려보낸다(재생이 막히지 않게).
+   · 앱에서 '오프라인 저장'을 누르면 그 음원이 이 캐시에 들어오고,
+     그다음부터는 데이터 없이도 재생된다. */
+const V = "v2";
 const CORE = "mo-core-" + V;
-const AUDIO = "mo-audio-" + V;
+const AUDIO = "mo-audio-v1";          // 음원 캐시는 앱 버전이 바뀌어도 그대로 둔다
 const CORE_FILES = [
   "./", "./index.html", "./manifest.json", "./cover.jpg",
   "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./apple-touch-icon.png"
@@ -53,29 +55,12 @@ self.addEventListener("fetch", e => {
   );
 });
 
-/* 음원: 저장된 것이 있으면 구간(206)으로 잘라 주고,
-   없으면 처음부터 한 번에 받아 재생하면서 통째로 저장한다. */
+/* 저장된 음원이면 구간(206)으로 잘라 주고, 아니면 네트워크로 그대로 넘긴다. */
 async function audio(req) {
-  const cache = await caches.open(AUDIO);
-  const hit = await cache.match(req.url);
-  if (hit) return slice(hit, req.headers.get("range"));
-
-  const range = req.headers.get("range");
-  const fromStart = !range || /^bytes=0-/.test(range);
-  if (!fromStart) return fetch(req);   // 중간부터 찾는 요청은 그대로 네트워크로
-
-  try {
-    const res = await fetch(req.url, { cache: "no-cache" });
-    if (res.status === 200) {
-      const copy = res.clone();
-      cache.put(req.url, copy).catch(() => {});
-    }
-    return res;
-  } catch (err) {
-    const again = await cache.match(req.url);
-    if (again) return slice(again, range);
-    return new Response("", { status: 503, statusText: "offline" });
-  }
+  let hit = null;
+  try { hit = await (await caches.open(AUDIO)).match(req.url); } catch (e) {}
+  if (!hit) return fetch(req);
+  return slice(hit, req.headers.get("range"));
 }
 
 async function slice(hit, range) {

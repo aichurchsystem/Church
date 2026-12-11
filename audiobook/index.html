@@ -42,7 +42,7 @@ button{font-family:inherit}
   background:linear-gradient(90deg,transparent,var(--line))}
 .eyebrow::after{background:linear-gradient(90deg,var(--line),transparent)}
 
-.cover{position:relative;display:block;margin:0 auto;width:auto;height:clamp(148px,25.5svh,246px);
+.cover{position:relative;display:block;margin:0 auto;width:min(52vw,220px);
   aspect-ratio:2/3;border-radius:3px;overflow:hidden;
   box-shadow:0 26px 46px -18px rgba(0,0,0,.86),0 6px 18px rgba(0,0,0,.55),
     0 0 0 1px rgba(201,169,97,.34),0 0 42px rgba(201,169,97,.09)}
@@ -60,11 +60,11 @@ h1{margin:6px 0 0;font-weight:600;font-size:clamp(25px,7vw,31px);letter-spacing:
   background:linear-gradient(140deg,#e9d09a 0%,#cbaa63 46%,#a9863e 100%);
   color:#211707;box-shadow:0 14px 26px -12px rgba(201,169,97,.55),inset 0 1px 0 rgba(255,255,255,.42)}
 .main:active{transform:translateY(1px)}
-.main .txt{flex:1;min-width:0}
-.main .l1{font-size:10px;letter-spacing:.24em;opacity:.7;font-weight:600}
-.main .l2{margin-top:3px;font-size:14.5px;font-weight:700;letter-spacing:-.01em;
+.main .txt{flex:1;min-width:0;display:block}
+.main .l1{display:block;font-size:10px;letter-spacing:.24em;opacity:.7;font-weight:600}
+.main .l2{display:block;margin-top:3px;font-size:14.5px;font-weight:700;letter-spacing:-.01em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.main .l3{margin-top:2px;font-size:11px;opacity:.66;letter-spacing:.02em;
+.main .l3{display:block;margin-top:2px;font-size:11px;opacity:.66;letter-spacing:.02em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .main .ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
   background:#171006;color:var(--gold-l);box-shadow:inset 0 0 0 1px rgba(232,205,147,.3)}
@@ -105,9 +105,9 @@ h1{margin:6px 0 0;font-weight:600;font-size:clamp(25px,7vw,31px);letter-spacing:
 .listbar{display:flex;align-items:center;gap:10px;width:100%;margin-top:18px;padding:14px 2px;
   border:0;border-top:1px solid rgba(241,233,217,.08);background:none;color:var(--cream);
   text-align:left;cursor:pointer}
-.listbar .k{flex:1;min-width:0}
-.listbar .k1{font-size:12.5px;font-weight:600;letter-spacing:.02em}
-.listbar .k2{margin-top:2px;font-size:10.5px;color:var(--mut2);letter-spacing:.04em;
+.listbar .k{flex:1;min-width:0;display:block}
+.listbar .k1{display:block;font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.listbar .k2{display:block;margin-top:2px;font-size:10.5px;color:var(--mut2);letter-spacing:.04em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .listbar .cv{color:var(--gold);font-size:13px;opacity:.85}
 .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);
@@ -133,6 +133,11 @@ h1{margin:6px 0 0;font-weight:600;font-size:clamp(25px,7vw,31px);letter-spacing:
 #sheet .ph .t{flex:1;font-size:12px;letter-spacing:.2em;color:var(--gold)}
 #sheet .ph .t small{display:block;margin-top:3px;font-size:10px;letter-spacing:.06em;color:var(--mut2)}
 #sheet .ph button{width:34px;height:34px;border:0;background:none;color:var(--mut);font-size:22px;line-height:1;cursor:pointer}
+.savebar{display:flex;align-items:center;gap:10px;padding:0 20px 12px}
+.savebar button{height:32px;padding:0 13px;border-radius:16px;border:1px solid rgba(201,169,97,.32);
+  background:rgba(201,169,97,.07);color:var(--gold-l);font-size:11.5px;letter-spacing:.03em;cursor:pointer}
+.savebar button:disabled{opacity:.55}
+.savebar .info{font-size:10px;color:var(--mut2);letter-spacing:.04em}
 #sheet .rows{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 12px 16px}
 .row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 8px;border:0;border-radius:10px;
   background:none;color:var(--cream);text-align:left;cursor:pointer}
@@ -155,12 +160,12 @@ h1{margin:6px 0 0;font-weight:600;font-size:clamp(25px,7vw,31px);letter-spacing:
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
 @media (max-height:700px){
-  .cover{height:clamp(128px,21svh,190px)}
+  .cover{width:min(42vw,168px)}
   h1{font-size:23px}
   .eyebrow{margin:11px 0 9px}
 }
 @media (min-width:600px){
-  .cover{height:clamp(200px,32svh,300px)}
+  .cover{width:min(30vw,220px)}
   #app{padding-left:28px;padding-right:28px}
 }
 </style>
@@ -226,6 +231,10 @@ h1{margin:6px 0 0;font-weight:600;font-size:clamp(25px,7vw,31px);letter-spacing:
     <div class="ph">
       <div class="t">트랙 목록<small>순서대로 이어서 들립니다 · 18트랙</small></div>
       <button id="closeList" aria-label="닫기">×</button>
+    </div>
+    <div class="savebar">
+      <button id="saveBtn">오프라인 저장</button>
+      <span class="info" id="saveInfo">확인 중…</span>
     </div>
     <div class="rows" id="rows"></div>
   </div>
@@ -489,6 +498,60 @@ if ("mediaSession" in navigator){
     else au.currentTime = d.seekTime;
     paint();
   });
+}
+
+/* ── 오프라인 저장 ── */
+const AUDIO_CACHE = "mo-audio-v1";
+let saving = false;
+const saveBtn = $("#saveBtn"), saveInfo = $("#saveInfo");
+
+function savedCount(){
+  return caches.open(AUDIO_CACHE).then(c => c.keys()).then(keys => {
+    const have = new Set(keys.map(k => k.url));
+    return TRACKS.filter(t => have.has(new URL(t.src, location.href).href)).length;
+  }).catch(() => 0);
+}
+function showSaved(n){
+  saveBtn.textContent = n >= TRACKS.length ? "저장 완료" : "오프라인 저장";
+  saveBtn.disabled = n >= TRACKS.length;
+  saveInfo.textContent = n >= TRACKS.length
+    ? "18/18 · 데이터 없이 들을 수 있습니다"
+    : (n ? "저장됨 " + n + "/18 · 전체 약 213MB" : "전체 18개 · 약 213MB");
+}
+if (!("caches" in window) || location.protocol !== "https:") {
+  document.querySelector(".savebar").style.display = "none";
+} else {
+  savedCount().then(showSaved);
+  saveBtn.onclick = async () => {
+    if (saving) return;
+    const left = TRACKS.length - await savedCount();
+    if (left <= 0) return;
+    if (!confirm("남은 음원 " + left + "개를 휴대폰에 저장할까요?\n약 " + Math.round(left * 213 / 18) + "MB · 와이파이에서 받는 것이 좋습니다")) return;
+    saving = true; saveBtn.disabled = true;
+    try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch(e){}
+    const c = await caches.open(AUDIO_CACHE);
+    let done = 0;
+    for (const t of TRACKS) {
+      const url = new URL(t.src, location.href).href;
+      try {
+        if (!(await c.match(url))) {
+          const res = await fetch(url, { cache: "reload" });
+          if (!res.ok) throw new Error("http " + res.status);
+          const buf = await res.arrayBuffer();
+          await c.put(url, new Response(buf, {
+            headers: { "Content-Type": "audio/mpeg", "Content-Length": String(buf.byteLength) }
+          }));
+        }
+        done++;
+      } catch (e) { /* 한 트랙이 실패해도 다음으로 */ }
+      saveBtn.textContent = "저장 중 " + done + "/18";
+      saveInfo.textContent = Math.round(done * 100 / TRACKS.length) + "%";
+    }
+    saving = false;
+    const n = await savedCount();
+    showSaved(n);
+    toast(n >= TRACKS.length ? "18개 모두 저장했습니다" : n + "개 저장했습니다 · 다시 눌러 이어 받으세요");
+  };
 }
 
 /* ── 설치 안내 ── */
