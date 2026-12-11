@@ -50,37 +50,35 @@ var CV_OPS=[
   {k:'서버 저장',  v:'구글 파이어베이스 · gv-church-history',   m:'무료 1GB · 하루 읽기 5만 건 (설교문 수만 편)'},
   {k:'녹음 받아쓰기', v:'오픈AI gpt-transcribe',                 m:'분당 약 6원 · 60분 약 370원 · 40분 설교 약 250원'}
 ];
-/* GitHub 한 줄 — 한 줄로 나오고, 누르면 펼쳐진다 (2026-12-11 목사님 지시) */
-var CV_GH={k:'GitHub', v:'깃허브에 올려 배포 · 무료',
+/* 운영 구조 안내 — 제목 한 줄만 보이고, 누르면 전부 펼쳐진다 (2026-12-11 목사님 지시)
+   "목회 일지 앱은 이렇게 움직입니다라고만 써주고 내가 누르면 옆에 펼침을 누르면 이 내용이 쫙 보이게" */
+var CV_GH={k:'GitHub', v:'깃허브 페이지 aichurchsystem.github.io — 모든 앱이 여기서 나옵니다',
   m:['앱 화면은 깃허브 저장소 aichurchsystem/Church 에서 나옵니다',
-     '목회 일지 주소 aichurchsystem.github.io/Church/journal — 다른 앱도 모두 같은 곳에서 나옵니다',
+     '목회 일지 주소 aichurchsystem.github.io/Church/journal',
      '사이트 1GB · 한 시간 열 번 · 한 달 100GB 전송까지 무료',
      '작업 시간은 공개 저장소 무제한, 비공개는 한 달 2,000분']};
-var cvGhOpen=false;
-function cvGhHTML(){
-  return '<button type="button" class="cv-gh-t" aria-expanded="'+(cvGhOpen?'true':'false')+'" onclick="cvGhToggle()">'
-    +'<b>'+cvEsc(cvTv('cover.ops.gh.k', CV_GH.k))+'</b>'
-    +'<span>'+cvTv('cover.ops.gh.v', cvEsc(CV_GH.v))+'</span>'
-    +'<em aria-hidden="true">'+(cvGhOpen?'▴':'▾')+'</em></button>'
-    +'<div class="cv-gh-b'+(cvGhOpen?' on':'')+'">'
-    + CV_GH.m.map(function(t,i){return '<div>'+cvTv('cover.ops.gh.m'+i, cvEsc(t))+'</div>'}).join('')
-    +'</div>';
-}
+var cvOpsOpen=false;
 function cvGhToggle(){
-  cvGhOpen=!cvGhOpen;
-  var t=document.querySelector('.cv-gh-t'); if(t){t.setAttribute('aria-expanded',cvGhOpen?'true':'false');var e=t.querySelector('em');if(e)e.textContent=cvGhOpen?'▴':'▾'}
-  var b=document.querySelector('.cv-gh-b'); if(b)b.classList.toggle('on',cvGhOpen);
+  cvOpsOpen=!cvOpsOpen;
+  var t=document.querySelector('.cv-ops-h'), b=document.querySelector('.cv-ops-b');
+  if(t){t.setAttribute('aria-expanded',cvOpsOpen?'true':'false');var e=t.querySelector('em');if(e)e.textContent=cvOpsOpen?'▴':'▾'}
+  if(b)b.classList.toggle('on',cvOpsOpen);
 }
 function cvOpsHTML(){
+  var rows=CV_OPS.map(function(r,i){
+      return '<div class="cv-ops-r"><b>'+cvEsc(cvTv('cover.ops.'+i+'.k', cvEsc(r.k)))+'</b>'
+        +'<span>'+cvTv('cover.ops.'+i+'.v', cvEsc(r.v))+'</span>'
+        +'<i>'+cvTv('cover.ops.'+i+'.m', cvEsc(r.m))+'</i></div>';
+    }).join('')
+    +'<div class="cv-ops-r cv-gh-r"><b>'+cvEsc(cvTv('cover.ops.gh.k', CV_GH.k))+'</b>'
+    +'<span>'+cvTv('cover.ops.gh.v', cvEsc(CV_GH.v))+'</span></div>'
+    + CV_GH.m.map(function(t,i){return '<div class="cv-ops-sub">'+cvTv('cover.ops.gh.m'+i, cvEsc(t))+'</div>'}).join('');
   return '<div class="cv-ops" aria-label="목회 일지 운영 구조">'
-    + '<div class="cv-ops-h">'+cvEsc(cvT('cover.ops.h','이렇게 움직입니다'))+'</div>'
-    + CV_OPS.map(function(r,i){
-        return '<div class="cv-ops-r"><b>'+cvEsc(cvTv('cover.ops.'+i+'.k', cvEsc(r.k)))+'</b>'
-          +'<span>'+cvTv('cover.ops.'+i+'.v', cvEsc(r.v))+'</span>'
-          +'<i>'+cvTv('cover.ops.'+i+'.m', cvEsc(r.m))+'</i></div>';
-      }).join('')
-    + cvGhHTML()
-    + '</div>';
+    +'<button type="button" class="cv-ops-h" aria-expanded="'+(cvOpsOpen?'true':'false')+'" onclick="cvGhToggle()">'
+    +'<span>'+cvEsc(cvT('cover.ops.h','목회 일지 앱은 이렇게 움직입니다'))+'</span>'
+    +'<em aria-hidden="true">'+(cvOpsOpen?'▴':'▾')+'</em></button>'
+    +'<div class="cv-ops-b'+(cvOpsOpen?' on':'')+'">'+rows+'</div>'
+    +'</div>';
 }
 
 /* 표지에 들어갈 오늘 숫자 — 하나씩 따로 계산해서 하나가 틀려도 나머지는 나온다 */
@@ -189,7 +187,7 @@ function renderCover(){
   App.txDef('cover.foot','글로벌비전교회 · 서울 광진구 구의강변로3가길 33 상가 2층 · gvch.kr','맨 아래 주소줄','cover');
 
   App.txSection('coverOps','표지 · 이렇게 움직입니다','앱 구조·서버·녹음 안내 네 줄 (관리자에서 직접 고칩니다)');
-  App.txDef('cover.ops.h','이렇게 움직입니다','영역 제목','coverOps');
+  App.txDef('cover.ops.h','목회 일지 앱은 이렇게 움직입니다','영역 제목','coverOps');
   CV_OPS.forEach(function(r,i){
     App.txDef('cover.ops.'+i+'.k', r.k, '이름 '+(i+1), 'coverOps');
     App.txDef('cover.ops.'+i+'.v', r.v, '값 '+(i+1), 'coverOps');

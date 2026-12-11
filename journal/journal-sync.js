@@ -708,6 +708,16 @@ function style(){
       }
     }catch(e){}
     paint();
+    /* 화면이 새로 그려져 표시 자리가 생기면(편집기를 열 때 등) 그때도 글자를 채운다.
+       개수가 바뀔 때만 칠하므로 잦은 화면 변경에도 부담이 없다. */
+    try{
+      var lastN=document.querySelectorAll('[data-jsync]').length;
+      var mo=new MutationObserver(function(){
+        var n=document.querySelectorAll('[data-jsync]').length;
+        if(n!==lastN){lastN=n;paint()}
+      });
+      mo.observe(document.documentElement,{childList:true,subtree:true});
+    }catch(e){}
     setTimeout(function(){ if(!D()){setTimeout(function(){check(true)},2500);return} check() },1200);
     setInterval(function(){if(!document.hidden)check()},POLL_MS);
     document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
