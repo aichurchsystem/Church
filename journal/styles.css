@@ -1808,12 +1808,12 @@ body.is-home .cover-back{display:grid}
 
 /* 들어가기 · 안내 · 로고 · 주소 */
 .cv-go{display:flex;align-items:center;justify-content:center;gap:6px;height:50px;border-radius:14px;
-  font-size:16px;font-weight:800;letter-spacing:-.02em;color:#24180a;
-  background:linear-gradient(150deg,#f9dda3,#e6ae43 70%,#d99a2f);
-  box-shadow:0 14px 28px rgba(224,166,60,.3), inset 0 1px 0 rgba(255,255,255,.6);
+  font-size:16px;font-weight:800;letter-spacing:-.02em;color:#fff6f2;
+  background:linear-gradient(150deg,#e8543f,#cf2f22 70%,#ad1f16);
+  box-shadow:0 14px 28px rgba(206,54,38,.34), inset 0 1px 0 rgba(255,255,255,.35);
   transition:transform .05s ease,filter .05s ease,box-shadow .05s ease}
 .cv-go:active,.cv-go.is-press{transform:scale(.96);filter:brightness(.9);
-  box-shadow:0 6px 14px rgba(224,166,60,.24), inset 0 1px 0 rgba(255,255,255,.5)}
+  box-shadow:0 6px 14px rgba(206,54,38,.26), inset 0 1px 0 rgba(255,255,255,.3)}
 .cv-go svg{width:17px;height:17px}
 .cv-hint{margin:-2px 0 0;text-align:center;font-size:11px;font-weight:600;color:#8a99ae}
 .cv-brand{display:flex;align-items:center;justify-content:center;gap:11px;padding-top:4px}
@@ -2767,3 +2767,14 @@ body:not(.is-cover) .nav-back{display:grid}
 .ma-list em{font-style:normal;font-size:10px;font-weight:800;color:#e8b04b;
   white-space:nowrap;font-variant-numeric:tabular-nums}
 
+
+/* 녹음하면서 원고 보기 (2026-12-11 목사님 지시) */
+.rec-doc{margin:10px 12px 0;border:1px solid rgba(232,176,75,.28);border-radius:14px;overflow:hidden;
+  background:rgba(255,255,255,.03)}
+.rec-doc-h{display:flex;align-items:center;gap:8px;padding:9px 12px;background:rgba(232,176,75,.12);
+  font-size:12px;font-weight:800;color:#f3c264}
+.rec-doc-h span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec-doc-h button{border:0;background:transparent;color:#f3c264;font-size:12px;font-weight:800;padding:2px 4px}
+.rec-doc-b{max-height:46vh;overflow:auto;padding:12px 14px;white-space:pre-wrap;word-break:keep-all;
+  font-size:15px;line-height:1.72;color:#e6edf5;-webkit-overflow-scrolling:touch}
+.rec-doc.closed .rec-doc-b{display:none}

@@ -195,6 +195,8 @@ REC.open = function(kind, ownerId, opt){
   RC.kind = kind; RC.ownerId = String(ownerId || ''); RC.label = opt.label || '';
   RC.theme = opt.theme === 'light' ? 'light' : 'dark';
   RC.onClose = opt.onClose || null;
+  RC.text = typeof opt.text === 'function' ? opt.text : (opt.text || '');
+  RC.docOpen = true;
   var el = recOv();
   document.body.appendChild(el);
   el.className = 'sn-ov rec-ov ' + RC.theme;
@@ -236,6 +238,7 @@ function drawRec(){
         + '</div>'
         + '<div class="rec-hint">기기 안에만 저장됩니다 · 화면이 잠기거나 앱을 벗어나면 끊길 수 있습니다. 중요한 녹음은 끝난 뒤 <b>드라이브로 보내기</b>로 내려받아 두세요.</div>'
       + '</div>'
+      + RC.docHTML()
       + '<div class="rec-h2">이곳의 녹음 <span id="recCnt">0</span></div>'
       + '<div class="rec-list" id="recList"><div class="rec-none">불러오는 중입니다…</div></div>'
       + '<div class="rec-foot">녹음 파일은 백업 파일에 들어가지 않습니다 — <b>드라이브로 보내기</b>로 기기에 보관하세요.</div>'
@@ -245,6 +248,18 @@ function drawRec(){
     if(box) box.innerHTML = '<div class="rec-none">녹음을 담을 곳을 열지 못했습니다 — 브라우저 설정에서 저장 공간을 확인해 주세요.</div>';
   });
 }
+
+REC.docHTML = function(){
+  var t = '';
+  try{ t = typeof RC.text === 'function' ? (RC.text() || '') : (RC.text || '') }catch(e){ t = '' }
+  t = String(t || '').trim();
+  if(!t) return '';
+  return '<div class="rec-doc' + (RC.docOpen ? '' : ' closed') + '" id="recDoc">'
+    + '<div class="rec-doc-h"><span>원고</span>'
+    + '<button type="button" data-action="rec-doc">' + (RC.docOpen ? '접기' : '펼치기') + '</button></div>'
+    + '<div class="rec-doc-b">' + esc(t) + '</div>'
+  + '</div>';
+};
 
 function drawList(list){
   var box = document.getElementById('recList'); if(!box) return;
@@ -549,6 +564,12 @@ REC.recover = function(){
 /* ── 동작 등록 ────────────────────────────────────────────── */
 var RA = App.ACT = App.ACT || {};
 RA['rec-close'] = function(){ REC.close() };
+RA['rec-doc'] = function(){
+  RC.docOpen = !RC.docOpen;
+  var d = document.getElementById('recDoc'); if(!d) return;
+  d.classList.toggle('closed', !RC.docOpen);
+  var b = d.querySelector('button'); if(b) b.textContent = RC.docOpen ? '접기' : '펼치기';
+};
 RA['rec-start'] = function(){ REC.start() };
 RA['rec-pause'] = function(){ REC.pause() };
 RA['rec-resume'] = function(){ REC.resume() };

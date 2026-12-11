@@ -852,6 +852,14 @@ BA['snb-rec'] = function(el){
   REC.open('snote', id, {
     theme:'light',
     label: n && n.title ? n.title : '',
+    text: function(){
+      try{
+        if(window.SNBK && document.getElementById('snbBlocks')){ SNBK.commit(); return SNBK.bodyHTML(ED.blocks, {plain:true}) }
+      }catch(e){}
+      var b = document.getElementById('snEBody');
+      if(b) return b.textContent;
+      return n ? String(n.body || '').replace(/<[^>]*>/g, ' ') : '';
+    },
     onClose: function(){
       /* 녹음 개수가 바뀌었을 수 있으니 화면을 다시 */
       if(prevOpen && id) SN.openPreview(id);
