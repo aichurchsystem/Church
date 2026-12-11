@@ -121,7 +121,7 @@ function cvHTML(){
 
   return '<div class="cv">'
     /* ── 사진(표지) — 여기를 눌렀을 때만 일지로 들어간다. 오늘의 기록 표·운영 안내는 눌러도 그대로 둔다 ── */
-    +'<div class="cv-photo" data-action="enter" role="button" tabindex="0" aria-label="'+cvEsc(cvT('cover.title'))+' — 눌러서 들어가기">'
+    +'<div class="cv-photo">'
       +'<img src="'+ph.src+'" alt="'+cvEsc(ph.alt)+'" style="object-position:'+ph.pos+'" fetchpriority="high">'
       +'<span class="cv-shade" aria-hidden="true"></span>'
       +'<div class="cv-top">'
@@ -184,7 +184,7 @@ function renderCover(){
   App.txDef('cover.title','박재용 목사 목회일지','표지 제목','cover',{rows:2,hint:'길면 두 줄로 나뉩니다'});
   App.txDef('cover.sub','글로벌비전교회 담임 · GV청소년선교회 대표','부제 (직함·소속)','cover');
   App.txDef('cover.head','오늘의 기록','표 머리말','cover');
-  App.txDef('cover.hint','표지를 누르면 오늘의 일지로 들어갑니다','안내 한 줄','cover');
+  App.txDef('cover.hint','들어가기를 누르면 오늘의 일지로 들어갑니다','안내 한 줄','cover');
   App.txDef('cover.btn','들어가기','들어가기 버튼 글자','cover');
   App.txDef('cover.foot','글로벌비전교회 · 서울 광진구 구의강변로3가길 33 상가 2층 · gvch.kr','맨 아래 주소줄','cover');
 
