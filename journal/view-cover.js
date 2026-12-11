@@ -41,6 +41,26 @@ function cvYTHTML(){
   +'</div>';
 }
 
+/* 운영 구조 안내 — 채널 바로 아래 (2026-12-11 목사님 지시)
+   "이 목회 일지에 대한 구조에 대한 설명을 좀 넣어줬으면 좋겠어. 웹서버 어디에 붙였는지,
+    무료는 얼마까지인지, 녹음은 어떤 모델에 몇 분에 얼마인지" */
+var CV_OPS=[
+  {k:'한 앱',     v:'폰·태블릿·PC에 같은 주소로 설치',        m:'기록은 한 곳에 쌓이고 어디서나 같습니다'},
+  {k:'구글 캘린더', v:'하루 세 번(08·14·20시) 자동 맞춤',        m:'일정을 고치면 일지에도 따라옵니다'},
+  {k:'서버 저장',  v:'구글 파이어베이스 · gv-church-history',   m:'무료 1GB · 하루 읽기 5만 건 (설교문 수만 편)'},
+  {k:'녹음 받아쓰기', v:'오픈AI gpt-transcribe',                 m:'분당 약 6원 · 60분 약 370원 · 40분 설교 약 250원'}
+];
+function cvOpsHTML(){
+  return '<div class="cv-ops" aria-label="목회 일지 운영 구조">'
+    + '<div class="cv-ops-h">이렇게 움직입니다</div>'
+    + CV_OPS.map(function(r){
+        return '<div class="cv-ops-r"><b>'+cvEsc(r.k)+'</b>'
+          +'<span>'+cvEsc(r.v)+'</span>'
+          +'<i>'+cvEsc(r.m)+'</i></div>';
+      }).join('')
+    + '</div>';
+}
+
 /* 표지에 들어갈 오늘 숫자 — 하나씩 따로 계산해서 하나가 틀려도 나머지는 나온다 */
 function cvData(){
   var o={}, D=(window.App&&App.D)||{}, today='';
@@ -91,6 +111,7 @@ function cvHTML(){
         +'<h1>'+cvEsc(cvT('cover.title'))+'</h1>'
         +'<p>'+cvEsc(cvT('cover.sub'))+'</p>'
         + cvYTHTML()
+        + cvOpsHTML()
       +'</div>'
     +'</div>'
     /* ── 문서 표 + 들어가기 + 로고 ── */
