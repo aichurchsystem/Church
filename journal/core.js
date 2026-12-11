@@ -590,10 +590,10 @@ App.ACT={
 App.dragOrder=function(box,itemSel,keyAttr,onEnd){
   if(!box||box._rg)return;
   box._rg=1;
-  var HOLD=320, st=null, lp=null, sx=0, sy=0;
+  var HOLD=220, st=null, lp=null, sx=0, sy=0, pend=null;
   function itemOf(t){var el=t&&t.closest?t.closest(itemSel):null;return (el&&box.contains(el))?el:null}
   function items(){return Array.prototype.slice.call(box.querySelectorAll(itemSel))}
-  function stopHold(){if(lp){clearTimeout(lp);lp=null}}
+  function stopHold(){if(lp){clearTimeout(lp);lp=null}pend=null}
   function begin(el,x,y){
     var r=el.getBoundingClientRect();
     st={el:el,gx:x-r.left,gy:y-r.top};
@@ -634,25 +634,31 @@ App.dragOrder=function(box,itemSel,keyAttr,onEnd){
     if(e.touches.length!==1)return stopHold();
     var t=e.touches[0], el=itemOf(e.target);
     if(!el)return;
-    sx=t.clientX; sy=t.clientY; stopHold();
-    lp=setTimeout(function(){lp=null;begin(el,sx,sy)},HOLD);
+    sx=t.clientX; sy=t.clientY; stopHold(); pend=el;
+    lp=setTimeout(function(){lp=null;pend=null;begin(el,sx,sy)},HOLD);
   },{passive:true});
   box.addEventListener('touchmove',function(e){
     var t=e.touches[0]; if(!t)return;
     if(st){if(e.cancelable)e.preventDefault();move(t.clientX,t.clientY);return}
-    if(lp&&(Math.abs(t.clientX-sx)>8||Math.abs(t.clientY-sy)>8))stopHold();
+    if(!pend)return;
+    /* 손가락이 10px 넘게 움직이면 기다리지 않고 바로 끌기 시작한다 (2026-12-11 — 꾹 누른 채 움직이면 바로 이동) */
+    if(Math.abs(t.clientX-sx)>10||Math.abs(t.clientY-sy)>10){
+      var el=pend; stopHold();
+      if(e.cancelable)e.preventDefault();
+      begin(el,sx,sy); move(t.clientX,t.clientY);
+    }
   },{passive:false});
   box.addEventListener('touchend',function(){if(st)end(true);else stopHold()},{passive:true});
   box.addEventListener('touchcancel',function(){end(false)});
   box.addEventListener('mousedown',function(e){
     if(e.button!==0)return;
     var el=itemOf(e.target); if(!el)return;
-    sx=e.clientX; sy=e.clientY; stopHold();
-    lp=setTimeout(function(){lp=null;begin(el,sx,sy)},HOLD);
+    sx=e.clientX; sy=e.clientY; stopHold(); pend=el;
+    lp=setTimeout(function(){lp=null;pend=null;begin(el,sx,sy)},HOLD);
   });
   document.addEventListener('mousemove',function(e){
     if(st){move(e.clientX,e.clientY);return}
-    if(lp&&(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8))stopHold();
+    if(pend&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)){var el=pend;stopHold();begin(el,sx,sy)}
   });
   document.addEventListener('mouseup',function(){if(st)end(true);else stopHold()});
 };
