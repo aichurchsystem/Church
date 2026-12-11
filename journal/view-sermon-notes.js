@@ -1101,7 +1101,9 @@ function readEl(){
   }
   return el;
 }
-var CUR = {note:null, pos:{}, auto:0, wake:null, focus:false, lastTap:0, pulp:0};
+/* 2026-12-11 목사님 지시 — 모든 예배 설교도 새벽예배처럼 강단 화면으로 열린다.
+   처음 열 때부터 강단 모드(pulp=1)로 크게 띄우고, 아래 「강단」 버튼으로 끄면 원래 크기로 돌아간다. */
+var CUR = {note:null, pos:{}, auto:0, wake:null, focus:false, lastTap:0, pulp:1};
 
 SN.openRead = function(id, opt){
   var n = findNote(id); if(!n) return;
