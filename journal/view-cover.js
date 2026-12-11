@@ -52,11 +52,11 @@ var CV_OPS=[
 ];
 function cvOpsHTML(){
   return '<div class="cv-ops" aria-label="목회 일지 운영 구조">'
-    + '<div class="cv-ops-h">이렇게 움직입니다</div>'
-    + CV_OPS.map(function(r){
-        return '<div class="cv-ops-r"><b>'+cvEsc(r.k)+'</b>'
-          +'<span>'+cvEsc(r.v)+'</span>'
-          +'<i>'+cvEsc(r.m)+'</i></div>';
+    + '<div class="cv-ops-h">'+cvEsc(cvT('cover.ops.h','이렇게 움직입니다'))+'</div>'
+    + CV_OPS.map(function(r,i){
+        return '<div class="cv-ops-r"><b>'+cvEsc(cvTv('cover.ops.'+i+'.k', cvEsc(r.k)))+'</b>'
+          +'<span>'+cvTv('cover.ops.'+i+'.v', cvEsc(r.v))+'</span>'
+          +'<i>'+cvTv('cover.ops.'+i+'.m', cvEsc(r.m))+'</i></div>';
       }).join('')
     + '</div>';
 }
@@ -165,6 +165,14 @@ function renderCover(){
   App.txDef('cover.hint','표지를 누르면 오늘의 일지로 들어갑니다','안내 한 줄','cover');
   App.txDef('cover.btn','들어가기','들어가기 버튼 글자','cover');
   App.txDef('cover.foot','글로벌비전교회 · 서울 광진구 구의강변로3가길 33 상가 2층 · gvch.kr','맨 아래 주소줄','cover');
+
+  App.txSection('coverOps','표지 · 이렇게 움직입니다','앱 구조·서버·녹음 안내 네 줄 (관리자에서 직접 고칩니다)');
+  App.txDef('cover.ops.h','이렇게 움직입니다','영역 제목','coverOps');
+  CV_OPS.forEach(function(r,i){
+    App.txDef('cover.ops.'+i+'.k', r.k, '이름 '+(i+1), 'coverOps');
+    App.txDef('cover.ops.'+i+'.v', r.v, '값 '+(i+1), 'coverOps');
+    App.txDef('cover.ops.'+i+'.m', r.m, '설명 '+(i+1), 'coverOps',{rows:2});
+  });
 
   App.txSection('coverTable','표지 정보 표','표의 항목 이름과 값');
   App.txDef('cover.l.date','날짜','항목 이름 · 날짜','coverTable');
