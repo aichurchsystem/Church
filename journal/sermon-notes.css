@@ -211,7 +211,11 @@ body.rg-drag .sn-gcard.rg-el{transition:none!important;z-index:80;opacity:1;touc
   background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);
   white-space:pre-wrap;word-break:keep-all;color:rgba(255,255,255,.86);font-style:normal}
 .sn-read.light .sn-r-scr{background:rgba(0,0,0,.035);border-color:rgba(0,0,0,.08);color:rgba(0,0,0,.8)}
-.sn-r-body{font-size:1em;line-height:1.82;letter-spacing:-.003em;word-break:keep-all;white-space:pre-wrap}
+.sn-r-body{font-size:1em;line-height:1.82;letter-spacing:-.003em;word-break:keep-all;white-space:pre-wrap;
+  text-align:justify;text-justify:inter-word}
+/* 본문 좌우 정렬 — 설교 본문 전체를 양쪽 여백에 맞춘다 */
+.sn-r-body p,.sn-r-body div.snb-p,.sn-doc .snb-p,.sn-doc .snb-li,.sn-doc .snb-oli,
+.snb-doc .snb-p,.snb-doc .snb-li,.snb-doc .snb-oli{text-align:justify;text-justify:inter-word}
 .sn-body.serif{font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","본명조","AppleMyungjo","바탕",Batang,serif}
 .sn-body.sans{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif}
 /* 줄 번갈아 표시 — 첫 문단·첫 절부터 옅게(투명도만 바꿔 색·크기는 그대로) */
