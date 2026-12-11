@@ -38,10 +38,10 @@ var CATS = [
   /* 「축하」는 하위로 권면·축사를 둔다 (목사님 지시) */
   {id:'celebrate', name:'축하', color:'#9bc4b0'},
   {id:'season',name:'절기 설교',        color:'#c9a227'},
-  /* 2026-12-11 목사님 지시 — 분류에 「강해 설교」 추가 */
+  /* 2026-12-11 목사님 지시 — 분류에 「강해 설교」 추가, 그 안에 성경 66권을 하위 항목으로
+     ("히브리서 강의를 강해 설교 안에 넣고, 강해 설교 안에다가 항목을 넣으면 안 돼? 소제목을?")
+     「히브리서 강의」는 따로 두지 않고 「강해 설교 › 히브리서」로 옮겼다 */
   {id:'expo',  name:'강해 설교',        color:'#c58fd6'},
-  /* 2026-12-11 목사님 지시 — 「히브리서 강의」 폴더 하나 (히브리서 전권 강의 설교를 따로 모은다) */
-  {id:'heb',   name:'히브리서 강의',    color:'#c07a52'},
   /* 2026-12-11 목사님 지시 — 「사업장예배」 폴더 하나 더 (주일·수요·새벽과 별개) */
   {id:'site',  name:'사업장예배',        color:'#7fb2a0'}
 ];
@@ -52,6 +52,8 @@ SN.CAT = function(id){return CATBY[id]||CATS[0]};
 /* ── 예배별 분류 카드 순서 (2026-12-11 목사님 지시 "설교 노트 들어가서도 이렇게")
    카드를 길게 눌러 끌어 옮기면 허브 화면의 자리가 바뀌고, 그 순서를 이 기기에 저장한다. */
 var CAT_ORDER_KEY = 'mj.snCatOrder.v1';
+/* 「예배별 분류」 접기/펼치기 — 이 기기에 기억한다 ('1'이면 감춤) 2026-12-11 목사님 지시 */
+var CAT_HIDE_KEY = 'mj.snCatsHide.v1';
 function catsOrdered(){
   try{
     var raw = localStorage.getItem(CAT_ORDER_KEY);
@@ -97,7 +99,7 @@ var NOTE_SEED_DATE = '2026-11-29T00:00:00.000Z';
 var MERGE_V = '20261129m1';
 var MERGE_BK = 'mj.snoteMergeBackup';        /* 통합 직전 sermons·snotes 사본 */
 var CAT2THEME = {dawn:'dawn',sun:'sun',dream:'dream',staff:'staff',wed:'wed',night:'night',
-  focus:'focus',ext:'ext',bible:'ext',vision:'ext',step:'ext',funeral:'ext',wedding:'ext',celebrate:'ext',season:'ext',expo:'ext',heb:'ext',site:'ext'};
+  focus:'focus',ext:'ext',bible:'ext',vision:'ext',step:'ext',funeral:'ext',wedding:'ext',celebrate:'ext',season:'ext',expo:'ext',site:'ext'};
 var THEME2CAT = {dawn:'dawn',sun:'sun',dream:'dream',staff:'staff',wed:'wed',night:'night',focus:'focus',ext:'ext'};
 var SLOT_IDS = {dawn:1,sun:1,wed:1,night:1,staff:1,focus:1};
 
@@ -424,6 +426,25 @@ function hasBody(n){
   return !!String(n.body||'').replace(/<[^>]*>/g,'').trim();
 }
 
+/* ── 「히브리서 강의」 → 「강해 설교 › 히브리서」 (2026-12-11 목사님 지시) ─────
+   "히브리서 강의를 강해 설교 안에 넣고" — 분류에서 heb 를 없앴으므로, 예전 기기에 아직
+   cat:'heb' 으로 남아 있는 노트도 서버를 기다리지 않고 바로 강해 설교로 읽게 한다.
+   (여러 번 불려도 같은 결과라 안전하다. 바뀔 때만 기기에 저장한다.) */
+function migrateHeb(){
+  var d = ensure(); if(!d) return 0;
+  var ch = 0;
+  (d.snotes||[]).forEach(function(n){
+    if(!n || n.cat !== 'heb') return;
+    n.cat = 'expo';
+    if(!n.sub) n.sub = '히브리서';
+    if(!n.theme) n.theme = 'ext';
+    ch++;
+  });
+  if(ch) try{ App.save() }catch(e){}
+  return ch;
+}
+SN.migrateHeb = migrateHeb;
+
 /* ══════════════════════════════════════════════════════════
    화면 — 설교 화면 안의 「설교 노트」 구역 / 허브 / 분류 목록
    ══════════════════════════════════════════════════════════ */
@@ -449,6 +470,7 @@ SN.sectionHTML = function(){
 /* 설교 화면에서 분기를 맡는 함수 */
 SN.render = function(){
   var d = ensure(); if(!d) return;
+  try{ migrateHeb() }catch(e){ console.warn('[snote] 히브리서 옮김', e) }
   try{ seed() }catch(e){ console.warn('[snote] seed', e) }
   try{ mergeNotes() }catch(e){ console.warn('[snote] merge', e) }
   if(d.ui.sermonPage === 'struct') return renderStruct();
@@ -536,8 +558,14 @@ function renderHub(){
     html += '</div>';
   }
 
-  /* 분류 · 편수 · 다음 설교 D-day를 함께 */
-  html += '<div class="sn-h2">예배별 분류 <span class="more">'+CATS.length+'가지</span></div><div class="sn-grid">';
+  /* 분류 · 편수 · 다음 설교 D-day를 함께 — 제목 줄에 「감추기」 버튼 (2026-12-11 목사님 지시)
+     "대제목이 최근 노트, 그다음에 예배별 분류, 그리고 예배별 분류는 감추는 버튼." */
+  var catsHidden = false;
+  try{ catsHidden = localStorage.getItem(CAT_HIDE_KEY) === '1' }catch(e){}
+  html += '<div class="sn-h2">예배별 분류 <span class="more">'+CATS.length+'가지</span>'
+    + '<button class="sn-fold'+(catsHidden?' off':'')+'" type="button" data-action="sn-cats-fold">'
+      + (catsHidden ? '보기' : '감추기') + '</button></div>'
+    + '<div class="sn-grid"'+(catsHidden?' hidden':'')+'>';
   catsOrdered().forEach(function(c){
     var n = countOf(c.id);
     var nx = nextOf(c.id);
@@ -550,6 +578,33 @@ function renderHub(){
     + '</button>';
   });
   html += '</div>';
+
+  /* ── 강해 설교 — 구약 39권 · 신약 27권에서 책을 골라 들어간다 (2026-12-11 목사님 지시)
+     "그 세 번째 항목에다가 강해 설교, 한 다음에 누르면 구약 39권, 신약 27권 해가지고,
+      그 권수를 다 만들어 줘. 그럼 거기 안에서 내가 강해 설교를 찾아가게."
+     · 고른 범위는 d.ui.snHubTest('' 또는 'ot'/'nt')에 두어 다시 들어와도 유지된다.
+     · 책마다 그 책의 강해 설교 편수를 함께 보여 주고, 0편인 책도 흐리게 두어 목록에 남긴다. */
+  var hbTest = (d.ui.snHubTest === 'ot' || d.ui.snHubTest === 'nt') ? d.ui.snHubTest : '';
+  var hbBooks = hbTest ? SN.BOOKS[hbTest] : SN.BOOKS.ot.concat(SN.BOOKS.nt);
+  var hbCnt = {};
+  (d.snotes||[]).forEach(function(n){
+    if(n && n.cat === 'expo' && n.sub) hbCnt[n.sub] = (hbCnt[n.sub]||0) + 1;
+  });
+  var hbLabel = hbTest === 'ot' ? '구약 39권' : (hbTest === 'nt' ? '신약 27권' : '전체 66권');
+  var hbBtn = function(k, label){
+    return '<button class="sn-sub'+(hbTest===k?' sel':'')+'" type="button" data-action="sn-expo-test" data-v="'+k+'">'+label+'</button>';
+  };
+  html += '<div class="sn-h2 sn-h2-expo">강해 설교 <span class="more">'+hbLabel+'</span></div>'
+    + '<div class="sn-subs">' + hbBtn('', '전체') + hbBtn('ot', '구약 39권') + hbBtn('nt', '신약 27권') + '</div>'
+    + '<div class="sn-bgrid">'
+      + hbBooks.map(function(b){
+          var bn = hbCnt[b] || 0;
+          return '<button class="sn-bcard'+(bn?'':' zero')+'" type="button" data-action="sn-expo-book" data-book="'+esc(b)+'">'
+            + '<span class="nm">'+esc(b)+'</span>'
+            + '<span class="ct">'+bn+'편</span>'
+          + '</button>';
+        }).join('')
+    + '</div>';
 
   html += '<div class="sn-newwrap">'
     + '<button class="sn-newbtn" type="button" data-action="sn-new" data-cat="'+d.ui.snoteCat+'">'
@@ -575,10 +630,10 @@ function renderHub(){
     if(q.value) apply();
   }
 
-  /* 분류 카드 순서 바꾸기 — 길게 눌러 끌기 */
+  /* 분류 카드 순서 바꾸기 — 길게 눌러 끌기 (감춘 상태에서는 걸지 않는다) */
   try{
     var grid = el.querySelector('.sn-grid');
-    if(grid && App.dragOrder){
+    if(grid && !grid.hidden && App.dragOrder){
       App.dragOrder(grid, '.sn-gcard[data-cat]', 'cat', function(list){
         try{ localStorage.setItem(CAT_ORDER_KEY, JSON.stringify(list)) }catch(e){}
       });
@@ -2484,6 +2539,36 @@ A['sn-test'] = function(el){
   d.ui.snSub = '';
   App.save(); SN.render();
   window.scrollTo({top:0, behavior:'instant'});
+};
+/* 허브 «강해 설교» — 전체 / 구약 39권 / 신약 27권 고르기 (2026-12-11 목사님 지시) */
+A['sn-expo-test'] = function(el){
+  var d = ensure();
+  d.ui.snHubTest = el.getAttribute('data-v') || '';
+  App.save(); renderHub();
+};
+/* 허브 «강해 설교» 권 카드 → 그 책의 강해 설교 목록을 바로 연다 */
+A['sn-expo-book'] = function(el){
+  var d = ensure();
+  var book = el.getAttribute('data-book') || '';
+  if(!book) return;
+  d.ui.snoteCat = 'expo';
+  d.ui.snTest = SN.bookTest(book);
+  d.ui.snSub = book;
+  d.ui.snQ = '';
+  d.ui.snSeason = '';
+  d.ui.snAud = []; d.ui.snTag = []; d.ui.snMin = [];
+  d.ui.sermonPage = 'list';
+  App.save(); SN.render();
+  window.scrollTo({top:0, behavior:'instant'});
+};
+/* 「예배별 분류」 감추기 / 보기 — 이 기기에 기억한다 */
+A['sn-cats-fold'] = function(){
+  var cur = false;
+  try{ cur = localStorage.getItem(CAT_HIDE_KEY) === '1' }catch(e){}
+  try{ localStorage.setItem(CAT_HIDE_KEY, cur ? '0' : '1') }catch(e){}
+  renderHub();
+  var h = document.querySelector('#sc-sermons .sn-h2');
+  if(h && h.scrollIntoView) h.scrollIntoView({block:'nearest'});
 };
 A['sn-ed-sub'] = function(el){
   if(!ED.rec) return;

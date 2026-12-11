@@ -2778,3 +2778,32 @@ body:not(.is-cover) .nav-back{display:grid}
 .rec-doc-b{max-height:46vh;overflow:auto;padding:12px 14px;white-space:pre-wrap;word-break:keep-all;
   font-size:15px;line-height:1.72;color:#e6edf5;-webkit-overflow-scrolling:touch}
 .rec-doc.closed .rec-doc-b{display:none}
+
+/* ══════════════════════════════════════════════════════════════
+   2026-12-11 목사님 지시 — 하단 탭이 12개라 오른쪽 「운동」 글씨가 잘렸다.
+   탭을 가로로 밀어 볼 수 있게 하고, 어느 탭도 글씨가 잘리지 않게 폭을 준다.
+   ══════════════════════════════════════════════════════════════ */
+.tabbar{
+  display:flex!important;flex-wrap:nowrap;align-items:stretch;
+  grid-template-columns:none!important;
+  overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  scroll-padding-inline:10px;
+  padding-left:6px;padding-right:6px;
+}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar .tab{
+  flex:0 0 auto;min-width:64px;max-width:104px;
+  height:50px;justify-content:center;align-items:center;
+  padding:5px 3px calc(4px + env(safe-area-inset-bottom,0px));
+  overflow:visible;
+}
+.tabbar .tab svg{width:20px;height:20px;flex:0 0 auto;margin:0!important}
+.tabbar .tab span,
+.tabbar .tab.on span{display:block!important;position:static!important;bottom:auto!important;
+  margin-top:3px;font-size:10.5px;line-height:1.15;white-space:nowrap;
+  overflow:visible;text-overflow:clip;letter-spacing:-.04em}
+@media(max-width:700px){
+  .tabbar .tab{min-width:62px;height:52px}
+  .tabbar .tab.on svg{width:18px;height:18px;margin-bottom:0!important}
+}

@@ -230,15 +230,21 @@ body.rg-drag .sn-gcard.rg-el{transition:none!important;z-index:80;opacity:1;touc
 .sn-r-end{height:26px}
 
 /* 낭독 도구 막대 */
-.sn-r-tools{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;gap:5px;
+.sn-r-tools{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;
   padding:8px 10px calc(8px + env(safe-area-inset-bottom));
   background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5) 26%,rgba(0,0,0,.72));
-  overflow-x:auto;scrollbar-width:none}
+  overflow:visible;scrollbar-width:none}
+/* 2026-12-11 목사님 지시 — 맨 아래 버튼 글씨가 잘린다. 버튼이 넘치면 다음 줄로 내려가고 크기를 줄인다 */
+@media (max-width:430px){
+  .sn-r-tools{gap:4px;padding-left:6px;padding-right:6px}
+  .sn-tbtn{height:30px;padding:0 8px;font-size:11px;letter-spacing:-.02em}
+  .sn-tdiv{margin:0}
+}
 .sn-read.light .sn-r-tools{background:linear-gradient(180deg,rgba(255,248,238,0),rgba(255,250,244,.88) 26%,rgba(255,250,244,.96));
   border-top:1px solid rgba(0,0,0,.06)}
 .sn-r-tools::-webkit-scrollbar{display:none}
 .sn-tbtn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:34px;
-  padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.16);
+  max-width:100%;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.16);
   background:rgba(255,255,255,.1);color:#eef3fa;font-size:11.5px;font-weight:750;white-space:nowrap}
 .sn-read.light .sn-tbtn{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.13);color:#2a2f36}
 .sn-tbtn:active{background:rgba(232,176,75,.3)}
@@ -1209,6 +1215,7 @@ html.sp-lock,html.sp-lock body{overflow:hidden}
 .sn-read.pulpit .sn-r-body p{margin:0 0 .7em}
 .sn-read.pulpit .sn-r-scr{font-size:.62em}
 .sn-read.pulpit .sn-r-tools{padding-left:8px;padding-right:8px;gap:4px;opacity:.55;transition:opacity .2s}
+.sn-read.pulpit .sn-r-scroll{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 .sn-read.pulpit .sn-r-tools:focus-within,
 .sn-read.pulpit .sn-r-tools:active{opacity:1}
 .sn-read.pulpit .sn-tbtn{height:32px;font-size:11.5px;padding:0 9px}
@@ -1330,3 +1337,43 @@ button.st-check:active{color:var(--amber-2)}
 .sn-struct-ov .st-checks-h span{color:#8e6116}
 .sn-struct-ov .st-check{color:#5c5f66;border-top-color:rgba(32,30,26,.08)}
 .sn-struct-ov .st-check i{border-color:rgba(32,30,26,.24)}
+
+/* ══════════════════════════════════════════════════════════════
+   2026-12-11 목사님 지시 — 「예배별 분류」 감추기 버튼 · 「강해 설교」 66권 카드
+   "예배별 분류는 감추는 버튼 … 그 세 번째 항목에 강해 설교, 구약 39권·신약 27권"
+   카드 글씨는 말줄임(…) 없이 두 줄까지 나오게 하고 잘리지 않게 한다.
+   ══════════════════════════════════════════════════════════════ */
+.sn-h2 .sn-fold{flex:0 0 auto;margin-left:2px;height:24px;padding:0 9px;border-radius:8px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.05);
+  font-size:10.5px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.sn-fold:active{background:rgba(255,255,255,.12)}
+.sn-fold.off{color:var(--amber-2);border-color:rgba(232,176,75,.45);background:rgba(232,176,75,.14)}
+.sn-h2.sn-h2-expo .more{color:var(--amber-2)}
+/* 감출 때는 카드 묶음을 통째로 숨긴다 — .sn-grid 의 display:grid 가 hidden 속성을 이기지 않게 */
+.sn-grid[hidden]{display:none!important}
+
+/* 분류 카드 — 이름이 두 줄이 되어도, 「다음 D-3」가 좁은 카드에서 넘쳐도 잘리지 않게 */
+.sn-gcard{min-height:76px;overflow:hidden}
+.sn-gcard .nm{display:block;white-space:normal;word-break:keep-all;overflow-wrap:break-word;
+  overflow:visible;text-overflow:clip}
+.sn-gcard .ft{flex-wrap:wrap;row-gap:1px}
+.sn-gcard .ft .dd{margin-left:0;white-space:normal;text-overflow:clip}
+
+/* 성경 66권 — 작은 카드. 이름은 두 줄까지, 편수는 아래 한 줄 */
+.sn-bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px;margin:0 0 12px}
+.sn-bcard{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;
+  min-height:42px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);
+  background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  text-align:left;overflow:visible}
+.sn-bcard:active{transform:scale(.98);border-color:rgba(232,176,75,.45);background:rgba(232,176,75,.12)}
+.sn-bcard .nm{display:block;font-size:11.5px;font-weight:750;line-height:1.3;color:var(--ink);
+  letter-spacing:-.02em;white-space:normal;word-break:keep-all;overflow-wrap:break-word;
+  overflow:visible;text-overflow:clip}
+.sn-bcard .ct{display:block;font-size:9.5px;font-weight:800;color:var(--amber-2);
+  white-space:nowrap;overflow:visible;text-overflow:clip}
+.sn-bcard.zero{opacity:.42}
+.sn-bcard.zero .ct{color:var(--ink-3)}
+@media(max-width:360px){
+  .sn-bgrid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:5px}
+  .sn-bcard .nm{font-size:11px}
+}
