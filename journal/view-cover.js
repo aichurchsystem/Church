@@ -68,7 +68,8 @@ function cvGhToggle(ev){
   cvOpsOpen=!cvOpsOpen;
   var t=document.querySelector('.cv-ops-h'), b=document.querySelector('.cv-ops-b');
   if(t){t.setAttribute('aria-expanded',cvOpsOpen?'true':'false');var e=t.querySelector('em');if(e)e.textContent=cvOpsOpen?'▴':'▾'}
-  if(b)b.classList.toggle('on',cvOpsOpen);
+  /* 2026-12-11 목사님 지시 — «아예 숨겨진 상태에서 누르면 펼쳐지게». CSS 캐시에 걸리지 않도록 인라인으로도 직접 접고 편다. */
+  if(b){b.classList.toggle('on',cvOpsOpen);b.style.display=cvOpsOpen?'block':'none';}
 }
 (function(){ var A=(window.App&&App.ACT)?App.ACT:null; if(A) A['cover-ops']=function(){ cvGhToggle() }; })();
 function cvOpsHTML(){
@@ -85,7 +86,7 @@ function cvOpsHTML(){
       +'<span class="tx">'+cvEsc(cvT('cover.ops.h','목회 일지 앱은 이렇게 움직입니다'))+'</span>'
       +'<em>'+(cvOpsOpen?'▴':'▾')+'</em>'
     +'</button>'
-    +'<div class="cv-ops-b'+(cvOpsOpen?' on':'')+'">'+ps+'</div>'
+    +'<div class="cv-ops-b'+(cvOpsOpen?' on':'')+'" style="display:'+(cvOpsOpen?'block':'none')+'">'+ps+'</div>'
     +'</div>';
 }
 
