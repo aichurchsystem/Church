@@ -56,7 +56,7 @@ var CV_GH={k:'GitHub', v:'깃허브 페이지 aichurchsystem.github.io — 모�
   m:['앱 화면은 깃허브 저장소 aichurchsystem/Church 에서 나옵니다',
      '목회 일지 주소 aichurchsystem.github.io/Church/journal',
      '사이트 1GB · 한 시간 열 번 · 한 달 100GB 전송까지 무료',
-     '작업 시간은 공개 저장소 무제한, 비공개는 한 달 2,000분']};
+     x]};
 var cvOpsOpen=false;
 /* 들어가기 — 노란 버튼을 누르면 0.05초 눌린 모양을 보여 주고 목회 일지로 들어간다 (2026-12-11) */
 function cvGoTap(ev){
@@ -85,11 +85,10 @@ function cvOpsHTML(){
     +'<div class="cv-ops-r cv-gh-r"><b>'+cvEsc(cvTv('cover.ops.gh.k', CV_GH.k))+'</b>'
     +'<span>'+cvTv('cover.ops.gh.v', cvEsc(CV_GH.v))+'</span></div>'
     + CV_GH.m.map(function(t,i){return '<div class="cv-ops-sub">'+cvTv('cover.ops.gh.m'+i, cvEsc(t))+'</div>'}).join('');
+  /* 2026-12-11 목사님 지시 — 접지 않고 설명이 그냥 옆으로 쭉 이어지게 */
   return '<div class="cv-ops" aria-label="목회 일지 운영 구조">'
-    +'<button type="button" class="cv-ops-h" aria-expanded="'+(cvOpsOpen?'true':'false')+'" onclick="cvGhToggle(event)">'
-    +'<span>'+cvEsc(cvT('cover.ops.h','목회 일지 앱은 이렇게 움직입니다'))+'</span>'
-    +'<em aria-hidden="true">'+(cvOpsOpen?'▴':'▾')+'</em></button>'
-    +'<div class="cv-ops-b'+(cvOpsOpen?' on':'')+'">'+rows+'</div>'
+    +'<div class="cv-ops-hh">'+cvEsc(cvT('cover.ops.h','목회 일지 앱은 이렇게 움직입니다'))+'</div>'
+    +'<div class="cv-ops-b on">'+rows+'</div>'
     +'</div>';
 }
 

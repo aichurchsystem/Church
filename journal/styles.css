@@ -1769,14 +1769,19 @@ body.is-home .cover-back{display:grid}
 .cv-ops-b{display:none;margin-top:2px;padding:8px 11px 4px;border:1px solid rgba(255,255,255,.09);
   border-top:0;border-radius:0 0 10px 10px;background:rgba(6,11,18,.34)}
 .cv-ops-b.on{display:block}
-.cv-ops-r{display:grid;grid-template-columns:66px 1fr;gap:2px 9px;padding:5px 0;
-  border-top:1px solid rgba(255,255,255,.08)}
+/* 2026-12-11 목사님 지시 — 「설명이 그냥 옆으로 쭉쭉쭉」: 항목마다 한 줄로 이어 붙인다 */
+.cv-ops-hh{display:block;padding:7px 11px 6px;font-size:11.5px;font-weight:800;letter-spacing:.06em;
+  color:#f7d189;border-bottom:1px solid rgba(232,176,75,.22);
+  background:linear-gradient(90deg,rgba(232,176,75,.14),rgba(232,176,75,.02) 72%)}
+.cv-ops-b{padding:6px 11px 7px}
+.cv-ops-r{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;padding:4px 0;
+  border-top:1px solid rgba(255,255,255,.06)}
 .cv-ops-b .cv-ops-r:first-child{border-top:0;padding-top:0}
-.cv-ops-r b{grid-row:1;font-size:10.5px;font-weight:800;color:#e8b04b;line-height:1.45;word-break:keep-all}
-.cv-ops-r span{grid-row:1;font-size:12px;font-weight:700;color:#eef4fb;line-height:1.45;word-break:keep-all}
-.cv-ops-r i{grid-column:2;grid-column:2;grid-row:2;font-size:10.5px;font-style:normal;font-weight:600;color:#9fb0c4;line-height:1.45;word-break:keep-all}
-.cv-ops-sub{position:relative;padding-left:75px;font-size:10.5px;font-weight:600;color:#9fb0c4;line-height:1.5;word-break:keep-all}
-.cv-ops-sub::before{content:'·';position:absolute;left:66px;color:#e8b04b}
+.cv-ops-r b{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#e8b04b;line-height:1.5;word-break:keep-all}
+.cv-ops-r span{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:700;color:#eef4fb;line-height:1.5;word-break:keep-all}
+.cv-ops-r i{flex:1 1 100%;font-size:10.5px;font-style:normal;font-weight:600;color:#9fb0c4;line-height:1.45;word-break:keep-all}
+.cv-ops-sub{position:relative;padding-left:8px;font-size:10.5px;font-weight:600;color:#9fb0c4;line-height:1.5;word-break:keep-all}
+.cv-ops-sub::before{content:'·';position:absolute;left:0;color:#e8b04b}
 .cv-ops-sub:last-child{padding-bottom:2px}
 
 /* 정보 표 — 문서 표지의 칸 */

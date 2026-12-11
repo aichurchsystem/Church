@@ -345,12 +345,13 @@ function pull(){
     var d=D(); if(!d)return 0;
     var s=state(),base=s.base||{};
     var open=openNoteId(),changed=false;
-    var local={};
+    var local={},got={};
     (items()||[]).forEach(function(it){local[it.doc]=it});
 
     docs.forEach(function(doc){
       var si=serverItem(doc);
       if(!si.doc)return;
+      got[si.doc]=1;
       var L=local[si.doc];
 
       if(si.del){
@@ -401,6 +402,13 @@ function pull(){
         if(s.hold)delete s.hold[si.doc];
       }
     });
+
+    /* 서버에 있어야 할 문서가 사라졌으면(누가 지웠거나 사고) 이 기기 것을 다시 올린다 */
+    for(var bd in base){
+      if(!base[bd]||base[bd].del)continue;
+      if(got[bd])continue;
+      if(local[bd])delete base[bd];
+    }
 
     s.base=base;
     putState(s);
