@@ -590,10 +590,23 @@ App.ACT={
 App.dragOrder=function(box,itemSel,keyAttr,onEnd){
   if(!box||box._rg)return;
   box._rg=1;
-  var HOLD=220, st=null, lp=null, sx=0, sy=0, pend=null;
+  var HOLD=3000, st=null, lp=null, sx=0, sy=0, pend=null, armT=null;
   function itemOf(t){var el=t&&t.closest?t.closest(itemSel):null;return (el&&box.contains(el))?el:null}
   function items(){return Array.prototype.slice.call(box.querySelectorAll(itemSel))}
-  function stopHold(){if(lp){clearTimeout(lp);lp=null}pend=null}
+  function stopHold(){if(lp){clearTimeout(lp);lp=null}if(armT){clearTimeout(armT);armT=null}if(pend)pend.classList.remove('rg-arm');pend=null}
+  function hold(el,x,y,lpSet){
+    stopHold(); pend=el;
+    /* 손을 대면 바로바로 「곧 끌 수 있다」는 표시만 하고, 실제 이동은 3초를 채운 뒤에만 연다
+       (2026-12-11 목사님 지시 — "그냥 눌렀을 땐 안 되고, 꾹 눌러서 3초 있었을 때 이동 가능하게" "스크롤하는 데도 막 이동이 되니까") */
+    armT=setTimeout(function(){armT=null;if(pend===el)el.classList.add('rg-arm')},220);
+    lp=setTimeout(function(){
+      lp=null;
+      if(pend!==el){return}
+      el.classList.remove('rg-arm'); pend=null;
+      begin(el,x,y);
+      try{if(navigator.vibrate)navigator.vibrate([12,40,12])}catch(e){}
+    },HOLD);
+  }
   function begin(el,x,y){
     var r=el.getBoundingClientRect();
     st={el:el,gx:x-r.left,gy:y-r.top};
@@ -634,31 +647,28 @@ App.dragOrder=function(box,itemSel,keyAttr,onEnd){
     if(e.touches.length!==1)return stopHold();
     var t=e.touches[0], el=itemOf(e.target);
     if(!el)return;
-    sx=t.clientX; sy=t.clientY; stopHold(); pend=el;
-    lp=setTimeout(function(){lp=null;pend=null;begin(el,sx,sy)},HOLD);
+    sx=t.clientX; sy=t.clientY;
+    hold(el,sx,sy);
   },{passive:true});
   box.addEventListener('touchmove',function(e){
     var t=e.touches[0]; if(!t)return;
     if(st){if(e.cancelable)e.preventDefault();move(t.clientX,t.clientY);return}
     if(!pend)return;
-    /* 손가락이 10px 넘게 움직이면 기다리지 않고 바로 끌기 시작한다 (2026-12-11 — 꾹 누른 채 움직이면 바로 이동) */
-    if(Math.abs(t.clientX-sx)>10||Math.abs(t.clientY-sy)>10){
-      var el=pend; stopHold();
-      if(e.cancelable)e.preventDefault();
-      begin(el,sx,sy); move(t.clientX,t.clientY);
-    }
+    /* 3초를 채우기 전에 손가락이 10px 넘게 움직이면 그건 스크롤이다 — 끌기를 포기하고 화면을 그대로 넘긴다
+       (2026-12-11 수정: 전에는 움직이면 바로 끌기가 시작돼 스크롤이 안 됐다) */
+    if(Math.abs(t.clientX-sx)>10||Math.abs(t.clientY-sy)>10) stopHold();
   },{passive:false});
   box.addEventListener('touchend',function(){if(st)end(true);else stopHold()},{passive:true});
   box.addEventListener('touchcancel',function(){end(false)});
   box.addEventListener('mousedown',function(e){
     if(e.button!==0)return;
     var el=itemOf(e.target); if(!el)return;
-    sx=e.clientX; sy=e.clientY; stopHold(); pend=el;
-    lp=setTimeout(function(){lp=null;pend=null;begin(el,sx,sy)},HOLD);
+    sx=e.clientX; sy=e.clientY;
+    hold(el,sx,sy);
   });
   document.addEventListener('mousemove',function(e){
     if(st){move(e.clientX,e.clientY);return}
-    if(pend&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)){var el=pend;stopHold();begin(el,sx,sy)}
+    if(pend&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10))stopHold()
   });
   document.addEventListener('mouseup',function(){if(st)end(true);else stopHold()});
 };

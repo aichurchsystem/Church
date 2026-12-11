@@ -1410,6 +1410,11 @@ body:not(.is-home) .home-back{display:inline-flex}
 .mtile:active{transform:scale(.972);box-shadow:0 6px 16px rgba(0,0,0,.4)}
 /* 타일 순서 바꾸기 — 길게 눌러 끄는 동안 (2026-12-11) */
 body.rg-drag{-webkit-user-select:none;user-select:none}
+/* 3초 꾹 누르는 동안 — 「지금 누르고 있다」만 보이고 아직 안 들어올린다 (2026-12-11) */
+.rg-arm{transform:scale(.985)!important;opacity:.9;
+  box-shadow:0 0 0 2px rgba(232,176,75,.55),0 0 18px rgba(232,176,75,.25)!important}
+.rg-arm::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:rgba(232,176,75,.10)}
 body.rg-drag .mtile:not(.rg-el){transition:transform .12s ease,box-shadow .12s ease;opacity:.72}
 body.rg-drag .mtile.rg-el{transition:none!important;z-index:80;opacity:1;cursor:grabbing;
   box-shadow:0 22px 46px rgba(0,0,0,.55), 0 0 0 2px color-mix(in srgb,var(--c) 82%,#fff) inset}

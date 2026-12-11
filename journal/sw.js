@@ -1,4 +1,7 @@
-/* 2026-12-11 표지 유튜브 채널 바로가기를 두 배로 키우고 그 아래 「이렇게 움직입니다」 —
+/* 2026-12-11 타일 순서 바꾸기 — 꾹 누른 채 3초 있어야 끌리고, 그 전에 손가락이 움직이면 스크롤로 넘김: V=20261211h, CACHE=mj-v106
+   2026-12-11 09:5x 설교 노트를 기기 사이에서 함께 보도록 서버 저장(파이어베이스 Firestore) 연결 —
+     journal-sync.js 를 앱 셸에 넣음(노트 글자만 · 사진·녹음 본체는 이 기기에 그대로): V=20261211g, CACHE=mj-v105
+   2026-12-11 표지 유튜브 채널 바로가기를 두 배로 키우고 그 아래 「이렇게 움직입니다」 —
    앱 구조·구글 캘린더 연동·서버 저장(파이어베이스 무료 한도)·녹음 받아쓰기 요금 안내: V=20261211f, CACHE=mj-v104
    목회 일지 서비스워커 — 앱 셸 캐시 + 새 버전 자동 반영
    2026-12-11 메인 타일·설교 노트 「예배별 분류」 카드를 길게 눌러 끌어 순서를 바꾸게 함
@@ -57,8 +60,8 @@
    2026-11-27 13:2x 차량 정보 링크(?car=) 채우기 추가: V=20261127L, CACHE=mj-v26
    2026-11-26: 네비게이션·앱 셸은 HTTP 캐시를 건너뛰고 늘 새로 받는다.
    (옛 화면이 남거나 304가 섞여 빈 화면이 되던 문제를 막는다) */
-const V='20261211f';
-const CACHE='mj-v104';
+const V='20261211h';
+const CACHE='mj-v106';
 /* 성경 본문(개역한글 4.4MB)은 따로 담는다 — 이 덩어리가 실패해도 앱 화면 캐시는 그대로 남는다 */
 const BIBLE_CACHE='mj-bible-v1';
 const BIBLE_FILES=['./assets/bible/krv.json'];
@@ -76,7 +79,7 @@ const FILES=['./','./index.html','./styles.css?v='+V,'./core.js?v='+V,
   './seed-church-history.js?v='+V,'./view-history.js?v='+V,'./church-history.css?v='+V,'./data/church-history.json',
   './../church-history-sync.js?v='+V,
   './view-workout.js?v='+V,'./workout.css?v='+V,'./mjauto.js?v='+V,
-  './view-admin.js?v='+V,
+  './view-admin.js?v='+V,'./journal-sync.js?v='+V,
   './manifest.json','./calendar.json',
   './assets/carnival.jpg','./assets/cover-stand.jpg','./assets/cover-desk.jpg','./assets/journal-mark.png','./assets/pastor-photo.jpg',
   './assets/sermon-notes-cover.webp',
