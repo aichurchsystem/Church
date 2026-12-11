@@ -584,6 +584,79 @@ App.ACT={
   /* 표지 사진 오른쪽 유튜브 채널 — 표지(.cv)의 'enter'로 새지 않게 따로 받는다 (2026-12-09) */
   'yt-open':el=>{const u=el.dataset.href||el.getAttribute('href');if(u)window.open(u,'_blank','noopener')}
 };
+/* ── 끌어서 순서 바꾸기 (2026-12-11 목사님 지시) — 메인 타일·설교 노트 분류에 함께 쓴다
+   반 박자(0.32초) 길게 누른 채 끌면 자리가 바뀌고, 끝나면 onEnd(순서 배열)로 저장한다.
+   짧게 누르면 지금처럼 열린다. 끌고 난 뒤 따라오는 클릭 한 번은 먹지 않는다. */
+App.dragOrder=function(box,itemSel,keyAttr,onEnd){
+  if(!box||box._rg)return;
+  box._rg=1;
+  var HOLD=320, st=null, lp=null, sx=0, sy=0;
+  function itemOf(t){var el=t&&t.closest?t.closest(itemSel):null;return (el&&box.contains(el))?el:null}
+  function items(){return Array.prototype.slice.call(box.querySelectorAll(itemSel))}
+  function stopHold(){if(lp){clearTimeout(lp);lp=null}}
+  function begin(el,x,y){
+    var r=el.getBoundingClientRect();
+    st={el:el,gx:x-r.left,gy:y-r.top};
+    document.body.classList.add('rg-drag');
+    el.classList.add('rg-el');
+    el.style.pointerEvents='none';
+    try{if(navigator.vibrate)navigator.vibrate(10)}catch(e){}
+  }
+  function move(x,y){
+    if(!st)return;
+    var el=st.el;
+    el.style.transform='none';
+    var r=el.getBoundingClientRect();
+    el.style.transform='translate('+((x-st.gx)-r.left)+'px,'+((y-st.gy)-r.top)+'px) scale(1.03)';
+    var tgt=itemOf(document.elementFromPoint(x,y));
+    if(!tgt||tgt===el)return;
+    var all=items(), i=all.indexOf(el), j=all.indexOf(tgt);
+    if(i<0||j<0||i===j)return;
+    if(i<j)box.insertBefore(el,tgt.nextSibling); else box.insertBefore(el,tgt);
+  }
+  function end(keep){
+    stopHold();
+    if(!st)return;
+    var el=st.el; st=null;
+    el.style.transform=''; el.style.pointerEvents='';
+    el.classList.remove('rg-el');
+    document.body.classList.remove('rg-drag');
+    if(keep){
+      box._rgSkip=Date.now();
+      try{onEnd&&onEnd(items().map(function(t){return t.dataset[keyAttr]}).filter(Boolean))}catch(e){console.warn('[order]',e)}
+    }
+  }
+  box.addEventListener('click',function(e){
+    if(box._rgSkip&&Date.now()-box._rgSkip<600){e.preventDefault();e.stopPropagation()}
+  },true);
+  box.addEventListener('contextmenu',function(e){if(st||lp)e.preventDefault()});
+  box.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1)return stopHold();
+    var t=e.touches[0], el=itemOf(e.target);
+    if(!el)return;
+    sx=t.clientX; sy=t.clientY; stopHold();
+    lp=setTimeout(function(){lp=null;begin(el,sx,sy)},HOLD);
+  },{passive:true});
+  box.addEventListener('touchmove',function(e){
+    var t=e.touches[0]; if(!t)return;
+    if(st){if(e.cancelable)e.preventDefault();move(t.clientX,t.clientY);return}
+    if(lp&&(Math.abs(t.clientX-sx)>8||Math.abs(t.clientY-sy)>8))stopHold();
+  },{passive:false});
+  box.addEventListener('touchend',function(){if(st)end(true);else stopHold()},{passive:true});
+  box.addEventListener('touchcancel',function(){end(false)});
+  box.addEventListener('mousedown',function(e){
+    if(e.button!==0)return;
+    var el=itemOf(e.target); if(!el)return;
+    sx=e.clientX; sy=e.clientY; stopHold();
+    lp=setTimeout(function(){lp=null;begin(el,sx,sy)},HOLD);
+  });
+  document.addEventListener('mousemove',function(e){
+    if(st){move(e.clientX,e.clientY);return}
+    if(lp&&(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8))stopHold();
+  });
+  document.addEventListener('mouseup',function(){if(st)end(true);else stopHold()});
+};
+
 document.addEventListener('click',function(e){
   const el=e.target.closest('[data-action]');
   if(!el)return;

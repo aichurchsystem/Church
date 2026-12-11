@@ -42,6 +42,23 @@ var CATS = [
 SN.CATS = CATS;
 var CATBY = {}; CATS.forEach(function(c){CATBY[c.id]=c});
 SN.CAT = function(id){return CATBY[id]||CATS[0]};
+
+/* ── 예배별 분류 카드 순서 (2026-12-11 목사님 지시 "설교 노트 들어가서도 이렇게")
+   카드를 길게 눌러 끌어 옮기면 허브 화면의 자리가 바뀌고, 그 순서를 이 기기에 저장한다. */
+var CAT_ORDER_KEY = 'mj.snCatOrder.v1';
+function catsOrdered(){
+  try{
+    var raw = localStorage.getItem(CAT_ORDER_KEY);
+    if(!raw) return CATS;
+    var list = JSON.parse(raw)||[], out = [];
+    list.forEach(function(id){
+      CATS.forEach(function(c){ if(c.id===id && out.indexOf(c)<0) out.push(c) });
+    });
+    CATS.forEach(function(c){ if(out.indexOf(c)<0) out.push(c) });
+    return out.length ? out : CATS;
+  }catch(e){ return CATS }
+}
+
 /* 하위 항목 — 「축하」 안의 권면·축사 (없는 분류에는 선택 줄이 나오지 않는다) */
 var SUBS = {celebrate:['권면','축사']};
 SN.SUBS = SUBS;
@@ -499,7 +516,7 @@ function renderHub(){
 
   /* 분류 · 편수 · 다음 설교 D-day를 함께 */
   html += '<div class="sn-h2">예배별 분류 <span class="more">'+CATS.length+'가지</span></div><div class="sn-grid">';
-  CATS.forEach(function(c){
+  catsOrdered().forEach(function(c){
     var n = countOf(c.id);
     var nx = nextOf(c.id);
     html += '<button class="sn-gcard" type="button" style="--c:'+c.color+'" data-action="sn-cat" data-cat="'+c.id+'">'
@@ -535,6 +552,16 @@ function renderHub(){
     q.addEventListener('input', apply);
     if(q.value) apply();
   }
+
+  /* 분류 카드 순서 바꾸기 — 길게 눌러 끌기 */
+  try{
+    var grid = el.querySelector('.sn-grid');
+    if(grid && App.dragOrder){
+      App.dragOrder(grid, '.sn-gcard[data-cat]', 'cat', function(list){
+        try{ localStorage.setItem(CAT_ORDER_KEY, JSON.stringify(list)) }catch(e){}
+      });
+    }
+  }catch(e){ console.warn('[snote] 카드 순서', e) }
 }
 
 function shortCat(n){
