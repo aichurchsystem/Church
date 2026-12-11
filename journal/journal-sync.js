@@ -630,7 +630,10 @@ function run(){
 }
 function sync(){
   if(mem.running)mem.again=true;
-  else mem.promise=run();
+  else{
+    try{ mem.promise=run() }
+    catch(e){ console.warn('[jsync] 시작',e); mem.running=false; mem.mode='error'; paint(); drain(); return Promise.resolve() }
+  }
   if(!mem.waiters)mem.waiters=[];
   return new Promise(function(res){mem.waiters.push(res)});
 }

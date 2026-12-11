@@ -131,11 +131,12 @@ function cvHTML(){
         +'<h1>'+cvEsc(cvT('cover.title'))+'</h1>'
         +'<p>'+cvEsc(cvT('cover.sub'))+'</p>'
         + cvYTHTML()
-        + cvOpsHTML()
       +'</div>'
     +'</div>'
     /* ── 문서 표 + 들어가기 + 로고 ── */
     +'<div class="cv-body">'
+      /* 운영 구조 안내 — 오늘의 기록 표와 같은 폭으로 나란히 놓는다 (2026-12-11 목사님 지시) */
+      + cvOpsHTML()
       +'<div class="cv-tbl">'
         +'<div class="cv-th"><b>'+cvEsc(cvT('cover.head'))+'</b><span>오늘 기준</span></div>'
         +'<dl class="cv-rows">'

@@ -1756,8 +1756,8 @@ body.is-home .cover-back{display:grid}
 .cv-yt svg{flex:0 0 auto;width:22px;height:22px;display:block}
 
 /* 운영 구조 안내 — 채널 아래 (2026-12-11 목사님 지시) */
-.cv-ops{position:relative;z-index:3;margin-top:10px;padding:0;border-radius:12px;
-  background:none;border:0;max-width:560px}
+.cv-ops{position:relative;z-index:3;margin:0;padding:0;border-radius:12px;
+  background:none;border:0;width:100%;max-width:none}
 .cv-ops-h{display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:7px 11px;
   border:1px solid rgba(232,176,75,.34);border-radius:10px;
   background:linear-gradient(90deg,rgba(232,176,75,.20),rgba(232,176,75,.03) 74%);
