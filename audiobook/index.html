@@ -505,6 +505,25 @@ const AUDIO_CACHE = "mo-audio-v1";
 let saving = false;
 const saveBtn = $("#saveBtn"), saveInfo = $("#saveInfo");
 
+/* 한 트랙 받기 — 3분이 지나도 응답이 없으면 끊고 한 번 더 시도한다 */
+async function getAudio(url){
+  for (let attempt = 0; ; attempt++) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 180000);
+    try {
+      const res = await fetch(url, { cache: "reload", signal: ctl.signal });
+      if (!res.ok) throw new Error("http " + res.status);
+      const buf = await res.arrayBuffer();
+      clearTimeout(timer);
+      return buf;
+    } catch (e) {
+      clearTimeout(timer);
+      if (attempt >= 1) throw e;
+      await new Promise(r => setTimeout(r, 1500));
+    }
+  }
+}
+
 function savedCount(){
   return caches.open(AUDIO_CACHE).then(c => c.keys()).then(keys => {
     const have = new Set(keys.map(k => k.url));
@@ -530,22 +549,18 @@ if (!("caches" in window) || location.protocol !== "https:") {
     saving = true; saveBtn.disabled = true;
     try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch(e){}
     const c = await caches.open(AUDIO_CACHE);
-    let done = 0;
-    for (const t of TRACKS) {
-      const url = new URL(t.src, location.href).href;
+    for (let i = 0; i < TRACKS.length; i++) {
+      const url = new URL(TRACKS[i].src, location.href).href;
       try {
         if (!(await c.match(url))) {
-          const res = await fetch(url, { cache: "reload" });
-          if (!res.ok) throw new Error("http " + res.status);
-          const buf = await res.arrayBuffer();
+          const buf = await getAudio(url);
           await c.put(url, new Response(buf, {
             headers: { "Content-Type": "audio/mpeg", "Content-Length": String(buf.byteLength) }
           }));
         }
-        done++;
       } catch (e) { /* 한 트랙이 실패해도 다음으로 */ }
-      saveBtn.textContent = "저장 중 " + done + "/18";
-      saveInfo.textContent = Math.round(done * 100 / TRACKS.length) + "%";
+      saveBtn.textContent = "저장 중 " + (i + 1) + "/18";
+      saveInfo.textContent = Math.round((i + 1) * 100 / TRACKS.length) + "%";
     }
     saving = false;
     const n = await savedCount();
