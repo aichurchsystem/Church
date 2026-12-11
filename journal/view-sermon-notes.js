@@ -37,7 +37,9 @@ var CATS = [
   {id:'wedding', name:'결혼식 설교', color:'#c2a0b4'},
   /* 「축하」는 하위로 권면·축사를 둔다 (목사님 지시) */
   {id:'celebrate', name:'축하', color:'#9bc4b0'},
-  {id:'season',name:'절기 설교',        color:'#c9a227'}
+  {id:'season',name:'절기 설교',        color:'#c9a227'},
+  /* 2026-12-11 목사님 지시 — 분류에 「강해 설교」 추가 */
+  {id:'expo',  name:'강해 설교',        color:'#c58fd6'}
 ];
 SN.CATS = CATS;
 var CATBY = {}; CATS.forEach(function(c){CATBY[c.id]=c});
