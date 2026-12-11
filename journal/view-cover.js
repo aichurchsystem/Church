@@ -119,9 +119,9 @@ function cvHTML(){
       ? ('<b>'+d.people+'</b>명 상담<i class="cv-dot">·</i><b>'+d.sermons+'</b>편 설교')
       : '<span class="cv-mut">아직 기록이 없습니다</span>');
 
-  return '<div class="cv" data-action="enter" role="button" tabindex="0" aria-label="'+cvEsc(cvT('cover.title'))+' — 눌러서 들어가기">'
-    /* ── 사진 ── */
-    +'<div class="cv-photo">'
+  return '<div class="cv">'
+    /* ── 사진(표지) — 여기를 눌렀을 때만 일지로 들어간다. 오늘의 기록 표·운영 안내는 눌러도 그대로 둔다 ── */
+    +'<div class="cv-photo" data-action="enter" role="button" tabindex="0" aria-label="'+cvEsc(cvT('cover.title'))+' — 눌러서 들어가기">'
       +'<img src="'+ph.src+'" alt="'+cvEsc(ph.alt)+'" style="object-position:'+ph.pos+'" fetchpriority="high">'
       +'<span class="cv-shade" aria-hidden="true"></span>'
       +'<div class="cv-top">'
