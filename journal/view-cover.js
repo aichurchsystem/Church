@@ -70,6 +70,7 @@ function cvGhToggle(ev){
   if(t){t.setAttribute('aria-expanded',cvOpsOpen?'true':'false');var e=t.querySelector('em');if(e)e.textContent=cvOpsOpen?'▴':'▾'}
   if(b)b.classList.toggle('on',cvOpsOpen);
 }
+(function(){ var A=(window.App&&App.ACT)?App.ACT:null; if(A) A['cover-ops']=function(){ cvGhToggle() }; })();
 function cvOpsHTML(){
   var ps=CV_TXT.map(function(t,i){
     var v=cvTv('cover.ops.t'+i, t);
@@ -80,8 +81,11 @@ function cvOpsHTML(){
     return '<p class="cv-ops-p">'+inner+'</p>';
   }).join('');
   return '<div class="cv-ops" aria-label="목회 일지 운영 구조">'
-    +'<div class="cv-ops-hh">'+cvEsc(cvT('cover.ops.h','목회 일지 앱은 이렇게 움직입니다'))+'</div>'
-    +'<div class="cv-ops-b on">'+ps+'</div>'
+    +'<button class="cv-ops-h" type="button" data-action="cover-ops" aria-expanded="'+(cvOpsOpen?'true':'false')+'">'
+      +'<span class="tx">'+cvEsc(cvT('cover.ops.h','목회 일지 앱은 이렇게 움직입니다'))+'</span>'
+      +'<em>'+(cvOpsOpen?'▴':'▾')+'</em>'
+    +'</button>'
+    +'<div class="cv-ops-b'+(cvOpsOpen?' on':'')+'">'+ps+'</div>'
     +'</div>';
 }
 
