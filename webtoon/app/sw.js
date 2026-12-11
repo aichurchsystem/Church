@@ -1,4 +1,4 @@
-const CACHE = "wt-app-v48";
+const CACHE = "wt-app-v49";
 const CORE = ["./", "./index.html", "./manifest.json", "./cover.jpg",
   "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./apple-touch-icon.png"];
 // 회차 그림(ep01~ep51, 186장·약 400MB)은 install 때 미리 받지 않는다 —
