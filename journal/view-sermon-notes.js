@@ -1189,6 +1189,8 @@ SN.openRead = function(id, opt){
       + '</div>'
     + '</div>'
     + '<div class="sn-r-tools">'
+      + '<button class="sn-tbtn back" type="button" data-action="sn-read-exit">← 뒤로</button>'
+      + '<span class="sn-tdiv"></span>'
       + '<button class="sn-tbtn sz" type="button" data-action="sn-size" data-d="-1">가−</button>'
       + '<span class="sn-tsize" id="snSizeLb">'+(CUR.pulp?spFont():base)+'</span>'
       + '<button class="sn-tbtn sz" type="button" data-action="sn-size" data-d="1">가+</button>'
