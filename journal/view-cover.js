@@ -58,7 +58,8 @@ var CV_GH={k:'GitHub', v:'깃허브 페이지 aichurchsystem.github.io — 모�
      '사이트 1GB · 한 시간 열 번 · 한 달 100GB 전송까지 무료',
      '작업 시간은 공개 저장소 무제한, 비공개는 한 달 2,000분']};
 var cvOpsOpen=false;
-function cvGhToggle(){
+function cvGhToggle(ev){
+  if(ev&&ev.stopPropagation)ev.stopPropagation();
   cvOpsOpen=!cvOpsOpen;
   var t=document.querySelector('.cv-ops-h'), b=document.querySelector('.cv-ops-b');
   if(t){t.setAttribute('aria-expanded',cvOpsOpen?'true':'false');var e=t.querySelector('em');if(e)e.textContent=cvOpsOpen?'▴':'▾'}
@@ -74,7 +75,7 @@ function cvOpsHTML(){
     +'<span>'+cvTv('cover.ops.gh.v', cvEsc(CV_GH.v))+'</span></div>'
     + CV_GH.m.map(function(t,i){return '<div class="cv-ops-sub">'+cvTv('cover.ops.gh.m'+i, cvEsc(t))+'</div>'}).join('');
   return '<div class="cv-ops" aria-label="목회 일지 운영 구조">'
-    +'<button type="button" class="cv-ops-h" aria-expanded="'+(cvOpsOpen?'true':'false')+'" onclick="cvGhToggle()">'
+    +'<button type="button" class="cv-ops-h" aria-expanded="'+(cvOpsOpen?'true':'false')+'" onclick="cvGhToggle(event)">'
     +'<span>'+cvEsc(cvT('cover.ops.h','목회 일지 앱은 이렇게 움직입니다'))+'</span>'
     +'<em aria-hidden="true">'+(cvOpsOpen?'▴':'▾')+'</em></button>'
     +'<div class="cv-ops-b'+(cvOpsOpen?' on':'')+'">'+rows+'</div>'
