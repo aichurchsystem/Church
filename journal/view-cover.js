@@ -44,19 +44,13 @@ function cvYTHTML(){
 /* 운영 구조 안내 — 채널 바로 아래 (2026-12-11 목사님 지시)
    "이 목회 일지에 대한 구조에 대한 설명을 좀 넣어줬으면 좋겠어. 웹서버 어디에 붙였는지,
     무료는 얼마까지인지, 녹음은 어떤 모델에 몇 분에 얼마인지" */
-var CV_OPS=[
-  {k:'한 앱',     v:'폰·태블릿·PC에 같은 주소로 설치',        m:'기록은 한 곳에 쌓이고 어디서나 같습니다'},
-  {k:'구글 캘린더', v:'하루 세 번(08·14·20시) 자동 맞춤',        m:'일정을 고치면 일지에도 따라옵니다'},
-  {k:'서버 저장',  v:'구글 파이어베이스 · gv-church-history',   m:'무료 1GB · 하루 읽기 5만 건 (설교문 수만 편)'},
-  {k:'녹음 받아쓰기', v:'오픈AI gpt-transcribe',                 m:'분당 약 6원 · 60분 약 370원 · 40분 설교 약 250원'}
+/* 2026-12-11 목사님 지시 — 칸을 여럿 두지 않고 설명하듯 네 줄로 줄인다 */
+var CV_TXT=[
+ '폰·태블릿·PC에 같은 주소로 설치하면 기록은 한 곳에 쌓이고, 일정은 구글 캘린더에서 하루 세 번(08·14·20시) 자동으로 맞춰집니다.',
+ '서버 저장은 구글 파이어베이스 gv-church-history(무료 1GB·하루 읽기 5만 건)이고, 녹음 받아쓰기는 오픈AI gpt-transcribe로 분당 약 6원, 40분 설교면 250원쯤입니다.',
+ '앱 화면은 깃허브 저장소 aichurchsystem/Church에서 나오고, 목회 일지 주소는 aichurchsystem.github.io/Church/journal 입니다.',
+ '사이트는 1GB·한 시간 열 번·한 달 100GB 전송까지 무료이고, 작업 시간은 공개 저장소는 무제한, 비공개는 한 달 2,000분입니다.'
 ];
-/* 운영 구조 안내 — 제목 한 줄만 보이고, 누르면 전부 펼쳐진다 (2026-12-11 목사님 지시)
-   "목회 일지 앱은 이렇게 움직입니다라고만 써주고 내가 누르면 옆에 펼침을 누르면 이 내용이 쫙 보이게" */
-var CV_GH={k:'GitHub', v:'깃허브 페이지 aichurchsystem.github.io — 모든 앱이 여기서 나옵니다',
-  m:['앱 화면은 깃허브 저장소 aichurchsystem/Church 에서 나옵니다',
-     '목회 일지 주소 aichurchsystem.github.io/Church/journal',
-     '사이트 1GB · 한 시간 열 번 · 한 달 100GB 전송까지 무료',
-     x]};
 var cvOpsOpen=false;
 /* 들어가기 — 노란 버튼을 누르면 0.05초 눌린 모양을 보여 주고 목회 일지로 들어간다 (2026-12-11) */
 function cvGoTap(ev){
@@ -77,18 +71,12 @@ function cvGhToggle(ev){
   if(b)b.classList.toggle('on',cvOpsOpen);
 }
 function cvOpsHTML(){
-  var rows=CV_OPS.map(function(r,i){
-      return '<div class="cv-ops-r"><b>'+cvEsc(cvTv('cover.ops.'+i+'.k', cvEsc(r.k)))+'</b>'
-        +'<span>'+cvTv('cover.ops.'+i+'.v', cvEsc(r.v))+'</span>'
-        +'<i>'+cvTv('cover.ops.'+i+'.m', cvEsc(r.m))+'</i></div>';
-    }).join('')
-    +'<div class="cv-ops-r cv-gh-r"><b>'+cvEsc(cvTv('cover.ops.gh.k', CV_GH.k))+'</b>'
-    +'<span>'+cvTv('cover.ops.gh.v', cvEsc(CV_GH.v))+'</span></div>'
-    + CV_GH.m.map(function(t,i){return '<div class="cv-ops-sub">'+cvTv('cover.ops.gh.m'+i, cvEsc(t))+'</div>'}).join('');
-  /* 2026-12-11 목사님 지시 — 접지 않고 설명이 그냥 옆으로 쭉 이어지게 */
+  var ps=CV_TXT.map(function(t,i){
+    return '<p class="cv-ops-p">'+cvTv('cover.ops.t'+i, cvEsc(t))+'</p>';
+  }).join('');
   return '<div class="cv-ops" aria-label="목회 일지 운영 구조">'
     +'<div class="cv-ops-hh">'+cvEsc(cvT('cover.ops.h','목회 일지 앱은 이렇게 움직입니다'))+'</div>'
-    +'<div class="cv-ops-b on">'+rows+'</div>'
+    +'<div class="cv-ops-b on">'+ps+'</div>'
     +'</div>';
 }
 
@@ -200,14 +188,7 @@ function renderCover(){
 
   App.txSection('coverOps','표지 · 이렇게 움직입니다','앱 구조·서버·녹음 안내 네 줄 (관리자에서 직접 고칩니다)');
   App.txDef('cover.ops.h','목회 일지 앱은 이렇게 움직입니다','영역 제목','coverOps');
-  CV_OPS.forEach(function(r,i){
-    App.txDef('cover.ops.'+i+'.k', r.k, '이름 '+(i+1), 'coverOps');
-    App.txDef('cover.ops.'+i+'.v', r.v, '값 '+(i+1), 'coverOps');
-    App.txDef('cover.ops.'+i+'.m', r.m, '설명 '+(i+1), 'coverOps',{rows:2});
-  });
-  App.txDef('cover.ops.gh.k', CV_GH.k, 'GitHub 줄 머리', 'coverOps');
-  App.txDef('cover.ops.gh.v', CV_GH.v, 'GitHub 한 줄', 'coverOps');
-  CV_GH.m.forEach(function(t,i){App.txDef('cover.ops.gh.m'+i, t, 'GitHub 자세히 '+(i+1), 'coverOps',{rows:2})});
+  CV_TXT.forEach(function(t,i){App.txDef('cover.ops.t'+i, t, '설명 '+(i+1), 'coverOps',{rows:3})});
 
   App.txSection('coverTable','표지 정보 표','표의 항목 이름과 값');
   App.txDef('cover.l.date','날짜','항목 이름 · 날짜','coverTable');
