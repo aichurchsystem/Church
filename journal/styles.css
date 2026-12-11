@@ -1777,7 +1777,7 @@ body.is-home .cover-back{display:grid}
 /* 설명하듯 이어지는 네 줄 — 칸을 나누지 않는다 (2026-12-11 목사님 지시) */
 .cv-ops-p{margin:0;font-size:11px;font-weight:600;color:#dbe4ee;line-height:1.52;word-break:keep-all;
   color:#d7e0ea}
-.cv-ops-p b{color:#f2f6fa;font-weight:800}
+.cv-ops-p b.cv-lead{color:#f3c264;font-weight:800}
 .cv-ops-sub:last-child{padding-bottom:2px}
 
 /* 정보 표 — 문서 표지의 칸 */
