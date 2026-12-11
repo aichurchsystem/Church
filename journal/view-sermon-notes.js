@@ -40,6 +40,8 @@ var CATS = [
   {id:'season',name:'절기 설교',        color:'#c9a227'},
   /* 2026-12-11 목사님 지시 — 분류에 「강해 설교」 추가 */
   {id:'expo',  name:'강해 설교',        color:'#c58fd6'},
+  /* 2026-12-11 목사님 지시 — 「히브리서 강의」 폴더 하나 (히브리서 전권 강의 설교를 따로 모은다) */
+  {id:'heb',   name:'히브리서 강의',    color:'#c07a52'},
   /* 2026-12-11 목사님 지시 — 「사업장예배」 폴더 하나 더 (주일·수요·새벽과 별개) */
   {id:'site',  name:'사업장예배',        color:'#7fb2a0'}
 ];
@@ -95,7 +97,7 @@ var NOTE_SEED_DATE = '2026-11-29T00:00:00.000Z';
 var MERGE_V = '20261129m1';
 var MERGE_BK = 'mj.snoteMergeBackup';        /* 통합 직전 sermons·snotes 사본 */
 var CAT2THEME = {dawn:'dawn',sun:'sun',dream:'dream',staff:'staff',wed:'wed',night:'night',
-  focus:'focus',ext:'ext',bible:'ext',vision:'ext',step:'ext',funeral:'ext',wedding:'ext',celebrate:'ext',season:'ext',expo:'ext',site:'ext'};
+  focus:'focus',ext:'ext',bible:'ext',vision:'ext',step:'ext',funeral:'ext',wedding:'ext',celebrate:'ext',season:'ext',expo:'ext',heb:'ext',site:'ext'};
 var THEME2CAT = {dawn:'dawn',sun:'sun',dream:'dream',staff:'staff',wed:'wed',night:'night',focus:'focus',ext:'ext'};
 var SLOT_IDS = {dawn:1,sun:1,wed:1,night:1,staff:1,focus:1};
 
