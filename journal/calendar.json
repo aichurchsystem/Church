@@ -2,12 +2,12 @@
 "app": "박재용 목사 목회 일지",
 "source": "google-calendar",
 "calendar": "pjy53283683@gmail.com",
-"generated": "2026-12-10T08:06:28+09:00",
+"generated": "2026-12-11T10:03:25+09:00",
 "range": {
-"from": "2026-10-26",
-"to": "2027-09-06"
+"from": "2026-10-27",
+"to": "2027-09-07"
 },
-"count": 272,
+"count": 950,
 "events": [
 {
 "uid": "i5le3mvcad74482ggjvgtcs78o",
@@ -430,6 +430,56 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261210T203000Z",
+"start": "2026-12-11T05:30:00",
+"end": "2026-12-11T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261210T220000Z",
+"start": "2026-12-11T07:00:00",
+"end": "2026-12-11T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261210T230000Z",
+"start": "2026-12-11T08:00:00",
+"end": "2026-12-11T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261211T220000Z",
+"start": "2026-12-12T07:00:00",
+"end": "2026-12-12T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261211T230000Z",
+"start": "2026-12-12T08:00:00",
+"end": "2026-12-12T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ubmveunj05rs6e17h4a2jqbjsg",
 "start": "2026-12-13",
 "end": "2026-12-15",
@@ -438,6 +488,26 @@
 "desc": "실무임원 8인 기준 / 총 편성 예산 2,000,000원\n\n[12/13 주일] 17:00 포항 출발 → 후포항 이동(약 1시간) / 18:00 저녁식사 / 19:00 백암고려호텔 체크인(특실 100,000원×4실=400,000원) / 19:30 온천·간식·휴식\n[12/14 월] 07:30 아침·체크아웃 / 08:20 신선계곡 산책 / 09:40 울진 출발 / 10:40 도천 조이풀빌리지 도착·도천숲 산책 / 11:30 점심 / 12:30 제1차 실무임원회의 / 13:30 미니 생황선교사 컨퍼런스·기도회 후 15:00 귀가\n\n[예산] 숙박 400,000 + 식사 3식 400,000 + 간식 150,000 = 기본 950,000 / 예비비·선물·유류비 1,050,000 / 합계 2,000,000원\n[재원] 박진…",
 "allDay": true,
 "color": "9"
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261212T203000Z",
+"start": "2026-12-13T05:30:00",
+"end": "2026-12-13T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261212T220000Z",
+"start": "2026-12-13T07:00:00",
+"end": "2026-12-13T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "klu2ta5iftmivmo7car9eb91ro",
@@ -470,6 +540,36 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261213T203000Z",
+"start": "2026-12-14T05:30:00",
+"end": "2026-12-14T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261213T220000Z",
+"start": "2026-12-14T07:00:00",
+"end": "2026-12-14T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261213T230000Z",
+"start": "2026-12-14T08:00:00",
+"end": "2026-12-14T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "in7ni5nhcbsnqsrtbnh8sh30f4",
 "start": "2026-12-14T11:00:00",
 "end": "2026-12-14T13:00:00",
@@ -486,6 +586,36 @@
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261214T203000Z",
+"start": "2026-12-15T05:30:00",
+"end": "2026-12-15T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261214T220000Z",
+"start": "2026-12-15T07:00:00",
+"end": "2026-12-15T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261214T230000Z",
+"start": "2026-12-15T08:00:00",
+"end": "2026-12-15T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -520,6 +650,36 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261215T203000Z",
+"start": "2026-12-16T05:30:00",
+"end": "2026-12-16T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261215T220000Z",
+"start": "2026-12-16T07:00:00",
+"end": "2026-12-16T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261215T230000Z",
+"start": "2026-12-16T08:00:00",
+"end": "2026-12-16T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "b1skkuipaq1okfb04suo9mnqh4",
 "start": "2026-12-17",
 "end": "2026-12-17",
@@ -540,10 +700,140 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261216T203000Z",
+"start": "2026-12-17T05:30:00",
+"end": "2026-12-17T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261216T220000Z",
+"start": "2026-12-17T07:00:00",
+"end": "2026-12-17T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261216T230000Z",
+"start": "2026-12-17T08:00:00",
+"end": "2026-12-17T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261217T203000Z",
+"start": "2026-12-18T05:30:00",
+"end": "2026-12-18T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261217T220000Z",
+"start": "2026-12-18T07:00:00",
+"end": "2026-12-18T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261217T230000Z",
+"start": "2026-12-18T08:00:00",
+"end": "2026-12-18T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261218T220000Z",
+"start": "2026-12-19T07:00:00",
+"end": "2026-12-19T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261218T230000Z",
+"start": "2026-12-19T08:00:00",
+"end": "2026-12-19T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261219T203000Z",
+"start": "2026-12-20T05:30:00",
+"end": "2026-12-20T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261219T220000Z",
+"start": "2026-12-20T07:00:00",
+"end": "2026-12-20T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "6grj8cr3cko38b9mcpgjab9k64ojeb9ocgrm4b9ichgmao9nchh34e9n74",
 "start": "2026-12-20T17:00:00",
 "end": "2026-12-20T18:00:00",
 "summary": "아들 박주찬 생일 가족식사",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261220T203000Z",
+"start": "2026-12-21T05:30:00",
+"end": "2026-12-21T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261220T220000Z",
+"start": "2026-12-21T07:00:00",
+"end": "2026-12-21T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261220T230000Z",
+"start": "2026-12-21T08:00:00",
+"end": "2026-12-21T10:00:00",
+"summary": "운동(피트니스)",
 "location": "",
 "desc": "",
 "allDay": false,
@@ -570,6 +860,36 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261221T203000Z",
+"start": "2026-12-22T05:30:00",
+"end": "2026-12-22T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261221T220000Z",
+"start": "2026-12-22T07:00:00",
+"end": "2026-12-22T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261221T230000Z",
+"start": "2026-12-22T08:00:00",
+"end": "2026-12-22T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "nshvpcvj2024jhfveo0cujn8k8",
 "start": "2026-12-22T10:00:00",
 "end": "2026-12-22T10:40:00",
@@ -590,12 +910,142 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261222T203000Z",
+"start": "2026-12-23T05:30:00",
+"end": "2026-12-23T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261222T220000Z",
+"start": "2026-12-23T07:00:00",
+"end": "2026-12-23T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261222T230000Z",
+"start": "2026-12-23T08:00:00",
+"end": "2026-12-23T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20261223T150000Z",
 "start": "2026-12-24T00:00:00",
 "end": "2026-12-24T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261223T203000Z",
+"start": "2026-12-24T05:30:00",
+"end": "2026-12-24T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261223T220000Z",
+"start": "2026-12-24T07:00:00",
+"end": "2026-12-24T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261223T230000Z",
+"start": "2026-12-24T08:00:00",
+"end": "2026-12-24T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261224T203000Z",
+"start": "2026-12-25T05:30:00",
+"end": "2026-12-25T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261224T220000Z",
+"start": "2026-12-25T07:00:00",
+"end": "2026-12-25T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261224T230000Z",
+"start": "2026-12-25T08:00:00",
+"end": "2026-12-25T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261225T220000Z",
+"start": "2026-12-26T07:00:00",
+"end": "2026-12-26T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261225T230000Z",
+"start": "2026-12-26T08:00:00",
+"end": "2026-12-26T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261226T203000Z",
+"start": "2026-12-27T05:30:00",
+"end": "2026-12-27T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261226T220000Z",
+"start": "2026-12-27T07:00:00",
+"end": "2026-12-27T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 },
@@ -616,6 +1066,36 @@
 "summary": "현천식품 교육원 설립을 위한 예배",
 "location": "현천식품",
 "desc": "매월 마지막 주일 오후 2시, 현천식품에서 교육원 설립을 위한 예배",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261227T203000Z",
+"start": "2026-12-28T05:30:00",
+"end": "2026-12-28T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261227T220000Z",
+"start": "2026-12-28T07:00:00",
+"end": "2026-12-28T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261227T230000Z",
+"start": "2026-12-28T08:00:00",
+"end": "2026-12-28T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -650,12 +1130,72 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261228T203000Z",
+"start": "2026-12-29T05:30:00",
+"end": "2026-12-29T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261228T220000Z",
+"start": "2026-12-29T07:00:00",
+"end": "2026-12-29T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261228T230000Z",
+"start": "2026-12-29T08:00:00",
+"end": "2026-12-29T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20261229T100000Z",
 "start": "2026-12-29T19:00:00",
 "end": "2026-12-29T21:00:00",
 "summary": "GV청소년선교회 사역 예배",
 "location": "",
 "desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261229T203000Z",
+"start": "2026-12-30T05:30:00",
+"end": "2026-12-30T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261229T220000Z",
+"start": "2026-12-30T07:00:00",
+"end": "2026-12-30T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261229T230000Z",
+"start": "2026-12-30T08:00:00",
+"end": "2026-12-30T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -670,12 +1210,102 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261230T203000Z",
+"start": "2026-12-31T05:30:00",
+"end": "2026-12-31T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261230T220000Z",
+"start": "2026-12-31T07:00:00",
+"end": "2026-12-31T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261230T230000Z",
+"start": "2026-12-31T08:00:00",
+"end": "2026-12-31T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20261231T203000Z",
+"start": "2027-01-01T05:30:00",
+"end": "2027-01-01T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20261231T220000Z",
+"start": "2027-01-01T07:00:00",
+"end": "2027-01-01T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20261231T230000Z",
+"start": "2027-01-01T08:00:00",
+"end": "2027-01-01T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "aijanbm2tomtk5faaqqgnosdn8_20270101T080000Z",
 "start": "2027-01-01T17:00:00",
 "end": "2027-01-01T18:30:00",
 "summary": "현천식품 사업장 예배 (매월 첫째 주 금요일)",
 "location": "현천식품 (포천)",
 "desc": "매월 첫째 주 금요일 오후 5시, 포천 현천식품 사업장 예배",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270101T220000Z",
+"start": "2027-01-02T07:00:00",
+"end": "2027-01-02T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270101T230000Z",
+"start": "2027-01-02T08:00:00",
+"end": "2027-01-02T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270102T220000Z",
+"start": "2027-01-03T07:00:00",
+"end": "2027-01-03T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 },
@@ -688,6 +1318,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270103T220000Z",
+"start": "2027-01-04T07:00:00",
+"end": "2027-01-04T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270103T230000Z",
+"start": "2027-01-04T08:00:00",
+"end": "2027-01-04T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270104T150000Z",
@@ -710,6 +1360,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270104T220000Z",
+"start": "2027-01-05T07:00:00",
+"end": "2027-01-05T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270104T230000Z",
+"start": "2027-01-05T08:00:00",
+"end": "2027-01-05T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270105T100000Z",
 "start": "2027-01-05T19:00:00",
 "end": "2027-01-05T21:00:00",
@@ -728,6 +1398,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270105T220000Z",
+"start": "2027-01-06T07:00:00",
+"end": "2027-01-06T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270105T230000Z",
+"start": "2027-01-06T08:00:00",
+"end": "2027-01-06T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270106T150000Z",
@@ -750,6 +1440,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270106T220000Z",
+"start": "2027-01-07T07:00:00",
+"end": "2027-01-07T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270106T230000Z",
+"start": "2027-01-07T08:00:00",
+"end": "2027-01-07T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "rst2puc0ki7u4pi7hfsu7720a0",
 "start": "2027-01-07T19:00:00",
 "end": "2027-01-07T21:00:00",
@@ -770,6 +1480,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270107T220000Z",
+"start": "2027-01-08T07:00:00",
+"end": "2027-01-08T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270107T230000Z",
+"start": "2027-01-08T08:00:00",
+"end": "2027-01-08T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "jd1v216nnbmeu8i7jehtcr9ovg_20270108T203000Z",
 "start": "2027-01-09T05:30:00",
 "end": "2027-01-09T06:30:00",
@@ -778,6 +1508,76 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270108T220000Z",
+"start": "2027-01-09T07:00:00",
+"end": "2027-01-09T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270108T230000Z",
+"start": "2027-01-09T08:00:00",
+"end": "2027-01-09T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270109T203000Z",
+"start": "2027-01-10T05:30:00",
+"end": "2027-01-10T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270109T220000Z",
+"start": "2027-01-10T07:00:00",
+"end": "2027-01-10T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270110T203000Z",
+"start": "2027-01-11T05:30:00",
+"end": "2027-01-11T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270110T220000Z",
+"start": "2027-01-11T07:00:00",
+"end": "2027-01-11T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270110T230000Z",
+"start": "2027-01-11T08:00:00",
+"end": "2027-01-11T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "6q9r5g1529mnkcnga0se1uqm0k",
@@ -800,12 +1600,72 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270111T203000Z",
+"start": "2027-01-12T05:30:00",
+"end": "2027-01-12T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270111T220000Z",
+"start": "2027-01-12T07:00:00",
+"end": "2027-01-12T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270111T230000Z",
+"start": "2027-01-12T08:00:00",
+"end": "2027-01-12T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270112T100000Z",
 "start": "2027-01-12T19:00:00",
 "end": "2027-01-12T21:00:00",
 "summary": "GV청소년선교회 사역 예배",
 "location": "",
 "desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270112T203000Z",
+"start": "2027-01-13T05:30:00",
+"end": "2027-01-13T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270112T220000Z",
+"start": "2027-01-13T07:00:00",
+"end": "2027-01-13T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270112T230000Z",
+"start": "2027-01-13T08:00:00",
+"end": "2027-01-13T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -830,6 +1690,136 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270113T203000Z",
+"start": "2027-01-14T05:30:00",
+"end": "2027-01-14T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270113T220000Z",
+"start": "2027-01-14T07:00:00",
+"end": "2027-01-14T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270113T230000Z",
+"start": "2027-01-14T08:00:00",
+"end": "2027-01-14T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270114T203000Z",
+"start": "2027-01-15T05:30:00",
+"end": "2027-01-15T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270114T220000Z",
+"start": "2027-01-15T07:00:00",
+"end": "2027-01-15T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270114T230000Z",
+"start": "2027-01-15T08:00:00",
+"end": "2027-01-15T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270115T220000Z",
+"start": "2027-01-16T07:00:00",
+"end": "2027-01-16T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270115T230000Z",
+"start": "2027-01-16T08:00:00",
+"end": "2027-01-16T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270116T203000Z",
+"start": "2027-01-17T05:30:00",
+"end": "2027-01-17T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270116T220000Z",
+"start": "2027-01-17T07:00:00",
+"end": "2027-01-17T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270117T203000Z",
+"start": "2027-01-18T05:30:00",
+"end": "2027-01-18T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270117T220000Z",
+"start": "2027-01-18T07:00:00",
+"end": "2027-01-18T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270117T230000Z",
+"start": "2027-01-18T08:00:00",
+"end": "2027-01-18T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "fn45qnks101ec53p6j5mnbtkis",
 "start": "2027-01-19",
 "end": "2027-01-19",
@@ -846,6 +1836,36 @@
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270118T203000Z",
+"start": "2027-01-19T05:30:00",
+"end": "2027-01-19T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270118T220000Z",
+"start": "2027-01-19T07:00:00",
+"end": "2027-01-19T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270118T230000Z",
+"start": "2027-01-19T08:00:00",
+"end": "2027-01-19T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -870,12 +1890,142 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270119T203000Z",
+"start": "2027-01-20T05:30:00",
+"end": "2027-01-20T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270119T220000Z",
+"start": "2027-01-20T07:00:00",
+"end": "2027-01-20T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270119T230000Z",
+"start": "2027-01-20T08:00:00",
+"end": "2027-01-20T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270120T150000Z",
 "start": "2027-01-21T00:00:00",
 "end": "2027-01-21T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270120T203000Z",
+"start": "2027-01-21T05:30:00",
+"end": "2027-01-21T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270120T220000Z",
+"start": "2027-01-21T07:00:00",
+"end": "2027-01-21T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270120T230000Z",
+"start": "2027-01-21T08:00:00",
+"end": "2027-01-21T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270121T203000Z",
+"start": "2027-01-22T05:30:00",
+"end": "2027-01-22T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270121T220000Z",
+"start": "2027-01-22T07:00:00",
+"end": "2027-01-22T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270121T230000Z",
+"start": "2027-01-22T08:00:00",
+"end": "2027-01-22T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270122T220000Z",
+"start": "2027-01-23T07:00:00",
+"end": "2027-01-23T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270122T230000Z",
+"start": "2027-01-23T08:00:00",
+"end": "2027-01-23T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270123T203000Z",
+"start": "2027-01-24T05:30:00",
+"end": "2027-01-24T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270123T220000Z",
+"start": "2027-01-24T07:00:00",
+"end": "2027-01-24T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 },
@@ -890,6 +2040,36 @@
 "color": "11"
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270124T203000Z",
+"start": "2027-01-25T05:30:00",
+"end": "2027-01-25T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270124T220000Z",
+"start": "2027-01-25T07:00:00",
+"end": "2027-01-25T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270124T230000Z",
+"start": "2027-01-25T08:00:00",
+"end": "2027-01-25T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270125T150000Z",
 "start": "2027-01-26T00:00:00",
 "end": "2027-01-26T00:15:00",
@@ -900,12 +2080,72 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270125T203000Z",
+"start": "2027-01-26T05:30:00",
+"end": "2027-01-26T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270125T220000Z",
+"start": "2027-01-26T07:00:00",
+"end": "2027-01-26T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270125T230000Z",
+"start": "2027-01-26T08:00:00",
+"end": "2027-01-26T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270126T100000Z",
 "start": "2027-01-26T19:00:00",
 "end": "2027-01-26T21:00:00",
 "summary": "GV청소년선교회 사역 예배",
 "location": "",
 "desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270126T203000Z",
+"start": "2027-01-27T05:30:00",
+"end": "2027-01-27T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270126T220000Z",
+"start": "2027-01-27T07:00:00",
+"end": "2027-01-27T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270126T230000Z",
+"start": "2027-01-27T08:00:00",
+"end": "2027-01-27T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -926,6 +2166,96 @@
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270127T203000Z",
+"start": "2027-01-28T05:30:00",
+"end": "2027-01-28T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270127T220000Z",
+"start": "2027-01-28T07:00:00",
+"end": "2027-01-28T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270127T230000Z",
+"start": "2027-01-28T08:00:00",
+"end": "2027-01-28T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270128T203000Z",
+"start": "2027-01-29T05:30:00",
+"end": "2027-01-29T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270128T220000Z",
+"start": "2027-01-29T07:00:00",
+"end": "2027-01-29T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270128T230000Z",
+"start": "2027-01-29T08:00:00",
+"end": "2027-01-29T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270129T220000Z",
+"start": "2027-01-30T07:00:00",
+"end": "2027-01-30T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270129T230000Z",
+"start": "2027-01-30T08:00:00",
+"end": "2027-01-30T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270130T220000Z",
+"start": "2027-01-31T07:00:00",
+"end": "2027-01-31T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 },
@@ -970,6 +2300,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270131T220000Z",
+"start": "2027-02-01T07:00:00",
+"end": "2027-02-01T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270131T230000Z",
+"start": "2027-02-01T08:00:00",
+"end": "2027-02-01T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "24n69m4tq01li9vvareb9sdjjg",
 "start": "2027-02-02",
 "end": "2027-02-02",
@@ -1000,6 +2350,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270201T220000Z",
+"start": "2027-02-02T07:00:00",
+"end": "2027-02-02T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270201T230000Z",
+"start": "2027-02-02T08:00:00",
+"end": "2027-02-02T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270202T100000Z",
 "start": "2027-02-02T19:00:00",
 "end": "2027-02-02T21:00:00",
@@ -1018,6 +2388,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270202T220000Z",
+"start": "2027-02-03T07:00:00",
+"end": "2027-02-03T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270202T230000Z",
+"start": "2027-02-03T08:00:00",
+"end": "2027-02-03T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "07kdhncavotla237e8sagrcu30",
@@ -1050,6 +2440,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270203T220000Z",
+"start": "2027-02-04T07:00:00",
+"end": "2027-02-04T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270203T230000Z",
+"start": "2027-02-04T08:00:00",
+"end": "2027-02-04T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "re8n4907hnb1r3da4vep4b5vns_20270204T203000Z",
 "start": "2027-02-05T05:30:00",
 "end": "2027-02-05T06:30:00",
@@ -1058,6 +2468,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270204T220000Z",
+"start": "2027-02-05T07:00:00",
+"end": "2027-02-05T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270204T230000Z",
+"start": "2027-02-05T08:00:00",
+"end": "2027-02-05T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "aijanbm2tomtk5faaqqgnosdn8_20270205T080000Z",
@@ -1080,6 +2510,46 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270205T220000Z",
+"start": "2027-02-06T07:00:00",
+"end": "2027-02-06T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270205T230000Z",
+"start": "2027-02-06T08:00:00",
+"end": "2027-02-06T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270206T203000Z",
+"start": "2027-02-07T05:30:00",
+"end": "2027-02-07T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270206T220000Z",
+"start": "2027-02-07T07:00:00",
+"end": "2027-02-07T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "10fhf2gvpnbpsfhht15pe4isds_20270208",
 "start": "2027-02-08",
 "end": "2027-02-09",
@@ -1090,12 +2560,72 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270207T203000Z",
+"start": "2027-02-08T05:30:00",
+"end": "2027-02-08T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270207T220000Z",
+"start": "2027-02-08T07:00:00",
+"end": "2027-02-08T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270207T230000Z",
+"start": "2027-02-08T08:00:00",
+"end": "2027-02-08T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270208T150000Z",
 "start": "2027-02-09T00:00:00",
 "end": "2027-02-09T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270208T203000Z",
+"start": "2027-02-09T05:30:00",
+"end": "2027-02-09T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270208T220000Z",
+"start": "2027-02-09T07:00:00",
+"end": "2027-02-09T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270208T230000Z",
+"start": "2027-02-09T08:00:00",
+"end": "2027-02-09T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -1110,12 +2640,142 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270209T203000Z",
+"start": "2027-02-10T05:30:00",
+"end": "2027-02-10T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270209T220000Z",
+"start": "2027-02-10T07:00:00",
+"end": "2027-02-10T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270209T230000Z",
+"start": "2027-02-10T08:00:00",
+"end": "2027-02-10T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270210T150000Z",
 "start": "2027-02-11T00:00:00",
 "end": "2027-02-11T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270210T203000Z",
+"start": "2027-02-11T05:30:00",
+"end": "2027-02-11T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270210T220000Z",
+"start": "2027-02-11T07:00:00",
+"end": "2027-02-11T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270210T230000Z",
+"start": "2027-02-11T08:00:00",
+"end": "2027-02-11T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270211T203000Z",
+"start": "2027-02-12T05:30:00",
+"end": "2027-02-12T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270211T220000Z",
+"start": "2027-02-12T07:00:00",
+"end": "2027-02-12T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270211T230000Z",
+"start": "2027-02-12T08:00:00",
+"end": "2027-02-12T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270212T220000Z",
+"start": "2027-02-13T07:00:00",
+"end": "2027-02-13T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270212T230000Z",
+"start": "2027-02-13T08:00:00",
+"end": "2027-02-13T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270213T203000Z",
+"start": "2027-02-14T05:30:00",
+"end": "2027-02-14T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270213T220000Z",
+"start": "2027-02-14T07:00:00",
+"end": "2027-02-14T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 },
@@ -1128,6 +2788,36 @@
 "desc": "백석 전도동운 전도 집중훈련 세미나\n현장접수 09:00 · 세미나 10:00~16:20\n훈련: OS 전도 집중훈련(김진호 소장)\n※ 일시와 장소는 사정에 따라 변경될 수 있습니다.",
 "allDay": true,
 "color": "11"
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270214T203000Z",
+"start": "2027-02-15T05:30:00",
+"end": "2027-02-15T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270214T220000Z",
+"start": "2027-02-15T07:00:00",
+"end": "2027-02-15T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270214T230000Z",
+"start": "2027-02-15T08:00:00",
+"end": "2027-02-15T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "v5shnuaefq4u1j0966me769mag",
@@ -1150,12 +2840,72 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270215T203000Z",
+"start": "2027-02-16T05:30:00",
+"end": "2027-02-16T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270215T220000Z",
+"start": "2027-02-16T07:00:00",
+"end": "2027-02-16T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270215T230000Z",
+"start": "2027-02-16T08:00:00",
+"end": "2027-02-16T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270216T100000Z",
 "start": "2027-02-16T19:00:00",
 "end": "2027-02-16T21:00:00",
 "summary": "GV청소년선교회 사역 예배",
 "location": "",
 "desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270216T203000Z",
+"start": "2027-02-17T05:30:00",
+"end": "2027-02-17T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270216T220000Z",
+"start": "2027-02-17T07:00:00",
+"end": "2027-02-17T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270216T230000Z",
+"start": "2027-02-17T08:00:00",
+"end": "2027-02-17T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -1180,12 +2930,172 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270217T203000Z",
+"start": "2027-02-18T05:30:00",
+"end": "2027-02-18T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270217T220000Z",
+"start": "2027-02-18T07:00:00",
+"end": "2027-02-18T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270217T230000Z",
+"start": "2027-02-18T08:00:00",
+"end": "2027-02-18T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270218T203000Z",
+"start": "2027-02-19T05:30:00",
+"end": "2027-02-19T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270218T220000Z",
+"start": "2027-02-19T07:00:00",
+"end": "2027-02-19T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270218T230000Z",
+"start": "2027-02-19T08:00:00",
+"end": "2027-02-19T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270219T220000Z",
+"start": "2027-02-20T07:00:00",
+"end": "2027-02-20T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270219T230000Z",
+"start": "2027-02-20T08:00:00",
+"end": "2027-02-20T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270220T203000Z",
+"start": "2027-02-21T05:30:00",
+"end": "2027-02-21T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270220T220000Z",
+"start": "2027-02-21T07:00:00",
+"end": "2027-02-21T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270221T203000Z",
+"start": "2027-02-22T05:30:00",
+"end": "2027-02-22T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270221T220000Z",
+"start": "2027-02-22T07:00:00",
+"end": "2027-02-22T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270221T230000Z",
+"start": "2027-02-22T08:00:00",
+"end": "2027-02-22T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270222T150000Z",
 "start": "2027-02-23T00:00:00",
 "end": "2027-02-23T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270222T203000Z",
+"start": "2027-02-23T05:30:00",
+"end": "2027-02-23T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270222T220000Z",
+"start": "2027-02-23T07:00:00",
+"end": "2027-02-23T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270222T230000Z",
+"start": "2027-02-23T08:00:00",
+"end": "2027-02-23T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -1200,12 +3110,132 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270223T203000Z",
+"start": "2027-02-24T05:30:00",
+"end": "2027-02-24T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270223T220000Z",
+"start": "2027-02-24T07:00:00",
+"end": "2027-02-24T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270223T230000Z",
+"start": "2027-02-24T08:00:00",
+"end": "2027-02-24T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270224T150000Z",
 "start": "2027-02-25T00:00:00",
 "end": "2027-02-25T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270224T203000Z",
+"start": "2027-02-25T05:30:00",
+"end": "2027-02-25T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270224T220000Z",
+"start": "2027-02-25T07:00:00",
+"end": "2027-02-25T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270224T230000Z",
+"start": "2027-02-25T08:00:00",
+"end": "2027-02-25T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270225T203000Z",
+"start": "2027-02-26T05:30:00",
+"end": "2027-02-26T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270225T220000Z",
+"start": "2027-02-26T07:00:00",
+"end": "2027-02-26T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270225T230000Z",
+"start": "2027-02-26T08:00:00",
+"end": "2027-02-26T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270226T220000Z",
+"start": "2027-02-27T07:00:00",
+"end": "2027-02-27T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270226T230000Z",
+"start": "2027-02-27T08:00:00",
+"end": "2027-02-27T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270227T220000Z",
+"start": "2027-02-28T07:00:00",
+"end": "2027-02-28T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 },
@@ -1250,6 +3280,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270228T220000Z",
+"start": "2027-03-01T07:00:00",
+"end": "2027-03-01T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270228T230000Z",
+"start": "2027-03-01T08:00:00",
+"end": "2027-03-01T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270301T150000Z",
 "start": "2027-03-02T00:00:00",
 "end": "2027-03-02T00:15:00",
@@ -1268,6 +3318,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270301T220000Z",
+"start": "2027-03-02T07:00:00",
+"end": "2027-03-02T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270301T230000Z",
+"start": "2027-03-02T08:00:00",
+"end": "2027-03-02T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270302T100000Z",
@@ -1290,6 +3360,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270302T220000Z",
+"start": "2027-03-03T07:00:00",
+"end": "2027-03-03T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270302T230000Z",
+"start": "2027-03-03T08:00:00",
+"end": "2027-03-03T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270303T150000Z",
 "start": "2027-03-04T00:00:00",
 "end": "2027-03-04T00:15:00",
@@ -1310,6 +3400,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270303T220000Z",
+"start": "2027-03-04T07:00:00",
+"end": "2027-03-04T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270303T230000Z",
+"start": "2027-03-04T08:00:00",
+"end": "2027-03-04T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "0svhsl16q7dacrjl4fvgqf85ss_20270304T203000Z",
 "start": "2027-03-05T05:30:00",
 "end": "2027-03-05T06:30:00",
@@ -1318,6 +3428,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270304T220000Z",
+"start": "2027-03-05T07:00:00",
+"end": "2027-03-05T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270304T230000Z",
+"start": "2027-03-05T08:00:00",
+"end": "2027-03-05T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "aijanbm2tomtk5faaqqgnosdn8_20270305T080000Z",
@@ -1340,12 +3470,112 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270305T220000Z",
+"start": "2027-03-06T07:00:00",
+"end": "2027-03-06T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270305T230000Z",
+"start": "2027-03-06T08:00:00",
+"end": "2027-03-06T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270306T203000Z",
+"start": "2027-03-07T05:30:00",
+"end": "2027-03-07T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270306T220000Z",
+"start": "2027-03-07T07:00:00",
+"end": "2027-03-07T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270307T203000Z",
+"start": "2027-03-08T05:30:00",
+"end": "2027-03-08T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270307T220000Z",
+"start": "2027-03-08T07:00:00",
+"end": "2027-03-08T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270307T230000Z",
+"start": "2027-03-08T08:00:00",
+"end": "2027-03-08T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270308T150000Z",
 "start": "2027-03-09T00:00:00",
 "end": "2027-03-09T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270308T203000Z",
+"start": "2027-03-09T05:30:00",
+"end": "2027-03-09T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270308T220000Z",
+"start": "2027-03-09T07:00:00",
+"end": "2027-03-09T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270308T230000Z",
+"start": "2027-03-09T08:00:00",
+"end": "2027-03-09T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -1360,12 +3590,142 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270309T203000Z",
+"start": "2027-03-10T05:30:00",
+"end": "2027-03-10T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270309T220000Z",
+"start": "2027-03-10T07:00:00",
+"end": "2027-03-10T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270309T230000Z",
+"start": "2027-03-10T08:00:00",
+"end": "2027-03-10T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270310T150000Z",
 "start": "2027-03-11T00:00:00",
 "end": "2027-03-11T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270310T203000Z",
+"start": "2027-03-11T05:30:00",
+"end": "2027-03-11T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270310T220000Z",
+"start": "2027-03-11T07:00:00",
+"end": "2027-03-11T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270310T230000Z",
+"start": "2027-03-11T08:00:00",
+"end": "2027-03-11T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270311T203000Z",
+"start": "2027-03-12T05:30:00",
+"end": "2027-03-12T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270311T220000Z",
+"start": "2027-03-12T07:00:00",
+"end": "2027-03-12T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270311T230000Z",
+"start": "2027-03-12T08:00:00",
+"end": "2027-03-12T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270312T220000Z",
+"start": "2027-03-13T07:00:00",
+"end": "2027-03-13T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270312T230000Z",
+"start": "2027-03-13T08:00:00",
+"end": "2027-03-13T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270313T203000Z",
+"start": "2027-03-14T05:30:00",
+"end": "2027-03-14T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270313T220000Z",
+"start": "2027-03-14T07:00:00",
+"end": "2027-03-14T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 },
@@ -1380,12 +3740,72 @@
 "color": "11"
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270314T203000Z",
+"start": "2027-03-15T05:30:00",
+"end": "2027-03-15T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270314T220000Z",
+"start": "2027-03-15T07:00:00",
+"end": "2027-03-15T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270314T230000Z",
+"start": "2027-03-15T08:00:00",
+"end": "2027-03-15T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270315T150000Z",
 "start": "2027-03-16T00:00:00",
 "end": "2027-03-16T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270315T203000Z",
+"start": "2027-03-16T05:30:00",
+"end": "2027-03-16T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270315T220000Z",
+"start": "2027-03-16T07:00:00",
+"end": "2027-03-16T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270315T230000Z",
+"start": "2027-03-16T08:00:00",
+"end": "2027-03-16T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -1400,12 +3820,172 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270316T203000Z",
+"start": "2027-03-17T05:30:00",
+"end": "2027-03-17T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270316T220000Z",
+"start": "2027-03-17T07:00:00",
+"end": "2027-03-17T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270316T230000Z",
+"start": "2027-03-17T08:00:00",
+"end": "2027-03-17T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270317T150000Z",
 "start": "2027-03-18T00:00:00",
 "end": "2027-03-18T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270317T203000Z",
+"start": "2027-03-18T05:30:00",
+"end": "2027-03-18T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270317T220000Z",
+"start": "2027-03-18T07:00:00",
+"end": "2027-03-18T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270317T230000Z",
+"start": "2027-03-18T08:00:00",
+"end": "2027-03-18T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270318T203000Z",
+"start": "2027-03-19T05:30:00",
+"end": "2027-03-19T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270318T220000Z",
+"start": "2027-03-19T07:00:00",
+"end": "2027-03-19T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270318T230000Z",
+"start": "2027-03-19T08:00:00",
+"end": "2027-03-19T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270319T220000Z",
+"start": "2027-03-20T07:00:00",
+"end": "2027-03-20T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270319T230000Z",
+"start": "2027-03-20T08:00:00",
+"end": "2027-03-20T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270320T203000Z",
+"start": "2027-03-21T05:30:00",
+"end": "2027-03-21T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270320T220000Z",
+"start": "2027-03-21T07:00:00",
+"end": "2027-03-21T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270321T203000Z",
+"start": "2027-03-22T05:30:00",
+"end": "2027-03-22T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270321T220000Z",
+"start": "2027-03-22T07:00:00",
+"end": "2027-03-22T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270321T230000Z",
+"start": "2027-03-22T08:00:00",
+"end": "2027-03-22T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -1420,6 +4000,36 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270322T203000Z",
+"start": "2027-03-23T05:30:00",
+"end": "2027-03-23T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270322T220000Z",
+"start": "2027-03-23T07:00:00",
+"end": "2027-03-23T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270322T230000Z",
+"start": "2027-03-23T08:00:00",
+"end": "2027-03-23T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270323T100000Z",
 "start": "2027-03-23T19:00:00",
 "end": "2027-03-23T21:00:00",
@@ -1430,12 +4040,142 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270323T203000Z",
+"start": "2027-03-24T05:30:00",
+"end": "2027-03-24T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270323T220000Z",
+"start": "2027-03-24T07:00:00",
+"end": "2027-03-24T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270323T230000Z",
+"start": "2027-03-24T08:00:00",
+"end": "2027-03-24T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270324T150000Z",
 "start": "2027-03-25T00:00:00",
 "end": "2027-03-25T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270324T203000Z",
+"start": "2027-03-25T05:30:00",
+"end": "2027-03-25T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270324T220000Z",
+"start": "2027-03-25T07:00:00",
+"end": "2027-03-25T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270324T230000Z",
+"start": "2027-03-25T08:00:00",
+"end": "2027-03-25T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270325T203000Z",
+"start": "2027-03-26T05:30:00",
+"end": "2027-03-26T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270325T220000Z",
+"start": "2027-03-26T07:00:00",
+"end": "2027-03-26T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270325T230000Z",
+"start": "2027-03-26T08:00:00",
+"end": "2027-03-26T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270326T220000Z",
+"start": "2027-03-27T07:00:00",
+"end": "2027-03-27T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270326T230000Z",
+"start": "2027-03-27T08:00:00",
+"end": "2027-03-27T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270327T203000Z",
+"start": "2027-03-28T05:30:00",
+"end": "2027-03-28T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270327T220000Z",
+"start": "2027-03-28T07:00:00",
+"end": "2027-03-28T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 },
@@ -1460,12 +4200,72 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270328T203000Z",
+"start": "2027-03-29T05:30:00",
+"end": "2027-03-29T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270328T220000Z",
+"start": "2027-03-29T07:00:00",
+"end": "2027-03-29T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270328T230000Z",
+"start": "2027-03-29T08:00:00",
+"end": "2027-03-29T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270329T150000Z",
 "start": "2027-03-30T00:00:00",
 "end": "2027-03-30T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270329T203000Z",
+"start": "2027-03-30T05:30:00",
+"end": "2027-03-30T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270329T220000Z",
+"start": "2027-03-30T07:00:00",
+"end": "2027-03-30T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270329T230000Z",
+"start": "2027-03-30T08:00:00",
+"end": "2027-03-30T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -1480,12 +4280,102 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270330T203000Z",
+"start": "2027-03-31T05:30:00",
+"end": "2027-03-31T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270330T220000Z",
+"start": "2027-03-31T07:00:00",
+"end": "2027-03-31T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270330T230000Z",
+"start": "2027-03-31T08:00:00",
+"end": "2027-03-31T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270331T150000Z",
 "start": "2027-04-01T00:00:00",
 "end": "2027-04-01T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270331T203000Z",
+"start": "2027-04-01T05:30:00",
+"end": "2027-04-01T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270331T220000Z",
+"start": "2027-04-01T07:00:00",
+"end": "2027-04-01T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270331T230000Z",
+"start": "2027-04-01T08:00:00",
+"end": "2027-04-01T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270401T203000Z",
+"start": "2027-04-02T05:30:00",
+"end": "2027-04-02T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270401T220000Z",
+"start": "2027-04-02T07:00:00",
+"end": "2027-04-02T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270401T230000Z",
+"start": "2027-04-02T08:00:00",
+"end": "2027-04-02T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -1500,6 +4390,36 @@
 "color": ""
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270402T220000Z",
+"start": "2027-04-03T07:00:00",
+"end": "2027-04-03T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270402T230000Z",
+"start": "2027-04-03T08:00:00",
+"end": "2027-04-03T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270403T220000Z",
+"start": "2027-04-04T07:00:00",
+"end": "2027-04-04T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ol6aam929ndk144ar5l5fo913s_20270404T203000Z",
 "start": "2027-04-05T05:30:00",
 "end": "2027-04-05T06:30:00",
@@ -1508,6 +4428,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270404T220000Z",
+"start": "2027-04-05T07:00:00",
+"end": "2027-04-05T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270404T230000Z",
+"start": "2027-04-05T08:00:00",
+"end": "2027-04-05T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270405T150000Z",
@@ -1530,6 +4470,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270405T220000Z",
+"start": "2027-04-06T07:00:00",
+"end": "2027-04-06T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270405T230000Z",
+"start": "2027-04-06T08:00:00",
+"end": "2027-04-06T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270406T100000Z",
 "start": "2027-04-06T19:00:00",
 "end": "2027-04-06T21:00:00",
@@ -1548,6 +4508,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270406T220000Z",
+"start": "2027-04-07T07:00:00",
+"end": "2027-04-07T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270406T230000Z",
+"start": "2027-04-07T08:00:00",
+"end": "2027-04-07T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270407T150000Z",
@@ -1570,6 +4550,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270407T220000Z",
+"start": "2027-04-08T07:00:00",
+"end": "2027-04-08T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270407T230000Z",
+"start": "2027-04-08T08:00:00",
+"end": "2027-04-08T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ol6aam929ndk144ar5l5fo913s_20270408T203000Z",
 "start": "2027-04-09T05:30:00",
 "end": "2027-04-09T06:30:00",
@@ -1578,6 +4578,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270408T220000Z",
+"start": "2027-04-09T07:00:00",
+"end": "2027-04-09T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270408T230000Z",
+"start": "2027-04-09T08:00:00",
+"end": "2027-04-09T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "ol6aam929ndk144ar5l5fo913s_20270409T203000Z",
@@ -1590,12 +4610,112 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270409T220000Z",
+"start": "2027-04-10T07:00:00",
+"end": "2027-04-10T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270409T230000Z",
+"start": "2027-04-10T08:00:00",
+"end": "2027-04-10T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270410T203000Z",
+"start": "2027-04-11T05:30:00",
+"end": "2027-04-11T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270410T220000Z",
+"start": "2027-04-11T07:00:00",
+"end": "2027-04-11T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270411T203000Z",
+"start": "2027-04-12T05:30:00",
+"end": "2027-04-12T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270411T220000Z",
+"start": "2027-04-12T07:00:00",
+"end": "2027-04-12T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270411T230000Z",
+"start": "2027-04-12T08:00:00",
+"end": "2027-04-12T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270412T150000Z",
 "start": "2027-04-13T00:00:00",
 "end": "2027-04-13T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270412T203000Z",
+"start": "2027-04-13T05:30:00",
+"end": "2027-04-13T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270412T220000Z",
+"start": "2027-04-13T07:00:00",
+"end": "2027-04-13T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270412T230000Z",
+"start": "2027-04-13T08:00:00",
+"end": "2027-04-13T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -1610,12 +4730,172 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270413T203000Z",
+"start": "2027-04-14T05:30:00",
+"end": "2027-04-14T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270413T220000Z",
+"start": "2027-04-14T07:00:00",
+"end": "2027-04-14T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270413T230000Z",
+"start": "2027-04-14T08:00:00",
+"end": "2027-04-14T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270414T150000Z",
 "start": "2027-04-15T00:00:00",
 "end": "2027-04-15T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270414T203000Z",
+"start": "2027-04-15T05:30:00",
+"end": "2027-04-15T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270414T220000Z",
+"start": "2027-04-15T07:00:00",
+"end": "2027-04-15T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270414T230000Z",
+"start": "2027-04-15T08:00:00",
+"end": "2027-04-15T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270415T203000Z",
+"start": "2027-04-16T05:30:00",
+"end": "2027-04-16T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270415T220000Z",
+"start": "2027-04-16T07:00:00",
+"end": "2027-04-16T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270415T230000Z",
+"start": "2027-04-16T08:00:00",
+"end": "2027-04-16T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270416T220000Z",
+"start": "2027-04-17T07:00:00",
+"end": "2027-04-17T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270416T230000Z",
+"start": "2027-04-17T08:00:00",
+"end": "2027-04-17T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270417T203000Z",
+"start": "2027-04-18T05:30:00",
+"end": "2027-04-18T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270417T220000Z",
+"start": "2027-04-18T07:00:00",
+"end": "2027-04-18T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270418T203000Z",
+"start": "2027-04-19T05:30:00",
+"end": "2027-04-19T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270418T220000Z",
+"start": "2027-04-19T07:00:00",
+"end": "2027-04-19T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270418T230000Z",
+"start": "2027-04-19T08:00:00",
+"end": "2027-04-19T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -1630,6 +4910,36 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270419T203000Z",
+"start": "2027-04-20T05:30:00",
+"end": "2027-04-20T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270419T220000Z",
+"start": "2027-04-20T07:00:00",
+"end": "2027-04-20T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270419T230000Z",
+"start": "2027-04-20T08:00:00",
+"end": "2027-04-20T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270420T100000Z",
 "start": "2027-04-20T19:00:00",
 "end": "2027-04-20T21:00:00",
@@ -1640,12 +4950,142 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270420T203000Z",
+"start": "2027-04-21T05:30:00",
+"end": "2027-04-21T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270420T220000Z",
+"start": "2027-04-21T07:00:00",
+"end": "2027-04-21T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270420T230000Z",
+"start": "2027-04-21T08:00:00",
+"end": "2027-04-21T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270421T150000Z",
 "start": "2027-04-22T00:00:00",
 "end": "2027-04-22T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270421T203000Z",
+"start": "2027-04-22T05:30:00",
+"end": "2027-04-22T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270421T220000Z",
+"start": "2027-04-22T07:00:00",
+"end": "2027-04-22T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270421T230000Z",
+"start": "2027-04-22T08:00:00",
+"end": "2027-04-22T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270422T203000Z",
+"start": "2027-04-23T05:30:00",
+"end": "2027-04-23T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270422T220000Z",
+"start": "2027-04-23T07:00:00",
+"end": "2027-04-23T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270422T230000Z",
+"start": "2027-04-23T08:00:00",
+"end": "2027-04-23T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270423T220000Z",
+"start": "2027-04-24T07:00:00",
+"end": "2027-04-24T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270423T230000Z",
+"start": "2027-04-24T08:00:00",
+"end": "2027-04-24T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270424T203000Z",
+"start": "2027-04-25T05:30:00",
+"end": "2027-04-25T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270424T220000Z",
+"start": "2027-04-25T07:00:00",
+"end": "2027-04-25T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 },
@@ -1680,12 +5120,72 @@
 "color": "11"
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270425T203000Z",
+"start": "2027-04-26T05:30:00",
+"end": "2027-04-26T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270425T220000Z",
+"start": "2027-04-26T07:00:00",
+"end": "2027-04-26T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270425T230000Z",
+"start": "2027-04-26T08:00:00",
+"end": "2027-04-26T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270426T150000Z",
 "start": "2027-04-27T00:00:00",
 "end": "2027-04-27T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270426T203000Z",
+"start": "2027-04-27T05:30:00",
+"end": "2027-04-27T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270426T220000Z",
+"start": "2027-04-27T07:00:00",
+"end": "2027-04-27T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270426T230000Z",
+"start": "2027-04-27T08:00:00",
+"end": "2027-04-27T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -1700,12 +5200,122 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270427T203000Z",
+"start": "2027-04-28T05:30:00",
+"end": "2027-04-28T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270427T220000Z",
+"start": "2027-04-28T07:00:00",
+"end": "2027-04-28T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270427T230000Z",
+"start": "2027-04-28T08:00:00",
+"end": "2027-04-28T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270428T150000Z",
 "start": "2027-04-29T00:00:00",
 "end": "2027-04-29T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270428T203000Z",
+"start": "2027-04-29T05:30:00",
+"end": "2027-04-29T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270428T220000Z",
+"start": "2027-04-29T07:00:00",
+"end": "2027-04-29T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270428T230000Z",
+"start": "2027-04-29T08:00:00",
+"end": "2027-04-29T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270429T203000Z",
+"start": "2027-04-30T05:30:00",
+"end": "2027-04-30T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270429T220000Z",
+"start": "2027-04-30T07:00:00",
+"end": "2027-04-30T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270429T230000Z",
+"start": "2027-04-30T08:00:00",
+"end": "2027-04-30T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270430T220000Z",
+"start": "2027-05-01T07:00:00",
+"end": "2027-05-01T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270430T230000Z",
+"start": "2027-05-01T08:00:00",
+"end": "2027-05-01T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -1720,6 +5330,16 @@
 "color": ""
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270501T220000Z",
+"start": "2027-05-02T07:00:00",
+"end": "2027-05-02T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "8hrl40opvkt8c2hpgaub6jet30_20270502T203000Z",
 "start": "2027-05-03T05:30:00",
 "end": "2027-05-03T06:30:00",
@@ -1728,6 +5348,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270502T220000Z",
+"start": "2027-05-03T07:00:00",
+"end": "2027-05-03T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270502T230000Z",
+"start": "2027-05-03T08:00:00",
+"end": "2027-05-03T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270503T150000Z",
@@ -1750,6 +5390,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270503T220000Z",
+"start": "2027-05-04T07:00:00",
+"end": "2027-05-04T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270503T230000Z",
+"start": "2027-05-04T08:00:00",
+"end": "2027-05-04T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270504T100000Z",
 "start": "2027-05-04T19:00:00",
 "end": "2027-05-04T21:00:00",
@@ -1768,6 +5428,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270504T220000Z",
+"start": "2027-05-05T07:00:00",
+"end": "2027-05-05T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270504T230000Z",
+"start": "2027-05-05T08:00:00",
+"end": "2027-05-05T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270505T150000Z",
@@ -1790,6 +5470,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270505T220000Z",
+"start": "2027-05-06T07:00:00",
+"end": "2027-05-06T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270505T230000Z",
+"start": "2027-05-06T08:00:00",
+"end": "2027-05-06T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "8hrl40opvkt8c2hpgaub6jet30_20270506T203000Z",
 "start": "2027-05-07T05:30:00",
 "end": "2027-05-07T06:30:00",
@@ -1798,6 +5498,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270506T220000Z",
+"start": "2027-05-07T07:00:00",
+"end": "2027-05-07T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270506T230000Z",
+"start": "2027-05-07T08:00:00",
+"end": "2027-05-07T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "aijanbm2tomtk5faaqqgnosdn8_20270507T080000Z",
@@ -1820,12 +5540,112 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270507T220000Z",
+"start": "2027-05-08T07:00:00",
+"end": "2027-05-08T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270507T230000Z",
+"start": "2027-05-08T08:00:00",
+"end": "2027-05-08T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270508T203000Z",
+"start": "2027-05-09T05:30:00",
+"end": "2027-05-09T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270508T220000Z",
+"start": "2027-05-09T07:00:00",
+"end": "2027-05-09T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270509T203000Z",
+"start": "2027-05-10T05:30:00",
+"end": "2027-05-10T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270509T220000Z",
+"start": "2027-05-10T07:00:00",
+"end": "2027-05-10T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270509T230000Z",
+"start": "2027-05-10T08:00:00",
+"end": "2027-05-10T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270510T150000Z",
 "start": "2027-05-11T00:00:00",
 "end": "2027-05-11T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270510T203000Z",
+"start": "2027-05-11T05:30:00",
+"end": "2027-05-11T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270510T220000Z",
+"start": "2027-05-11T07:00:00",
+"end": "2027-05-11T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270510T230000Z",
+"start": "2027-05-11T08:00:00",
+"end": "2027-05-11T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -1840,12 +5660,102 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270511T203000Z",
+"start": "2027-05-12T05:30:00",
+"end": "2027-05-12T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270511T220000Z",
+"start": "2027-05-12T07:00:00",
+"end": "2027-05-12T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270511T230000Z",
+"start": "2027-05-12T08:00:00",
+"end": "2027-05-12T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270512T150000Z",
 "start": "2027-05-13T00:00:00",
 "end": "2027-05-13T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270512T203000Z",
+"start": "2027-05-13T05:30:00",
+"end": "2027-05-13T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270512T220000Z",
+"start": "2027-05-13T07:00:00",
+"end": "2027-05-13T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270512T230000Z",
+"start": "2027-05-13T08:00:00",
+"end": "2027-05-13T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270513T203000Z",
+"start": "2027-05-14T05:30:00",
+"end": "2027-05-14T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270513T220000Z",
+"start": "2027-05-14T07:00:00",
+"end": "2027-05-14T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270513T230000Z",
+"start": "2027-05-14T08:00:00",
+"end": "2027-05-14T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -1860,12 +5770,112 @@
 "color": ""
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270514T220000Z",
+"start": "2027-05-15T07:00:00",
+"end": "2027-05-15T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270514T230000Z",
+"start": "2027-05-15T08:00:00",
+"end": "2027-05-15T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270515T203000Z",
+"start": "2027-05-16T05:30:00",
+"end": "2027-05-16T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270515T220000Z",
+"start": "2027-05-16T07:00:00",
+"end": "2027-05-16T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270516T203000Z",
+"start": "2027-05-17T05:30:00",
+"end": "2027-05-17T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270516T220000Z",
+"start": "2027-05-17T07:00:00",
+"end": "2027-05-17T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270516T230000Z",
+"start": "2027-05-17T08:00:00",
+"end": "2027-05-17T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270517T150000Z",
 "start": "2027-05-18T00:00:00",
 "end": "2027-05-18T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270517T203000Z",
+"start": "2027-05-18T05:30:00",
+"end": "2027-05-18T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270517T220000Z",
+"start": "2027-05-18T07:00:00",
+"end": "2027-05-18T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270517T230000Z",
+"start": "2027-05-18T08:00:00",
+"end": "2027-05-18T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -1880,12 +5890,172 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270518T203000Z",
+"start": "2027-05-19T05:30:00",
+"end": "2027-05-19T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270518T220000Z",
+"start": "2027-05-19T07:00:00",
+"end": "2027-05-19T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270518T230000Z",
+"start": "2027-05-19T08:00:00",
+"end": "2027-05-19T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270519T150000Z",
 "start": "2027-05-20T00:00:00",
 "end": "2027-05-20T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270519T203000Z",
+"start": "2027-05-20T05:30:00",
+"end": "2027-05-20T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270519T220000Z",
+"start": "2027-05-20T07:00:00",
+"end": "2027-05-20T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270519T230000Z",
+"start": "2027-05-20T08:00:00",
+"end": "2027-05-20T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270520T203000Z",
+"start": "2027-05-21T05:30:00",
+"end": "2027-05-21T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270520T220000Z",
+"start": "2027-05-21T07:00:00",
+"end": "2027-05-21T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270520T230000Z",
+"start": "2027-05-21T08:00:00",
+"end": "2027-05-21T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270521T220000Z",
+"start": "2027-05-22T07:00:00",
+"end": "2027-05-22T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270521T230000Z",
+"start": "2027-05-22T08:00:00",
+"end": "2027-05-22T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270522T203000Z",
+"start": "2027-05-23T05:30:00",
+"end": "2027-05-23T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270522T220000Z",
+"start": "2027-05-23T07:00:00",
+"end": "2027-05-23T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270523T203000Z",
+"start": "2027-05-24T05:30:00",
+"end": "2027-05-24T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270523T220000Z",
+"start": "2027-05-24T07:00:00",
+"end": "2027-05-24T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270523T230000Z",
+"start": "2027-05-24T08:00:00",
+"end": "2027-05-24T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -1900,6 +6070,36 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270524T203000Z",
+"start": "2027-05-25T05:30:00",
+"end": "2027-05-25T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270524T220000Z",
+"start": "2027-05-25T07:00:00",
+"end": "2027-05-25T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270524T230000Z",
+"start": "2027-05-25T08:00:00",
+"end": "2027-05-25T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270525T100000Z",
 "start": "2027-05-25T19:00:00",
 "end": "2027-05-25T21:00:00",
@@ -1910,12 +6110,132 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270525T203000Z",
+"start": "2027-05-26T05:30:00",
+"end": "2027-05-26T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270525T220000Z",
+"start": "2027-05-26T07:00:00",
+"end": "2027-05-26T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270525T230000Z",
+"start": "2027-05-26T08:00:00",
+"end": "2027-05-26T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270526T150000Z",
 "start": "2027-05-27T00:00:00",
 "end": "2027-05-27T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270526T203000Z",
+"start": "2027-05-27T05:30:00",
+"end": "2027-05-27T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270526T220000Z",
+"start": "2027-05-27T07:00:00",
+"end": "2027-05-27T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270526T230000Z",
+"start": "2027-05-27T08:00:00",
+"end": "2027-05-27T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270527T203000Z",
+"start": "2027-05-28T05:30:00",
+"end": "2027-05-28T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270527T220000Z",
+"start": "2027-05-28T07:00:00",
+"end": "2027-05-28T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270527T230000Z",
+"start": "2027-05-28T08:00:00",
+"end": "2027-05-28T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270528T220000Z",
+"start": "2027-05-29T07:00:00",
+"end": "2027-05-29T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270528T230000Z",
+"start": "2027-05-29T08:00:00",
+"end": "2027-05-29T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270529T220000Z",
+"start": "2027-05-30T07:00:00",
+"end": "2027-05-30T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 },
@@ -1960,6 +6280,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270530T220000Z",
+"start": "2027-05-31T07:00:00",
+"end": "2027-05-31T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270530T230000Z",
+"start": "2027-05-31T08:00:00",
+"end": "2027-05-31T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270531T150000Z",
 "start": "2027-06-01T00:00:00",
 "end": "2027-06-01T00:15:00",
@@ -1978,6 +6318,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270531T220000Z",
+"start": "2027-06-01T07:00:00",
+"end": "2027-06-01T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270531T230000Z",
+"start": "2027-06-01T08:00:00",
+"end": "2027-06-01T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270601T100000Z",
@@ -2000,6 +6360,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270601T220000Z",
+"start": "2027-06-02T07:00:00",
+"end": "2027-06-02T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270601T230000Z",
+"start": "2027-06-02T08:00:00",
+"end": "2027-06-02T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270602T150000Z",
 "start": "2027-06-03T00:00:00",
 "end": "2027-06-03T00:15:00",
@@ -2020,6 +6400,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270602T220000Z",
+"start": "2027-06-03T07:00:00",
+"end": "2027-06-03T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270602T230000Z",
+"start": "2027-06-03T08:00:00",
+"end": "2027-06-03T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "2jn0u7ld6k514c8fnc4o57vcg8_20270603T203000Z",
 "start": "2027-06-04T05:30:00",
 "end": "2027-06-04T06:30:00",
@@ -2028,6 +6428,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270603T220000Z",
+"start": "2027-06-04T07:00:00",
+"end": "2027-06-04T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270603T230000Z",
+"start": "2027-06-04T08:00:00",
+"end": "2027-06-04T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "aijanbm2tomtk5faaqqgnosdn8_20270604T080000Z",
@@ -2050,12 +6470,112 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270604T220000Z",
+"start": "2027-06-05T07:00:00",
+"end": "2027-06-05T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270604T230000Z",
+"start": "2027-06-05T08:00:00",
+"end": "2027-06-05T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270605T203000Z",
+"start": "2027-06-06T05:30:00",
+"end": "2027-06-06T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270605T220000Z",
+"start": "2027-06-06T07:00:00",
+"end": "2027-06-06T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270606T203000Z",
+"start": "2027-06-07T05:30:00",
+"end": "2027-06-07T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270606T220000Z",
+"start": "2027-06-07T07:00:00",
+"end": "2027-06-07T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270606T230000Z",
+"start": "2027-06-07T08:00:00",
+"end": "2027-06-07T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270607T150000Z",
 "start": "2027-06-08T00:00:00",
 "end": "2027-06-08T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270607T203000Z",
+"start": "2027-06-08T05:30:00",
+"end": "2027-06-08T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270607T220000Z",
+"start": "2027-06-08T07:00:00",
+"end": "2027-06-08T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270607T230000Z",
+"start": "2027-06-08T08:00:00",
+"end": "2027-06-08T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -2070,12 +6590,142 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270608T203000Z",
+"start": "2027-06-09T05:30:00",
+"end": "2027-06-09T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270608T220000Z",
+"start": "2027-06-09T07:00:00",
+"end": "2027-06-09T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270608T230000Z",
+"start": "2027-06-09T08:00:00",
+"end": "2027-06-09T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270609T150000Z",
 "start": "2027-06-10T00:00:00",
 "end": "2027-06-10T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270609T203000Z",
+"start": "2027-06-10T05:30:00",
+"end": "2027-06-10T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270609T220000Z",
+"start": "2027-06-10T07:00:00",
+"end": "2027-06-10T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270609T230000Z",
+"start": "2027-06-10T08:00:00",
+"end": "2027-06-10T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270610T203000Z",
+"start": "2027-06-11T05:30:00",
+"end": "2027-06-11T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270610T220000Z",
+"start": "2027-06-11T07:00:00",
+"end": "2027-06-11T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270610T230000Z",
+"start": "2027-06-11T08:00:00",
+"end": "2027-06-11T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270611T220000Z",
+"start": "2027-06-12T07:00:00",
+"end": "2027-06-12T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270611T230000Z",
+"start": "2027-06-12T08:00:00",
+"end": "2027-06-12T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270612T203000Z",
+"start": "2027-06-13T05:30:00",
+"end": "2027-06-13T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270612T220000Z",
+"start": "2027-06-13T07:00:00",
+"end": "2027-06-13T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 },
@@ -2090,12 +6740,72 @@
 "color": "11"
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270613T203000Z",
+"start": "2027-06-14T05:30:00",
+"end": "2027-06-14T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270613T220000Z",
+"start": "2027-06-14T07:00:00",
+"end": "2027-06-14T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270613T230000Z",
+"start": "2027-06-14T08:00:00",
+"end": "2027-06-14T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270614T150000Z",
 "start": "2027-06-15T00:00:00",
 "end": "2027-06-15T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270614T203000Z",
+"start": "2027-06-15T05:30:00",
+"end": "2027-06-15T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270614T220000Z",
+"start": "2027-06-15T07:00:00",
+"end": "2027-06-15T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270614T230000Z",
+"start": "2027-06-15T08:00:00",
+"end": "2027-06-15T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -2110,12 +6820,142 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270615T203000Z",
+"start": "2027-06-16T05:30:00",
+"end": "2027-06-16T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270615T220000Z",
+"start": "2027-06-16T07:00:00",
+"end": "2027-06-16T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270615T230000Z",
+"start": "2027-06-16T08:00:00",
+"end": "2027-06-16T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270616T150000Z",
 "start": "2027-06-17T00:00:00",
 "end": "2027-06-17T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270616T203000Z",
+"start": "2027-06-17T05:30:00",
+"end": "2027-06-17T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270616T220000Z",
+"start": "2027-06-17T07:00:00",
+"end": "2027-06-17T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270616T230000Z",
+"start": "2027-06-17T08:00:00",
+"end": "2027-06-17T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270617T203000Z",
+"start": "2027-06-18T05:30:00",
+"end": "2027-06-18T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270617T220000Z",
+"start": "2027-06-18T07:00:00",
+"end": "2027-06-18T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270617T230000Z",
+"start": "2027-06-18T08:00:00",
+"end": "2027-06-18T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270618T220000Z",
+"start": "2027-06-19T07:00:00",
+"end": "2027-06-19T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270618T230000Z",
+"start": "2027-06-19T08:00:00",
+"end": "2027-06-19T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270619T203000Z",
+"start": "2027-06-20T05:30:00",
+"end": "2027-06-20T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270619T220000Z",
+"start": "2027-06-20T07:00:00",
+"end": "2027-06-20T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 },
@@ -2130,12 +6970,72 @@
 "color": "11"
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270620T203000Z",
+"start": "2027-06-21T05:30:00",
+"end": "2027-06-21T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270620T220000Z",
+"start": "2027-06-21T07:00:00",
+"end": "2027-06-21T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270620T230000Z",
+"start": "2027-06-21T08:00:00",
+"end": "2027-06-21T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270621T150000Z",
 "start": "2027-06-22T00:00:00",
 "end": "2027-06-22T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270621T203000Z",
+"start": "2027-06-22T05:30:00",
+"end": "2027-06-22T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270621T220000Z",
+"start": "2027-06-22T07:00:00",
+"end": "2027-06-22T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270621T230000Z",
+"start": "2027-06-22T08:00:00",
+"end": "2027-06-22T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -2150,12 +7050,142 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270622T203000Z",
+"start": "2027-06-23T05:30:00",
+"end": "2027-06-23T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270622T220000Z",
+"start": "2027-06-23T07:00:00",
+"end": "2027-06-23T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270622T230000Z",
+"start": "2027-06-23T08:00:00",
+"end": "2027-06-23T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270623T150000Z",
 "start": "2027-06-24T00:00:00",
 "end": "2027-06-24T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270623T203000Z",
+"start": "2027-06-24T05:30:00",
+"end": "2027-06-24T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270623T220000Z",
+"start": "2027-06-24T07:00:00",
+"end": "2027-06-24T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270623T230000Z",
+"start": "2027-06-24T08:00:00",
+"end": "2027-06-24T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270624T203000Z",
+"start": "2027-06-25T05:30:00",
+"end": "2027-06-25T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270624T220000Z",
+"start": "2027-06-25T07:00:00",
+"end": "2027-06-25T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270624T230000Z",
+"start": "2027-06-25T08:00:00",
+"end": "2027-06-25T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270625T220000Z",
+"start": "2027-06-26T07:00:00",
+"end": "2027-06-26T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270625T230000Z",
+"start": "2027-06-26T08:00:00",
+"end": "2027-06-26T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270626T203000Z",
+"start": "2027-06-27T05:30:00",
+"end": "2027-06-27T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270626T220000Z",
+"start": "2027-06-27T07:00:00",
+"end": "2027-06-27T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 },
@@ -2180,12 +7210,72 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270627T203000Z",
+"start": "2027-06-28T05:30:00",
+"end": "2027-06-28T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270627T220000Z",
+"start": "2027-06-28T07:00:00",
+"end": "2027-06-28T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270627T230000Z",
+"start": "2027-06-28T08:00:00",
+"end": "2027-06-28T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270628T150000Z",
 "start": "2027-06-29T00:00:00",
 "end": "2027-06-29T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270628T203000Z",
+"start": "2027-06-29T05:30:00",
+"end": "2027-06-29T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270628T220000Z",
+"start": "2027-06-29T07:00:00",
+"end": "2027-06-29T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270628T230000Z",
+"start": "2027-06-29T08:00:00",
+"end": "2027-06-29T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -2200,12 +7290,72 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270629T203000Z",
+"start": "2027-06-30T05:30:00",
+"end": "2027-06-30T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270629T220000Z",
+"start": "2027-06-30T07:00:00",
+"end": "2027-06-30T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270629T230000Z",
+"start": "2027-06-30T08:00:00",
+"end": "2027-06-30T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270630T150000Z",
 "start": "2027-07-01T00:00:00",
 "end": "2027-07-01T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270630T203000Z",
+"start": "2027-07-01T05:30:00",
+"end": "2027-07-01T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270630T220000Z",
+"start": "2027-07-01T07:00:00",
+"end": "2027-07-01T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270630T230000Z",
+"start": "2027-07-01T08:00:00",
+"end": "2027-07-01T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -2220,12 +7370,72 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270701T203000Z",
+"start": "2027-07-02T05:30:00",
+"end": "2027-07-02T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270701T220000Z",
+"start": "2027-07-02T07:00:00",
+"end": "2027-07-02T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270701T230000Z",
+"start": "2027-07-02T08:00:00",
+"end": "2027-07-02T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "aijanbm2tomtk5faaqqgnosdn8_20270702T080000Z",
 "start": "2027-07-02T17:00:00",
 "end": "2027-07-02T18:30:00",
 "summary": "현천식품 사업장 예배 (매월 첫째 주 금요일)",
 "location": "현천식품 (포천)",
 "desc": "매월 첫째 주 금요일 오후 5시, 포천 현천식품 사업장 예배",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270702T220000Z",
+"start": "2027-07-03T07:00:00",
+"end": "2027-07-03T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270702T230000Z",
+"start": "2027-07-03T08:00:00",
+"end": "2027-07-03T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270703T220000Z",
+"start": "2027-07-04T07:00:00",
+"end": "2027-07-04T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 },
@@ -2238,6 +7448,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270704T220000Z",
+"start": "2027-07-05T07:00:00",
+"end": "2027-07-05T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270704T230000Z",
+"start": "2027-07-05T08:00:00",
+"end": "2027-07-05T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270705T150000Z",
@@ -2260,6 +7490,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270705T220000Z",
+"start": "2027-07-06T07:00:00",
+"end": "2027-07-06T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270705T230000Z",
+"start": "2027-07-06T08:00:00",
+"end": "2027-07-06T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270706T100000Z",
 "start": "2027-07-06T19:00:00",
 "end": "2027-07-06T21:00:00",
@@ -2278,6 +7528,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270706T220000Z",
+"start": "2027-07-07T07:00:00",
+"end": "2027-07-07T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270706T230000Z",
+"start": "2027-07-07T08:00:00",
+"end": "2027-07-07T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270707T150000Z",
@@ -2300,6 +7570,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270707T220000Z",
+"start": "2027-07-08T07:00:00",
+"end": "2027-07-08T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270707T230000Z",
+"start": "2027-07-08T08:00:00",
+"end": "2027-07-08T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "mql87hhpui89is8ifig1nthmjk_20270708T203000Z",
 "start": "2027-07-09T05:30:00",
 "end": "2027-07-09T06:30:00",
@@ -2308,6 +7598,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270708T220000Z",
+"start": "2027-07-09T07:00:00",
+"end": "2027-07-09T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270708T230000Z",
+"start": "2027-07-09T08:00:00",
+"end": "2027-07-09T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "mql87hhpui89is8ifig1nthmjk_20270709T203000Z",
@@ -2320,12 +7630,112 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270709T220000Z",
+"start": "2027-07-10T07:00:00",
+"end": "2027-07-10T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270709T230000Z",
+"start": "2027-07-10T08:00:00",
+"end": "2027-07-10T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270710T203000Z",
+"start": "2027-07-11T05:30:00",
+"end": "2027-07-11T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270710T220000Z",
+"start": "2027-07-11T07:00:00",
+"end": "2027-07-11T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270711T203000Z",
+"start": "2027-07-12T05:30:00",
+"end": "2027-07-12T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270711T220000Z",
+"start": "2027-07-12T07:00:00",
+"end": "2027-07-12T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270711T230000Z",
+"start": "2027-07-12T08:00:00",
+"end": "2027-07-12T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270712T150000Z",
 "start": "2027-07-13T00:00:00",
 "end": "2027-07-13T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270712T203000Z",
+"start": "2027-07-13T05:30:00",
+"end": "2027-07-13T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270712T220000Z",
+"start": "2027-07-13T07:00:00",
+"end": "2027-07-13T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270712T230000Z",
+"start": "2027-07-13T08:00:00",
+"end": "2027-07-13T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -2340,12 +7750,172 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270713T203000Z",
+"start": "2027-07-14T05:30:00",
+"end": "2027-07-14T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270713T220000Z",
+"start": "2027-07-14T07:00:00",
+"end": "2027-07-14T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270713T230000Z",
+"start": "2027-07-14T08:00:00",
+"end": "2027-07-14T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270714T150000Z",
 "start": "2027-07-15T00:00:00",
 "end": "2027-07-15T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270714T203000Z",
+"start": "2027-07-15T05:30:00",
+"end": "2027-07-15T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270714T220000Z",
+"start": "2027-07-15T07:00:00",
+"end": "2027-07-15T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270714T230000Z",
+"start": "2027-07-15T08:00:00",
+"end": "2027-07-15T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270715T203000Z",
+"start": "2027-07-16T05:30:00",
+"end": "2027-07-16T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270715T220000Z",
+"start": "2027-07-16T07:00:00",
+"end": "2027-07-16T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270715T230000Z",
+"start": "2027-07-16T08:00:00",
+"end": "2027-07-16T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270716T220000Z",
+"start": "2027-07-17T07:00:00",
+"end": "2027-07-17T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270716T230000Z",
+"start": "2027-07-17T08:00:00",
+"end": "2027-07-17T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270717T203000Z",
+"start": "2027-07-18T05:30:00",
+"end": "2027-07-18T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270717T220000Z",
+"start": "2027-07-18T07:00:00",
+"end": "2027-07-18T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270718T203000Z",
+"start": "2027-07-19T05:30:00",
+"end": "2027-07-19T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270718T220000Z",
+"start": "2027-07-19T07:00:00",
+"end": "2027-07-19T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270718T230000Z",
+"start": "2027-07-19T08:00:00",
+"end": "2027-07-19T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -2360,6 +7930,36 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270719T203000Z",
+"start": "2027-07-20T05:30:00",
+"end": "2027-07-20T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270719T220000Z",
+"start": "2027-07-20T07:00:00",
+"end": "2027-07-20T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270719T230000Z",
+"start": "2027-07-20T08:00:00",
+"end": "2027-07-20T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270720T100000Z",
 "start": "2027-07-20T19:00:00",
 "end": "2027-07-20T21:00:00",
@@ -2370,12 +7970,142 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270720T203000Z",
+"start": "2027-07-21T05:30:00",
+"end": "2027-07-21T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270720T220000Z",
+"start": "2027-07-21T07:00:00",
+"end": "2027-07-21T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270720T230000Z",
+"start": "2027-07-21T08:00:00",
+"end": "2027-07-21T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270721T150000Z",
 "start": "2027-07-22T00:00:00",
 "end": "2027-07-22T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270721T203000Z",
+"start": "2027-07-22T05:30:00",
+"end": "2027-07-22T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270721T220000Z",
+"start": "2027-07-22T07:00:00",
+"end": "2027-07-22T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270721T230000Z",
+"start": "2027-07-22T08:00:00",
+"end": "2027-07-22T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270722T203000Z",
+"start": "2027-07-23T05:30:00",
+"end": "2027-07-23T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270722T220000Z",
+"start": "2027-07-23T07:00:00",
+"end": "2027-07-23T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270722T230000Z",
+"start": "2027-07-23T08:00:00",
+"end": "2027-07-23T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270723T220000Z",
+"start": "2027-07-24T07:00:00",
+"end": "2027-07-24T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270723T230000Z",
+"start": "2027-07-24T08:00:00",
+"end": "2027-07-24T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270724T203000Z",
+"start": "2027-07-25T05:30:00",
+"end": "2027-07-25T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270724T220000Z",
+"start": "2027-07-25T07:00:00",
+"end": "2027-07-25T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 },
@@ -2400,12 +8130,72 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270725T203000Z",
+"start": "2027-07-26T05:30:00",
+"end": "2027-07-26T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270725T220000Z",
+"start": "2027-07-26T07:00:00",
+"end": "2027-07-26T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270725T230000Z",
+"start": "2027-07-26T08:00:00",
+"end": "2027-07-26T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270726T150000Z",
 "start": "2027-07-27T00:00:00",
 "end": "2027-07-27T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270726T203000Z",
+"start": "2027-07-27T05:30:00",
+"end": "2027-07-27T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270726T220000Z",
+"start": "2027-07-27T07:00:00",
+"end": "2027-07-27T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270726T230000Z",
+"start": "2027-07-27T08:00:00",
+"end": "2027-07-27T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -2420,12 +8210,132 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270727T203000Z",
+"start": "2027-07-28T05:30:00",
+"end": "2027-07-28T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270727T220000Z",
+"start": "2027-07-28T07:00:00",
+"end": "2027-07-28T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270727T230000Z",
+"start": "2027-07-28T08:00:00",
+"end": "2027-07-28T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270728T150000Z",
 "start": "2027-07-29T00:00:00",
 "end": "2027-07-29T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270728T203000Z",
+"start": "2027-07-29T05:30:00",
+"end": "2027-07-29T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270728T220000Z",
+"start": "2027-07-29T07:00:00",
+"end": "2027-07-29T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270728T230000Z",
+"start": "2027-07-29T08:00:00",
+"end": "2027-07-29T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270729T203000Z",
+"start": "2027-07-30T05:30:00",
+"end": "2027-07-30T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270729T220000Z",
+"start": "2027-07-30T07:00:00",
+"end": "2027-07-30T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270729T230000Z",
+"start": "2027-07-30T08:00:00",
+"end": "2027-07-30T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270730T220000Z",
+"start": "2027-07-31T07:00:00",
+"end": "2027-07-31T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270730T230000Z",
+"start": "2027-07-31T08:00:00",
+"end": "2027-07-31T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270731T220000Z",
+"start": "2027-08-01T07:00:00",
+"end": "2027-08-01T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 },
@@ -2438,6 +8348,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270801T220000Z",
+"start": "2027-08-02T07:00:00",
+"end": "2027-08-02T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270801T230000Z",
+"start": "2027-08-02T08:00:00",
+"end": "2027-08-02T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270802T150000Z",
@@ -2460,6 +8390,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270802T220000Z",
+"start": "2027-08-03T07:00:00",
+"end": "2027-08-03T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270802T230000Z",
+"start": "2027-08-03T08:00:00",
+"end": "2027-08-03T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270803T100000Z",
 "start": "2027-08-03T19:00:00",
 "end": "2027-08-03T21:00:00",
@@ -2478,6 +8428,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270803T220000Z",
+"start": "2027-08-04T07:00:00",
+"end": "2027-08-04T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270803T230000Z",
+"start": "2027-08-04T08:00:00",
+"end": "2027-08-04T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270804T150000Z",
@@ -2500,6 +8470,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270804T220000Z",
+"start": "2027-08-05T07:00:00",
+"end": "2027-08-05T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270804T230000Z",
+"start": "2027-08-05T08:00:00",
+"end": "2027-08-05T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "smfr3rv7r4cur4d88g7o3ejhek_20270805T203000Z",
 "start": "2027-08-06T05:30:00",
 "end": "2027-08-06T06:30:00",
@@ -2508,6 +8498,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270805T220000Z",
+"start": "2027-08-06T07:00:00",
+"end": "2027-08-06T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270805T230000Z",
+"start": "2027-08-06T08:00:00",
+"end": "2027-08-06T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "aijanbm2tomtk5faaqqgnosdn8_20270806T080000Z",
@@ -2530,12 +8540,112 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270806T220000Z",
+"start": "2027-08-07T07:00:00",
+"end": "2027-08-07T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270806T230000Z",
+"start": "2027-08-07T08:00:00",
+"end": "2027-08-07T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270807T203000Z",
+"start": "2027-08-08T05:30:00",
+"end": "2027-08-08T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270807T220000Z",
+"start": "2027-08-08T07:00:00",
+"end": "2027-08-08T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270808T203000Z",
+"start": "2027-08-09T05:30:00",
+"end": "2027-08-09T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270808T220000Z",
+"start": "2027-08-09T07:00:00",
+"end": "2027-08-09T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270808T230000Z",
+"start": "2027-08-09T08:00:00",
+"end": "2027-08-09T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270809T150000Z",
 "start": "2027-08-10T00:00:00",
 "end": "2027-08-10T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270809T203000Z",
+"start": "2027-08-10T05:30:00",
+"end": "2027-08-10T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270809T220000Z",
+"start": "2027-08-10T07:00:00",
+"end": "2027-08-10T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270809T230000Z",
+"start": "2027-08-10T08:00:00",
+"end": "2027-08-10T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -2550,12 +8660,172 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270810T203000Z",
+"start": "2027-08-11T05:30:00",
+"end": "2027-08-11T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270810T220000Z",
+"start": "2027-08-11T07:00:00",
+"end": "2027-08-11T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270810T230000Z",
+"start": "2027-08-11T08:00:00",
+"end": "2027-08-11T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270811T150000Z",
 "start": "2027-08-12T00:00:00",
 "end": "2027-08-12T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270811T203000Z",
+"start": "2027-08-12T05:30:00",
+"end": "2027-08-12T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270811T220000Z",
+"start": "2027-08-12T07:00:00",
+"end": "2027-08-12T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270811T230000Z",
+"start": "2027-08-12T08:00:00",
+"end": "2027-08-12T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270812T203000Z",
+"start": "2027-08-13T05:30:00",
+"end": "2027-08-13T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270812T220000Z",
+"start": "2027-08-13T07:00:00",
+"end": "2027-08-13T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270812T230000Z",
+"start": "2027-08-13T08:00:00",
+"end": "2027-08-13T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270813T220000Z",
+"start": "2027-08-14T07:00:00",
+"end": "2027-08-14T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270813T230000Z",
+"start": "2027-08-14T08:00:00",
+"end": "2027-08-14T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270814T203000Z",
+"start": "2027-08-15T05:30:00",
+"end": "2027-08-15T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270814T220000Z",
+"start": "2027-08-15T07:00:00",
+"end": "2027-08-15T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270815T203000Z",
+"start": "2027-08-16T05:30:00",
+"end": "2027-08-16T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270815T220000Z",
+"start": "2027-08-16T07:00:00",
+"end": "2027-08-16T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270815T230000Z",
+"start": "2027-08-16T08:00:00",
+"end": "2027-08-16T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -2570,12 +8840,72 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270816T203000Z",
+"start": "2027-08-17T05:30:00",
+"end": "2027-08-17T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270816T220000Z",
+"start": "2027-08-17T07:00:00",
+"end": "2027-08-17T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270816T230000Z",
+"start": "2027-08-17T08:00:00",
+"end": "2027-08-17T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270817T100000Z",
 "start": "2027-08-17T19:00:00",
 "end": "2027-08-17T21:00:00",
 "summary": "GV청소년선교회 사역 예배",
 "location": "",
 "desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270817T203000Z",
+"start": "2027-08-18T05:30:00",
+"end": "2027-08-18T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270817T220000Z",
+"start": "2027-08-18T07:00:00",
+"end": "2027-08-18T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270817T230000Z",
+"start": "2027-08-18T08:00:00",
+"end": "2027-08-18T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -2590,12 +8920,172 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270818T203000Z",
+"start": "2027-08-19T05:30:00",
+"end": "2027-08-19T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270818T220000Z",
+"start": "2027-08-19T07:00:00",
+"end": "2027-08-19T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270818T230000Z",
+"start": "2027-08-19T08:00:00",
+"end": "2027-08-19T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270819T203000Z",
+"start": "2027-08-20T05:30:00",
+"end": "2027-08-20T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270819T220000Z",
+"start": "2027-08-20T07:00:00",
+"end": "2027-08-20T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270819T230000Z",
+"start": "2027-08-20T08:00:00",
+"end": "2027-08-20T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270820T220000Z",
+"start": "2027-08-21T07:00:00",
+"end": "2027-08-21T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270820T230000Z",
+"start": "2027-08-21T08:00:00",
+"end": "2027-08-21T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270821T203000Z",
+"start": "2027-08-22T05:30:00",
+"end": "2027-08-22T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270821T220000Z",
+"start": "2027-08-22T07:00:00",
+"end": "2027-08-22T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270822T203000Z",
+"start": "2027-08-23T05:30:00",
+"end": "2027-08-23T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270822T220000Z",
+"start": "2027-08-23T07:00:00",
+"end": "2027-08-23T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270822T230000Z",
+"start": "2027-08-23T08:00:00",
+"end": "2027-08-23T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270823T150000Z",
 "start": "2027-08-24T00:00:00",
 "end": "2027-08-24T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270823T203000Z",
+"start": "2027-08-24T05:30:00",
+"end": "2027-08-24T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270823T220000Z",
+"start": "2027-08-24T07:00:00",
+"end": "2027-08-24T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270823T230000Z",
+"start": "2027-08-24T08:00:00",
+"end": "2027-08-24T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 },
@@ -2610,12 +9100,132 @@
 "color": ""
 },
 {
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270824T203000Z",
+"start": "2027-08-25T05:30:00",
+"end": "2027-08-25T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270824T220000Z",
+"start": "2027-08-25T07:00:00",
+"end": "2027-08-25T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270824T230000Z",
+"start": "2027-08-25T08:00:00",
+"end": "2027-08-25T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270825T150000Z",
 "start": "2027-08-26T00:00:00",
 "end": "2027-08-26T00:15:00",
 "summary": "웹툰 『빛을 삼킨 소년』 업로드 — 60컷 목표",
 "location": "",
 "desc": "화수는 편성표 확인.\n· 편성표(절 경계 기준): work/빛을-삼킨-소년/연재-편성표-절기준.xlsx (75화 · 4,647컷)\n· 게시처: GV청소년선교회 만화 코너 https://gvmission.org/toon/\n· 구성: 한 화 60컷 목표 · 주 2회(화·목) 00:00 등재 · 2026-12-15 ~ 2027-08-31\n· 원칙: 화 경계는 장·절(장면) 경계에서만 자른다",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270825T203000Z",
+"start": "2027-08-26T05:30:00",
+"end": "2027-08-26T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270825T220000Z",
+"start": "2027-08-26T07:00:00",
+"end": "2027-08-26T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270825T230000Z",
+"start": "2027-08-26T08:00:00",
+"end": "2027-08-26T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270826T203000Z",
+"start": "2027-08-27T05:30:00",
+"end": "2027-08-27T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270826T220000Z",
+"start": "2027-08-27T07:00:00",
+"end": "2027-08-27T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270826T230000Z",
+"start": "2027-08-27T08:00:00",
+"end": "2027-08-27T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270827T220000Z",
+"start": "2027-08-28T07:00:00",
+"end": "2027-08-28T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270827T230000Z",
+"start": "2027-08-28T08:00:00",
+"end": "2027-08-28T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270828T220000Z",
+"start": "2027-08-29T07:00:00",
+"end": "2027-08-29T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 },
@@ -2650,6 +9260,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270829T220000Z",
+"start": "2027-08-30T07:00:00",
+"end": "2027-08-30T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270829T230000Z",
+"start": "2027-08-30T08:00:00",
+"end": "2027-08-30T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20270830T150000Z",
 "start": "2027-08-31T00:00:00",
 "end": "2027-08-31T00:15:00",
@@ -2668,6 +9298,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270830T220000Z",
+"start": "2027-08-31T07:00:00",
+"end": "2027-08-31T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270830T230000Z",
+"start": "2027-08-31T08:00:00",
+"end": "2027-08-31T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "h5tqeau1uu5ilic6pagspirvgc_20270831T100000Z",
@@ -2690,6 +9340,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270831T220000Z",
+"start": "2027-09-01T07:00:00",
+"end": "2027-09-01T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270831T230000Z",
+"start": "2027-09-01T08:00:00",
+"end": "2027-09-01T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "s0ohtvt7h8gv65k61hjm1l03f8_20270901T203000Z",
 "start": "2027-09-02T05:30:00",
 "end": "2027-09-02T06:30:00",
@@ -2700,6 +9370,26 @@
 "color": "11"
 },
 {
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270901T220000Z",
+"start": "2027-09-02T07:00:00",
+"end": "2027-09-02T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270901T230000Z",
+"start": "2027-09-02T08:00:00",
+"end": "2027-09-02T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
 "uid": "s0ohtvt7h8gv65k61hjm1l03f8_20270902T203000Z",
 "start": "2027-09-03T05:30:00",
 "end": "2027-09-03T06:30:00",
@@ -2708,6 +9398,26 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270902T220000Z",
+"start": "2027-09-03T07:00:00",
+"end": "2027-09-03T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270902T230000Z",
+"start": "2027-09-03T08:00:00",
+"end": "2027-09-03T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 },
 {
 "uid": "aijanbm2tomtk5faaqqgnosdn8_20270903T080000Z",
@@ -2728,6 +9438,76 @@
 "desc": "매월 첫 주간 월~토 새벽 5시 30분, 줌 새벽 예배",
 "allDay": false,
 "color": "11"
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270903T220000Z",
+"start": "2027-09-04T07:00:00",
+"end": "2027-09-04T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270903T230000Z",
+"start": "2027-09-04T08:00:00",
+"end": "2027-09-04T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270904T203000Z",
+"start": "2027-09-05T05:30:00",
+"end": "2027-09-05T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270904T220000Z",
+"start": "2027-09-05T07:00:00",
+"end": "2027-09-05T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270905T203000Z",
+"start": "2027-09-06T05:30:00",
+"end": "2027-09-06T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270905T220000Z",
+"start": "2027-09-06T07:00:00",
+"end": "2027-09-06T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270905T230000Z",
+"start": "2027-09-06T08:00:00",
+"end": "2027-09-06T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
 }
 ]
 }
