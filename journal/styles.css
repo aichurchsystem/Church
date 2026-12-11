@@ -1767,6 +1767,18 @@ body.is-home .cover-back{display:grid}
 .cv-ops-r b{grid-row:1;font-size:10.5px;font-weight:800;color:#e8b04b;line-height:1.45;word-break:keep-all}
 .cv-ops-r span{grid-row:1;font-size:12px;font-weight:700;color:#eef4fb;line-height:1.45;word-break:keep-all}
 .cv-ops-r i{grid-column:2;grid-row:2;font-size:10.5px;font-style:normal;font-weight:600;color:#9fb0c4;line-height:1.45;word-break:keep-all}
+/* GitHub 한 줄 — 접었다 펼 수 있고, 한 줄로만 나온다 (2026-12-11) */
+.cv-gh-t{display:flex;align-items:center;gap:8px;width:100%;margin-top:7px;padding:6px 0 0;
+  background:none;border:0;border-top:1px solid rgba(255,255,255,.08);text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.cv-gh-t b{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#e8b04b;letter-spacing:.02em}
+.cv-gh-t span{flex:1 1 auto;min-width:0;font-size:12px;font-weight:700;color:#eef4fb;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-gh-t em{flex:0 0 auto;font-style:normal;font-size:11px;color:#9fb0c4}
+.cv-gh-b{display:none;padding:6px 0 1px}
+.cv-gh-b.on{display:block}
+.cv-gh-b div{position:relative;padding-left:10px;font-size:10.5px;font-weight:600;color:#9fb0c4;line-height:1.5;word-break:keep-all}
+.cv-gh-b div::before{content:'·';position:absolute;left:0;color:#e8b04b}
 
 /* 정보 표 — 문서 표지의 칸 */
 .cv-body{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;

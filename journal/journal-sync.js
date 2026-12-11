@@ -100,8 +100,14 @@ function contentHash(obj,skip){
 function safeId(s){
   return String(s==null?'':s).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,300);
 }
+/* 문서 이름 — 한글 id(절기 이름이 들어간 ss_성탄절 같은 것)가 '-' 로 뭉개져
+   여러 절기가 한 문서를 덮어쓰지 않도록, 글자·숫자만인 id 는 그대로 쓰고
+   아니면 뒤에 지문(hash)을 붙여 저마다 다른 문서가 되게 한다. */
 function docOf(kind,id){
-  return kind==='b' ? 'b-'+hash(id) : (kind==='s'?'s-':'n-')+safeId(id);
+  if(kind==='b')return 'b-'+hash(id);
+  var s=String(id==null?'':id);
+  if(/^[A-Za-z0-9_-]{1,120}$/.test(s))return kind+'-'+s;
+  return kind+'-'+safeId(s).slice(0,60)+'-'+hash(s);
 }
 function kindOfDoc(doc){
   var c=String(doc||'').charAt(0);
@@ -415,6 +421,39 @@ function pool(list,limit,fn){
   for(n=0;n<Math.min(limit,list.length);n++)run.push(next());
   return Promise.all(run);
 }
+/* 이 기기에서 사라진 노트부터 서버에 지움 표시를 남긴다.
+   받아 오기(pull)보다 먼저 해야 한다 — 안 그러면 서버에 아직 남아 있는 그 노트를
+   받아 와서 되살아난다(2026-12-11 시험에서 잡음). */
+function flushDeletes(){
+  var s=state(),base=s.base||{},now=Date.now();
+  var its=items(); if(!its)return Promise.resolve(0);
+  var nowIds={},i,doc,dels=[];
+  for(i=0;i<its.length;i++)nowIds[its[i].doc]=1;
+  for(doc in (s.seen||{})){
+    if(nowIds[doc])continue;
+    if(base[doc]&&base[doc].del)continue;
+    dels.push(doc);
+  }
+  var cap=Math.max(20,Math.floor(Object.keys(s.seen||{}).length*0.3));
+  if(dels.length>cap){ mem.guard=dels.length; return Promise.resolve(0); }
+  if(!dels.length)return Promise.resolve(0);
+  mem.mode='syncing';paint();
+  return pool(dels,CONC,function(d){
+    return patch(SUB+'/'+encodeURIComponent(d),{
+      k:kindOfDoc(d),u:now,del:true,dev:devId(),v:1
+    }).then(function(){
+      var st=state();
+      st.base=st.base||{};
+      st.base[d]={h:'',u:now,del:true};
+      putState(st);
+    });
+  }).then(function(){
+    return patch(COL,{updatedAt:now,n:its.length,k:'snote',v:1}).then(function(){
+      var st=state(); st.meta=now; putState(st);
+      return dels.length;
+    });
+  });
+}
 function push(){
   var s=state(),base=s.base||{},now=Date.now();
   var its=items(); if(!its)return Promise.resolve(0);
@@ -531,7 +570,7 @@ function meta(){
 }
 function check(force){
   if(mem.running)return;
-  if(navigator.onLine===false){mem.mode='offline';mem.pending=0;paint();return}
+  if(navigator.onLine===false){mem.mode='offline';mem.pending=countPending();paint();return}
   if(force){sync();return}
   meta().then(function(m){
     var s=state();
@@ -552,9 +591,10 @@ function drain(){
 }
 function run(){
   mem.running=true;
-  if(navigator.onLine===false){mem.mode='offline';mem.running=false;paint();return Promise.resolve().then(drain)}
+  if(navigator.onLine===false){mem.mode='offline';mem.pending=countPending();mem.running=false;paint();return Promise.resolve().then(drain)}
   mem.mode='syncing';paint();
   return token()
+    .then(flushDeletes)
     .then(function(){ return meta() })
     .then(function(m){
       var s=state();
@@ -582,6 +622,7 @@ function run(){
     })
     .then(function(){
       mem.running=false;
+      if(mem.mode!=='ok')mem.pending=countPending();
       paint();
       if(mem.again){mem.again=false;setTimeout(run,1200);return}   /* 줄 선 것을 이어서 */
       drain();
@@ -594,17 +635,40 @@ function sync(){
   return new Promise(function(res){mem.waiters.push(res)});
 }
 
+/* 보낼 것이 몇 개인가 — 이 기기만 보고 센다(인터넷 없이도) */
+function countPending(){
+  var s=state(),base=s.base||{},its=items();
+  if(!its)return 0;
+  var n=0,nowIds={},i,doc;
+  for(i=0;i<its.length;i++){
+    var it=its[i];nowIds[it.doc]=1;
+    if(it.size>MAX_DOC)continue;
+    var b=base[it.doc];
+    if(b&&!b.del&&b.h===it.h)continue;
+    if(b&&b.del&&b.u>it.u)continue;
+    n++;
+  }
+  for(doc in (s.seen||{})){
+    if(nowIds[doc])continue;
+    var bb=base[doc];
+    if(bb&&bb.del)continue;
+    n++;
+  }
+  return n;
+}
+
 /* ── 화면 표시 ───────────────────────────────────────── */
 function statusText(){
+  var left=mem.pending?(' · 보낼 것 '+mem.pending):'';
   if(mem.mode==='syncing')return '서버로 보내는 중…';
-  if(mem.mode==='offline')return '오프라인 · 이 기기에 저장';
+  if(mem.mode==='offline')return '오프라인 · 이 기기에 저장'+left;
   if(mem.mode==='denied')return '서버 저장 권한 확인 필요';
-  if(mem.mode==='error')return '서버 연결 안 됨'+(mem.at?' · 마지막 '+hhmm(mem.at):'');
+  if(mem.mode==='error')return '서버 연결 안 됨'+(mem.at?' · 마지막 '+hhmm(mem.at):'')+left;
   if(mem.mode==='ok'){
     var t='서버에 저장됨';
     if(mem.at)t+=' · '+hhmm(mem.at);
     if(mem.big)t+=' · 긴 노트 '+mem.big+'편은 못 올림';
-    return t;
+    return t+left;
   }
   return '서버 연결 준비 중';
 }
@@ -649,7 +713,7 @@ function style(){
     document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
     window.addEventListener('focus',function(){check()});
     window.addEventListener('online',function(){mem.mode='idle';check(true)});
-    window.addEventListener('offline',function(){mem.mode='offline';paint()});
+    window.addEventListener('offline',function(){mem.mode='offline';mem.pending=countPending();paint()});
     /* 앱이 mj.v1 에 새로 쓴 것을 알아채면 곧바로 올린다 */
     window.addEventListener('storage',function(ev){
       if(ev.key===null||ev.key===APP_KEY)setTimeout(function(){sync()},1200);

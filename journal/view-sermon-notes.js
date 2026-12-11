@@ -480,6 +480,7 @@ function hubSearchHTML(q){
 function renderHub(){
   var d = ensure();
   var el = document.getElementById('sc-sermons'); if(!el) return;
+  try{ if(window.JOURNAL_SYNC)JOURNAL_SYNC.paint() }catch(e){}
   var rec = recentNotes(4);
   var html = ''
     + '<div class="sn-hubbar">'
@@ -495,6 +496,8 @@ function renderHub(){
         + '<span class="sub">박재용 목사 · 설교 준비부터 현장 낭독까지 한 곳에서</span></div>'
       + '<span class="rule"></span>'
     + '</div>'
+    /* 서버 저장 상태 — 폰에서 쓴 설교문이 태블릿·PC 에도 맞춰지는지 (journal-sync.js 가 글자를 채운다) */
+    + '<div class="sn-syncrow"><span data-jsync data-state="idle"></span></div>'
     /* 전체 찾기 — 대상·키워드·시간·제목으로 모든 분류에서 찾는다 */
     + '<input class="sn-search" id="snHubQ" type="search" placeholder="대상 · 키워드 · 설교 시간으로 전체 찾기" value="'+esc(d.ui.snAllQ||'')+'">'
     + '<div id="snHubRest">';

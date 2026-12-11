@@ -302,7 +302,8 @@ SNBK.editorHTML = function(n, o){
       + '<div class="snb-blocks' + (BKE.font === 'serif' ? ' serif' : ' sans') + '" id="snbBlocks"></div>'
       + '<div class="snb-tail"><button class="snb-addp" type="button" data-action="snb-addp">＋ 본문 이어 쓰기</button></div>'
       + '<div class="snb-state"><b id="snSaveState">자동 저장</b>'
-        + '<span>입력하는 대로 이 기기에 저장됩니다 · 자동 저장 ' + (n.updatedAt ? App.fmtDate(String(n.updatedAt).slice(0,10)) : '새 노트') + '</span>'
+        + '<span>입력하는 대로 이 기기에 저장됩니다 · 자동 저장 ' + (n.updatedAt ? App.fmtDate(String(n.updatedAt).slice(0,10)) : '새 노트')
+          + ' · <span data-jsync data-state="idle"></span></span>'
         + '<button class="snb-del" type="button" data-action="sn-ed-del" data-id="' + n.id + '">삭제</button></div>'
     + '</div></div>'
     + '<div class="snb-bar">'

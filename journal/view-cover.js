@@ -50,6 +50,26 @@ var CV_OPS=[
   {k:'서버 저장',  v:'구글 파이어베이스 · gv-church-history',   m:'무료 1GB · 하루 읽기 5만 건 (설교문 수만 편)'},
   {k:'녹음 받아쓰기', v:'오픈AI gpt-transcribe',                 m:'분당 약 6원 · 60분 약 370원 · 40분 설교 약 250원'}
 ];
+/* GitHub 한 줄 — 한 줄로 나오고, 누르면 펼쳐진다 (2026-12-11 목사님 지시) */
+var CV_GH={k:'GitHub', v:'공개 저장소 · 한 시간 열 번까지 자동 배포',
+  m:['앱 코드는 깃허브 aichurchsystem/Church 에 있습니다',
+     '사이트 1GB · 한 시간 열 번 · 한 달 100GB 전송까지 무료',
+     '작업 시간은 공개 저장소 무제한, 비공개는 한 달 2,000분']};
+var cvGhOpen=false;
+function cvGhHTML(){
+  return '<button type="button" class="cv-gh-t" aria-expanded="'+(cvGhOpen?'true':'false')+'" onclick="cvGhToggle()">'
+    +'<b>'+cvEsc(cvTv('cover.ops.gh.k', CV_GH.k))+'</b>'
+    +'<span>'+cvTv('cover.ops.gh.v', cvEsc(CV_GH.v))+'</span>'
+    +'<em aria-hidden="true">'+(cvGhOpen?'▴':'▾')+'</em></button>'
+    +'<div class="cv-gh-b'+(cvGhOpen?' on':'')+'">'
+    + CV_GH.m.map(function(t,i){return '<div>'+cvTv('cover.ops.gh.m'+i, cvEsc(t))+'</div>'}).join('')
+    +'</div>';
+}
+function cvGhToggle(){
+  cvGhOpen=!cvGhOpen;
+  var t=document.querySelector('.cv-gh-t'); if(t){t.setAttribute('aria-expanded',cvGhOpen?'true':'false');var e=t.querySelector('em');if(e)e.textContent=cvGhOpen?'▴':'▾'}
+  var b=document.querySelector('.cv-gh-b'); if(b)b.classList.toggle('on',cvGhOpen);
+}
 function cvOpsHTML(){
   return '<div class="cv-ops" aria-label="목회 일지 운영 구조">'
     + '<div class="cv-ops-h">'+cvEsc(cvT('cover.ops.h','이렇게 움직입니다'))+'</div>'
@@ -58,6 +78,7 @@ function cvOpsHTML(){
           +'<span>'+cvTv('cover.ops.'+i+'.v', cvEsc(r.v))+'</span>'
           +'<i>'+cvTv('cover.ops.'+i+'.m', cvEsc(r.m))+'</i></div>';
       }).join('')
+    + cvGhHTML()
     + '</div>';
 }
 
@@ -173,6 +194,9 @@ function renderCover(){
     App.txDef('cover.ops.'+i+'.v', r.v, '값 '+(i+1), 'coverOps');
     App.txDef('cover.ops.'+i+'.m', r.m, '설명 '+(i+1), 'coverOps',{rows:2});
   });
+  App.txDef('cover.ops.gh.k', CV_GH.k, 'GitHub 줄 머리', 'coverOps');
+  App.txDef('cover.ops.gh.v', CV_GH.v, 'GitHub 한 줄', 'coverOps');
+  CV_GH.m.forEach(function(t,i){App.txDef('cover.ops.gh.m'+i, t, 'GitHub 자세히 '+(i+1), 'coverOps',{rows:2})});
 
   App.txSection('coverTable','표지 정보 표','표의 항목 이름과 값');
   App.txDef('cover.l.date','날짜','항목 이름 · 날짜','coverTable');
