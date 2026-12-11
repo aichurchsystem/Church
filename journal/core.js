@@ -622,6 +622,20 @@ App.dragOrder=function(box,itemSel,keyAttr,onEnd){
     var r=el.getBoundingClientRect();
     el.style.transform='translate('+((x-st.gx)-r.left)+'px,'+((y-st.gy)-r.top)+'px) scale(1.03)';
     var tgt=itemOf(document.elementFromPoint(x,y));
+    /* 칸 사이 여백에 손가락이 있으면 elementFromPoint가 아무것도 못 집는다 — 그때는 가장 가까운 칸을 고른다
+       (2026-12-11 "넘어간다" 지적: 여백을 지날 때마다 한 칸씩 건너뛰던 문제) */
+    if(!tgt||tgt===el){
+      var best=null,bd=1e9;
+      items().forEach(function(it){
+        if(it===el)return;
+        var r=it.getBoundingClientRect();
+        var cx=r.left+r.width/2, cy=r.top+r.height/2;
+        var d=Math.sqrt((x-cx)*(x-cx)+(y-cy)*(y-cy));
+        if(d<bd){bd=d;best=it}
+      });
+      if(!best||bd>70)return;
+      tgt=best;
+    }
     if(!tgt||tgt===el)return;
     var all=items(), i=all.indexOf(el), j=all.indexOf(tgt);
     if(i<0||j<0||i===j)return;

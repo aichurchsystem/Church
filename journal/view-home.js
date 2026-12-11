@@ -288,8 +288,10 @@ function mnRefresh(){
 function mnReorderInit(root){
   var box=root&&root.querySelector('.mntiles');
   if(!box||!App.dragOrder)return;
-  App.dragOrder(box,'.mtile[data-tab]','tab',function(tabs){
-    mnOrderSave(tabs);
+  /* 모든 타일이 움직이게 — 예배 일지·설교 노트처럼 data-tab 대신 data-action 을 쓰는 칸도 있다
+     (2026-12-11 "예배 일지·다녀온 곳" 지적: 그 칸들만 끌리지 않았다) */
+  App.dragOrder(box,'.mtile[data-edit]','edit',function(keys){
+    mnOrderSave(keys.map(function(k){return String(k).replace(/^tile\./,'')}));
     try{
       if(!localStorage.getItem('mj.rgTip')){
         localStorage.setItem('mj.rgTip','1');
