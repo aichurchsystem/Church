@@ -2,12 +2,12 @@
 "app": "박재용 목사 목회 일지",
 "source": "google-calendar",
 "calendar": "pjy53283683@gmail.com",
-"generated": "2026-12-11T20:03:16+09:00",
+"generated": "2026-12-12T08:04:27+09:00",
 "range": {
-"from": "2026-10-27",
-"to": "2027-09-07"
+"from": "2026-10-28",
+"to": "2027-09-08"
 },
-"count": 950,
+"count": 956,
 "events": [
 {
 "uid": "i5le3mvcad74482ggjvgtcs78o",
@@ -518,6 +518,16 @@
 "desc": "담임: 한기남 목사.\n임직 대상: 장로 2명, 권사 1명 (이금수 권사님 취임 예배 함께).\n참석 7명: 노회장 이용동 목사, 부노회장 이진철 목사, 서기 박재영 목사, 회계 이민진 목사, 회의록 서기 정호정 목사, 남부 시찰장 조용할 목사, 은퇴 원로 김창덕 목사.",
 "allDay": false,
 "color": ""
+},
+{
+"uid": "m204n0ifqukedaemms67uau020",
+"start": "2026-12-13T20:38:00",
+"end": "2026-12-13T23:08:00",
+"summary": "KTX 279 서울역 → 포항 (성시화 실무임원회의)",
+"location": "서울역 KTX",
+"desc": "행신 20:17 → 서울역 20:38 → 광명 20:57 → 천안아산 21:19 → 오송 21:32 → 대전 21:49 → 동대구 22:33 → 포항 23:08\n\n· 서울역 승차, 포항역 23:08 도착\n· 대전에서 류명렬 목사·박명우(박명요) 장로 합류 예정\n· 포항역에서 한국성시화운동협회 사무국장 김형진 목사(010-2043-8141) 픽업 → 백암고려온천호텔 (경북 울진군 온정면 온천로 10-6)\n· 표: 아직 예약 전 (좌석·요금 조회 중)",
+"allDay": false,
+"color": "9"
 },
 {
 "uid": "qm2q29c4tmtkjdm2i1n1n4aitc",
@@ -9506,6 +9516,56 @@
 "summary": "운동(피트니스)",
 "location": "",
 "desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hrtni6jsahfu2n5e99g0sprgvg_20270907",
+"start": "2027-09-07",
+"end": "2027-09-08",
+"summary": "박철수(갈래24동창)님의 생일",
+"location": "",
+"desc": "",
+"allDay": true,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270906T203000Z",
+"start": "2027-09-07T05:30:00",
+"end": "2027-09-07T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270906T220000Z",
+"start": "2027-09-07T07:00:00",
+"end": "2027-09-07T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270906T230000Z",
+"start": "2027-09-07T08:00:00",
+"end": "2027-09-07T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270907T100000Z",
+"start": "2027-09-07T19:00:00",
+"end": "2027-09-07T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
 "allDay": false,
 "color": ""
 }
