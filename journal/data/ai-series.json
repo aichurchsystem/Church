@@ -1,0 +1,46 @@
+{
+  "series": "AI 목회 도구 설명서",
+  "channel": { "name": "AI 목회 도구", "handle": "@aichurchsystem", "id": "UCc0c95-4MXU1xgefR6GWDeA" },
+  "format": "16:9 · 유튜브만 (세로 쇼츠 없음)",
+  "updated": "2026-12-13",
+  "source": "scheduled-actions/📤-설명서-시리즈-하루-한-편-업로드/action.md · 설명서-시리즈-업로드.py(EPISODES)",
+  "note": "새 편을 올리는 스크립트가 이 파일에 한 줄을 더한다. 02~04편 길이는 지금 완성본 기준이라 최종본에서 달라질 수 있다.",
+  "episodes": [
+    {
+      "no": 1,
+      "title": "PPT를 대체할 HTML — 성경공부 준비, 이렇게 바뀌었습니다",
+      "date": "2026-12-12",
+      "time": "18:00",
+      "len": "3:23",
+      "url": "https://youtu.be/kzjcVDYyIBQ",
+      "status": "공개"
+    },
+    {
+      "no": 2,
+      "title": "말로 시키면, 화면이 됩니다 — 성경공부 화면 만들기",
+      "date": "2026-12-13",
+      "time": "20:00",
+      "len": "3:44",
+      "url": "",
+      "status": "예정"
+    },
+    {
+      "no": 3,
+      "title": "만든 화면, 한 과로 묶기 — 성경공부 다섯 장, 한 번에 넘기기",
+      "date": "2026-12-14",
+      "time": "20:00",
+      "len": "3:02",
+      "url": "",
+      "status": "예정"
+    },
+    {
+      "no": 4,
+      "title": "성경 세미나, 강의로 나누기 — 링크와 파일로 건네기",
+      "date": "2026-12-15",
+      "time": "20:00",
+      "len": "5:02",
+      "url": "",
+      "status": "예정"
+    }
+  ]
+}

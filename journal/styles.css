@@ -2768,6 +2768,82 @@ body:not(.is-cover) .nav-back{display:grid}
   white-space:nowrap;font-variant-numeric:tabular-nums}
 
 
+/* ── 정기 업로드표 (2026-12-13 목사님 지시 — 메인 인사 띠 아래, 좌우 두 칸) ─────────
+   왼쪽 = 날마다 올라가는 것 · 오른쪽 = 주마다 올라가는 것.
+   값은 여기서 정하지 않고 view-home.js 의 MAU_LEFT·MAU_RIGHT 가 정한다. */
+.mau{display:flex;flex-direction:column;gap:6px;padding:9px 10px 8px;border-radius:16px;
+  border:1px solid rgba(232,176,75,.30);
+  background:
+    radial-gradient(420px 170px at 100% -34%, rgba(232,176,75,.15), transparent 66%),
+    linear-gradient(158deg,#1a1710,#111722 78%);
+  box-shadow:0 10px 24px rgba(0,0,0,.30)}
+.mau-hd{display:flex;align-items:baseline;gap:7px}
+.mau-k{font-size:13px;font-weight:800;color:var(--amber-2);letter-spacing:-.02em;white-space:nowrap}
+.mau-w{margin-left:auto;font-size:10.5px;font-weight:700;color:#b8a273;white-space:nowrap}
+.mau-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 0;align-items:start;
+  background:
+    linear-gradient(90deg,transparent calc(50% - .5px),rgba(232,176,75,.28) calc(50% - .5px),
+      rgba(232,176,75,.28) calc(50% + .5px),transparent calc(50% + .5px))}
+.mau-grid>:nth-child(odd){margin-right:8px}
+.mau-grid>:nth-child(even){margin-left:9px}
+.mau-cap{display:flex;align-items:center;gap:5px;padding:0 0 1px;min-width:0}
+.mau-cap b{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#0f1722;letter-spacing:-.02em;
+  background:linear-gradient(150deg,#f3c976,#dc9f33);border-radius:5px;padding:1px 6px}
+.mau-cap em{font-style:normal;font-size:9.5px;font-weight:700;color:#9c9282;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.mau-it{min-width:0;padding:4px 6px 5px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
+.mau-t{display:inline-block;font-size:9.5px;font-weight:800;color:#f0cd8a;
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;white-space:nowrap}
+.mau-it b{display:block;margin-top:1px;font-size:12px;font-weight:800;color:#f6ecd6;
+  letter-spacing:-.035em;line-height:1.22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mau-it em{display:block;margin-top:2px;font-style:normal;font-size:9.5px;font-weight:650;
+  color:#a99c86;line-height:1.36;word-break:keep-all;overflow-wrap:anywhere}
+.mau-sum{display:flex;flex-wrap:wrap;gap:3px 12px;padding-top:5px;
+  border-top:1px solid rgba(232,176,75,.20);font-size:10px;font-weight:700;color:#a99c86}
+.mau-sum b{color:#f0cd8a;font-weight:800;margin-right:4px}
+.mau-sum i{font-style:normal;font-weight:650;color:#8b8070}
+.mau-note{min-width:0;padding:4px 6px 5px;border-radius:9px;font-size:8.5px;font-weight:650;
+  color:#8b8070;line-height:1.45;border:1px dashed rgba(232,176,75,.22);background:rgba(255,255,255,.014)}
+@media(max-width:360px){
+  .mau{padding:9px 9px 8px}
+  .mau-it b{font-size:11.5px}
+  .mau-it em{font-size:9px}
+  .mau-cap em{display:none}
+}
+
+/* ── AI 설교 시리즈 목록 (2026-12-13 목사님 지시 — 정기 업로드표 아래) ─────────
+   목록 값은 data/ai-series.json 이 정본이다. */
+.mas{display:flex;flex-direction:column;gap:5px;padding:9px 10px 8px;border-radius:16px;
+  border:1px solid rgba(130,169,230,.26);
+  background:linear-gradient(158deg,#141b26,#111722 80%);
+  box-shadow:0 10px 24px rgba(0,0,0,.26)}
+.mas-hd{display:flex;align-items:baseline;gap:7px;min-width:0}
+.mas-k{font-size:13px;font-weight:800;color:#cfe0f7;letter-spacing:-.02em;white-space:nowrap}
+.mas-w{margin-left:auto;font-size:9.5px;font-weight:700;color:#7f93ad;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.mas-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.mas-it{padding:5px 7px 6px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.028)}
+.mas-l1{display:flex;align-items:flex-start;gap:6px;min-width:0}
+.mas-no{flex:0 0 auto;margin-top:1px;font-size:9px;font-weight:800;color:#0f1722;
+  background:linear-gradient(150deg,#cfe0f7,#9cbbdf);border-radius:5px;padding:1px 5px;
+  font-variant-numeric:tabular-nums}
+.mas-l1 b{flex:1;min-width:0;font-size:11.5px;font-weight:800;color:#e6eefb;letter-spacing:-.025em;
+  line-height:1.32;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mas-st{flex:0 0 auto;margin-top:1px;font-style:normal;font-size:9px;font-weight:800;
+  border-radius:5px;padding:1px 5px;border:1px solid;white-space:nowrap}
+.mas-st.on{color:#8fe0b6;background:rgba(87,206,147,.12);border-color:rgba(87,206,147,.32)}
+.mas-st.soon{color:#f0cd8a;background:rgba(232,176,75,.12);border-color:rgba(232,176,75,.30)}
+.mas-st.work{color:#9fb0c6;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.mas-l2{display:flex;align-items:baseline;gap:8px;margin-top:3px;min-width:0}
+.mas-meta{flex:1;min-width:0;font-size:9.5px;font-weight:650;color:#9aabbf;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mas-go{flex:0 0 auto;font-size:9.5px;font-weight:800;color:#9dc4f5;text-decoration:none;white-space:nowrap}
+.mas-go.off{color:#6d7d92;font-weight:700}
+.mas-none{padding:6px 2px;font-size:10.5px;font-weight:650;color:#9aabbf;list-style:none}
+.mas-foot{font-size:9px;font-weight:650;color:#7f93ad}
+
 /* 녹음하면서 원고 보기 (2026-12-11 목사님 지시) */
 .rec-doc{margin:10px 12px 0;border:1px solid rgba(232,176,75,.28);border-radius:14px;overflow:hidden;
   background:rgba(255,255,255,.03)}

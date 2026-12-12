@@ -206,30 +206,126 @@ function mnYouthHTML(){
   +'</button>';
 }
 
-/* 정기 업로드 — 에스더 보고 바로 위에 같은 두께의 판으로 놓고, 안에 항목을 적금색으로 늘어놓는다 (2026-12-09 목사님 지시) */
-function mnAutoHTML(){
-  var list=window.RP_AULOAD||[];
-  if(!list.length)return '';
-  var icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.6 4.2v4.6h-4.6"/><path d="M12 8v4.4l3 1.8"/></svg>';
-  return '<section class="mtile mtile-feature mtile-auto" aria-label="정기 업로드">'
-    +'<button class="ma-hd" type="button" data-action="tab" data-tab="report" aria-label="정기 업로드 자세히 보기">'
-      +'<span class="mt-ico">'+icon+'</span>'
-      +'<span class="mtf-t"><b>정기 업로드</b><span class="mt-sub">시키지 않아도 매일 올라갑니다</span></span>'
-      +'<i class="mt-arrow" aria-hidden="true">›</i>'
-    +'</button>'
-    +'<ul class="ma-list">'+list.map(function(x){
-      return '<li><button type="button" data-action="tab" data-tab="report">'
-        +'<b>'+App.esc(x.n)+'</b><em>'+App.esc(x.c)+'</em></button></li>';
-    }).join('')+'</ul>'
+/* ── 정기 업로드표 · AI 설교 시리즈 목록 (2026-12-13 목사님 지시) ──────────
+   "유튜브하고 쇼츠 올라가는 게 정기적으로 언제 언제 올라가는지, 그리고 몇 편에 올라가는지
+    내 목회 일지에 맨 위에 탭에다가 기록해 놔. 그래야 내가 컨트롤할 수 있을 것 같아."
+   "한 줄로 내리지 말고 두 칸, 왼쪽은 매일 · 오른쪽은 매주로 나눠서."
+   "AI 설교도 시리즈로 올리잖아. 그 시리즈 목록도 따로 만들어 놔서 내가 따로 이거 보게."
+   → 인사 띠 바로 아래에 표 하나(왼쪽 매일·오른쪽 매주), 그 아래 AI 설교 시리즈 목록 카드.
+     둘 다 읽기만 하는 카드다(예약을 바꾸는 기능은 두지 않는다).
+   값은 scheduled-actions/ 파일(2026-12-13 08:1x~08:3x 수정본)과 대조한 현재 규칙만 적는다.
+     · 매일 07:00  📤-새벽예배-영상-7시-업로드        (16:9 본편+9:16 쇼츠 → 유튜브 「박재용 목사 설교」, 쇼츠는 페이스북)
+     · 매일 08:40  📣-카드뉴스-하루-세-장-네-계정-예약 (한 장 → 페이스북만, 2027-01-13까지)
+     · 매일 20:00  📤-설명서-시리즈-하루-한-편-업로드  (16:9 1편 → 유튜브 「AI 목회 도구」, 02~04편 12-15까지)
+     · 매일 20:00  🌅-매일-새벽예배-설교-영상-제작-게시(두 편 만들어 쌓기 — 게시 아님)
+     · 월 07:30    📺-청소년-나라-매일-5편-제작-업로드 (16:9+9:16 쇼츠, 쇼츠는 페이스북 · 소식 고르기 월 06:30)
+     · 목 10:00    🌿-성경이-답하다-하루-두-편-제작    (→ 금요일 아침 07:00 게시 1편: 16:9 유튜브, 9:16 쇼츠 유튜브·페이스북)
+     · 화·금 08:30 📤-아침-쇼츠-한-편-업로드           (9:16 설교 쇼츠 1편)
+   릴스·틱톡·스레드·인스타그램에는 올리지 않는다(세로는 페이스북에만). */
+var MAU_LEFT=[
+  {t:'07:00', n:'새벽예배', d:'16:9 본편 1 · 9:16 쇼츠 1\n「박재용 목사 설교」\n쇼츠는 페이스북도'},
+  {t:'08:40', n:'카드뉴스', d:'페이스북에 한 장\n2027-01-13까지'},
+  {t:'20:00', n:'AI 설교', d:'16:9 1편 · 「AI 목회 도구」\n설명서 02~04 (12-15까지)'},
+  {t:'20:00', n:'다음 설교 제작', d:'두 편 만들어 쌓기\n올리는 게 아님'}
+];
+var MAU_RIGHT=[
+  {t:'월 07:30', n:'청소년 나라', d:'16:9 본편 1 · 9:16 쇼츠 1\n「청소년 나라」·쇼츠는 페북\n소식 고르기 월 06:30'},
+  {t:'목 10:00', n:'성경이 답하다', d:'제작 → 금요일 아침 1편\n16:9 유튜브\n9:16 쇼츠 유튜브·페이스북'},
+  {t:'화·금 08:30', n:'설교 쇼츠', d:'9:16 1편\n「박재용 목사 설교」·페이스북'}
+];
+function mauRowHTML(x){
+  return '<div class="mau-it">'
+    +'<span class="mau-t">'+App.esc(x.t)+'</span>'
+    +'<b>'+App.esc(x.n)+'</b>'
+    +'<em>'+x.d.split('\n').map(function(s){return App.esc(s)}).join('<br>')+'</em>'
+  +'</div>';
+}
+function mnSchedHTML(){
+  var rows=[],n=Math.max(MAU_LEFT.length,MAU_RIGHT.length);
+  for(var i=0;i<n;i++){
+    if(MAU_LEFT[i])rows.push(mauRowHTML(MAU_LEFT[i]));
+    if(MAU_RIGHT[i])rows.push(mauRowHTML(MAU_RIGHT[i]));
+    /* 오른쪽 칸이 모자란 줄은 빈 자리에 공통 규칙을 적어 둔다(빈 칸으로 두지 않는다) */
+    if(MAU_LEFT[i]&&!MAU_RIGHT[i])rows.push('<div class="mau-note">릴스·틱톡·스레드·인스타그램은<br>올리지 않습니다<br>세로는 페이스북에만</div>');
+  }
+  return '<section class="mau" aria-label="정기 업로드표">'
+    +'<div class="mau-hd">'
+      +'<span class="mau-k">정기 업로드표</span>'
+      +'<span class="mau-w">유튜브·쇼츠 언제 몇 편</span>'
+    +'</div>'
+    +'<div class="mau-grid">'
+      +'<div class="mau-cap"><b>매일</b><em>날마다 올라감</em></div>'
+      +'<div class="mau-cap"><b>매주</b><em>요일 정해져 올라감</em></div>'
+      +rows.join('')
+    +'</div>'
+    +'<div class="mau-sum">'
+      +'<span><b>하루</b>유튜브 3편(새벽예배 2·AI 1) · 페이스북 2</span>'
+      +'<span><b>한 주</b>유튜브 27편 · 페이스북 18편 <i>(12-15 뒤 AI 빠지면 유튜브 20편)</i></span>'
+    +'</div>'
   +'</section>';
+}
+
+/* ── AI 설교 시리즈 목록 — 「AI 목회 도구」 유튜브의 설명서 연재 ───────────
+   목록은 data/ai-series.json 이 정본이다(새 편을 올리는 스크립트가 그 파일에 한 줄을 더한다).
+   여기서 값을 지어내지 않는다 — 못 읽으면 못 읽었다고 적는다. */
+function masChip(e){
+  var s=e.status||'';
+  var cls=s==='공개'?'on':(s==='예정'?'soon':'work');
+  return '<i class="mas-st '+cls+'">'+App.esc(s)+'</i>';
+}
+function masRowHTML(e){
+  var no=String(e.no||'');if(no.length<2)no='0'+no;
+  var meta=[];
+  if(e.date)meta.push((e.status==='공개'?'올린 날 ':'올릴 날 ')+App.esc(e.date)+(e.time?' '+App.esc(e.time):''));
+  if(e.len)meta.push('길이 '+App.esc(e.len));
+  return '<li class="mas-it">'
+    +'<div class="mas-l1">'
+      +'<span class="mas-no">'+App.esc(no)+'</span>'
+      +'<b>'+App.esc(e.title||'')+'</b>'
+      +masChip(e)
+    +'</div>'
+    +'<div class="mas-l2">'
+      +'<span class="mas-meta">'+meta.join(' · ')+'</span>'
+      +(e.url?'<a class="mas-go" href="'+App.esc(e.url)+'" target="_blank" rel="noopener">유튜브로 보기 ↗</a>'
+             :'<span class="mas-go off">'+(e.status==='제작 중'?'만드는 중':(e.status==='예정'?'저녁 8시 공개':'링크 없음'))+'</span>')
+    +'</div>'
+  +'</li>';
+}
+function mnSeriesHTML(){
+  return '<section class="mas" aria-label="AI 설교 시리즈 목록">'
+    +'<div class="mas-hd">'
+      +'<span class="mas-k">AI 설교 시리즈</span>'
+      +'<span class="mas-w">유튜브 「AI 목회 도구」 · 16:9</span>'
+    +'</div>'
+    +'<ul class="mas-list" id="masList"><li class="mas-none">목록을 불러오는 중…</li></ul>'
+    +'<div class="mas-foot">설명서 연재 · 새 편은 저녁 8시에 올라갑니다</div>'
+  +'</section>';
+}
+function masLoad(){
+  var box=document.getElementById('masList');
+  if(!box)return;
+  fetch('./data/ai-series.json',{cache:'no-store'}).then(function(r){
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(function(j){
+    var el=document.getElementById('masList');
+    if(!el)return;
+    var list=(j&&j.episodes)||[];
+    el.innerHTML=list.length?list.map(masRowHTML).join(''):'<li class="mas-none">아직 목록이 비어 있습니다</li>';
+  }).catch(function(err){
+    var el=document.getElementById('masList');
+    if(el)el.innerHTML='<li class="mas-none">목록을 불러오지 못했습니다</li>';
+    console.warn('[home] AI 설교 시리즈 목록',err);
+  });
 }
 
 function mnShellHTML(){
   return '<div class="mnhome">'
     + mnHeroHTML()
+    + mnSchedHTML()
+    + mnSeriesHTML()
     + mnCalHTML()
     +'<div class="mntiles">'
-      + mnAutoHTML()
       + mnReportHTML()
       + mnOrderLoad().map(mnTileHTML).join('')
     +'</div>'
@@ -308,6 +404,7 @@ function renderHome(){
   try{mnReorderInit(el)}catch(e){console.warn('[home] 순서 바꾸기',e)}   /* 1-1) 길게 눌러 순서 바꾸기 */
   try{if(window.pcdHomeRender)window.pcdHomeRender()}catch(e){console.warn('[home] 목회다이어리',e)}  /* 2) 교회력 달력 */
   try{mnRefresh()}catch(e){console.warn('[home] 숫자 채우기',e)}  /* 3) 숫자는 따로 */
+  try{masLoad()}catch(e){console.warn('[home] AI 설교 시리즈',e)}  /* 4) AI 설교 시리즈 목록 */
 }
 
 /* 메인 → 일지: 날짜 달력을 펼친 상태로 연다 */
