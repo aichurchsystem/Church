@@ -2780,7 +2780,7 @@ body:not(.is-cover) .nav-back{display:grid}
 .mau-hd{display:flex;align-items:baseline;gap:7px}
 .mau-k{font-size:13px;font-weight:800;color:var(--amber-2);letter-spacing:-.02em;white-space:nowrap}
 .mau-w{margin-left:auto;font-size:10.5px;font-weight:700;color:#b8a273;white-space:nowrap}
-.mau-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 0;align-items:start;
+.mau-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 0;align-items:stretch;
   background:
     linear-gradient(90deg,transparent calc(50% - .5px),rgba(232,176,75,.28) calc(50% - .5px),
       rgba(232,176,75,.28) calc(50% + .5px),transparent calc(50% + .5px))}
@@ -2810,6 +2810,25 @@ body:not(.is-cover) .nav-back{display:grid}
   .mau-it b{font-size:11.5px}
   .mau-it em{font-size:9px}
   .mau-cap em{display:none}
+}
+
+/* 넓은 화면(태블릿·PC)에서는 글씨를 키워 칸이 비어 보이지 않게 */
+@media(min-width:760px){
+  .mau-k,.mas-k{font-size:14.5px}
+  .mau-w,.mas-w{font-size:11px}
+  .mau-cap b{font-size:11.5px}
+  .mau-cap em{font-size:10.5px}
+  .mau-t{font-size:10.5px}
+  .mau-it b{font-size:13.5px}
+  .mau-it em{font-size:11px}
+  .mau-it{padding:6px 9px 7px}
+  .mau-note{font-size:10px;padding:6px 9px}
+  .mau-sum{font-size:11px}
+  .mas-it{padding:7px 9px 8px}
+  .mas-l1 b{font-size:13px}
+  .mas-meta,.mas-go{font-size:10.5px}
+  .mas-no,.mas-st{font-size:9.5px}
+  .mas-foot{font-size:10px}
 }
 
 /* ── AI 설교 시리즈 목록 (2026-12-13 목사님 지시 — 정기 업로드표 아래) ─────────
