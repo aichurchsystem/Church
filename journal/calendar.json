@@ -2,12 +2,12 @@
 "app": "박재용 목사 목회 일지",
 "source": "google-calendar",
 "calendar": "pjy53283683@gmail.com",
-"generated": "2026-12-12T08:04:27+09:00",
+"generated": "2026-12-13T08:06:18+09:00",
 "range": {
-"from": "2026-10-28",
-"to": "2027-09-08"
+"from": "2026-10-29",
+"to": "2027-09-09"
 },
-"count": 956,
+"count": 960,
 "events": [
 {
 "uid": "i5le3mvcad74482ggjvgtcs78o",
@@ -1344,6 +1344,16 @@
 "start": "2027-01-04T08:00:00",
 "end": "2027-01-04T10:00:00",
 "summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "ccpjcd9m64o64b9gc4o64b9kc4pmcbb2cpgm8b9pchijgp9occq68dhi60",
+"start": "2027-01-04T11:00:00",
+"end": "2027-01-04T12:00:00",
+"summary": "신년하례예배-서울강동노회",
 "location": "",
 "desc": "",
 "allDay": false,
@@ -9566,6 +9576,36 @@
 "summary": "GV청소년선교회 사역 예배",
 "location": "",
 "desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270907T203000Z",
+"start": "2027-09-08T05:30:00",
+"end": "2027-09-08T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270907T220000Z",
+"start": "2027-09-08T07:00:00",
+"end": "2027-09-08T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270907T230000Z",
+"start": "2027-09-08T08:00:00",
+"end": "2027-09-08T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
 "allDay": false,
 "color": ""
 }
