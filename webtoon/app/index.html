@@ -49,6 +49,16 @@ html,body{margin:0;padding:0;background:#0b0b0d;color:#efe7d6;
 #bar .mid{font-size:12px;letter-spacing:.18em;color:#c9a961}
 #panel{padding-top:0;width:100%}
 #panel img{display:block;width:100%;max-width:100%;height:auto;margin:0;vertical-align:top}
+/* 회차 머리 — 표지 + 제목 */
+.ephead{position:relative;padding:26px 20px 30px;margin:0;background:#0b0b0d;
+  border-bottom:1px solid #1d1d20;text-align:center}
+.ephead .hcover{display:block;margin:0 auto;width:auto;height:auto;
+  max-width:min(46%,250px);max-height:360px;border-radius:2px;
+  box-shadow:0 16px 34px rgba(0,0,0,.7),0 0 0 1px rgba(201,169,97,.22)}
+.ephead .hno{margin-top:18px;font-size:11px;letter-spacing:.34em;color:#c9a961}
+.ephead .hti{margin-top:8px;font-size:17px;color:#efe7d6;line-height:1.5;word-break:keep-all}
+.ephead .hsub{margin-top:10px;font-size:11px;color:#7d7767;letter-spacing:.22em}
+
 #end{padding:36px 20px 70px;text-align:center;color:#9a9285;font-size:13px;line-height:2}
 #end a{color:#c9a961;text-decoration:none;border-bottom:1px solid #4a4335}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;background:#1b1b1f;
@@ -71,7 +81,7 @@ html,body{margin:0;padding:0;background:#0b0b0d;color:#efe7d6;
     <div class="cover">
       <div class="t1">장편 웹툰</div>
       <h1 class="sr-only">빛을 삼킨 소년</h1>
-      <img class="poster" src="./cover.jpg" width="1000" height="1419"
+      <img class="poster" src="./cover.jpg" width="1080" height="1920"
         alt="『빛을 삼킨 소년』 책 표지 — 박재용 장편 판타지 소설">
       <div class="t2">원작 · 박재용</div>
     </div>
@@ -211,6 +221,12 @@ function openEp(no){
   const panel = $("#panel");
   panel.innerHTML = "";
   for(let i=1;i<=e.pages;i++){
+    const head = document.createElement("div");
+    head.className = "ephead";
+    head.innerHTML = `<img class="hcover" src="./cover.jpg" alt="『빛을 삼킨 소년』 표지">`
+      + `<div class="hno">${e.no}</div><div class="hti">${(e.title||"").replace(/^제\d+화 · /,"")}</div>`
+      + `<div class="hsub">빛을 삼킨 소년 · 박재용</div>`;
+    panel.appendChild(head);
     const img = document.createElement("img");
     img.src = `./ep${String(no).padStart(2,"0")}-${i}.jpg`;
     img.alt = `${e.title} ${i}`;
