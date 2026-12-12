@@ -2768,9 +2768,9 @@ body:not(.is-cover) .nav-back{display:grid}
   white-space:nowrap;font-variant-numeric:tabular-nums}
 
 
-/* ── 정기 업로드표 (2026-12-13 목사님 지시 — 메인 인사 띠 아래, 좌우 두 칸) ─────────
-   왼쪽 = 날마다 올라가는 것 · 오른쪽 = 주마다 올라가는 것.
-   값은 여기서 정하지 않고 view-home.js 의 MAU_LEFT·MAU_RIGHT 가 정한다. */
+/* ── 정기 업로드표 (2026-12-13 목사님 지시 — 메인 인사 띠 아래, 한 항목 한 줄) ─────
+   08:4x "칸 두 개로 나누지 말고 한 줄로 쭉, 스크롤을 덜 하게" → 좌우 두 칸을 버리고 세로 목록.
+   값은 여기서 정하지 않고 view-home.js 의 MAU_ROWS 가 정한다. */
 .mau{display:flex;flex-direction:column;gap:6px;padding:9px 10px 8px;border-radius:16px;
   border:1px solid rgba(232,176,75,.30);
   background:
@@ -2780,25 +2780,19 @@ body:not(.is-cover) .nav-back{display:grid}
 .mau-hd{display:flex;align-items:baseline;gap:7px}
 .mau-k{font-size:13px;font-weight:800;color:var(--amber-2);letter-spacing:-.02em;white-space:nowrap}
 .mau-w{margin-left:auto;font-size:10.5px;font-weight:700;color:#b8a273;white-space:nowrap}
-.mau-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 0;align-items:stretch;
-  background:
-    linear-gradient(90deg,transparent calc(50% - .5px),rgba(232,176,75,.28) calc(50% - .5px),
-      rgba(232,176,75,.28) calc(50% + .5px),transparent calc(50% + .5px))}
-.mau-grid>:nth-child(odd){margin-right:8px}
-.mau-grid>:nth-child(even){margin-left:9px}
-.mau-cap{display:flex;align-items:center;gap:5px;padding:0 0 1px;min-width:0}
-.mau-cap b{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#0f1722;letter-spacing:-.02em;
+.mau-grid{display:flex;flex-direction:column;gap:3px}
+.mau-cap{display:flex;align-items:center;gap:5px;padding:1px 0 0;min-width:0}
+.mau-cap b{flex:0 0 auto;font-size:10px;font-weight:800;color:#0f1722;letter-spacing:-.02em;
   background:linear-gradient(150deg,#f3c976,#dc9f33);border-radius:5px;padding:1px 6px}
-.mau-cap em{font-style:normal;font-size:9.5px;font-weight:700;color:#9c9282;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis}
-.mau-it{min-width:0;padding:4px 6px 5px;border-radius:9px;
-  border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
-.mau-t{display:inline-block;font-size:9.5px;font-weight:800;color:#f0cd8a;
+.mau-it{display:flex;align-items:baseline;gap:5px;min-width:0;padding:3px 6px 3px 5px;border-radius:8px;
+  border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);white-space:nowrap}
+.mau-no{flex:0 0 auto;width:11px;font-style:normal;font-size:8.5px;font-weight:800;color:#8b8070;
+  text-align:center;font-variant-numeric:tabular-nums}
+.mau-t{flex:0 0 auto;font-size:9px;font-weight:800;color:#f0cd8a;
   font-variant-numeric:tabular-nums;letter-spacing:.01em;white-space:nowrap}
-.mau-it b{display:block;margin-top:1px;font-size:12px;font-weight:800;color:#f6ecd6;
-  letter-spacing:-.035em;line-height:1.22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mau-it em{display:block;margin-top:2px;font-style:normal;font-size:9.5px;font-weight:650;
-  color:#a99c86;line-height:1.36;word-break:keep-all;overflow-wrap:anywhere}
+.mau-it b{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#f6ecd6;letter-spacing:-.035em;white-space:nowrap}
+.mau-it em{flex:1 1 auto;min-width:0;font-style:normal;font-size:9px;font-weight:650;
+  color:#a99c86;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mau-sum{display:flex;flex-wrap:wrap;gap:3px 12px;padding-top:5px;
   border-top:1px solid rgba(232,176,75,.20);font-size:10px;font-weight:700;color:#a99c86}
 .mau-sum b{color:#f0cd8a;font-weight:800;margin-right:4px}
@@ -2807,20 +2801,20 @@ body:not(.is-cover) .nav-back{display:grid}
   color:#8b8070;line-height:1.45;border:1px dashed rgba(232,176,75,.22);background:rgba(255,255,255,.014)}
 @media(max-width:360px){
   .mau{padding:9px 9px 8px}
-  .mau-it b{font-size:11.5px}
-  .mau-it em{font-size:9px}
-  .mau-cap em{display:none}
+  .mau-it{gap:4px}
+  .mau-it b{font-size:10px}
+  .mau-it em{font-size:8.4px}
+  .mau-t{font-size:8.4px}
 }
 
 /* 넓은 화면(태블릿·PC)에서는 글씨를 키워 칸이 비어 보이지 않게 */
 @media(min-width:760px){
   .mau-k,.mas-k{font-size:14.5px}
   .mau-w,.mas-w{font-size:11px}
-  .mau-cap b{font-size:11.5px}
-  .mau-cap em{font-size:10.5px}
-  .mau-t{font-size:10.5px}
-  .mau-it b{font-size:13.5px}
-  .mau-it em{font-size:11px}
+  .mau-cap b{font-size:11px}
+  .mau-t{font-size:10px}
+  .mau-it b{font-size:12px}
+  .mau-it em{font-size:10px}
   .mau-it{padding:6px 9px 7px}
   .mau-note{font-size:10px;padding:6px 9px}
   .mau-sum{font-size:11px}

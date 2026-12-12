@@ -222,40 +222,42 @@ function mnYouthHTML(){
      · 목 10:00    🌿-성경이-답하다-하루-두-편-제작    (→ 금요일 아침 07:00 게시 1편: 16:9 유튜브, 9:16 쇼츠 유튜브·페이스북)
      · 화·금 08:30 📤-아침-쇼츠-한-편-업로드           (9:16 설교 쇼츠 1편)
    릴스·틱톡·스레드·인스타그램에는 올리지 않는다(세로는 페이스북에만). */
-var MAU_LEFT=[
-  {t:'07:00', n:'새벽예배', d:'16:9 본편 1 · 9:16 쇼츠 1\n「박재용 목사 설교」\n쇼츠는 페이스북도'},
-  {t:'08:40', n:'카드뉴스', d:'페이스북에 한 장\n2027-01-13까지'},
-  {t:'20:00', n:'AI 설교', d:'16:9 1편 · 「AI 목회 도구」\n설명서 02~04 (12-15까지)'},
-  {t:'20:00', n:'다음 설교 제작', d:'두 편 만들어 쌓기\n올리는 게 아님'}
+/* 2026-12-13 08:4x 목사님 지시 — "칸 두 개로 나누지 말고 한 줄로 쭉, 스크롤을 덜 하게."
+   → 한 항목이 한 줄(번호·시각·이름·어디에 무엇이)이다. 줄 안에서 접히지 않게 글씨를 줄였다. */
+var MAU_ROWS=[
+  {sec:'매일'},
+  {t:'07:00', n:'새벽예배', d:'16:9 본편 · 9:16 쇼츠 · 「박재용 목사 설교」 · 쇼츠는 페북'},
+  {t:'08:40', n:'카드뉴스', d:'한 장 · 페이스북만 · 2027-01-13까지'},
+  {t:'20:00', n:'AI 설교', d:'16:9 1편 · 「AI 목회 도구」 · 설명서 02~04'},
+  {t:'20:00', n:'설교 제작', d:'두 편 만들어 쌓기 · 올리는 게 아님'},
+  {sec:'매주'},
+  {t:'월 07:30', n:'청소년 나라', d:'16:9 본편 · 9:16 쇼츠 · 쇼츠는 페북 · 소식 06:30'},
+  {t:'목 10:00', n:'성경이 답하다', d:'금 07:00 게시 1편 · 16:9 유튜브 · 9:16 쇼츠 유튜브·페북'},
+  {t:'화·금 08:30', n:'설교 쇼츠', d:'9:16 1편 · 「박재용 목사 설교」·페이스북'}
 ];
-var MAU_RIGHT=[
-  {t:'월 07:30', n:'청소년 나라', d:'16:9 본편 1 · 9:16 쇼츠 1\n「청소년 나라」·쇼츠는 페북\n소식 고르기 월 06:30'},
-  {t:'목 10:00', n:'성경이 답하다', d:'제작 → 금요일 아침 1편\n16:9 유튜브\n9:16 쇼츠 유튜브·페이스북'},
-  {t:'화·금 08:30', n:'설교 쇼츠', d:'9:16 1편\n「박재용 목사 설교」·페이스북'}
-];
+var MAU_NO=0;
 function mauRowHTML(x){
+  MAU_NO++;
   return '<div class="mau-it">'
+    +'<i class="mau-no">'+MAU_NO+'</i>'
     +'<span class="mau-t">'+App.esc(x.t)+'</span>'
     +'<b>'+App.esc(x.n)+'</b>'
-    +'<em>'+x.d.split('\n').map(function(s){return App.esc(s)}).join('<br>')+'</em>'
+    +'<em>'+App.esc(x.d)+'</em>'
   +'</div>';
 }
 function mnSchedHTML(){
-  var rows=[],n=Math.max(MAU_LEFT.length,MAU_RIGHT.length);
-  for(var i=0;i<n;i++){
-    if(MAU_LEFT[i])rows.push(mauRowHTML(MAU_LEFT[i]));
-    if(MAU_RIGHT[i])rows.push(mauRowHTML(MAU_RIGHT[i]));
-    /* 오른쪽 칸이 모자란 줄은 빈 자리에 공통 규칙을 적어 둔다(빈 칸으로 두지 않는다) */
-    if(MAU_LEFT[i]&&!MAU_RIGHT[i])rows.push('<div class="mau-note">릴스·틱톡·스레드·인스타그램은<br>올리지 않습니다<br>세로는 페이스북에만</div>');
-  }
+  MAU_NO=0;
+  var rows=MAU_ROWS.map(function(x){
+    return x.sec
+      ? '<div class="mau-cap"><b>'+App.esc(x.sec)+'</b></div>'
+      : mauRowHTML(x);
+  });
   return '<section class="mau" aria-label="정기 업로드표">'
     +'<div class="mau-hd">'
       +'<span class="mau-k">정기 업로드표</span>'
       +'<span class="mau-w">유튜브·쇼츠 언제 몇 편</span>'
     +'</div>'
     +'<div class="mau-grid">'
-      +'<div class="mau-cap"><b>매일</b><em>날마다 올라감</em></div>'
-      +'<div class="mau-cap"><b>매주</b><em>요일 정해져 올라감</em></div>'
       +rows.join('')
     +'</div>'
     +'<div class="mau-sum">'
