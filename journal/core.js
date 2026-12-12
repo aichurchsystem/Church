@@ -761,6 +761,31 @@ App.init=function(){
     }
     if(changed)App.save();
   },'car-patch');
+  /* 차량 일지 자동 기록 — 2026-12-12 목사님 지시
+     "내가 항상 차량 일지와 영수증을 주면, 그거는 자동으로 내 목회 다이어리 안에 차량 일지에 기록해 줘."
+     seed-car.js 에 적어 둔 기록을 앱을 열 때 스스로 더한다. 한 번 들어간 id 는 다시 넣지 않고,
+     앱에서 지운 기록도 목록에 남겨 되살리지 않는다. */
+  step(()=>{
+    if(!window.SEED_CAR||!window.SEED_CAR.length&&!window.SEED_CAR.length)return;
+    const list=window.SEED_CAR;
+    if(!list.length)return;
+    let done=[];try{done=JSON.parse(localStorage.getItem('mj.seedCarIds')||'[]')||[]}catch(e){done=[]}
+    const D=App.D;D.carExpenses=D.carExpenses||[];const v=App.car();
+    let changed=false;
+    list.forEach(r=>{
+      if(!r||!r.id||done.indexOf(r.id)>=0)return;
+      const same=D.carExpenses.some(x=>x.date===r.date&&String(x.mileage||'')===String(r.mileage||'')&&String(+x.amount||0)===String(+r.amount||0));
+      if(!same){
+        D.carExpenses.push({id:r.id,vehicleId:v.id,date:r.date,type:r.type||'etc',amount:r.amount||'',
+          mileage:String(r.mileage||''),place:r.place||'',liters:r.liters||'',unit:r.unit||'',note:r.note||''});
+        if(r.mileage&&(+r.mileage>+v.mileage||!v.mileage))v.mileage=String(r.mileage);
+        changed=true;
+      }
+      done.push(r.id);
+    });
+    if(changed)App.save();
+    try{localStorage.setItem('mj.seedCarIds',JSON.stringify(done))}catch(e){}
+  },'car-seed');
   /* 앱을 새로 열면 스케줄은 오늘로 돌린다 — 며칠 전에 골라 둔 날짜가 남아
      '일정이 없다'로 보이지 않게 (2026-11-27) */
   step(()=>{App.D.ui.calDate=App.todayKey();App.D.ui.calMonth=App.todayKey().slice(0,7);

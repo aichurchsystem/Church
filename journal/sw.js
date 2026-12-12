@@ -1,6 +1,7 @@
-/* 2026-12-11 설교 노트 허브 — 「최근 노트 → 예배별 분류(감추기 버튼) → 강해 설교(구약 39권·신약 27권 66권 카드) → 새 노트 쓰기」,
+/* 2026-12-12 차량 일지 자동 기록(seed-car.js) — 영수증·계기판을 주시면 앱이 열릴 때 스스로 차량 일지에 적는다: V=20261212a, CACHE=mj-v148
+   2026-12-11 설교 노트 허브 — 「최근 노트 → 예배별 분류(감추기 버튼) → 강해 설교(구약 39권·신약 27권 66권 카드) → 새 노트 쓰기」,
    「히브리서 강의」를 강해 설교 안으로 옮기고 heb 분류를 없앰, 허브 카드 글씨가 잘리지 않게 함:
-   V=20261211Y, CACHE=mj-v147
+   X
    2026-12-11 하단 탭이 12개라 「운동」 글씨가 잘린 것을 가로 밀기(flex)로 고침: 같은 판(V=20261211Y)
    2026-12-11 낭독·강단 화면 아래 막대 버튼 글씨가 잘리던 것을 flex-wrap 으로 고침: 같은 판(V=20261211Y)
    2026-12-11 강단·낭독 화면에 FCF·그리스도 연결 표시: V=20261211W, CACHE=mj-v145
@@ -69,15 +70,15 @@
    2026-11-27 13:2x 차량 정보 링크(?car=) 채우기 추가: V=20261127L, CACHE=mj-v26
    2026-11-26: 네비게이션·앱 셸은 HTTP 캐시를 건너뛰고 늘 새로 받는다.
    (옛 화면이 남거나 304가 섞여 빈 화면이 되던 문제를 막는다) */
-const V='20261211Y';
-const CACHE='mj-v147';
+const V='20261212a';
+const CACHE='mj-v148';
 /* 성경 본문(개역한글 4.4MB)은 따로 담는다 — 이 덩어리가 실패해도 앱 화면 캐시는 그대로 남는다 */
 const BIBLE_CACHE='mj-bible-v1';
 const BIBLE_FILES=['./assets/bible/krv.json'];
 const FILES=['./','./index.html','./styles.css?v='+V,'./core.js?v='+V,
   './install.js?v='+V,
   './text.js?v='+V,
-  './icons.js?v='+V,'./gcal.js?v='+V,'./seed.js?v='+V,'./seed-restaurants.js?v='+V,'./seed-verses.js?v='+V,'./seed-church-calendar.js?v='+V,'./seed-sermons.js?v='+V,
+  './icons.js?v='+V,'./gcal.js?v='+V,'./seed.js?v='+V,'./seed-restaurants.js?v='+V,'./seed-verses.js?v='+V,'./seed-church-calendar.js?v='+V,'./seed-sermons.js?v='+V,'./seed-car.js?v='+V,
   './view-cover.js?v='+V,'./view-home.js?v='+V,'./view-journal.js?v='+V,'./view-schedule.js?v='+V,
   './view-counsel.js?v='+V,'./view-script.js?v='+V,'./view-calendar.js?v='+V,'./view-notes.js?v='+V,
   './view-sermons.js?v='+V,'./view-sermon-diary.js?v='+V,
