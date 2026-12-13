@@ -222,6 +222,8 @@ function renderList(){
 let cur = null;
 function openEp(no){
   const e = EPS.find(x=>x.no===no && x.ready);
+  const IMG2 = "https://aichurchsystem.github.io/Church-webtoon2/";
+  const IMG2_FROM = 62;
   if(!e){ toast("아직 준비 중인 회차입니다"); location.hash=""; return; }
   cur = e;
   $("#list").style.display="none";
@@ -237,7 +239,8 @@ function openEp(no){
       + `<div class="hsub">빛을 삼킨 소년 · 박재용</div>`;
     panel.appendChild(head);
     const img = document.createElement("img");
-    img.src = `./ep${String(no).padStart(2,"0")}-${i}.jpg`;
+    // 2026-12-13 목사님 승인 — 화질 그대로, 제62화부터는 두 번째 그림 창고(Church-webtoon2)에서 받는다.
+    img.src = (no >= IMG2_FROM ? IMG2 : "./") + `ep${String(no).padStart(2,"0")}-${i}.jpg`;
     img.alt = `${e.title} ${i}`;
     img.loading = i===1 ? "eager" : "lazy";
     panel.appendChild(img);
