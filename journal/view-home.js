@@ -301,11 +301,11 @@ function masRowHTML(e){
 function mnSeriesHTML(){
   return '<section class="mas" aria-label="AI 설교 시리즈 목록">'
     +'<div class="mas-hd">'
-      +'<span class="mas-k">AI 설교 시리즈</span>'
-      +'<span class="mas-w">유튜브 「AI 목회 도구」 · 16:9 · 두 시리즈</span>'
+      +'<span class="mas-k">AI 목회 도구 채널</span>'
+      +'<span class="mas-w">@aichurchsystem · 16:9</span>'
     +'</div>'
     +'<div class="mas-cols" id="masList"><div class="mas-none">목록을 불러오는 중…</div></div>'
-    +'<div class="mas-foot">왼쪽 AI 비서 · 오른쪽 설명서 · 새 편은 저녁 8시에 올라갑니다</div>'
+    +'<div class="mas-foot">왼쪽 AI 비서 시리즈 · 오른쪽 설명서 시리즈 · 새 편은 저녁 8시 공개</div>'
   +'</section>';
 }
 function masLoad(){
@@ -325,7 +325,7 @@ function masLoad(){
       var eps=(ss&&ss.episodes)||[];
       return '<div class="mas-col">'
         +'<div class="mas-col-hd"><b>'+App.esc(ss.series||'')+'</b>'
-          +'<span>'+App.esc((ss.format||'').split('·')[0]||'')+'</span></div>'
+          +'<span>'+App.esc(ss.span||'')+'</span></div>'
         +'<ul class="mas-list">'+(eps.length?eps.map(masRowHTML).join(''):'<li class="mas-none">아직 목록이 비어 있습니다</li>')+'</ul>'
       +'</div>';
     }).join('');
