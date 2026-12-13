@@ -302,10 +302,10 @@ function mnSeriesHTML(){
   return '<section class="mas" aria-label="AI 설교 시리즈 목록">'
     +'<div class="mas-hd">'
       +'<span class="mas-k">AI 설교 시리즈</span>'
-      +'<span class="mas-w">유튜브 「AI 목회 도구」 · 16:9</span>'
+      +'<span class="mas-w">유튜브 「AI 목회 도구」 · 16:9 · 두 시리즈</span>'
     +'</div>'
-    +'<ul class="mas-list" id="masList"><li class="mas-none">목록을 불러오는 중…</li></ul>'
-    +'<div class="mas-foot">설명서 연재 · 새 편은 저녁 8시에 올라갑니다</div>'
+    +'<div class="mas-cols" id="masList"><div class="mas-none">목록을 불러오는 중…</div></div>'
+    +'<div class="mas-foot">왼쪽 AI 비서 · 오른쪽 설명서 · 새 편은 저녁 8시에 올라갑니다</div>'
   +'</section>';
 }
 function masLoad(){
@@ -317,14 +317,25 @@ function masLoad(){
   }).then(function(j){
     var el=document.getElementById('masList');
     if(!el)return;
-    var list=(j&&j.episodes)||[];
-    el.innerHTML=list.length?list.map(masRowHTML).join(''):'<li class="mas-none">아직 목록이 비어 있습니다</li>';
+    /* 2026-12-13 목사님 지시 — "AI 비서 시리즈도 AI 설교 시리즈 옆에다가."
+       자료는 seriesList(두 시리즈)이고, 옛 모양(episodes 하나)도 그대로 읽는다. */
+    var list=(j&&j.seriesList)||(j&&j.episodes?[{series:j.series,episodes:j.episodes}]:[]);
+    if(!list.length){el.innerHTML='<div class="mas-none">아직 목록이 비어 있습니다</div>';return;}
+    el.innerHTML=list.map(function(ss){
+      var eps=(ss&&ss.episodes)||[];
+      return '<div class="mas-col">'
+        +'<div class="mas-col-hd"><b>'+App.esc(ss.series||'')+'</b>'
+          +'<span>'+App.esc((ss.format||'').split('·')[0]||'')+'</span></div>'
+        +'<ul class="mas-list">'+(eps.length?eps.map(masRowHTML).join(''):'<li class="mas-none">아직 목록이 비어 있습니다</li>')+'</ul>'
+      +'</div>';
+    }).join('');
   }).catch(function(err){
     var el=document.getElementById('masList');
-    if(el)el.innerHTML='<li class="mas-none">목록을 불러오지 못했습니다</li>';
+    if(el)el.innerHTML='<div class="mas-none">목록을 불러오지 못했습니다</div>';
     console.warn('[home] AI 설교 시리즈 목록',err);
   });
 }
+
 
 function mnShellHTML(){
   return '<div class="mnhome">'
