@@ -230,6 +230,7 @@ var MAU_COLS=[
     {t:'08:40', n:'카드뉴스', d:'페이스북 한 장'},
     {t:'20:00', n:'AI 비서', d:'12.13~16 한 편씩'},
     {t:'20:00', n:'AI 설명서', d:'12.17~19 한 편씩'},
+    {t:'20:00', n:'설교 준비', d:'12.20~29 열 편'},
     {t:'20:00', n:'설교 제작', d:'쌓기 · 게시 아님'}
   ]},
   {sec:'매주', rows:[
@@ -257,17 +258,20 @@ function mnSchedHTML(){
       +body
     +'</div>';
   });
-  return '<section class="mau" aria-label="정기 업로드표">'
+  return '<section class="mau" id="mauCard" aria-label="정기 업로드표">'
     +'<div class="mau-hd">'
       +'<span class="mau-k">정기 업로드표</span>'
       +'<span class="mau-w">왼쪽 매일 · 오른쪽 매주</span>'
+      +'<button class="mau-tg" type="button" data-action="mau-toggle" aria-expanded="1">감추기</button>'
     +'</div>'
-    +'<div class="mau-grid">'
-      +cols.join('')
-    +'</div>'
-    +'<div class="mau-sum">'
-      +'<span><b>하루</b>유튜브 3편(새벽예배 2·AI 1) · 페이스북 2</span>'
-      +'<span><b>연재</b>AI 비서 12.13~16 → AI 설명서 12.17~19</span>'
+    +'<div class="mau-body">'
+      +'<div class="mau-grid">'
+        +cols.join('')
+      +'</div>'
+      +'<div class="mau-sum">'
+        +'<span><b>하루</b>유튜브 3편(새벽예배 2·AI 1) · 페이스북 2</span>'
+        +'<span><b>연재</b>AI 비서 12.13~16 → AI 설명서 12.17~19 → 설교 준비 12.20~29</span>'
+      +'</div>'
     +'</div>'
   +'</section>';
 }
@@ -280,15 +284,20 @@ function masChip(e){
   var cls=s==='공개'?'on':(s==='예정'?'soon':'work');
   return '<i class="mas-st '+cls+'">'+App.esc(s)+'</i>';
 }
+/* 2026-12-13 목사님 지시 — "3칸을 하면 글씨가 너무 크니까 뒤에 있는 소제목은 다 없애버려."
+   긴 제목은 줄표(—) 앞까지만 쓴다. 자료(ai-series.json)의 제목은 그대로 둔다. */
+function masShort(t){
+  t=String(t||'');
+  return t.split(' — ')[0].split(' - ')[0];
+}
 function masRowHTML(e){
   var no=String(e.no||'');if(no.length<2)no='0'+no;
   var meta=[];
-  if(e.date)meta.push((e.status==='공개'?'올린 날 ':'올릴 날 ')+App.esc(e.date)+(e.time?' '+App.esc(e.time):''));
-  if(e.len)meta.push('길이 '+App.esc(e.len));
+  if(e.date)meta.push(App.esc(e.date)+(e.time?' '+App.esc(e.time):''));
   return '<li class="mas-it">'
     +'<div class="mas-l1">'
       +'<span class="mas-no">'+App.esc(no)+'</span>'
-      +'<b>'+App.esc(e.title||'')+'</b>'
+      +'<b>'+App.esc(masShort(e.title))+'</b>'
       +masChip(e)
     +'</div>'
     +'<div class="mas-l2">'
@@ -299,13 +308,16 @@ function masRowHTML(e){
   +'</li>';
 }
 function mnSeriesHTML(){
-  return '<section class="mas" aria-label="AI 설교 시리즈 목록">'
+  return '<section class="mas" id="masCard" aria-label="AI 설교 시리즈 목록">'
     +'<div class="mas-hd">'
       +'<span class="mas-k">AI 목회 도구 채널</span>'
       +'<span class="mas-w">@aichurchsystem · 16:9</span>'
+      +'<button class="mas-tg" type="button" data-action="mas-toggle" aria-expanded="1">감추기</button>'
     +'</div>'
-    +'<div class="mas-cols" id="masList"><div class="mas-none">목록을 불러오는 중…</div></div>'
-    +'<div class="mas-foot">왼쪽 AI 비서 시리즈 · 오른쪽 설명서 시리즈 · 새 편은 저녁 8시 공개</div>'
+    +'<div class="mas-body">'
+      +'<div class="mas-cols" id="masList"><div class="mas-none">목록을 불러오는 중…</div></div>'
+      +'<div class="mas-foot">세 시리즈 · 새 편은 저녁 8시 공개</div>'
+    +'</div>'
   +'</section>';
 }
 function masLoad(){
@@ -336,6 +348,32 @@ function masLoad(){
   });
 }
 
+
+/* ── 카드 접기 — 2026-12-13 목사님 지시 ─────────────────────────────────
+   "이거를 감추는 버튼을 만들어서. 숨기는 버튼을. 내가 필요할 때 열면 이게 다 보이게."
+   헤더의 감추기/펼치기 버튼으로 본문만 접는다. 상태는 폰에 기억한다. */
+var HM_FOLD='mj.hmFold.v1';
+function hmFoldGet(){try{return JSON.parse(localStorage.getItem(HM_FOLD)||'{}')||{}}catch(e){return{}}}
+function hmFoldApply(){
+  var o=hmFoldGet();
+  [['mauCard','mau','mau-toggle'],['masCard','mas','mas-toggle']].forEach(function(p){
+    var card=document.getElementById(p[0]); if(!card)return;
+    var closed=!!o[p[1]];
+    card.classList.toggle('fold',closed);
+    var b=card.querySelector('[data-action="'+p[2]+'"]');
+    if(b){b.textContent=closed?'펼치기':'감추기';b.setAttribute('aria-expanded',closed?'0':'1')}
+  });
+}
+function hmFoldToggle(btn){
+  var card=btn.closest('.mau,.mas'); if(!card)return;
+  var closed=card.classList.toggle('fold');
+  btn.textContent=closed?'펼치기':'감추기';
+  btn.setAttribute('aria-expanded',closed?'0':'1');
+  var o=hmFoldGet(); o[card.classList.contains('mau')?'mau':'mas']=closed?1:0;
+  try{localStorage.setItem(HM_FOLD,JSON.stringify(o))}catch(e){}
+}
+App.ACT['mau-toggle']=function(el){hmFoldToggle(el)};
+App.ACT['mas-toggle']=function(el){hmFoldToggle(el)};
 
 function mnShellHTML(){
   return '<div class="mnhome">'
@@ -423,6 +461,7 @@ function renderHome(){
   try{if(window.pcdHomeRender)window.pcdHomeRender()}catch(e){console.warn('[home] 목회다이어리',e)}  /* 2) 교회력 달력 */
   try{mnRefresh()}catch(e){console.warn('[home] 숫자 채우기',e)}  /* 3) 숫자는 따로 */
   try{masLoad()}catch(e){console.warn('[home] AI 설교 시리즈',e)}  /* 4) AI 설교 시리즈 목록 */
+  try{hmFoldApply()}catch(e){console.warn('[home] 카드 접기',e)}
 }
 
 /* 메인 → 일지: 날짜 달력을 펼친 상태로 연다 */
