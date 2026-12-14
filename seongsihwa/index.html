@@ -724,7 +724,7 @@
               <button type="button" class="btn btn-sm hidden" id="btnViewReceipt" onclick="openLightbox()">크게 보기</button>
               <button type="button" class="btn btn-danger btn-sm hidden" id="btnRemoveReceipt" onclick="removeReceiptImg()">사진 삭제</button>
             </div>
-            <div id="txReceiptHint" class="muted-note" style="margin-top:6px">영수증이나 이체확인증 사진을 올리면 자동 압축되어 보관됩니다.</div>
+            <div id="txReceiptHint" class="muted-note" style="margin-top:6px">영수증이나 이체확인증 사진을 올리면 긴 쪽 1,200px로 자동 압축되어 보관됩니다 · 권장 1,200×1,600px · 최소 긴 쪽 800px</div>
           </div>
         </div>
         <div style="display:flex; gap:8px; margin-top:6px">
@@ -1245,7 +1245,7 @@
         img.classList.add("hidden");
         btnView.classList.add("hidden");
         btnDel.classList.add("hidden");
-        hint.textContent = "영수증이나 이체확인증 사진을 올리면 자동 압축되어 보관됩니다.";
+        hint.textContent = "영수증이나 이체확인증 사진을 올리면 긴 쪽 1,200px로 자동 압축되어 보관됩니다 · 권장 1,200×1,600px · 최소 긴 쪽 800px";
       }
     }
 
@@ -1257,6 +1257,7 @@
         const img = new Image();
         img.onload = () => {
           const maxSide = 1200;
+          const small = Math.max(img.width, img.height) < 800;
           let w = img.width, h = img.height;
           if (w > maxSide || h > maxSide) {
             if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
@@ -1271,7 +1272,7 @@
           if (document.getElementById("txReceipt").value === "미첨부") {
             document.getElementById("txReceipt").value = "영수증 보관";
           }
-          showToast("영수증 사진을 첨부했습니다 (저장 버튼을 눌러 주세요)");
+          showToast(small ? "영수증 사진을 첨부했습니다 · 사진이 작아 글씨가 흐릴 수 있습니다(권장 긴 쪽 1,200px)" : "영수증 사진을 첨부했습니다 (저장 버튼을 눌러 주세요)");
         };
         img.src = String(reader.result || "");
       };

@@ -351,7 +351,7 @@ function ensureDom(){
         +'<textarea class="ch-area" id="chFNote" maxlength="400" placeholder="그날의 일을 한두 줄로 적어 두세요"></textarea></div>'
       +'<div class="ch-field"><span class="ch-label">사진</span>'
         +'<div class="ch-pickrow" id="chFPicks"></div>'
-        +'<p class="ch-hint">사진은 여러 장 고를 수 있습니다. 나중에 기록에서 더 붙일 수 있습니다.</p></div>'
+        +'<p class="ch-hint">사진은 여러 장 고를 수 있습니다. 권장 긴 변 1,080px · 최소 600px · 올리면 긴 변 1,080px로 줄여 담습니다. 나중에 기록에서 더 붙일 수 있습니다.</p></div>'
     +'</div></div>'
     +'<div class="ch-sfoot"><button type="button" class="ch-btn main" data-ch="save">저장</button></div>'
    +'</div>'
