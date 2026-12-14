@@ -7,8 +7,7 @@
  *
  * 비밀번호는 앱 안에 평문으로 두지 않는다. 아래 ADMIN_HASH 는
  * SHA-256("church-directory:v1:" + 아이디 + ":" + 비밀번호) 이고,
- * 배포·판매본 기본 계정은 아이디 '0000' / 비밀번호 '0000' 이고,
- * 관리자 화면에서 아이디와 비밀번호를 바꾸면 그 값이 이 기기에 저장된다.
+ * 기본 계정은 Church / 1004 이다. (README 참고)
  */
 
 import {
@@ -17,16 +16,8 @@ import {
 } from './store.js';
 import { buildXlsx, readXlsx } from './xlsx.js';
 
-const OLD_DEFAULT_HASH = '3444327dfa57eceb9c56f342f49176ab8aaab7935f2e723ed8ecdb99622f82e4';
-const ADMIN_HASH = 'e50a49eaa234c49a0ef8053d0a0aee7064f6a3ed747c260258e8d05de26e66eb';
-// 처음 상태에서 받아 주는 기본 계정들: 1004 / 0000, 0000 / 0000, 천사 / 0000
-const DEFAULT_HASHES = [
-  '3424e2baf2a4dcfd8e5b8a49f81feba67831597a981fd9c623dc27860aa419a9',
-  'e50a49eaa234c49a0ef8053d0a0aee7064f6a3ed747c260258e8d05de26e66eb',
-  '3444327dfa57eceb9c56f342f49176ab8aaab7935f2e723ed8ecdb99622f82e4'
-];
-const AUTH_KEY = 'church-directory-dist:auth';
-const SESSION_KEY = 'church-directory-dist:session';
+const ADMIN_HASH = '349f8cd714d24affbe4a411560d9718e6b4eab09be65bab184058af9015ad3d1';
+const SESSION_KEY = 'church-directory:session';
 const SESSION_HOURS = 8;
 
 const $ = (sel, root) => (root || document).querySelector(sel);
@@ -62,118 +53,12 @@ export function isLoggedIn() {
   }
 }
 
-function savedAuth() {
-  try {
-    const raw = localStorage.getItem(AUTH_KEY);
-    const obj = raw ? JSON.parse(raw) : null;
-    if (!obj || !obj.hash) return null;
-    if (obj.hash === OLD_DEFAULT_HASH) {
-      localStorage.removeItem(AUTH_KEY);
-      return null;
-    }
-    return obj;
-  } catch (error) { return null; }
-}
-
-function currentHash() {
-  const saved = savedAuth();
-  return saved ? saved.hash : ADMIN_HASH;
-}
-
-export function savedAuthId() {
-  const saved = savedAuth();
-  return saved && saved.id ? saved.id : '0000';
-}
-
-export async function changeAuth(id, pw) {
-  const cleanId = String(id || '').trim();
-  const cleanPw = String(pw || '').trim();
-  if (!cleanId || !cleanPw) throw new Error('아이디와 비밀번호를 모두 넣어 주세요.');
-  const hash = await sha256Hex(`church-directory:v1:${cleanId}:${cleanPw}`);
-  try {
-    localStorage.setItem(AUTH_KEY, JSON.stringify({ id: cleanId, hash }));
-  } catch (error) { throw new Error('이 기기에 저장하지 못했습니다.'); }
-  return true;
-}
-
 export async function openAdminLogin(id, pw) {
   const hash = await sha256Hex(`church-directory:v1:${String(id || '').trim()}:${String(pw || '').trim()}`);
-  const saved = savedAuth();
-  // 기본 계정은 이 기기에 어떤 값이 저장돼 있어도 늘 들어갈 수 있게 한다.
-  const ok = DEFAULT_HASHES.indexOf(hash) !== -1 || (saved ? hash === saved.hash : false);
-  if (!ok) return false;
+  if (hash !== ADMIN_HASH) return false;
   try {
     sessionStorage.setItem(SESSION_KEY, String(Date.now() + SESSION_HOURS * 3600 * 1000));
   } catch (error) { /* 저장 못 해도 이번에는 들어간다 */ }
-  return true;
-}
-
-/* ══════════ 교인 입장 번호 ══════════ */
-/* 교인이 명부를 처음 열 때 넣는 번호. 교회마다 관리자가 바꿀 수 있고,
-   남의 손에 폰이 들어가도 개인정보가 그대로 열리지 않게 한다.
-   기본값은 '천사' (숫자로는 '1004'). 기기(브라우저)에 해시로만 저장한다. */
-
-const ENTRY_KEY = 'church-directory-dist:entry';
-const ENTRY_OPEN_KEY = 'church-directory-dist:entry-open';
-const DEFAULT_ENTRY_CODES = ['천사', '1004'];
-
-function normEntry(value) {
-  return String(value == null ? '' : value).replace(/\s+/g, '').toLowerCase();
-}
-
-async function entryHash(code) {
-  return sha256Hex(`church-directory:entry:v1:${normEntry(code)}`);
-}
-
-export function savedEntryCodeHint() {
-  // 화면 표시용 — 저장된 번호는 되돌려 주지 않고 '바꾼 상태'만 알려 준다.
-  try { return localStorage.getItem(ENTRY_KEY) ? 'custom' : 'default'; } catch (e) { return 'default'; }
-}
-
-export async function changeEntryCode(code) {
-  const clean = normEntry(code);
-  if (!clean) throw new Error('입장 번호를 넣어 주세요.');
-  if (clean.length < 2) throw new Error('두 글자 이상으로 정해 주세요.');
-  const hash = await entryHash(clean);
-  try {
-    localStorage.setItem(ENTRY_KEY, hash);
-    sessionStorage.setItem(ENTRY_OPEN_KEY, '1');
-  } catch (error) { throw new Error('이 기기에 저장하지 못했습니다.'); }
-  return true;
-}
-
-export async function checkEntryCode(code) {
-  const clean = normEntry(code);
-  if (!clean) return false;
-  let saved = '';
-  try { saved = localStorage.getItem(ENTRY_KEY) || ''; } catch (error) { saved = ''; }
-  if (!saved) return DEFAULT_ENTRY_CODES.indexOf(clean) !== -1;
-  const hash = await entryHash(clean);
-  return hash === saved;
-}
-
-export function isEntryOpen() {
-  try { return sessionStorage.getItem(ENTRY_OPEN_KEY) === '1'; } catch (error) { return false; }
-}
-
-export function markEntryOpen() {
-  try { sessionStorage.setItem(ENTRY_OPEN_KEY, '1'); } catch (error) { /* 무시 */ }
-}
-
-export function clearEntrySession() {
-  try { sessionStorage.removeItem(ENTRY_OPEN_KEY); } catch (error) { /* 무시 */ }
-}
-
-export function resetEntryCode() {
-  try { localStorage.removeItem(ENTRY_KEY); } catch (error) { /* 무시 */ }
-  clearEntrySession();
-}
-
-export function resetAuth() {
-  try {
-    localStorage.removeItem(AUTH_KEY);
-    sessionStorage.removeItem(SESSION_KEY);
-  } catch (error) { /* 저장소를 못 써도 기본값으로 돌아간다 */ }
   return true;
 }
 
@@ -222,22 +107,6 @@ function download(bytes, filename, type) {
   setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
-
-/** 올린 사진이 권장 크기보다 작은지 (긴 쪽 기준) */
-function tooSmall(file, minEdge) {
-  return new Promise((resolve) => {
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => {
-      const ok = Math.max(img.naturalWidth, img.naturalHeight) < minEdge;
-      URL.revokeObjectURL(url);
-      resolve(ok);
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); resolve(false); };
-    img.src = url;
-  });
-}
-
 /** 사진을 정사각으로 잘라 줄여 dataURL 로 (기본 800×800, JPEG) */
 function shrinkImage(file, size = 800, quality = 0.85) {
   return new Promise((resolve, reject) => {
@@ -258,6 +127,21 @@ function shrinkImage(file, size = 800, quality = 0.85) {
       resolve(canvas.toDataURL('image/jpeg', quality));
     };
     img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('사진을 읽지 못했습니다')); };
+    img.src = url;
+  });
+}
+
+/** 올린 사진이 권장 크기보다 작은지 (긴 쪽 기준) */
+function tooSmall(file, minEdge) {
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const ok = Math.max(img.naturalWidth, img.naturalHeight) < minEdge;
+      URL.revokeObjectURL(url);
+      resolve(ok);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(false); };
     img.src = url;
   });
 }
@@ -504,12 +388,12 @@ function templateRows() {
   const header = EXCEL_COLS.map(headOf);
   const sample = {
     no: '1', name: '홍길동', rank: '집사', unit: state.orgUnit.units[0] ? state.orgUnit.units[0].name : '1' + unitMode(),
-    birth: '1975-03-04', mobile: '010-1234-5678', address: '서울 광진구 구의동',
+    birth: '1975-03-04', mobile: '010-1234-5678', address: '서울 ○○구 ○○동',
     registeredAt: '2010-03-07', baptizedAt: '1995-04-16', photoFile: '홍길동.jpg', note: ''
   };
   const sample2 = {
     no: '2', name: '김영희', rank: '권사', unit: state.orgUnit.units[1] ? state.orgUnit.units[1].name : '2' + unitMode(),
-    birth: '1962-08-19', mobile: '010-2345-6789', address: '서울 광진구 자양동',
+    birth: '1962-08-19', mobile: '010-2345-6789', address: '서울 ○○구 ○○동',
     registeredAt: '2005-06-05', baptizedAt: '1986-04-20', photoFile: '김영희_권사.jpg', note: ''
   };
   return [header, EXCEL_COLS.map((c) => sample[c.key] || ''), EXCEL_COLS.map((c) => sample2[c.key] || '')];
@@ -824,7 +708,7 @@ function renderOrgSettings() {
   const photo = state.church.photo;
   thumb.innerHTML = photo
     ? '<img src="' + esc(photo) + '" alt="">'
-    : '';
+    : '<img class="thumb-mark" src="assets/demo-mark.png" alt="">';
   $('#admin-hero-name').textContent = photo
     ? (photo.startsWith('data:') ? '올린 사진 (기기에 저장됨)' : photo.split('/').pop())
     : '등록된 단체사진 없음';
@@ -1368,35 +1252,6 @@ function bindAdminEvents() {
   $('#staff-label').addEventListener('input', (e) => { state.roster.staffLabel = e.target.value; save(); });
   $('#staff-label').addEventListener('focusout', () => afterChange({ cover: true }));
 
-  const authIdEl = $('#auth-id');
-  if (authIdEl) authIdEl.value = savedAuthId();
-  const entrySave = $('#entry-save');
-  if (entrySave) entrySave.addEventListener('click', async () => {
-    const code = $('#entry-pw').value;
-    const code2 = $('#entry-pw2').value;
-    if (code.trim() !== code2.trim()) { ctx.toast('입장 번호 두 개가 다릅니다.'); return; }
-    try {
-      await changeEntryCode(code);
-      $('#entry-pw').value = '';
-      $('#entry-pw2').value = '';
-      ctx.toast('입장 번호를 바꿨습니다. 교인에게 새 번호를 알려 주세요.');
-    } catch (error) { ctx.toast(error.message); }
-  });
-
-  const authSave = $('#auth-save');
-  if (authSave) authSave.addEventListener('click', async () => {
-    const pw = $('#auth-pw').value;
-    const pw2 = $('#auth-pw2').value;
-    if (pw !== pw2) { ctx.toast('새 비밀번호 두 개가 다릅니다.'); return; }
-    try {
-      await changeAuth($('#auth-id').value, pw);
-      $('#auth-pw').value = '';
-      $('#auth-pw2').value = '';
-      ctx.toast('아이디와 비밀번호를 바꿨습니다.');
-    } catch (error) { ctx.toast(error.message); }
-  });
-
-
   $('#church-save').addEventListener('click', () => {
     state.church.title = $('#church-title').value;
     state.church.denomination = $('#church-denom').value;
@@ -1424,7 +1279,7 @@ function bindAdminEvents() {
     }
   });
   $('#hero-photo-reset').addEventListener('click', () => {
-    state.church.photo = '';
+    state.church.photo = 'assets/demo-cover.jpg';
     afterChange({ cover: true, admin: true });
   });
 

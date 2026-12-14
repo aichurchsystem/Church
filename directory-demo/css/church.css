@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   교회 인명부 — 표지 덧입힘
+   교회 인명부 — 디자인 시안용 덧입힘
    기존 노회 인명부 확정 디자인(css/style.css)을 그대로 쓰고,
    교회용 요소만 이 파일에서 더한다.
    ═══════════════════════════════════════════════════════════ */
@@ -10,7 +10,7 @@
     "Malgun Gothic", system-ui, sans-serif;
 }
 
-/* ── 표지 로고 ── */
+/* ── 표지 로고 — 인명부 마크(배경만 투명하게) ── */
 
 .cover-mark {
   width: 96px;
@@ -1055,7 +1055,7 @@
 }
 #cover-chips-rank::-webkit-scrollbar { display: none; }
 
-/* 상단 인물 — '당회장 ○○○ 목사' 한 줄 */
+/* 상단 인물 — '담임 목사' 한 줄 */
 .roll-senior { align-items: center; }
 .roll-senior .roll-text { flex-direction: row; align-items: baseline; gap: 5px; }
 .roll-senior .roll-role { font-size: 10.5px; letter-spacing: .12em; }
@@ -2663,26 +2663,6 @@ body[data-page="cover"] .privacy-admin { min-height: 30px; padding: 0 12px; bord
 }
 .scene-sig-dot { color: rgba(240,233,218,.22); }
 
-/* 표지 맨 아래 — 유튜브 좋아요·구독 부탁 한 줄 (조용히) */
-.scene-ask {
-  display: block;
-  margin: 3px 0 0;
-  padding: 0;
-  text-align: center;
-  font-size: 9.5px;
-  line-height: 1.5;
-  letter-spacing: .02em;
-  color: rgba(240,233,218,.32);
-}
-.scene-ask a {
-  color: inherit;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(226,205,162,.22);
-  padding-bottom: 1px;
-}
-.scene-ask a:hover { color: rgba(246,233,201,.62); border-bottom-color: rgba(226,205,162,.5); }
-body.frame-b .scene-lower > .scene-ask { margin-top: 6px; }
-
 /* ── 안 B: 하단 묶음(이름~버튼)을 얇은 금 테두리로 감싸기 ── */
 body.frame-b .scene-group {
   margin-top: 12px;
@@ -3332,3 +3312,11 @@ body.frame-b .scene-org-staff li { height: auto; }
 .re-row.rank-row > *,
 .re-row.unit-row > *,
 .re-row.staff-row > * { grid-area: auto; }
+
+/* 단체사진 권장 규격 — 올리는 칸 아래 한 줄 */
+.hero-photo-spec{
+  margin:6px 0 0;padding:7px 10px;border-radius:10px;
+  background:var(--gold-pale);border:1px solid var(--gold-3);
+  font-size:11.5px;line-height:1.55;color:var(--gold-ink);
+}
+.hero-photo-spec b{font-weight:700;color:#6F5322}

@@ -3,8 +3,8 @@
  * 앱 껍데기와 자료 파일을 미리 담아 두고, 인터넷이 없으면 담아 둔 것을 준다.
  */
 
-const CACHE_PREFIX = 'app-church-directory-';
-const VERSION = CACHE_PREFIX + 'v27';
+const CACHE_PREFIX = 'app-directory-';
+const VERSION = CACHE_PREFIX + 'v3';
 
 const SHELL = [
   './',
@@ -17,7 +17,8 @@ const SHELL = [
   './js/store.js',
   './js/xlsx.js',
   './manifest.webmanifest',
-  './assets/church-photo.jpg',
+  './assets/demo-cover.jpg',
+  './assets/demo-mark.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png'
@@ -45,15 +46,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== location.origin) return;
 
-  /* 문서·스크립트·스타일은 언제나 네트워크 먼저 — 늘 최신 파일이 뜨게 한다.
-     인터넷이 없을 때만 담아 둔 것을 준다. */
-  const freshFirst = request.mode === 'navigate'
-    || /\/(js|css)\//.test(url.pathname)
-    || /\.(?:js|css|webmanifest)$/.test(url.pathname);
-
-  if (freshFirst) {
+  /* 문서는 네트워크 먼저, 없으면 담아 둔 것 */
+  if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request, { cache: 'no-store' })
+      fetch(request)
         .then((res) => {
           const copy = res.clone();
           caches.open(VERSION).then((cache) => cache.put(request, copy)).catch(() => {});
@@ -64,6 +60,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  /* 나머지는 담아 둔 것 먼저 */
   event.respondWith(
     caches.match(request).then((hit) => hit || fetch(request).then((res) => {
       const copy = res.clone();

@@ -6,12 +6,9 @@
  */
 
 import {
-  state, unitLabel, unitName, activeRanks, memberById, rankIndex, todayISO, reset
+  state, unitLabel, unitName, activeRanks, memberById, rankIndex, todayISO
 } from './store.js';
-import {
-  initAdmin, renderAdmin, openAdminLogin, isLoggedIn, resetAuth,
-  checkEntryCode, isEntryOpen, markEntryOpen, clearEntrySession, changeEntryCode, resetEntryCode
-} from './admin.js';
+import { initAdmin, renderAdmin, openAdminLogin, isLoggedIn } from './admin.js';
 
 const $ = (sel, root) => (root || document).querySelector(sel);
 const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
@@ -42,7 +39,7 @@ const JAMO = /[ㄱ-ㅎ]/;
 
 const compact = (value) => String(value == null ? '' : value).replace(/\s+/g, '').toLowerCase();
 
-/** 한글 음절을 초성으로, 나머지 글자는 그대로. 마태 → ㅁㅌ */
+/** 한글 음절을 초성으로, 나머지 글자는 그대로. 홍길동 → ㅎㄱㄷ */
 function toChosung(text) {
   return Array.from(text).map((ch) => {
     const code = ch.charCodeAt(0);
@@ -337,9 +334,7 @@ function renderCoverInfo() {
   const blank = $('#cover-photo-blank');
   const box = $('#cover-photo');
   const page = $('#page-cover');
-  /* 기본 사진 — 저장된 값이 비어 있어도 표지 위에 사진이 보이게 한다. */
-  const coverPhoto = c.photo || 'assets/church-photo.jpg';
-  if (coverPhoto) {
+  if (c.photo) {
     img.hidden = false;
     blank.hidden = true;
     box.classList.add('has-img');
@@ -350,10 +345,10 @@ function renderCoverInfo() {
       box.classList.remove('has-img');
       applyPhotoShape(0, 0);
     };
-    img.src = coverPhoto;
+    img.src = c.photo;
     if (img.complete && img.naturalWidth) applyPhotoShape(img.naturalWidth, img.naturalHeight);
     /* 사진 주소는 css 파일 기준이 아니라 앱 기준으로 (css/ 안에서 풀리지 않게) */
-    page.style.setProperty('--photo-url', 'url("' + new URL(coverPhoto, document.baseURI).href + '")');
+    page.style.setProperty('--photo-url', 'url("' + new URL(c.photo, document.baseURI).href + '")');
   } else {
     img.hidden = true;
     img.removeAttribute('src');
@@ -756,6 +751,7 @@ function bindResults() {
 }
 
 function bindAdminGate() {
+  $('#open-admin').addEventListener('click', () => openAdmin('member'));
   $('#login-cancel').addEventListener('click', closeLogin);
   $('#login-layer').addEventListener('click', (e) => {
     if (e.target.id === 'login-layer') closeLogin();
@@ -772,62 +768,6 @@ function bindAdminGate() {
     showView('admin');
     renderAdmin(pendingAdminTab);
   });
-  /* 잠깐 떴다 사라지는 안내 */
-  let toastTimer = 0;
-  const toast = (msg) => {
-    const el = $('#toast');
-    if (!el) return;
-    el.textContent = msg;
-    el.hidden = false;
-    clearTimeout(toastTimer);
-    requestAnimationFrame(() => el.classList.add('show'));
-    toastTimer = setTimeout(() => {
-      el.classList.remove('show');
-      setTimeout(() => { el.hidden = true; }, 260);
-    }, 1800);
-  };
-
-  /* 전체 초기화 — 이 기기에 저장된 인명부와 관리자 계정을 처음 상태로 */
-  const hardReset = () => {
-    resetAuth();
-    resetEntryCode();
-    reset();
-    try {
-      Object.keys(localStorage).forEach((k) => {
-        if (k.indexOf('church-directory') === 0) localStorage.removeItem(k);
-      });
-      sessionStorage.clear();
-    } catch (e) { /* 무시 */ }
-    $('#login-layer').hidden = true;
-    document.body.classList.remove('sheet-open');
-    renderCover();
-    showView('cover');
-    toast('초기화되었습니다 · 입장 번호 천사, 관리자 0000 / 0000');
-  };
-
-  $('#open-admin').addEventListener('click', () => openAdmin('member'));
-
-  /* 「교회 인명부」 제목을 2초 안에 세 번 터치하면 초기화 */
-  let coverTaps = 0;
-  let coverTimer = 0;
-  const titleEl = $('#cover-title');
-  if (titleEl) {
-    titleEl.style.cursor = 'default';
-    titleEl.addEventListener('click', (e) => {
-      e.stopPropagation();
-      coverTaps += 1;
-      clearTimeout(coverTimer);
-      if (coverTaps >= 3) {
-        coverTaps = 0;
-        hardReset();
-        return;
-      }
-      coverTimer = setTimeout(() => { coverTaps = 0; }, 2000);
-    });
-  }
-
-  const resetBtn = $('#login-reset');
-  if (resetBtn) resetBtn.addEventListener('click', hardReset);
   $('#admin-to-cover').addEventListener('click', () => { renderCover(); showView('cover'); });
   $('#admin-logout').addEventListener('click', () => {
     import('./admin.js').then((mod) => mod.logout());
@@ -929,53 +869,7 @@ function bindGlobalKeys() {
   });
 }
 
-/* ══════════ 교인 입장 번호 문 ══════════ */
-
-function bindEntryGate() {
-  const gate = $('#gate');
-  if (!gate) return;
-
-  const openGate = () => {
-    gate.hidden = false;
-    document.body.classList.add('sheet-open');
-    setTimeout(() => { try { $('#gate-code').focus(); } catch (e) { /* 무시 */ } }, 120);
-  };
-  const closeGate = () => {
-    gate.hidden = true;
-    document.body.classList.remove('sheet-open');
-  };
-
-  if (isEntryOpen()) closeGate();
-  else openGate();
-
-  const fail = () => {
-    $('#gate-err').hidden = false;
-    gate.classList.remove('shake');
-    void gate.offsetWidth;
-    gate.classList.add('shake');
-    $('#gate-code').value = '';
-    $('#gate-code').focus();
-  };
-
-  $('#gate-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const code = $('#gate-code').value;
-    $('#gate-err').hidden = true;
-    if (await checkEntryCode(code)) {
-      markEntryOpen();
-      closeGate();
-      renderCover();
-      fitCells();
-    } else {
-      fail();
-    }
-  });
-
-  $('#gate-code').addEventListener('input', () => { $('#gate-err').hidden = true; });
-}
-
 function boot() {
-  bindEntryGate();
   renderCover();
   renderResults();
   bindCover();
