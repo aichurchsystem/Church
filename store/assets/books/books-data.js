@@ -8,7 +8,8 @@
      ?v= 날짜를 오늘 날짜로 올리면 폰에 남은 옛 표지 캐시까지 바로 바뀝니다.
    · ISBN은 넣지 않았습니다. 재출간 뒤 새 번호가 나오면 그때 이 파일에 항목을 더합니다.
    · 가격은 확정된 책만 적습니다. 확정 전에는 '가격 미정'.
-   마지막 정리: 2026-12-09 (표지 4권을 work/책-표지-픽스/의 픽스본으로 교체 —
+   마지막 정리: 2026-12-15 (『하나님의 창』 겉표지를 2026-12-15 픽스본 — 크림 바탕·금색 창틀·한강 야경 — 으로 교체).
+   2026-12-09 (표지 4권을 work/책-표지-픽스/의 픽스본으로 교체 —
    하나님의 창·하나님의 빅 픽처·21세기 미운 오리 새끼·380년의 지혜.
    AI 시대의 설교자는 2026-12-07 픽스본 그대로 둠)
    ══════════════════════════════════════════════════════════════ */
@@ -17,8 +18,8 @@ window.MOKOE_BOOKS = [
     id: 'window-of-god',
     title: '하나님의 창',
     subtitle: 'The Window of God — 알기 쉬운 조직신학',
-    cover: 'assets/books/window-of-god.jpg?v=20261209',
-    coverW: 704, coverH: 1000,
+    cover: 'assets/books/window-of-god.jpg?v=20261215',
+    coverW: 800, coverH: 1134,
     status: '개정판 준비 중', statusKind: 'rev',
     pages: '416쪽', format: 'A5 148×210', price: '가격 미정',
     blurb: '조직신학을 청소년과 새신자 눈높이로 풀어 쓴 책입니다. 성경이 가르치는 신앙의 기초를 8부 30장으로 따라가고, 각 장 끝에 ‘함께 생각해보는 질문’과 요약을 두었습니다. 권말에는 청소년이 실제로 묻는 신앙 질문 50문에 50답을 붙였습니다.',
@@ -40,7 +41,7 @@ window.MOKOE_BOOKS = [
     title: '21세기 미운 오리 새끼',
     subtitle: '오리인 줄 알았는데, 하나님의 백조였어',
     cover: 'assets/books/ugly-duckling.jpg?v=20261209',
-    coverW: 704, coverH: 1000,
+    coverW: 800, coverH: 1134,
     status: '출간 예정', statusKind: 'soon',
     pages: '320쪽', format: 'A5 148×210', price: '15,000원', priceStrong: true,
     blurb: '“세월이 약이야”라는 말이 위로가 되지 않는 사람을 위한 책입니다. 아버지의 폭력과 가난, 열일곱의 가출, 야간고등학교에서 삼 년 동안 이어진 조롱을 지나온 목회자가 자기 상처를 정직하게 열어 놓았습니다. 1부 상처에서 5부 사랑과 사명까지, 상처를 보고 낙심을 숨기지 않은 뒤 은혜 안에서 용서에 이르는 길을 따라갑니다.',
@@ -59,7 +60,7 @@ window.MOKOE_BOOKS = [
     title: '380년의 지혜, 오늘을 답하다',
     subtitle: 'Westminster Shorter Catechism',
     cover: 'assets/books/wisdom-380.jpg?v=20261209',
-    coverW: 704, coverH: 1000,
+    coverW: 800, coverH: 1134,
     status: '판매 중', statusKind: 'on',
     pages: '443쪽', format: 'A5 148×210', price: '가격 미정',
     blurb: '웨스트민스터 소요리문답 107문을 8부 51과로 풀어 쓴 교재입니다. 1643년 웨스트민스터 총회에서 나온 문답을 따라가며, 380년 전의 고백이 오늘의 삶에 어떻게 답이 되는지 묻습니다. 신론·인간론·기독론·구원론·기독교 윤리·은혜의 방도·기도를 문답 순서대로 지나갑니다.',
@@ -80,7 +81,7 @@ window.MOKOE_BOOKS = [
     title: '하나님의 빅 픽처',
     subtitle: '단숨에 꿰뚫는 스토리 성경 내비게이션',
     cover: 'assets/books/big-picture.jpg?v=20261209',
-    coverW: 704, coverH: 1000,
+    coverW: 800, coverH: 1134,
     status: '판매 중', statusKind: 'on',
     pages: '185쪽', format: 'A5 148×210', price: '가격 미정',
     blurb: '성경 66권을 장르가 아니라 사건의 시간 순서로 다시 세워, 창세기에서 요한계시록까지 한 편의 이야기로 읽게 하는 안내서입니다. 구약 7장과 ‘침묵의 400년’ 다리, 신약 5장으로 이어지고, 권말에 성경 연대표를 붙였습니다.',
@@ -97,7 +98,7 @@ window.MOKOE_BOOKS = [
     title: '빛을 삼킨 소년',
     subtitle: 'The Boy Who Swallowed the Light — 장편 판타지 소설',
     cover: 'assets/books/boy-who-swallowed-light.jpg',
-    coverW: 704, coverH: 1000,
+    coverW: 800, coverH: 1134,
     status: '판매 중', statusKind: 'on',
     pages: '386쪽', format: 'A5 148×210', price: '가격 미정',
     blurb: '빛과 어둠이 충돌하는 세계를 그린 장편 판타지 소설입니다. 표지에 적은 대로 ‘빛과 어둠의 충돌, 복음의 파노라마’를 386쪽에 담았습니다.'
@@ -107,7 +108,7 @@ window.MOKOE_BOOKS = [
     title: '청소년 건강백서',
     subtitle: '',
     cover: 'assets/books/youth-health.jpg',
-    coverW: 704, coverH: 1000,
+    coverW: 800, coverH: 1134,
     status: '판매 중', statusKind: 'on',
     pages: '172쪽', format: 'B6 128×188', price: '가격 미정',
     blurb: '청소년의 몸과 생활을 다루는 건강 안내서입니다. B6 판형 172쪽으로 2024년 12월에 펴냈습니다.'
@@ -117,7 +118,7 @@ window.MOKOE_BOOKS = [
     title: 'AI 시대의 설교자',
     subtitle: 'The Preacher in the Age of AI',
     cover: 'assets/books/ai-preacher.jpg?v=20261207',
-    coverW: 704, coverH: 1000,
+    coverW: 800, coverH: 1134,
     status: '시리즈 확인 중', statusKind: 'prep',
     pages: '미정', format: '미정', price: '가격 미정',
     blurb: '프롬프트에서 에이전트까지, AI 시대에 무엇을 맡기고 무엇을 지킬 것인가를 다루는 책입니다. 표지에 적은 대로 ‘AI에게는 입을 막고, 설교자는 소명을 쥐다’가 이 책의 자리입니다. 판형·쪽수·정가는 출간과 함께 확정됩니다.'
