@@ -7,9 +7,9 @@
    · 앱스크립트 주소·시트 ID는 공개 저장소에 올리지 않습니다. (배포 뒤 주석으로만 관리) */
 window.MJ_STORE = window.MJ_STORE || { verifyEndpoint: 'https://script.google.com/macros/s/AKfycbwwDuv6FR03aUWF9qBEfRSUnidnydrZHoNF0lobUxXw4JIfObZLTBjwfjWq08um0nApBQ/exec' };
 
-/* 입금 계좌 — 2026-12-04 박재용 목사님이 직접 확인한 값 */
+/* 입금 계좌 — 2026-12-15 사업자통장으로 교체(목사님 화면 확인값) */
 window.MJ_STORE.account = {
   bank: '카카오뱅크',
-  no: '3333-39-1425256',
-  holder: '박재용'
+  no: '3333-39-2548341',
+  holder: '목회지원센터 엔학고레'
 };
