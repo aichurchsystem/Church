@@ -11,5 +11,5 @@ window.MJ_STORE = window.MJ_STORE || { verifyEndpoint: 'https://script.google.co
 window.MJ_STORE.account = {
   bank: '카카오뱅크',
   no: '3333-39-2548341',
-  holder: '목회지원센터 엔학고레'
+  holder: '박재용(목회지원센터 엔학고레)'
 };
