@@ -19,59 +19,236 @@
 <link rel="stylesheet" href="assets/css/store.css">
 <link rel="stylesheet" href="assets/css/store-gold.css">
 <link rel="stylesheet" href="assets/css/books.css?v=20261214a">
+<link rel="stylesheet" href="assets/css/store-play.css?v=20261216a">
+<script>document.documentElement.classList.add('js-reveal');</script>
 </head>
-<body>
-<a class="skip" href="#main" style="position:absolute;left:-9999px">본문으로</a>
-
-<div class="ribbon"><div class="shell">
-  <span><b>교회 인명부</b> 시범 발급 중</span><span class="dot"></span>
-  <span>가상 인물 12명 <b>무료 체험</b> 공개</span><span class="dot"></span>
-  <span>1교회 1라이선스</span>
-</div></div>
-
+<body class="pl-page">
+<a class="pl-skip" href="#main">본문으로</a>
 <header class="site-head"><div class="shell">
   <a class="brand" href="index.html">
     <span class="seal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M6.4 9.4h11.2" stroke="#1B2E44" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="9.2" stroke="#1B2E44" stroke-width="1.1" opacity=".45"/></svg></span>
-    <span>
-      <span class="brand-name brand-name-lg">목회 도구 <em class="brand-store">스토어</em></span>
-    </span>
+    <span><span class="brand-name brand-name-lg">목회 도구 <em class="brand-store">스토어</em></span></span>
   </a>
-  <nav class="nav" id="nav"><a href="directory.html">교회 인명부</a><a href="bible2027.html">성경 1년 1독</a><a href="goldenbell.html">골든벨</a><a href="roulette.html">추첨기</a><a href="snote.html">설교 노트</a><a href="mosaic.html">모자이크</a><a href="#books">책</a><a href="pricing.html">요금</a></nav>
+  <nav class="nav" id="nav"><a href="roulette.html">경품 추첨기</a><a href="snote.html">설교 노트</a><a href="goldenbell.html">골든벨</a><a href="bible2027.html">성경 1년 1독</a><a href="directory.html">교회 인명부</a><a href="mosaic.html">모자이크</a><a href="index.html#books">책</a><a href="pricing.html">요금</a></nav>
   <div class="head-cta"><a class="btn btn-gold btn-sm" href="apply.html">구매 문의</a></div>
   <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
   </button>
 </div>
-<div class="mobile-nav" id="mobileNav"><a href="directory.html">교회 인명부</a><a href="bible2027.html">성경 1년 1독</a><a href="goldenbell.html">골든벨</a><a href="roulette.html">추첨기</a><a href="snote.html">설교 노트</a><a href="mosaic.html">모자이크</a><a href="#books">책</a><a href="pricing.html">요금</a><a class="btn btn-gold" href="apply.html">구매 문의</a></div>
+<div class="mobile-nav" id="mobileNav"><a href="roulette.html">경품 추첨기</a><a href="snote.html">설교 노트</a><a href="goldenbell.html">골든벨</a><a href="bible2027.html">성경 1년 1독</a><a href="directory.html">교회 인명부</a><a href="mosaic.html">모자이크</a><a href="index.html#books">책</a><a href="pricing.html">요금</a><a class="btn btn-gold" href="apply.html">구매 문의</a></div>
 </header>
 
 <main id="main">
 
-<section class="hero"><div class="shell"><div class="hero-grid">
-  <div class="hero-copy">
-    <p class="eyebrow">목회 도구 스토어</p>
-    <h1 class="display">교회가 바로 쓰는<br><span class="gold">목회 도구</span></h1>
-    <p class="hero-lead">교회 인명부, 성경 1년 1독, 성경 골든벨, 경품 추첨기, 설교 노트, 모자이크 플레이어. 목사님이 교회 현장에서 직접 쓰시던 프로그램을 그대로 옮겼습니다. 주소 하나를 열면 우리 교회 자료가 뜨고, 관리자 화면에서 엑셀로 명단을 올리면 세팅이 끝납니다.</p>
-    <div class="hero-actions">
-      <a class="btn btn-gold" href="apply.html">구매 문의하기</a>
-      <a class="btn btn-line" href="directory.html#demo">무료 체험 열어보기</a>
-    </div>
-    <p class="hero-note">무료 체험은 가상 인물 12명으로 만든 데모입니다. 실제 교회 자료는 들어 있지 않습니다.</p>
-    <dl class="spec-grid">
-      <div class="spec"><dt>프로그램</dt><dd>인명부 · 성경 통독 · 골든벨 · 추첨기 · 설교 노트 · 모자이크</dd></div>
-      <div class="spec"><dt>라이선스</dt><dd>1교회 1라이선스</dd></div>
-      <div class="spec"><dt>형태</dt><dd>설치형 웹앱(PWA)</dd></div>
-      <div class="spec"><dt>결제</dt><dd>무통장 입금</dd></div>
-    </dl>
+<section class="pl-top"><div class="shell">
+  <h1 class="pl-title"><span class="pl-dot" aria-hidden="true"></span>여섯 가지 목회 도구 <small>교회 현장에서 쓰는 프로그램을 앱처럼</small></h1>
+
+  <div class="pl-search" id="searchWrap">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.6" stroke="currentColor" stroke-width="1.9"/><path d="M15.8 15.8 20 20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <label for="q" style="position:absolute;left:-9999px">프로그램 찾기</label>
+    <input id="q" type="search" autocomplete="off" placeholder="프로그램 찾기 · 예: 추첨, 인명부, 골든벨">
+    <button class="pl-clear" id="qClear" type="button" aria-label="지우기">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
   </div>
-  <div class="hero-visual">
-    <figure class="phone">
-      <div class="phone-screen"><img src="assets/img/directory-phone-cover.png" alt="교회 인명부 표지 화면 — 교회 로고, 교인 수, 예배 안내, 검색창이 한 화면에 모여 있다" width="860" height="1800"></div>
-    </figure>
-    <div class="hero-badge"><div><span>12명</span>무료 체험<br>데모 공개</div></div>
-    <div class="hero-caption"><span>교회 전용 주소</span><b>목회도구.kr/c/gvch2601</b><i>주소 형식 예시</i></div>
+
+  <div class="pl-chips" id="chips" role="group" aria-label="분류">
+    <button class="pl-chip is-on" type="button" data-cat="all">전체</button>
+    <button class="pl-chip" type="button" data-cat="bible">성경·교육</button>
+    <button class="pl-chip" type="button" data-cat="event">행사·예배</button>
+    <button class="pl-chip" type="button" data-cat="sermon">설교·묵상</button>
+    <button class="pl-chip" type="button" data-cat="admin">교회 관리</button>
+    <button class="pl-chip" type="button" data-cat="media">영상·전광판</button>
   </div>
-</div></div></section>
+</div></section>
+
+<div class="shell">
+  <div class="pl-marquee-head">
+    <h2>추천</h2><span>가로로 천천히 흐릅니다 · 마우스를 올리거나 초점을 두면 멈춥니다</span>
+    <button class="pl-marquee-toggle" id="mqToggle" type="button" aria-pressed="false">일시정지</button>
+  </div>
+  <div class="pl-marquee" id="marquee" aria-label="추천 프로그램">
+  <div class="pl-marquee-track" id="mqTrack">
+    <a class="pl-banner" href="directory.html">
+      <span class="bn-k">시범 발급 중</span>
+      <img class="bn-ico" src="assets/img/apps/05-directory.svg" alt="" width="64" height="64">
+      <span class="bn-t">교회 인명부, 먼저 써 보세요</span>
+      <span class="bn-d">가상 인물 12명으로 열어 보고, 우리 교회 엑셀 명단으로 바꾸면 됩니다.</span>
+      <span class="bn-go">인명부 열기 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="pl-banner" href="roulette.html">
+      <span class="bn-k">행사 1라이선스</span>
+      <img class="bn-ico" src="assets/img/apps/01-roulette.svg" alt="" width="64" height="64">
+      <span class="bn-t">16:9 경품 추첨기</span>
+      <span class="bn-d">이름·노회·교회를 세 줄로. 여러 교회가 모인 자리에서도 당첨자가 바로 보입니다.</span>
+      <span class="bn-go">자세히 보기 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="pl-banner" href="goldenbell.html">
+      <span class="bn-k">181문항 문제은행</span>
+      <img class="bn-ico" src="assets/img/apps/03-goldenbell.svg" alt="" width="64" height="64">
+      <span class="bn-t">성경 골든벨</span>
+      <span class="bn-d">교회 화면에 문제가 뜨고, 성도는 휴대폰으로 답합니다. 교회별 이름·색으로 바꿔 씁니다.</span>
+      <span class="bn-go">골든벨 보기 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="pl-banner" href="snote.html">
+      <span class="bn-k">설교 준비</span>
+      <img class="bn-ico" src="assets/img/apps/02-snote.svg" alt="" width="64" height="64">
+      <span class="bn-t">본문에서 원고까지, 설교 노트</span>
+      <span class="bn-d">본문을 넣으면 성구 사전과 원고 틀이 함께 열립니다. 한 편을 끝까지 한 화면에서.</span>
+      <span class="bn-go">설교 노트 보기 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="pl-banner" href="directory.html" aria-hidden="true" tabindex="-1">
+      <span class="bn-k">시범 발급 중</span>
+      <img class="bn-ico" src="assets/img/apps/05-directory.svg" alt="" width="64" height="64">
+      <span class="bn-t">교회 인명부, 먼저 써 보세요</span>
+      <span class="bn-d">가상 인물 12명으로 열어 보고, 우리 교회 엑셀 명단으로 바꾸면 됩니다.</span>
+      <span class="bn-go">인명부 열기 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="pl-banner" href="roulette.html" aria-hidden="true" tabindex="-1">
+      <span class="bn-k">행사 1라이선스</span>
+      <img class="bn-ico" src="assets/img/apps/01-roulette.svg" alt="" width="64" height="64">
+      <span class="bn-t">16:9 경품 추첨기</span>
+      <span class="bn-d">이름·노회·교회를 세 줄로. 여러 교회가 모인 자리에서도 당첨자가 바로 보입니다.</span>
+      <span class="bn-go">자세히 보기 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="pl-banner" href="goldenbell.html" aria-hidden="true" tabindex="-1">
+      <span class="bn-k">181문항 문제은행</span>
+      <img class="bn-ico" src="assets/img/apps/03-goldenbell.svg" alt="" width="64" height="64">
+      <span class="bn-t">성경 골든벨</span>
+      <span class="bn-d">교회 화면에 문제가 뜨고, 성도는 휴대폰으로 답합니다. 교회별 이름·색으로 바꿔 씁니다.</span>
+      <span class="bn-go">골든벨 보기 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="pl-banner" href="snote.html" aria-hidden="true" tabindex="-1">
+      <span class="bn-k">설교 준비</span>
+      <img class="bn-ico" src="assets/img/apps/02-snote.svg" alt="" width="64" height="64">
+      <span class="bn-t">본문에서 원고까지, 설교 노트</span>
+      <span class="bn-d">본문을 넣으면 성구 사전과 원고 틀이 함께 열립니다. 한 편을 끝까지 한 화면에서.</span>
+      <span class="bn-go">설교 노트 보기 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </div>
+  </div>
+</div>
+
+<section class="pl-row"><div class="shell">
+  <div class="pl-row-head"><h2>많이 찾는 도구</h2><span>옆으로 넘겨 보세요</span></div>
+  <div class="pl-scroller">
+    <a class="pl-tile" href="roulette.html">
+      <img src="assets/img/apps/01-roulette.svg" alt="" width="42" height="42">
+      <span class="tt"><b>경품 추첨기</b><span>행사 화면에 띄우는 16:9 추첨</span></span>
+    </a>    <a class="pl-tile" href="snote.html">
+      <img src="assets/img/apps/02-snote.svg" alt="" width="42" height="42">
+      <span class="tt"><b>설교 노트</b><span>본문에서 원고까지, 설교 한 편</span></span>
+    </a>    <a class="pl-tile" href="goldenbell.html">
+      <img src="assets/img/apps/03-goldenbell.svg" alt="" width="42" height="42">
+      <span class="tt"><b>성경 골든벨</b><span>교회 화면에 문제, 휴대폰으로 답</span></span>
+    </a>    <a class="pl-tile" href="bible2027.html">
+      <img src="assets/img/apps/04-bible2027.svg" alt="" width="42" height="42">
+      <span class="tt"><b>성경 1년 1독</b><span>365일, 1,189장을 함께 읽기</span></span>
+    </a>    <a class="pl-tile" href="directory.html">
+      <img src="assets/img/apps/05-directory.svg" alt="" width="42" height="42">
+      <span class="tt"><b>교회 인명부</b><span>교회 주소 하나, 엑셀 명단 하나</span></span>
+    </a>    <a class="pl-tile" href="mosaic.html">
+      <img src="assets/img/apps/06-mosaic.svg" alt="" width="42" height="42">
+      <span class="tt"><b>모자이크 플레이어</b><span>전광판에 사진 모자이크 재생</span></span>
+    </a>
+  </div>
+</div></section>
+
+<section class="pl-grid-section" id="programs"><div class="shell">
+  <div class="pl-sec-head">
+    <h2>프로그램</h2>
+    <span class="pl-count" id="count">여섯 가지 · <b>모두 설치형 웹앱</b></span>
+  </div>
+
+  <div class="pl-grid" id="grid">
+    <a class="pl-card rv" href="roulette.html" data-cat="event" data-key="경품 추첨기 추첨 행사 룰렛 16:9 당첨 노회">
+      <span class="pl-card-top">
+        <img class="pl-icon" src="assets/img/apps/01-roulette.svg" alt="" width="56" height="56">
+        <span class="pl-no">01</span>
+      </span>
+      <span class="pl-name">경품 추첨기</span>
+      <span class="pl-desc">행사 화면에 띄우는 16:9 추첨</span>
+      <span class="pl-stars"><span class="set" aria-hidden="true">★★★★★</span><small>평점 준비 중</small></span>
+      <span class="pl-card-foot">
+        <span class="pl-price">10만 원<small>구독자 5만</small></span>
+        <span class="pl-tag pl-tag--demo">행사·예배</span>
+      </span>
+    </a>
+    <a class="pl-card rv" href="snote.html" data-cat="sermon" data-key="설교 노트 설교 준비 본문 원고 성구 사전 개역한글">
+      <span class="pl-card-top">
+        <img class="pl-icon" src="assets/img/apps/02-snote.svg" alt="" width="56" height="56">
+        <span class="pl-no">02</span>
+      </span>
+      <span class="pl-name">설교 노트</span>
+      <span class="pl-desc">본문에서 원고까지, 설교 한 편</span>
+      <span class="pl-stars"><span class="set" aria-hidden="true">★★★★★</span><small>평점 준비 중</small></span>
+      <span class="pl-card-foot">
+        <span class="pl-price">10만 원<small>구독자 5만</small></span>
+        <span class="pl-tag">설교·묵상</span>
+      </span>
+    </a>
+    <a class="pl-card rv" href="goldenbell.html" data-cat="bible" data-key="성경 골든벨 퀴즈 교육 교회 화면 휴대폰 문제은행">
+      <span class="pl-card-top">
+        <img class="pl-icon" src="assets/img/apps/03-goldenbell.svg" alt="" width="56" height="56">
+        <span class="pl-no">03</span>
+      </span>
+      <span class="pl-name">성경 골든벨</span>
+      <span class="pl-desc">교회 화면에 문제, 휴대폰으로 답</span>
+      <span class="pl-stars"><span class="set" aria-hidden="true">★★★★★</span><small>평점 준비 중</small></span>
+      <span class="pl-card-foot">
+        <span class="pl-price">25만 원<small>구독자 20만</small></span>
+        <span class="pl-tag">성경·교육</span>
+      </span>
+    </a>
+    <a class="pl-card rv" href="bible2027.html" data-cat="bible" data-key="성경 1년 1독 통독 365 읽기 묵상 통독표">
+      <span class="pl-card-top">
+        <img class="pl-icon" src="assets/img/apps/04-bible2027.svg" alt="" width="56" height="56">
+        <span class="pl-no">04</span>
+      </span>
+      <span class="pl-name">성경 1년 1독</span>
+      <span class="pl-desc">365일, 1,189장을 함께 읽기</span>
+      <span class="pl-stars"><span class="set" aria-hidden="true">★★★★★</span><small>평점 준비 중</small></span>
+      <span class="pl-card-foot">
+        <span class="pl-price">30만 원<small>구독자 25만</small></span>
+        <span class="pl-tag">성경·교육</span>
+      </span>
+    </a>
+    <a class="pl-card rv" href="directory.html" data-cat="admin" data-key="교회 인명부 명단 엑셀 주소 관리자 교인">
+      <span class="pl-card-top">
+        <img class="pl-icon" src="assets/img/apps/05-directory.svg" alt="" width="56" height="56">
+        <span class="pl-no">05</span>
+      </span>
+      <span class="pl-name">교회 인명부</span>
+      <span class="pl-desc">교회 주소 하나, 엑셀 명단 하나</span>
+      <span class="pl-stars"><span class="set" aria-hidden="true">★★★★★</span><small>평점 준비 중</small></span>
+      <span class="pl-card-foot">
+        <span class="pl-price">40만 원<small>구독자 30만</small></span>
+        <span class="pl-tag">교회 관리</span>
+      </span>
+    </a>
+    <a class="pl-card rv" href="mosaic.html" data-cat="media" data-key="모자이크 플레이어 전광판 사진 영상 스크린 USB">
+      <span class="pl-card-top">
+        <img class="pl-icon" src="assets/img/apps/06-mosaic.svg" alt="" width="56" height="56">
+        <span class="pl-no">06</span>
+      </span>
+      <span class="pl-name">모자이크 플레이어</span>
+      <span class="pl-desc">전광판에 사진 모자이크 재생</span>
+      <span class="pl-stars"><span class="set" aria-hidden="true">★★★★★</span><small>평점 준비 중</small></span>
+      <span class="pl-card-foot">
+        <span class="pl-price">20만 원<small>구독자 10만</small></span>
+        <span class="pl-tag">영상·전광판</span>
+      </span>
+    </a>
+  </div>
+
+  <p class="pl-empty" id="empty">찾으시는 프로그램이 없습니다. 분류를 ‘전체’로 바꾸거나 다른 낱말로 찾아보세요.</p>
+
+  <div class="pl-strip rv">
+    <span class="k">이어서 준비 중</span>
+    <p><b>교육자 회의</b> · <b>Church Market</b> — 가격과 출시 일정은 정해지는 대로 이 자리에 올립니다.</p>
+    <a class="btn btn-line btn-sm" href="apply.html">먼저 문의하기</a>
+  </div>
+</div></section>
 
 <section class="free" id="free" aria-labelledby="freeTitle"><div class="shell">
   <div class="free-head">
@@ -146,7 +323,6 @@
   </div>
 </div></section>
 
-
 <section class="shelf" id="books" aria-labelledby="booksTitle"><div class="shell">
   <div class="shelf-head">
     <div>
@@ -166,378 +342,55 @@
   </div>
 </div></section>
 
-<section class="section--tight section--paper" aria-label="이런 교회에 맞습니다"><div class="shell">
-  <div class="grid-4">
-    <div class="mini"><h4>명단이 엑셀에만 있을 때</h4><p>성도가 폰으로 찾아보는 인명부로 바꿔 드립니다.</p></div>
-    <div class="mini"><h4>행사 추첨이 급할 때</h4><p>노트북 화면 16:9 그대로, 뽑는 순간을 다 같이 봅니다.</p></div>
-    <div class="mini"><h4>설교 준비가 흩어졌을 때</h4><p>본문·개요·원고를 한 화면에 모으고, 지난 설교는 키워드로 다시 꺼냅니다.</p></div>
-    <div class="mini"><h4>관리할 사람이 없을 때</h4><p>한 번 배우면 그다음부터는 교회가 직접 관리합니다.</p></div>
+<section class="pl-flow-section"><div class="shell">
+  <div class="pl-sec-head"><h2>사는 방법</h2><span class="pl-count">결제부터 설치까지 세 단계</span></div>
+  <div class="pl-flow">
+    <div class="pl-flow-item rv"><p class="n">STEP 01</p><h3>카드를 눌러 소개 보기</h3><p>스크린샷과 가격 사다리를 보고 우리 교회에 맞는지 먼저 확인합니다.</p></div>
+    <div class="pl-flow-item rv"><p class="n">STEP 02</p><h3>설치 · 결제</h3><p>아래에서 올라오는 창에서 가격을 고르고 주문서를 보냅니다. 지금은 무통장 입금입니다.</p></div>
+    <div class="pl-flow-item rv"><p class="n">STEP 03</p><h3>전용 주소로 바로 열기</h3><p>입금이 확인되면 교회 전용 주소와 관리자 계정을 만들어 드립니다.</p></div>
   </div>
 </div></section>
 
-<section class="section section--cream" id="programs"><div class="shell">
-  <div class="sec-head">
-    <div>
-      <p class="eyebrow">프로그램</p>
-      <h2 class="sec-title">교회가 쓰는 프로그램을 모았습니다</h2>
-      <p class="sec-lead">모두 설치형 웹앱입니다. 주소를 열면 바로 쓰고, 휴대폰 홈 화면에 두면 앱처럼 열립니다.</p>
-    </div>
-    <a class="sec-more" href="pricing.html">요금 한눈에 보기</a>
-  </div>
-
-  <div class="grid-2" style="gap:16px">
-    <article class="card pcard pcard-row">
-      <a class="pcard-hit" href="directory.html" tabindex="-1" aria-hidden="true"></a>
-      <div class="pcard-media">
-        <span class="pcard-no">01</span>
-        <img src="assets/img/directory-phone-cover.png" alt="교회 인명부 표지 화면" width="860" height="1800" style="object-position:center 12%">
-      </div>
-      <div class="pcard-body">
-        <h3>교회 인명부</h3>
-        <p class="tagline">우리 교회 주소 하나, 관리자 계정 하나</p>
-        <ul>
-          <li>교회별 전용 주소 — 다른 교회 자료는 열리지 않습니다</li>
-          <li>엑셀 일괄등록, 예배·교육·광고 관리</li>
-          <li>원본은 교회 구글 시트에 저장</li>
-        </ul>
-        <div class="pcard-foot">
-          <div class="price-mini">
-            <span class="pm-lad"><i>정가</i>40만 <em>−10만</em> 30만 <em>−10만</em> <b>20만</b></span>
-            AI 구독·미자립 확인 뒤 적용
-          </div>
-          <a class="btn btn-line-dark btn-sm" href="directory.html">자세히</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card pcard pcard-row">
-      <a class="pcard-hit" href="bible2027.html" tabindex="-1" aria-hidden="true"></a>
-      <div class="pcard-media">
-        <span class="pcard-no">02</span>
-        <img src="assets/img/bible-phone-home.png" alt="성경 1년 1독 시작 화면" width="860" height="1800" style="object-position:center 58%">
-      </div>
-      <div class="pcard-body">
-        <h3>성경 1년 1독</h3>
-        <p class="tagline">365일, 1,189장을 함께 읽는 공동체 앱</p>
-        <ul>
-          <li>하루 3~4장, 2027년 1월 1일 창세기 1–3장 시작</li>
-          <li>오늘의 분량 · 통독표 · 묵상 피드</li>
-          <li>진행 현황 보드로 함께 읽는 흐름 확인</li>
-        </ul>
-        <div class="pcard-foot">
-          <div class="price-mini"><span class="pm-lad"><i>정가</i>30만 <em>−5만</em> 25만 <em>−10만</em> <b>15만</b></span>구독자 25만 · 미자립 20만</div>
-          <a class="btn btn-line-dark btn-sm" href="bible2027.html">자세히</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card pcard pcard-row">
-      <a class="pcard-hit" href="goldenbell.html" tabindex="-1" aria-hidden="true"></a>
-      <div class="pcard-media is-wide">
-        <span class="pcard-no">03</span>
-        <img src="assets/img/goldenbell-04-question.jpg" alt="성경 골든벨 진행 화면 — 문제와 네 개 보기, 남은 시간, 실시간 순위" width="1280" height="720">
-      </div>
-      <div class="pcard-body">
-        <h3>성경 골든벨</h3>
-        <p class="tagline">교회 화면에 문제, 성도는 휴대폰으로 답합니다</p>
-        <ul>
-          <li>16:9 교회 화면 — 문제 · 보기 · 남은 시간 · 순위</li>
-          <li>QR · 방 코드로 입장, 명부에서 이름 선택</li>
-          <li>66권 범위와 난이도, 결과 엑셀 저장</li>
-        </ul>
-        <div class="pcard-foot">
-          <div class="price-mini"><span class="pm-lad"><i>정가</i>25만 <em>−5만</em> 20만 <em>−10만</em> <b>10만</b></span>구독자 20만 · 미자립 15만</div>
-          <a class="btn btn-line-dark btn-sm" href="goldenbell.html">자세히</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card pcard pcard-row">
-      <a class="pcard-hit" href="roulette.html" tabindex="-1" aria-hidden="true"></a>
-      <div class="pcard-media is-wide">
-        <span class="pcard-no">04</span>
-        <img src="assets/img/roulette-169-win.png" alt="경품 추첨기 당첨 화면 — 공과 당첨자 세 줄" width="1440" height="810">
-      </div>
-      <div class="pcard-body">
-        <h3>경품 추첨기</h3>
-        <p class="tagline">행사 화면에 그대로 띄우는 16:9 추첨</p>
-        <ul>
-          <li>이름 · 노회 · 교회 세 줄로 당첨자 표시</li>
-          <li>엑셀·CSV 열 연결, 숨은 배수와 관리자 잠금</li>
-          <li>인터넷 없이도 열리는 오프라인 저장</li>
-        </ul>
-        <div class="pcard-foot">
-          <div class="price-mini"><span class="pm-lad"><i>정가</i>10만 <em>−5만</em> 5만 <em>−2만</em> <b>3만</b></span>구독자 5만 · 미자립 8만</div>
-          <a class="btn btn-line-dark btn-sm" href="roulette.html">자세히</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card pcard pcard-row">
-      <a class="pcard-hit" href="snote.html" tabindex="-1" aria-hidden="true"></a>
-      <div class="pcard-media">
-        <span class="pcard-no">05</span>
-        <img src="assets/img/snote-phone-home.png" alt="설교 노트 표지 화면 — 가죽 성경 표지와 예배별 분류" width="390" height="845" style="object-position:center top">
-      </div>
-      <div class="pcard-body">
-        <h3>설교 노트</h3>
-        <p class="tagline">본문에서 원고까지, 설교 한 편을 한 화면에</p>
-        <ul>
-          <li>본문 구절을 적으면 개역한글이 펼쳐집니다</li>
-          <li>예배별 15개 분류 · 성구 사전 292주제</li>
-          <li>개요·원고 블록 편집, 교재 PDF·JSON 백업</li>
-        </ul>
-        <div class="pcard-foot">
-          <div class="price-mini"><span class="pm-lad"><i>정가</i>10만 <em>−5만</em> 5만 <em>−2만</em> <b>3만</b></span>구독자 5만 · 미자립 8만</div>
-          <a class="btn btn-line-dark btn-sm" href="snote.html">자세히</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card pcard pcard-row">
-      <a class="pcard-hit" href="mosaic.html" tabindex="-1" aria-hidden="true"></a>
-      <div class="pcard-media">
-        <span class="pcard-no">06</span>
-        <img src="assets/img/mosaic-fullscreen.jpg" alt="모자이크 플레이어 전체화면 — 다섯 장의 사진이 서로 다른 크기의 칸으로 이어지고 자막과 교회 로고가 놓여 있다" width="1440" height="900">
-      </div>
-      <div class="pcard-body">
-        <h3>모자이크 플레이어</h3>
-        <p class="tagline">교회 밖 전광판에 사진을 모자이크로 계속</p>
-        <ul>
-          <li>사진을 끌어다 놓으면 자동 모자이크 · 무한 반복</li>
-          <li>자막 네 단계 · 로고 위치와 크기 · 사진 보관함</li>
-          <li>인터넷 없는 전광판 PC용 단일 HTML 파일</li>
-        </ul>
-        <div class="pcard-foot">
-          <div class="price-mini">
-            <span class="pm-lad"><i>정가</i>20만 <em>구독자</em> <b>10만</b></span>
-            미자립 5만 · 구독자+미자립 3만
-          </div>
-          <a class="btn btn-line-dark btn-sm" href="mosaic.html">자세히</a>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <div class="prep">
-    <span class="prep-label">이어서 준비 중</span>
-    <a href="apply.html" class="prep-item"><b>07</b> 교육자 회의 <span>가격·출시 문의</span></a>
-    <a href="apply.html" class="prep-item"><b>08</b> Church Market <span>가격·출시 문의</span></a>
-  </div>
-</div></section>
-
-<section class="section"><div class="shell">
-  <div class="grid-2" style="align-items:center;gap:40px">
-    <div>
-      <p class="eyebrow">01 · 교회 인명부</p>
-      <h2 class="sec-title" style="margin-top:8px">명단은 엑셀에서,<br>보는 것은 우리 교회 주소에서</h2>
-      <p class="sec-lead">관리자 화면에서 엑셀을 올리면 명단이 들어옵니다. 성도는 교회 주소를 열어 자기 폰으로 찾아보고, 원본 자료는 교회가 쓰는 구글 시트에 남습니다.</p>
-      <div class="feat-list" style="margin-top:22px">
-        <div class="feat"><span class="n">01</span><div><h4>교회별 전용 주소</h4><p>대표 주소 아래에 교회마다 다른 경로를 드립니다. 예: <b>목회도구.kr/c/gvch2601</b> (예시).</p></div></div>
-        <div class="feat"><span class="n">02</span><div><h4>관리자 계정</h4><p>교회마다 관리자 계정을 하나 드립니다. 기본값은 <b>Church / 1004</b>이고, 발급할 때 교회에 맞게 바꿔 드립니다.</p></div></div>
-        <div class="feat"><span class="n">03</span><div><h4>엑셀 일괄등록</h4><p>교회가 쓰던 명단 엑셀을 그대로 올리면 됩니다. 양식은 관리자 화면에서 내려받습니다.</p></div></div>
-        <div class="feat"><span class="n">04</span><div><h4>예배 · 교육 · 광고</h4><p>예배 시간, 교육 안내, 이번 주 광고를 관리자 화면에서 고칩니다.</p></div></div>
-        <div class="feat"><span class="n">05</span><div><h4>교회 구글 시트에 원본 저장</h4><p>명단 원본은 교회가 쓰는 구글 시트에 남습니다. 앱을 쓰지 않게 되어도 자료는 교회에 있습니다.</p></div></div>
-      </div>
-      <div class="badge-line" style="margin-top:22px">
-        <a class="btn btn-navy" href="directory.html">교회 인명부 보기</a>
-        <a class="btn btn-line-dark" href="https://aichurchsystem.github.io/Church/directory-demo/" target="_blank" rel="noopener">12명 체험 데모</a>
-      </div>
-    </div>
-    <div>
-      <div class="frame-pc">
-        <div class="bar"><i></i><i></i><i></i><span>목회도구.kr/c/gvch2601 (예시 주소)</span></div>
-        <img src="assets/img/directory-pc-cover.png" alt="PC에서 본 교회 인명부 표지 — 교회 정보, 예배 안내, 검색창, 이번 주 광고" width="1440" height="900">
-      </div>
-      <p style="margin-top:10px;font-size:12.5px;color:var(--muted);text-align:center">예시 교회(가상 인물)로 만든 화면입니다.</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="section section--navy"><div class="shell">
-  <div class="sec-head">
-    <div>
-      <p class="eyebrow">04 · 05</p>
-      <h2 class="sec-title">행사와 설교 준비에도 씁니다</h2>
-      <p class="sec-lead">추첨기는 행사장 스크린에, 설교 노트는 설교 준비하는 책상 위에 두는 도구입니다.</p>
-    </div>
-    <a class="sec-more" href="pricing.html">요금 보기</a>
-  </div>
-
-  <div class="grid-2" style="gap:34px;align-items:center">
-    <div class="frame-pc">
-      <div class="bar"><i></i><i></i><i></i><span>경품 추첨기 · 1440 × 810</span></div>
-      <img src="assets/img/roulette-169-win.png" alt="경품 추첨기 당첨 장면 — 공 안의 이름과 세 줄 당첨 표시" width="1440" height="810">
-    </div>
-    <div>
-      <h3 style="font-family:var(--serif);font-size:24px;font-weight:800;color:#FBF5E6;letter-spacing:-.02em">경품 추첨기</h3>
-      <p style="margin-top:9px;font-size:14px;color:rgba(239,231,214,.75)">노트북 화면을 그대로 쓰는 16:9 추첨기입니다. 이름·노회·교회를 세 줄로 보여 주고, 엑셀 열만 연결하면 명단이 바로 들어옵니다.</p>
-      <div class="chips" style="margin-top:16px">
-        <span class="chip chip--navy">16:9 노트북</span>
-        <span class="chip chip--navy">이름·노회·교회 3줄</span>
-        <span class="chip chip--navy">엑셀 매핑</span>
-        <span class="chip chip--navy">숨은 배수</span>
-        <span class="chip chip--navy">관리자 잠금</span>
-      </div>
-      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn btn-line btn-sm" href="roulette.html">추첨기 자세히</a>
-        <a class="btn btn-line btn-sm" href="https://aichurchsystem.github.io/roulette/" target="_blank" rel="noopener">데모 열기</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="divider" style="background:linear-gradient(90deg,transparent,rgba(201,169,109,.4),transparent)"></div>
-
-  <div class="grid-2" style="gap:34px;align-items:center">
-    <div style="order:2">
-      <div class="phone" style="width:270px;margin:0 auto">
-        <div class="phone-screen"><img src="assets/img/snote-phone-home.png" alt="설교 노트 표지 화면 — 가죽 성경 표지와 예배별 분류" width="390" height="845"></div>
-      </div>
-    </div>
-    <div style="order:1">
-      <h3 style="font-family:var(--serif);font-size:24px;font-weight:800;color:#FBF5E6;letter-spacing:-.02em">설교 노트</h3>
-      <p style="margin-top:9px;font-size:14px;color:rgba(239,231,214,.75)">본문을 넣으면 개역한글이 펼쳐지고, 개요와 원고를 한 화면에서 씁니다. 예배별로 나눠 쌓인 설교는 키워드와 대상으로 다시 찾습니다.</p>
-      <div class="chips" style="margin-top:16px">
-        <span class="chip chip--navy">본문 구절</span>
-        <span class="chip chip--navy">개역한글·개역개정</span>
-        <span class="chip chip--navy">블록 원고</span>
-        <span class="chip chip--navy">성구 사전 292주제</span>
-        <span class="chip chip--navy">15개 분류</span>
-        <span class="chip chip--navy">녹음</span>
-        <span class="chip chip--navy">PDF·TXT</span>
-      </div>
-      <div style="margin-top:18px"><a class="btn btn-line btn-sm" href="snote.html">설교 노트 자세히</a></div>
-    </div>
-  </div>
-</div></section>
-
-<section class="section"><div class="shell">
-  <div class="sec-head">
-    <div>
-      <p class="eyebrow">구매 흐름</p>
-      <h2 class="sec-title">신청에서 발급까지 네 단계</h2>
-      <p class="sec-lead">첫 세팅은 반나절에서 하루입니다. 교회가 하실 일과 저희가 하는 일을 나눠 두었습니다.</p>
-    </div>
-  </div>
-  <div class="steps">
-    <div class="step"><p class="no">STEP 01</p><h4>문의 폼 보내기</h4><p>교회명·담당자·연락처·희망 프로그램을 적어 보내 주세요.</p><span class="who">교회</span></div>
-    <div class="step"><p class="no">STEP 02</p><h4>안내와 입금</h4><p>금액과 입금 계좌를 문자로 안내드립니다. 무통장 입금입니다.</p><span class="who">담당 · 교회</span></div>
-    <div class="step"><p class="no">STEP 03</p><h4>주소·계정 발급</h4><p>입금을 확인한 뒤 교회 전용 주소와 관리자 계정을 만들어 드립니다.</p><span class="who">담당</span></div>
-    <div class="step"><p class="no">STEP 04</p><h4>명단 올리고 교육</h4><p>엑셀을 올리고 화면을 함께 확인합니다. 관리자 교육까지 포함입니다.</p><span class="who">담당 · 교회</span></div>
-  </div>
-  <div class="note" style="margin-top:18px">
-    <b>발급에 걸리는 시간</b> — 교회 정보를 받은 뒤 반나절에서 하루입니다. 명단 엑셀이 정리되어 있으면 사진과 구역만 맞추면 됩니다.
-  </div>
-</div></section>
-
-<section class="section section--cream"><div class="shell">
-  <div class="sec-head">
-    <div>
-      <p class="eyebrow">요금</p>
-      <h2 class="sec-title">교회 인명부 요금</h2>
-      <p class="sec-lead">앱 값과 호스팅을 나눠 두었습니다. 호스팅을 직접 하시겠다면 앱 값만 내고 가져가실 수 있습니다.</p>
-    </div>
-    <a class="sec-more" href="pricing.html">요금 자세히</a>
-  </div>
-  <div class="ladder" aria-label="교회 인명부 금액 단계">
-    <div class="lad">
-      <p class="lad-tag">정가</p>
-      <p class="lad-amt">40<span>만 원</span></p>
-      <p class="lad-sub">앱 값 37만 원 + 호스팅 1년 3만 원</p>
-    </div>
-    <div class="lad-link">
-      <span class="lad-dc">−10만 원</span>
-      <span class="lad-who">AI 목회 도구<br>앱 구독자</span>
-      <span class="lad-arw" aria-hidden="true">→</span>
-    </div>
-    <div class="lad">
-      <p class="lad-tag">구독자 할인 후</p>
-      <p class="lad-was">40만 원</p>
-      <p class="lad-amt">30<span>만 원</span></p>
-      <p class="lad-sub">구독 확인을 받으면 적용됩니다</p>
-    </div>
-    <div class="lad-link">
-      <span class="lad-dc">−10만 원</span>
-      <span class="lad-who">미자립·개척<br>교회</span>
-      <span class="lad-arw" aria-hidden="true">→</span>
-    </div>
-    <div class="lad lad--final">
-      <p class="lad-tag">미자립·개척 교회</p>
-      <p class="lad-was">40만 원</p>
-      <p class="lad-amt">20<span>만 원</span></p>
-      <p class="lad-sub">구독자 할인 10만 + 미자립 할인 10만 = <b>모두 20만 원 할인</b> · 두 조건 중복 적용</p>
-    </div>
-  </div>
-  <p style="margin-top:14px;font-size:13px;color:var(--t-muted)">AI 목회 도구 구독자이신가요? <a href="verify.html" style="text-decoration:underline;color:var(--t-accent-link)">구독자 확인</a>을 먼저 받으시면 30만 원이 바로 적용됩니다. 확인은 이메일·휴대폰으로 합니다.</p>
-  <div class="table-wrap" style="margin-top:20px">
-    <table class="tbl">
-      <thead><tr><th>프로그램</th><th class="num">정가</th><th class="num">구독자</th><th class="num">미자립·개척</th><th class="num">구독자 + 미자립</th></tr></thead>
-      <tbody>
-        <tr><td data-l="프로그램">교회 인명부</td><td class="num" data-l="정가">40만 원</td><td class="num" data-l="구독자">30만 원</td><td class="num" data-l="미자립">30만 원</td><td class="num" data-l="둘 다">20만 원</td></tr>
-        <tr><td data-l="프로그램">성경 1년 1독</td><td class="num" data-l="정가">30만 원</td><td class="num" data-l="구독자">25만 원</td><td class="num" data-l="미자립">20만 원</td><td class="num" data-l="둘 다">15만 원</td></tr>
-        <tr><td data-l="프로그램">성경 골든벨</td><td class="num" data-l="정가">25만 원</td><td class="num" data-l="구독자">20만 원</td><td class="num" data-l="미자립">15만 원</td><td class="num" data-l="둘 다">10만 원</td></tr>
-        <tr><td data-l="프로그램">경품 추첨기</td><td class="num" data-l="정가">10만 원</td><td class="num" data-l="구독자">5만 원</td><td class="num" data-l="미자립">8만 원</td><td class="num" data-l="둘 다">3만 원</td></tr>
-        <tr><td data-l="프로그램">설교 노트</td><td class="num" data-l="정가">10만 원</td><td class="num" data-l="구독자">5만 원</td><td class="num" data-l="미자립">8만 원</td><td class="num" data-l="둘 다">3만 원</td></tr>
-        <tr><td data-l="프로그램">모자이크 플레이어</td><td class="num" data-l="정가">20만 원</td><td class="num" data-l="구독자">10만 원</td><td class="num" data-l="미자립">5만 원</td><td class="num" data-l="둘 다">3만 원</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p style="margin-top:10px;font-size:12.5px;color:var(--t-muted)">미자립·개척 교회 할인은 담임 목사님이 확인하신 뒤 발급하는 쿠폰으로 적용됩니다. 인명부·성경 통독·골든벨·추첨기·설교 노트는 <a href="order.html" style="text-decoration:underline;color:var(--t-accent-link)">주문서</a>에서 바로 살 수 있고, 모자이크 플레이어는 구매 문의로 접수합니다.</p>
-
-
-<section class="section"><div class="shell"><div class="grid-2" style="align-items:center;gap:44px">
-  <div>
-    <p class="eyebrow">만든 사람</p>
-    <h2 class="sec-title">교회에서 쓰는 것을 만들었습니다</h2>
-    <p class="sec-lead">글로벌비전교회 담임으로 사역하면서, 매주 쓰는 것들을 직접 만들었습니다. 인명부는 노회와 교회에서 쓰고 있고, 설교 노트는 매주 설교 준비에 쓰는 앱입니다.</p>
-    <dl class="kv" style="margin-top:20px">
-      <dt>사역</dt><dd>대한예수교장로회 글로벌비전교회 담임목사</dd>
-      <dt>강의</dt><dd>조직신학 · 청소년 사역 · 목회자 AI</dd>
-      <dt>저서</dt><dd>6권</dd>
-      <dt>선교</dt><dd>누리보듬 선교회 교육국장 15년</dd>
-    </dl>
-  </div>
-  <div class="card" style="padding:26px 26px 22px;background:var(--t-band-bg)">
-    <p class="quote">“교회가 프로그램을 쓰다가 지치지 않게, 한 번 배우면 교회가 직접 관리하는 쪽으로 만들었습니다.”</p>
-    <p class="quote-by">박재용 목사 · 글로벌비전교회</p>
-    <div class="divider" style="margin:18px 0"></div>
-    <div class="mini-grid">
-      <div class="mini"><h4>설치형</h4><p>휴대폰 홈 화면에 두고 앱처럼 엽니다.</p></div>
-      <div class="mini"><h4>자료는 교회에</h4><p>명단 원본은 교회 구글 시트에 남습니다.</p></div>
-    </div>
-  </div>
-</div></div></section>
-
-<section class="section section--tight section--paper"><div class="shell">
-  <div class="sec-head"><div><p class="eyebrow">자주 묻는 질문</p><h2 class="sec-title">구매 전에 확인하실 것</h2></div>
-  <a class="sec-more" href="apply.html">문의 남기기</a></div>
+<section class="pl-home-block pl-home-faq"><div class="shell">
+  <div class="pl-sec-head"><h2>자주 묻는 질문</h2><span class="pl-count">구매 전에 확인하실 것</span></div>
   <div class="grid-2" style="gap:12px;align-items:start">
     <div class="faq">
-      <details open><summary>다른 교회 자료가 섞이지 않나요?</summary><p>교회마다 주소와 자료가 따로 나뉩니다. 주소를 알아도 그 교회 코드와 관리자 계정이 없으면 명단이 열리지 않습니다.</p></details>
-      <details><summary>교인 명단 관리는 누가 하나요?</summary><p>명단의 정확성과 공개 동의는 교회가 책임지는 관리자입니다. 저희는 보관·배포 도구를 제공하고, 원본은 교회 구글 시트에 남습니다.</p></details>
-      <details><summary>1년 뒤에는 어떻게 되나요?</summary><p>호스팅 갱신 3만 원입니다. 지원·개선은 포함되지 않고, 호스팅을 교회가 직접 하시겠다면 앱만 받아 가실 수 있습니다.</p></details>
-    </div>
+              <details open><summary>다른 교회 자료가 섞이지 않나요?</summary><p>교회마다 주소와 자료가 따로 나뉩니다. 주소를 알아도 그 교회 코드와 관리자 계정이 없으면 명단이 열리지 않습니다.</p></details>
+              <details><summary>교인 명단 관리는 누가 하나요?</summary><p>명단의 정확성과 공개 동의는 교회가 책임지는 관리자입니다. 저희는 보관·배포 도구를 제공하고, 원본은 교회 구글 시트에 남습니다.</p></details>
+              <details><summary>1년 뒤에는 어떻게 되나요?</summary><p>호스팅 갱신 3만 원입니다. 지원·개선은 포함되지 않고, 호스팅을 교회가 직접 하시겠다면 앱만 받아 가실 수 있습니다.</p></details>
+            </div>
     <div class="faq">
-      <details><summary>골든벨은 참가자가 무엇으로 답하나요?</summary><p>성도는 자기 휴대폰으로 방 코드나 QR을 열어 답합니다. 교회 화면에는 문제·보기·남은 시간·순위가 16:9로 뜨고, 따로 앱을 설치하지 않습니다.</p></details>
-      <details><summary>결제는 어떻게 하나요?</summary><p>무통장 입금입니다. 신청서를 받은 뒤 금액과 입금 계좌를 문자로 안내드리고, 입금이 확인되면 주소와 계정을 만들어 드립니다.</p></details>
-      <details><summary>교회별 도메인도 주시나요?</summary><p>교회별 도메인은 판매하지 않습니다. 대표 주소 아래 교회 경로로 드립니다. 예: 목회도구.kr/c/gvch2601 (예시)</p></details>
-      <details><summary>지금 바로 살 수 있나요?</summary><p>교회 인명부는 시범 발급 중입니다. 문의를 주시면 순서대로 확인해 답을 드립니다.</p></details>
-    </div>
+              <details><summary>골든벨은 참가자가 무엇으로 답하나요?</summary><p>성도는 자기 휴대폰으로 방 코드나 QR을 열어 답합니다. 교회 화면에는 문제·보기·남은 시간·순위가 16:9로 뜨고, 따로 앱을 설치하지 않습니다.</p></details>
+              <details><summary>결제는 어떻게 하나요?</summary><p>무통장 입금입니다. 신청서를 받은 뒤 금액과 입금 계좌를 문자로 안내드리고, 입금이 확인되면 주소와 계정을 만들어 드립니다.</p></details>
+              <details><summary>교회별 도메인도 주시나요?</summary><p>교회별 도메인은 판매하지 않습니다. 대표 주소 아래 교회 경로로 드립니다. 예: 목회도구.kr/c/gvch2601 (예시)</p></details>
+              <details><summary>지금 바로 살 수 있나요?</summary><p>교회 인명부는 시범 발급 중입니다. 문의를 주시면 순서대로 확인해 답을 드립니다.</p></details>
+            </div>
   </div>
 </div></section>
 
-<section class="section section--tight"><div class="shell">
-  <div class="cta">
-    <div>
-      <h3>우리 교회에 맞는지 먼저 확인해 보세요</h3>
-      <p>12명 가상 인물로 만든 데모를 먼저 열어 보시고, 교회 이름과 담당자만 적어 보내 주시면 됩니다. 금액과 계좌는 확인 후 문자로 안내드립니다.</p>
-    </div>
-    <div class="cta-actions">
-      <a class="btn btn-gold" href="apply.html">구매 문의</a>
-      <a class="btn btn-line" href="https://aichurchsystem.github.io/Church/directory-demo/" target="_blank" rel="noopener">무료 데모</a>
-    </div>
+<div class="shell"><div class="pl-info-strips">
+  <div class="pl-strip rv">
+    <span class="k">요금</span>
+    <p>여섯 프로그램의 정가·구독자·미자립 금액을 한 표로 정리했습니다.</p>
+    <a class="btn btn-line btn-sm" href="pricing.html">요금 보기</a>
   </div>
-</div></section>
+  <div class="pl-strip rv">
+    <span class="k">만든 사람</span>
+    <p>글로벌비전교회 담임 <b>박재용 목사</b>가 교회에서 쓰려고 만들었습니다. 조직신학·청소년 사역·목회자 AI를 가르칩니다.</p>
+    <a class="btn btn-line btn-sm" href="apply.html">문의하기</a>
+  </div>
+</div></div>
+
+<section class="pl-endcta"><div class="shell"><div class="cta">
+  <div>
+    <h3>우리 교회에 맞는지 먼저 확인해 보세요</h3>
+    <p>12명 가상 인물로 만든 데모를 먼저 열어 보시고, 교회 이름과 담당자만 적어 보내 주시면 됩니다. 금액과 계좌는 확인 후 문자로 안내드립니다.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="btn btn-gold" href="apply.html">구매 문의</a>
+    <a class="btn btn-line" href="https://aichurchsystem.github.io/Church/directory-demo/" target="_blank" rel="noopener">무료 데모</a>
+  </div>
+</div></div></section>
 
 </main>
 
@@ -548,9 +401,9 @@
         <span class="seal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M6.4 9.4h11.2" stroke="#1B2E44" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="9.2" stroke="#1B2E44" stroke-width="1.1" opacity=".45"/></svg></span>
         <span><span class="brand-name">목회 스토어</span></span>
       </a>
-      <p>박재용 목사가 교회 현장에서 쓰려고 만들고, 함께 쓰고 있는 목회 프로그램입니다. 교회 인명부 · 성경 1년 1독 · 성경 골든벨 · 경품 추첨기 · 설교 노트 · 모자이크 플레이어.</p>
+      <p>박재용 목사가 교회 현장에서 쓰려고 만들고, 함께 쓰고 있는 목회 프로그램입니다. 경품 추첨기 · 설교 노트 · 성경 골든벨 · 성경 1년 1독 · 교회 인명부 · 모자이크 플레이어.</p>
       <div class="foot-biz">
-        <b>상호</b> 목회도구 (가칭) · <b>대표</b> 박재용<br>
+        <b>상호</b> 목회지원센터 엔학고레 · <b>대표</b> 박재용<br>
         <b>사업자등록·통신판매업 신고</b> 정식 판매 전 등록<br>
         <b>입금 계좌</b> 신청 후 문자로 안내
       </div>
@@ -558,11 +411,7 @@
     <div>
       <h4>프로그램</h4>
       <div class="foot-links">
-        <a href="directory.html">교회 인명부</a>
-        <a href="bible2027.html">성경 1년 1독</a>
-        <a href="goldenbell.html">성경 골든벨</a>
-        <a href="roulette.html">경품 추첨기</a>
-        <a href="snote.html">설교 노트</a><a href="mosaic.html">모자이크</a>
+        <a href="roulette.html">경품 추첨기</a><a href="snote.html">설교 노트</a><a href="goldenbell.html">성경 골든벨</a><a href="bible2027.html">성경 1년 1독</a><a href="directory.html">교회 인명부</a><a href="mosaic.html">모자이크 플레이어</a>
         <a href="pricing.html">요금 안내</a>
       </div>
     </div>
@@ -573,6 +422,7 @@
         <a href="order.html">주문서 작성</a>
         <a href="terms.html">이용약관</a>
         <a href="privacy.html">개인정보 처리방침</a>
+        <a href="index.html#free">무료 나눔</a>
         <a href="directory.html#demo">무료 체험</a>
       </div>
     </div>
@@ -599,6 +449,7 @@
 <script src="assets/js/books.js?v=20261207a"></script>
 <script src="assets/js/free.js?v=20261214a"></script>
 <script src="assets/js/admin-gate.js?v=20261207b"></script>
+<script src="assets/js/store-home.js?v=20261216a"></script>
 <script src="assets/js/pwa.js?v=20261207a"></script>
 </body>
 </html>
