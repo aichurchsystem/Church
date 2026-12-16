@@ -4,7 +4,7 @@ const KEY='mj.v1';
 const App={};
 window.App=App;
 /* 빌드 표시 — index.html의 <meta name="app-version"> 값과 다르면 옛 화면이므로 한 번 새로 연다 */
-App.VERSION='20261213h';
+App.VERSION='20261216a';
 /* 초기 본문을 심은 표시(seed-verses.js). 이 값을 바꾸면 새로 한 번 더 심는다. */
 const SEED_VER_V='20261209w';
 /* 주일 예배 설교 163편(seed-sermons.js)을 심은 표시 — 같은 날짜가 있으면 건드리지 않는다 */
@@ -218,6 +218,17 @@ App.load=function(){
       try{
         App.foodSeed('card20261206');
         try{localStorage.setItem('mj.seedRestaurants6',SEED_CARDS_V5)}catch(e){}
+      }catch(e){console.warn(e)}
+    }
+  }
+  if(window.SEED_RESTAURANTS&&window.SEED_RESTAURANTS.length&&typeof SEED_CARDS_V6!=='undefined'){
+    /* 2026-12-16 화성 정남 혜경궁베이커리카페 방문 — 다녀온 곳에 남기는 방문 기록.
+       위 묶음들과 따로 표시를 두어, 이미 앱을 쓰던 기기에 이 카드 하나만 더한다(같은 이름은 건너뜀). */
+    var _rv7='';try{_rv7=localStorage.getItem('mj.seedRestaurants7')||''}catch(e){}
+    if(_rv7!==SEED_CARDS_V6){
+      try{
+        App.foodSeed('card20261216');
+        try{localStorage.setItem('mj.seedRestaurants7',SEED_CARDS_V6)}catch(e){}
       }catch(e){console.warn(e)}
     }
   }
