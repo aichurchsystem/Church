@@ -23,7 +23,7 @@ const ORDER_LOCKED = false;   /* 2026-12-07 00:33 서버(Apps Script) 버전 3 �
   'use strict';
   if (!ORDER_LOCKED) return;
 
-  var PHONE = '010-5328-3683';
+  var PHONE = 'pjy53283683@gmail.com';
   var MSG = '지금 주문 시스템을 새 가격으로 정비 중입니다. 잠시 후 다시 열립니다.';
 
   /* ── 스타일 (한 번만 넣습니다) ── */
@@ -63,7 +63,7 @@ const ORDER_LOCKED = false;   /* 2026-12-07 00:33 서버(Apps Script) 버전 3 �
     bar.innerHTML =
       '<div class="olk-in">' +
         '<p class="olk-msg"><span class="olk-tag">정비 중</span><b>' + esc(MSG) + '</b> ' +
-        '<a class="olk-sms" href="sms:01053283683">급하시면 ' + esc(PHONE) + '으로 문자</a></p>' +
+        '<a class="olk-sms" href="mailto:' + esc(PHONE) + '">급하시면 ' + esc(PHONE) + '으로 메일</a></p>' +
       '</div>';
     document.body.insertBefore(bar, document.body.firstChild);
   }
@@ -79,7 +79,7 @@ const ORDER_LOCKED = false;   /* 2026-12-07 00:33 서버(Apps Script) 버전 3 �
       toast.setAttribute('aria-live', 'polite');
       toast.innerHTML =
         '<span class="olk-tag">정비 중</span>' +
-        '<p class="olk-msg"><b>' + esc(MSG) + '</b><br>급하시면 <a class="olk-sms" href="sms:01053283683">' + esc(PHONE) + '으로 문자</a>를 주세요.</p>' +
+        '<p class="olk-msg"><b>' + esc(MSG) + '</b><br>급하시면 <a class="olk-sms" href="mailto:' + esc(PHONE) + '">' + esc(PHONE) + '으로 메일</a>을 주세요.</p>' +
         '<button type="button" class="olk-close" aria-label="안내 닫기">×</button>';
       toast.querySelector('.olk-close').addEventListener('click', hideToast);
       document.body.appendChild(toast);
@@ -128,7 +128,7 @@ const ORDER_LOCKED = false;   /* 2026-12-07 00:33 서버(Apps Script) 버전 3 �
   if (hint) {
     var note = document.createElement('p');
     note.className = 'olk-note';
-    note.innerHTML = '새 가격표로 정비하는 동안 주문 접수를 잠시 멈췄습니다.<br>급하시면 <a href="sms:01053283683">' + esc(PHONE) + '으로 문자</a>를 주세요.';
+    note.innerHTML = '새 가격표로 정비하는 동안 주문 접수를 잠시 멈췄습니다.<br>급하시면 <a href="mailto:' + esc(PHONE) + '">' + esc(PHONE) + '으로 메일</a>을 주세요.';
     hint.parentNode.insertBefore(note, hint);
     hint.hidden = true;
   }
