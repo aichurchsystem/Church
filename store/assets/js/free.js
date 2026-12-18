@@ -14,6 +14,8 @@
   if (!grid) return;
 
   var API = (window.MJ_STORE && window.MJ_STORE.verifyEndpoint) || '';
+  /* 무료 나눔 코드 서버가 아직 열리지 않았을 때(주소가 없거나 응답 모양이 다를 때) 보여 줄 안내 */
+  var CODE_OFF = '지금은 무료 나눔 코드 확인이 열려 있지 않습니다. 받으신 코드를 pjy53283683@gmail.com 으로 보내 주시면 확인해 드립니다.';
   var CHANNEL = 'https://www.youtube.com/@aichurchsystem?sub_confirmation=1';
   var SUBS_KEY = 'mokoe.free.subscribed.v1';      /* 구독·좋아요 확인을 마친 기기 */
   var HAVE_KEY = 'mokoe.free.redeemed.v1';        /* 코드로 받은 자료 (다시 열기용) */
@@ -32,7 +34,7 @@
 
   /* ── 서버 ── */
   function api(payload) {
-    if (!API) return Promise.reject({ message: '지금은 코드 확인을 할 수 없습니다. 잠시 뒤 다시 열어 주세요.' });
+    if (!API) return Promise.reject({ message: CODE_OFF });
     payload = Object.assign({}, payload);
     return fetch(API, {
       method: 'POST',
@@ -252,6 +254,12 @@
     });
   }
 
+  var CODE_REASON = { used: 1, none: 1, format: 1, expired: 1, product: 1 };
+  function codeSay(res, fallback) {
+    if (res && res.valid === false && res.reason && CODE_REASON[res.reason]) return res.message || fallback;
+    return CODE_OFF;
+  }
+
   function confirm_() {
     if (!codeInput) return;
     var code = codeInput.value.trim();
@@ -268,7 +276,7 @@
         showForm(res.title, res.code || code);
       } else {
         codeInput.classList.add('is-bad');
-        say(msg, (res && res.message) || '코드를 확인하지 못했습니다.', true);
+        say(msg, codeSay(res, '코드를 확인하지 못했습니다.'), true);
       }
     }).catch(function (err) {
       say(msg, (err && err.message) || '지금은 확인하지 못했습니다. 잠시 뒤 다시 눌러 주세요.', true);
@@ -345,7 +353,7 @@
         if (res && (res.reason === 'used' || res.reason === 'none' || res.reason === 'format')) {
           backToCode((res && res.message) || '코드를 다시 확인해 주세요.');
         } else {
-          say(formMsg, (res && res.message) || '받지 못했습니다. 잠시 뒤 다시 눌러 주세요.', true);
+          say(formMsg, codeSay(res, '받지 못했습니다. 잠시 뒤 다시 눌러 주세요.'), true);
         }
         return;
       }
