@@ -2,12 +2,12 @@
 "app": "박재용 목사 목회 일지",
 "source": "google-calendar",
 "calendar": "pjy53283683@gmail.com",
-"generated": "2026-12-17T08:03:34+09:00",
+"generated": "2026-12-19T08:03:19+09:00",
 "range": {
-"from": "2026-11-02",
-"to": "2027-09-13"
+"from": "2026-11-04",
+"to": "2027-09-15"
 },
-"count": 975,
+"count": 983,
 "events": [
 {
 "uid": "i5le3mvcad74482ggjvgtcs78o",
@@ -1116,6 +1116,16 @@
 "summary": "운동(피트니스)",
 "location": "",
 "desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "74rj6e1g6cojab9lcgpmab9kc8pj8bb1cdi68bb564o36chp65im6eb260",
+"start": "2026-12-28T11:00:00",
+"end": "2026-12-28T12:00:00",
+"summary": "교회정보센터 홈페이지 브리핑",
+"location": "",
+"desc": "백석총회 건물 \n오전 11시 식사\n오후 1시 30분 브리핑",
 "allDay": false,
 "color": ""
 },
@@ -9756,6 +9766,76 @@
 "summary": "새벽예배 설교 영상 유튜브 업로드",
 "location": "",
 "desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270912T203000Z",
+"start": "2027-09-13T05:30:00",
+"end": "2027-09-13T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270912T220000Z",
+"start": "2027-09-13T07:00:00",
+"end": "2027-09-13T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270912T230000Z",
+"start": "2027-09-13T08:00:00",
+"end": "2027-09-13T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270913T203000Z",
+"start": "2027-09-14T05:30:00",
+"end": "2027-09-14T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270913T220000Z",
+"start": "2027-09-14T07:00:00",
+"end": "2027-09-14T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270913T230000Z",
+"start": "2027-09-14T08:00:00",
+"end": "2027-09-14T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270914T100000Z",
+"start": "2027-09-14T19:00:00",
+"end": "2027-09-14T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
 "allDay": false,
 "color": ""
 }
