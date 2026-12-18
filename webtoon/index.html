@@ -2,65 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=6, user-scalable=yes">
-<meta name="theme-color" content="#07070a">
-<meta name="color-scheme" content="dark">
-<title>빛을 삼킨 소년 — 웹툰</title>
-<style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: #07070a; }
-  html { -webkit-text-size-adjust: 100%; overflow-x: hidden; scroll-behavior: auto; }
-  body { width: 100%; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
-  img { display: block; width: 100%; height: auto; margin: 0; padding: 0; border: 0;
-         vertical-align: top; background: #07070a; }
-  #ep05, #ep06, #ep07, #ep08, #ep09, #ep10 { display: block; width: 100%; height: 0; margin: 0; padding: 0; }
-</style>
-</head>
-<body>
-  <div id="ep05"></div>
-  <img src="./ep05-1.jpg" width="1200" height="19938" alt="" loading="lazy" decoding="async">
-  <img src="./ep05-2.jpg" width="1200" height="18996" alt="" loading="lazy" decoding="async">
-  <img src="./ep05-3.jpg" width="1200" height="19272" alt="" loading="lazy" decoding="async">
-  <div id="ep06"></div>
-  <img src="./ep06-1.jpg" width="1200" height="17474" alt="" loading="lazy" decoding="async">
-  <img src="./ep06-2.jpg" width="1200" height="17474" alt="" loading="lazy" decoding="async">
-  <img src="./ep06-3.jpg" width="1200" height="17472" alt="" loading="lazy" decoding="async">
-  <div id="ep07"></div>
-  <img src="./ep07-1.jpg" width="1200" height="18568" alt="" decoding="async">
-  <img src="./ep07-2.jpg" width="1200" height="18558" alt="" loading="lazy" decoding="async">
-  <img src="./ep07-3.jpg" width="1200" height="18683" alt="" loading="lazy" decoding="async">
-  <div id="ep08"></div>
-  <img src="./ep08-1.jpg" width="1200" height="17475" alt="" loading="lazy" decoding="async">
-  <img src="./ep08-2.jpg" width="1200" height="17130" alt="" loading="lazy" decoding="async">
-  <img src="./ep08-3.jpg" width="1200" height="17117" alt="" loading="lazy" decoding="async">
-  <div id="ep09"></div>
-  <img src="./ep09-1.jpg" width="1200" height="17736" alt="" loading="lazy" decoding="async">
-  <img src="./ep09-2.jpg" width="1200" height="19138" alt="" loading="lazy" decoding="async">
-  <img src="./ep09-3.jpg" width="1200" height="18500" alt="" loading="lazy" decoding="async">
-  <div id="ep10"></div>
-  <img src="./ep10-1.jpg" width="1200" height="19554" alt="" loading="lazy" decoding="async">
-  <img src="./ep10-2.jpg" width="1200" height="19596" alt="" loading="lazy" decoding="async">
-  <img src="./ep10-3.jpg" width="1200" height="19782" alt="" loading="lazy" decoding="async">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>빛을 삼킨 소년 — 웹툰 (새 주소로 이동)</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://aichurchsystem.github.io/Church-webtoon/">
+<meta http-equiv="refresh" content="0; url=https://aichurchsystem.github.io/Church-webtoon/">
 <script>
-  // 5화부터 10화까지 한 줄로 이어진다. 열면 7화 첫 컷에서 시작한다(5·6화는 위로 스크롤하면 나온다).
-  // 주소 끝에 #5 #6 #7 #8 #9 #10 을 붙이면 그 화 첫 컷으로 간다.
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  (function () {
-    var jump = function (no) {
-      var el = document.getElementById('ep' + ('0' + no).slice(-2));
-      if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY);
-    };
-    var fromHash = function () {
-      var m = location.hash.match(/^#(\d{1,2})$/);
-      return m ? Number(m[1]) : 0;
-    };
-    var start = function () { jump(fromHash() || 7); };
-    start();
-    window.addEventListener('load', start);
-    window.addEventListener('pageshow', start);
-    window.addEventListener('hashchange', function () { var n = fromHash(); if (n) jump(n); });
-    setTimeout(function () { if (window.scrollY < 400) start(); }, 400);
-  })();
+(function () {
+  var to = "https://aichurchsystem.github.io/Church-webtoon/";
+  var rest = location.pathname.replace(/^\/Church\/webtoon\/?/, "");
+  location.replace(to + rest + location.search + location.hash);
+})();
 </script>
+</head>
+<body style="margin:0;background:#0b0b0d;color:#efe7d6;font-family:-apple-system,BlinkMacSystemFont,'Noto Serif KR','Apple SD Gothic Neo',serif;text-align:center;padding:20vh 20px 0">
+<p style="letter-spacing:.2em;font-size:13px;color:#c9a961">빛을 삼킨 소년</p>
+<p>웹툰이 새 주소로 옮겨졌습니다.</p>
+<p><a href="https://aichurchsystem.github.io/Church-webtoon/" style="color:#efe7d6">새 주소에서 이어 보기 →</a></p>
 </body>
 </html>
