@@ -98,7 +98,7 @@
     expired: '사용 기간이 지난 코드입니다. 사무실로 다시 문의해 주세요. 지금은 코드 없이 계산됩니다.',
     product: '이 코드는 다른 상품에 발급된 것입니다. 상품을 확인하시거나 사무실로 문의해 주세요. 지금은 코드 없이 계산됩니다.',
     error: '지금은 확인하지 못했습니다. 잠시 뒤 다시 눌러 주세요. 확인 전까지는 코드 없이 계산됩니다.',
-    offline: '지금은 코드 확인이 연결되지 않았습니다. 받으신 코드를 010-5328-3683으로 보내 주시면 확인해 드립니다.'
+    offline: '지금은 코드 확인이 연결되지 않았습니다. 받으신 코드를 pjy53283683@gmail.com으로 보내 주시면 확인해 드립니다.'
   };
 
   /* 화면에 적힌 코드를 하나의 모양으로 — 소문자·띄어쓰기·빠진 하이픈을 받아 줍니다 */
@@ -361,7 +361,7 @@
     var box = document.getElementById('orderFail');
     if (!box) return;
     var p = box.querySelector('p');
-    if (p && msg) p.innerHTML = msg + ' 적어 두신 내용은 이 화면에 그대로 남아 있으니, <b>010-5328-3683</b>으로 문자를 보내 주시면 직접 접수해 드립니다.';
+    if (p && msg) p.innerHTML = msg + ' 적어 두신 내용은 이 화면에 그대로 남아 있으니, <b>pjy53283683@gmail.com</b>으로 문자를 보내 주시면 직접 접수해 드립니다.';
     box.classList.add('is-on');
     document.getElementById('orderReceipt').classList.remove('is-on');
     box.scrollIntoView({ behavior: 'smooth', block: 'center' });

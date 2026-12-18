@@ -101,58 +101,157 @@
 .pl-marquee:focus-within .pl-marquee-track { animation-play-state: paused; }
 @keyframes pl-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 
+/* ═══════════════════════════════════════════════════════════
+   추천 배너 A안 「화면 부채」 — 2026-12-16 목사님 픽스
+   · .pl-banner = 폭을 정하는 칸(컨테이너). 안쪽 a.bk--A 가 배너 본체
+   · 상품 화면 3~4장을 부채처럼 겹쳐 띄우고 왼쪽에 상품명(명조 금색)
+   · 폭 560px 이하(@container bn)에서는 글이 위·화면(.art--m)이 아래
+   · 모든 움직임은 prefers-reduced-motion 에서 멈춘다
+   ═══════════════════════════════════════════════════════════ */
 .pl-banner {
-  --bn-img: 52%;
-  position: relative; display: block; flex: 0 0 auto; width: 700px; margin-right: 16px;
-  padding: 16px 18px 16px 22px; min-height: 172px; border-radius: 18px; overflow: hidden;
+  flex: 0 0 auto; width: min(700px, calc(100vw - 34px)); margin-right: 16px;
+  container-type: inline-size; container-name: bn;
+}
+
+.bk {
+  position: relative; display: block; width: 100%; height: 172px;
+  border-radius: 18px; overflow: hidden; isolation: isolate;
+  border: 1px solid var(--t-hair);
+  background: #17130D;
+  color: var(--t-text); text-decoration: none;
+  box-shadow: 0 20px 44px -32px #000, inset 0 1px 0 rgba(201, 169, 109, .09);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.bk:hover { border-color: rgba(201, 169, 109, .62); box-shadow: 0 24px 48px -30px #000, inset 0 1px 0 rgba(201, 169, 109, .16); }
+.bk:focus-visible { outline: 2px solid #E2CB97; outline-offset: 3px; }
+
+.bk-copy {
+  position: relative; z-index: 6; height: 100%;
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 18px 24px 16px 24px;
+}
+.bk-k {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 999px;
+  font-size: 9.5px; font-weight: 800; letter-spacing: .13em; line-height: 1.4;
+  color: #F2E0B6; background: rgba(201, 169, 109, .1); border: 1px solid rgba(201, 169, 109, .3);
+}
+.bk-t {
+  margin-top: 11px;
+  font-family: var(--serif); font-size: 31px; font-weight: 800; line-height: 1.06; letter-spacing: -.035em;
+  background: linear-gradient(98deg, #FDF6E4 2%, #F3DFB4 32%, #C9A96D 62%, #F7EAC8 88%, #D9B87C 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .45));
+  white-space: nowrap;
+}
+.bk-d {
+  margin-top: 8px; max-width: 320px;
+  font-size: 11.5px; line-height: 1.55; color: #B9AD95;
+  letter-spacing: -.005em;
+}
+.bk-go {
+  margin-top: auto; display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 700; color: #DCC08A; letter-spacing: .01em;
+}
+.bk-go svg { width: 12px; height: 12px; transition: transform .22s ease; }
+.bk:hover .bk-go svg { transform: translateX(3px); }
+
+/* ── A안 — 화면 부채 ───────────────────────────────────── */
+.bk--A {
   background:
-    radial-gradient(300px 160px at 86% -14%, rgba(201, 169, 109, .3), transparent 68%),
-    linear-gradient(158deg, #241E14, #17130D 58%, #0D0B07);
-  border: 1px solid var(--t-card-border);
-  box-shadow: var(--t-shadow-1), inset 0 1px 0 rgba(201, 169, 109, .1);
-  transition: border-color .2s ease, transform .2s ease;
+    radial-gradient(340px 190px at 88% -20%, rgba(201, 169, 109, .30), transparent 70%),
+    radial-gradient(260px 160px at 96% 118%, rgba(201, 169, 109, .13), transparent 68%),
+    linear-gradient(158deg, #262016, #17130D 58%, #0C0A07);
 }
-.pl-banner:hover { border-color: rgba(201, 169, 109, .6); }
-.pl-banner .bn-t, .pl-banner .bn-d { display: block; }
-.pl-banner .bn-k { display: inline-flex; }
-.pl-banner .bn-go { display: inline-flex; }
-/* 배너 오른쪽에 앱 화면 미리보기 — 칸을 꽉 채우고, 글이 흐르면 그림도 같이 흐릅니다 */
-.pl-banner .bn-shot {
-  position: absolute; right: 0; top: 0; bottom: 0; width: var(--bn-img); height: 100%;
-  object-fit: cover; object-position: center;
-  border-radius: 0; border: 0; opacity: 1;
+/* 미세 질감 — 아주 옅은 가로 결 */
+.bk--A::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 246, 224, .022) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 100% at 100% 0, transparent 55%, rgba(0, 0, 0, .35));
+  opacity: .9;
 }
-.pl-banner::before {
-  content: ''; position: absolute; right: var(--bn-img); top: 0; bottom: 0; width: 90px; z-index: 1;
-  background: linear-gradient(270deg, rgba(23, 19, 13, .96) 6%, rgba(23, 19, 13, .55) 46%, rgba(23, 19, 13, 0));
-  pointer-events: none;
+.bk--A .bk-copy { width: 55%; }
+
+.fan { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.fan::before {
+  content: ''; position: absolute; right: -30px; top: -60px; width: 420px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(201, 169, 109, .22), transparent 72%);
 }
-.pl-banner .bn-k {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 10.5px; font-weight: 800; letter-spacing: .12em; color: var(--t-accent-text);
-  padding: 3px 9px; border-radius: 999px; background: var(--t-chip-bg); border: 1px solid var(--t-chip-border);
+.fan-card {
+  position: absolute; width: var(--w, 210px); height: var(--h, 120px); border-radius: 9px; overflow: hidden;
+  border: 1px solid rgba(201, 169, 109, .40);
+  background: #0D0B07;
+  box-shadow: 0 20px 28px -16px rgba(0, 0, 0, .95), 0 0 0 1px rgba(0, 0, 0, .55);
+  transform: rotate(var(--r, 0deg));
+  opacity: var(--op, 1);
+  animation: fanFloat var(--dur, 12s) ease-in-out infinite; animation-delay: var(--delay, 0s);
+  will-change: transform;
 }
-.pl-banner .bn-t {
-  margin-top: 9px; font-family: var(--serif); font-size: 21px; font-weight: 800;
-  padding-right: calc(var(--bn-img) + 24px);
+.fan-card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+@keyframes fanFloat {
+  0%, 100% { transform: rotate(var(--r, 0deg)) translateY(0); }
+  50%      { transform: rotate(var(--r, 0deg)) translateY(-6px); }
 }
-.pl-banner .bn-d { margin-top: 4px; font-size: 12.5px; line-height: 1.6; color: var(--t-muted); padding-right: calc(var(--bn-img) + 24px); }
-.pl-banner .bn-go {
-  margin-top: 10px; display: inline-flex; align-items: center; gap: 5px;
-  font-size: 12px; font-weight: 700; color: var(--t-accent-link);
+
+/* 오른쪽 카드 뭉치 — 왼쪽은 글씨 쪽으로 부드럽게 사라짐 */
+.bk--A .fan {
+  -webkit-mask-image: linear-gradient(90deg, transparent 33%, rgba(0, 0, 0, .5) 46%, #000 60%);
+  mask-image: linear-gradient(90deg, transparent 33%, rgba(0, 0, 0, .5) 46%, #000 60%);
 }
-.pl-banner .bn-go svg { width: 13px; height: 13px; transition: transform .2s ease; }
-.pl-banner:hover .bn-go svg { transform: translateX(3px); }
-/* 배너 위를 지나가는 빛 한 줄 */
-.pl-banner::after {
-  content: ''; position: absolute; top: 0; bottom: 0; width: 120px; left: -140px;
-  background: linear-gradient(100deg, transparent, rgba(246, 230, 192, .07), transparent);
+/* 뒤에 은은한 금색 궤도 한 줄 */
+.bk--A .fan::after {
+  content: ''; position: absolute; right: -120px; top: 50%; width: 460px; height: 460px;
+  transform: translateY(-50%); border-radius: 50%;
+  border: 1px solid rgba(201, 169, 109, .16);
+  box-shadow: 0 0 0 40px rgba(201, 169, 109, .02);
+}
+.bk--A:hover .fan { transform: translateX(5px); transition: transform .5s ease; }
+/* 지나가는 빛 한 줄 */
+.bk--A .bk-sheen {
+  position: absolute; top: 0; bottom: 0; width: 130px; left: -160px; z-index: 4;
+  background: linear-gradient(100deg, transparent, rgba(246, 230, 192, .08), transparent);
   transform: skewX(-14deg); pointer-events: none;
-  animation: pl-sheen 9s ease-in-out infinite;
+  animation: sheen 11s ease-in-out infinite;
 }
-.pl-banner:nth-child(2n)::after { animation-delay: 3s; }
-.pl-banner:nth-child(3n)::after { animation-delay: 6s; }
-@keyframes pl-sheen { 0%, 62% { left: -140px; } 92%, 100% { left: 120%; } }
+@keyframes sheen { 0%, 62% { left: -160px; } 92%, 100% { left: 118%; } }
+
+/* 모바일 A — 화면 세 장을 아래에 눕혀 겹친다 */
+.art--m { display: none; }
+
+/* ═══════════════════════════════════════════════════════════
+   좁은 배너 (폭 560px 이하) — 글이 위, 화면이 아래
+   ═══════════════════════════════════════════════════════════ */
+@container bn (max-width: 560px) {
+  .bk { height: auto; display: flex; flex-direction: column; }
+  .bk-copy { order: 1; width: 100% !important; height: auto; padding: 20px 20px 14px; }
+  .art--m { order: 2; }
+  .bk-t { font-size: 24px; margin-top: 10px; white-space: normal; line-height: 1.16; }
+  .bk-d { font-size: 11.5px; max-width: none; }
+  .bk-go { margin-top: 9px; }
+
+  .bk--A .fan { display: none; }
+  .art--m {
+    display: block; position: relative; z-index: 2; height: 152px; overflow: hidden; margin-top: 2px; border-top: 1px solid rgba(201, 169, 109, .16);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  }
+  .art--m span {
+    position: absolute; display: block; overflow: hidden; border-radius: 8px;
+    border: 1px solid rgba(201, 169, 109, .38); background: #0D0B07;
+    box-shadow: 0 14px 22px -14px #000;
+    transform: rotate(var(--r, 0deg));
+  }
+  .art--m img { width: 100%; height: 100%; object-fit: cover; display: block; object-position: var(--pos, 50% 50%); }
+  .bk--A .bk-sheen { display: none; }
+}
+
+/* 멈춤 (미리보기 캡처용 · ?still=1) · 움직임 줄이기 */
+.is-still .bk *, .is-still .bk { animation-play-state: paused !important; animation-delay: -4s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .bk *, .bk { animation: none !important; }
+}
 
 /* ── 가로 스냅 줄 (추천 타일) ───────────────────────────── */
 .pl-row { margin-top: 22px; }
@@ -607,7 +706,7 @@
    ═══════════════════════════════════════════════════════════ */
 @media (max-width: 1160px) {
   .pl-grid { grid-template-columns: repeat(3, 1fr); }
-  .pl-banner { width: 520px; --bn-img: 50%; }
+  .pl-banner { width: 520px; }
 }
 @media (max-width: 960px) {
   .pl-hero { grid-template-columns: 84px minmax(0, 1fr); gap: 16px; }
@@ -622,7 +721,7 @@
   .pl-tiers { grid-template-columns: 1fr 1fr; }
   .pl-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .pl-flow { grid-template-columns: 1fr; }
-  .pl-banner { width: 92vw; max-width: 560px; --bn-img: 48%; }
+  .pl-banner { width: 92vw; max-width: 560px; }
 }
 @media (max-width: 640px) {
   .pl-page { --pl-head: 58px; }
@@ -637,14 +736,7 @@
   .pl-marquee-head h2 { font-size: 15.5px; }
   .pl-marquee-head span { display: none; }
   .pl-marquee { margin-top: 8px; }
-  .pl-banner { width: 82vw; padding: 15px 16px; display: flex; flex-direction: column; }
-  .pl-banner .bn-t { font-size: 18px; padding-right: 0; }
-  .pl-banner .bn-d { font-size: 11.5px; padding-right: 0; }
-  .pl-banner .bn-shot {
-    order: 4; position: static; transform: none; width: 100%; height: auto; aspect-ratio: 3 / 2;
-    margin-top: 12px; border-radius: 11px;
-  }
-  .pl-banner::before { display: none; }
+  .pl-banner { width: 82vw; }
   .pl-row { margin-top: 18px; }
   .pl-row-head h2 { font-size: 16.5px; }
   .pl-tile { width: 216px; padding: 10px 11px; }
@@ -732,7 +824,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pl-marquee-track { animation: none; }
   .pl-marquee { overflow-x: auto; }
-  .pl-banner::after { animation: none; opacity: 0; }
+  .bk-sheen { display: none; }
   .pl-sheet .pl-panel, .pl-appbar, .pl-sticky { transition-duration: .01ms; }
   .pl-step.is-cur { animation: none; }
   .js-reveal .rv { opacity: 1 !important; transform: none !important; }
@@ -804,3 +896,68 @@ html { scroll-behavior: smooth; }
 .pl-media img { display: block; width: 100%; height: auto; }
 .pl-media.is-phone { max-width: 286px; margin-left: auto; margin-right: auto; }
 .pl-media.is-phone .fr { border-radius: 18px; }
+
+
+/* ═══════════════════════════════════════════════════════════
+   2026-12-17 목사님 지시 — 흘러가는 줄 양끝을 배경 속으로 녹인다
+   · 카드·배너가 화면 끝에서 팍 잘려 보이던 것을 마스크로 부드럽게
+   · 흑금 색을 덧바르지 않으므로 어떤 배경에서도 색이 티 나지 않는다
+   ═══════════════════════════════════════════════════════════ */
+.pl-page { --pl-fade: 22px; }
+@media (min-width: 720px) { .pl-page { --pl-fade: 56px; } }
+
+.pl-marquee,
+.pl-scroller,
+.pl-shot-row,
+.pl-chips {
+  -webkit-mask-image: linear-gradient(90deg,
+    transparent 0,
+    #000 var(--pl-fade),
+    #000 calc(100% - var(--pl-fade)),
+    transparent 100%);
+  mask-image: linear-gradient(90deg,
+    transparent 0,
+    #000 var(--pl-fade),
+    #000 calc(100% - var(--pl-fade)),
+    transparent 100%);
+}
+/* 마스크가 있으니 배검이 덧쇄우던 두 회색 판은 걷는다 */
+.pl-marquee::before,
+.pl-marquee::after { display: none; }
+/* 흐르는 줄은 왼쪽 끝에서부터 항상 이어져 보이게 */
+.pl-marquee { -webkit-mask-image: linear-gradient(90deg,
+    transparent 0, #000 calc(var(--pl-fade) * .7), #000 calc(100% - var(--pl-fade)), transparent 100%);
+  mask-image: linear-gradient(90deg,
+    transparent 0, #000 calc(var(--pl-fade) * .7), #000 calc(100% - var(--pl-fade)), transparent 100%); }
+
+/* 책 서재 — 흘러가는 책장도 같은 결로 */
+.shelf-stage {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--pl-fade, 22px), #000 calc(100% - var(--pl-fade, 22px)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--pl-fade, 22px), #000 calc(100% - var(--pl-fade, 22px)), transparent 100%);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   2026-12-17 목사님 지시 — 무료 나눔을 맨 위에, 두 줄이 아니라
+   한 줄로 흐르게. 카드를 누르면 바로 그 자료를 받게.
+   ═══════════════════════════════════════════════════════════ */
+.free-flow { position: relative; margin-top: 18px; overflow: hidden; }
+.free-flow.is-flowing .free-grid {
+  display: flex; flex-wrap: nowrap; width: max-content;
+  animation: freeFlow 64s linear infinite;
+}
+.free-flow.is-flowing .free-card { flex: 0 0 auto; width: 268px; margin-right: 12px; }
+.free-flow:hover .free-grid,
+.free-flow:focus-within .free-grid { animation-play-state: paused; }
+@keyframes freeFlow { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+.free-flow {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--pl-fade, 22px), #000 calc(100% - var(--pl-fade, 22px)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--pl-fade, 22px), #000 calc(100% - var(--pl-fade, 22px)), transparent 100%);
+}
+.free-flow .free-card { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  .free-flow.is-flowing .free-grid { animation: none; }
+  .free-flow { overflow-x: auto; }
+}
+/* 맨 위로 올라온 무료 나눔 — 위아래 숨 고르기 */
+#free { padding-top: 6px; }
+#free .free-head { margin-top: 2px; }

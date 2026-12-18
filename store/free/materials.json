@@ -1,7 +1,30 @@
 {
-  "updated": "2026-12-07",
-  "intro": "목사님이 교회들을 위해 무료로 나눕니다. 필요한 자료를 받아 가세요.",
+  "updated": "2026-12-17",
+  "intro": "목사님이 교회들을 위해 무료로 나눕니다. 코드를 받으신 자료는 아래 칸에서 여실 수 있습니다.",
   "items": [
+    {
+      "id": "reeds",
+      "title": "대나무 숲",
+      "desc": "청소년이 이름 없이 고민 사연을 남기는 익명 상담 페이지입니다. 폰에서 설치하면 홈 화면에 아이콘이 생기고, 언제든 사연을 남길 수 있습니다.",
+      "preview": "assets/img/free/reeds-preview.jpg",
+      "href": "https://gvmission.org/reeds/",
+      "format": "웹 앱 · 폰 설치",
+      "size": "바로 사용",
+      "date": "2026-12-17",
+      "cta": "바로 열기",
+      "requireSubscribe": true
+    },
+    {
+      "id": "presbytery-directory",
+      "title": "노회 인명부 (배포용)",
+      "desc": "노회·시찰·직분별로 목사님과 교회를 찾고, 엑셀로 내보내는 인명부 프로그램입니다. 명단을 비워 둔 배포용이라 교회 이름을 넣어 그대로 쓰시면 됩니다.",
+      "preview": "assets/img/free/dongno-preview.jpg",
+      "format": "웹 앱 · 설치형",
+      "size": "바로 사용",
+      "date": "2026-12-07",
+      "code": true,
+      "requireSubscribe": true
+    },
     {
       "id": "christmas-banner",
       "title": "성탄절 배너 이미지 4장",
@@ -14,17 +37,6 @@
       "cta": "내려받기",
       "featured": true,
       "requireSubscribe": true
-    },
-    {
-      "id": "presbytery-directory",
-      "title": "노회 인명부 (배포용)",
-      "desc": "노회·시찰·직분별로 목사님과 교회를 찾고, 엑셀로 내보내는 인명부 프로그램입니다. 명단을 비워 둔 배포용이라 교회 이름을 넣어 그대로 쓰시면 됩니다.",
-      "preview": "assets/img/free/dongno-preview.jpg",
-      "href": "https://aichurchsystem.github.io/dongno-demo/",
-      "format": "웹 앱 · 설치형",
-      "size": "바로 사용",
-      "date": "2026-12-07",
-      "cta": "열어 보기"
     },
     {
       "id": "goldenbell-demo",

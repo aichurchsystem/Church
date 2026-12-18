@@ -18,8 +18,8 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/store.css">
 <link rel="stylesheet" href="assets/css/store-gold.css">
-<link rel="stylesheet" href="assets/css/books.css?v=20261214a">
-<link rel="stylesheet" href="assets/css/store-play.css?v=20261216a">
+<link rel="stylesheet" href="assets/css/books.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/store-play.css?v=20261218a">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body class="pl-page">
@@ -39,6 +39,81 @@
 </header>
 
 <main id="main">
+<section class="free" id="free" aria-labelledby="freeTitle"><div class="shell">
+  <div class="free-head">
+    <div>
+      <p class="eyebrow">무료 나눔</p>
+      <h2 class="free-title" id="freeTitle">무료 나눔</h2>
+      <p class="free-lead" data-free-intro>목사님이 교회들을 위해 무료로 나눕니다. 코드를 받으신 자료는 아래 칸에서 여실 수 있습니다.</p>
+    </div>
+    <span class="free-badge">코드로 여는 무료 나눔</span>
+  </div>
+  <div class="free-note" role="note" aria-label="무료 나눔 안내">
+    <div class="free-note-body">
+      <p class="free-note-k">무료 나눔 안내</p>
+      <p class="free-note-p">무료 나눔은 <b>「AI 목회 도구」 유튜브 채널</b>을 <b>구독</b>하고 <b>좋아요</b>를 눌러 주신 분께만 드립니다. 「코드 필요」 자료는 받으신 코드를 맨 아래 칸에 넣으면 열립니다.</p>
+    </div>
+    <a class="btn btn-gold btn-sm free-note-btn" href="https://www.youtube.com/@aichurchsystem?sub_confirmation=1" target="_blank" rel="noopener">유튜브 채널 열고 구독하기</a>
+  </div>
+  <div class="free-flow" id="freeFlow">
+    <div class="free-grid" id="freeGrid">
+      <noscript><p class="free-lead">자료 목록은 화면 스크립트로 열립니다.</p></noscript>
+    </div>
+  </div>
+
+  <!-- 코드 칸 — 목록 아래. 코드 확인 → 신청 네 칸 → 유튜브 구독·좋아요 안내 → 자료 열기 -->
+  <div class="free-code" id="freeCode">
+    <div class="fc-top">
+      <p class="fc-k">무료 나눔 코드</p>
+      <h3 class="fc-t">받으신 코드를 넣어 주세요</h3>
+      <p class="fc-p">무료로 드리는 자료입니다. 코드 하나는 한 번만 쓸 수 있습니다.</p>
+    </div>
+
+    <div class="fc-step" id="fcStep1">
+      <label class="fc-label" for="fcCode">코드</label>
+      <div class="fc-row">
+        <input id="fcCode" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="GV-XXXX-XXXX" aria-describedby="fcMsg">
+        <button type="button" class="btn btn-gold" id="fcCheck">코드 확인</button>
+      </div>
+      <p class="fc-msg" id="fcMsg" role="status" aria-live="polite"></p>
+    </div>
+
+    <form class="fc-form" id="fcForm" hidden novalidate>
+      <p class="fc-found"><b id="fcTitle">자료</b><span>코드가 확인되었습니다. 받으실 분 정보를 적어 주세요.</span></p>
+      <div class="fc-grid2">
+        <div class="fc-field" data-f="pastor">
+          <label for="fcPastor">목사 이름</label>
+          <input id="fcPastor" name="pastor" type="text" placeholder="홍길동" autocomplete="name">
+        </div>
+        <div class="fc-field" data-f="denomination">
+          <label for="fcDenom">교단</label>
+          <input id="fcDenom" name="denomination" type="text" placeholder="예장백석" autocomplete="organization">
+        </div>
+        <div class="fc-field fc-wide" data-f="address">
+          <label for="fcAddr">교회 주소</label>
+          <input id="fcAddr" name="address" type="text" placeholder="○○시 ○○구 ○○로 12, 2층" autocomplete="street-address">
+        </div>
+        <div class="fc-field" data-f="phone">
+          <label for="fcPhone">전화번호</label>
+          <input id="fcPhone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
+        </div>
+      </div>
+      <p class="fc-msg" id="fcFormMsg" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold fc-submit" id="fcGet">확인하고 받기</button>
+    </form>
+
+    <div class="fc-have" id="fcHave" hidden>
+      <p class="fc-have-k" id="fcHaveK">이미 받으신 자료</p>
+      <p class="fc-have-t" id="fcHaveTitle"></p>
+      <p class="fc-have-p" id="fcHaveNote"></p>
+      <div class="fc-have-act" id="fcHaveLink"></div>
+      <p class="fc-have-when" id="fcHaveWhen"></p>
+    </div>
+
+    <p class="fc-fine">코드가 없으신가요? <a href="https://www.youtube.com/@aichurchsystem?sub_confirmation=1" target="_blank" rel="noopener">유튜브 채널</a>로 오시거나 <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a>으로 문의해 주세요.</p>
+  </div>
+</div></section>
+
 
 <section class="pl-top"><div class="shell">
   <h1 class="pl-title"><span class="pl-dot" aria-hidden="true"></span>여섯 가지 목회 도구 <small>교회 현장에서 쓰는 프로그램을 앱처럼</small></h1>
@@ -69,62 +144,14 @@
   </div>
   <div class="pl-marquee" id="marquee" aria-label="추천 프로그램">
   <div class="pl-marquee-track" id="mqTrack">
-    <a class="pl-banner" href="directory.html">
-      <span class="bn-k">시범 발급 중</span>
-      <img class="bn-shot" src="assets/img/apps/prev-05-directory.jpg" alt="" loading="lazy" width="488" height="296">
-      <span class="bn-t">교회 인명부, 먼저 써 보세요</span>
-      <span class="bn-d">가상 인물 12명으로 열어 보고, 우리 교회 엑셀 명단으로 바꾸면 됩니다.</span>
-      <span class="bn-go">인명부 열기 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="pl-banner" href="roulette.html">
-      <span class="bn-k">행사 1라이선스</span>
-      <img class="bn-shot" src="assets/img/apps/prev-01-roulette.jpg" alt="" loading="lazy" width="488" height="296">
-      <span class="bn-t">16:9 경품 추첨기</span>
-      <span class="bn-d">이름·노회·교회를 세 줄로. 여러 교회가 모인 자리에서도 당첨자가 바로 보입니다.</span>
-      <span class="bn-go">자세히 보기 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="pl-banner" href="goldenbell.html">
-      <span class="bn-k">181문항 문제은행</span>
-      <img class="bn-shot" src="assets/img/apps/prev-03-goldenbell.jpg" alt="" loading="lazy" width="488" height="296">
-      <span class="bn-t">성경 골든벨</span>
-      <span class="bn-d">교회 화면에 문제가 뜨고, 성도는 휴대폰으로 답합니다. 교회별 이름·색으로 바꿔 씁니다.</span>
-      <span class="bn-go">골든벨 보기 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="pl-banner" href="snote.html">
-      <span class="bn-k">설교 준비</span>
-      <img class="bn-shot" src="assets/img/apps/prev-02-snote.jpg" alt="" loading="lazy" width="488" height="296">
-      <span class="bn-t">본문에서 원고까지, 설교 노트</span>
-      <span class="bn-d">본문을 넣으면 성구 사전과 원고 틀이 함께 열립니다. 한 편을 끝까지 한 화면에서.</span>
-      <span class="bn-go">설교 노트 보기 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="pl-banner" href="directory.html" aria-hidden="true" tabindex="-1">
-      <span class="bn-k">시범 발급 중</span>
-      <img class="bn-shot" src="assets/img/apps/prev-05-directory.jpg" alt="" loading="lazy" width="488" height="296">
-      <span class="bn-t">교회 인명부, 먼저 써 보세요</span>
-      <span class="bn-d">가상 인물 12명으로 열어 보고, 우리 교회 엑셀 명단으로 바꾸면 됩니다.</span>
-      <span class="bn-go">인명부 열기 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="pl-banner" href="roulette.html" aria-hidden="true" tabindex="-1">
-      <span class="bn-k">행사 1라이선스</span>
-      <img class="bn-shot" src="assets/img/apps/prev-01-roulette.jpg" alt="" loading="lazy" width="488" height="296">
-      <span class="bn-t">16:9 경품 추첨기</span>
-      <span class="bn-d">이름·노회·교회를 세 줄로. 여러 교회가 모인 자리에서도 당첨자가 바로 보입니다.</span>
-      <span class="bn-go">자세히 보기 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="pl-banner" href="goldenbell.html" aria-hidden="true" tabindex="-1">
-      <span class="bn-k">181문항 문제은행</span>
-      <img class="bn-shot" src="assets/img/apps/prev-03-goldenbell.jpg" alt="" loading="lazy" width="488" height="296">
-      <span class="bn-t">성경 골든벨</span>
-      <span class="bn-d">교회 화면에 문제가 뜨고, 성도는 휴대폰으로 답합니다. 교회별 이름·색으로 바꿔 씁니다.</span>
-      <span class="bn-go">골든벨 보기 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="pl-banner" href="snote.html" aria-hidden="true" tabindex="-1">
-      <span class="bn-k">설교 준비</span>
-      <img class="bn-shot" src="assets/img/apps/prev-02-snote.jpg" alt="" loading="lazy" width="488" height="296">
-      <span class="bn-t">본문에서 원고까지, 설교 노트</span>
-      <span class="bn-d">본문을 넣으면 성구 사전과 원고 틀이 함께 열립니다. 한 편을 끝까지 한 화면에서.</span>
-      <span class="bn-go">설교 노트 보기 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
+<div class="pl-banner"><a class="bk bk--A bk--directory" href="directory.html" aria-label="교회 인명부 — 인명부 열기"><span class="fan" aria-hidden="true"><span class="fan-card" style="--w:86px;--h:140px;left:590px;top:32px;--r:9deg;--dur:14s;--delay:-6s"><img src="assets/img/directory-phone-search.png" alt="" loading="lazy" decoding="async" style="--pos:50% 4%"></span><span class="fan-card" style="--w:94px;--h:154px;left:372px;top:24px;--r:-9deg;--dur:12s;--delay:-2s"><img src="assets/img/directory-phone-detail.png" alt="" loading="lazy" decoding="async" style="--pos:50% 6%"></span><span class="fan-card" style="--w:122px;--h:172px;left:468px;top:6px;--r:3deg;--dur:15s;--delay:-4s"><img src="assets/img/directory-phone-cover.png" alt="" loading="lazy" decoding="async" style="--pos:50% 1%"></span></span><span class="art--m" aria-hidden="true"><span style="left:3%;top:12px;width:76px;height:138px;--r:-4deg;z-index:1"><img src="assets/img/directory-phone-cover.png" alt="" loading="lazy" decoding="async" style="--pos:50% 2%"></span><span style="left:35%;top:6px;width:80px;height:144px;--r:1deg;z-index:2"><img src="assets/img/directory-phone-detail.png" alt="" loading="lazy" decoding="async" style="--pos:50% 6%"></span><span style="left:69%;top:14px;width:76px;height:136px;--r:4deg;z-index:1"><img src="assets/img/directory-phone-search.png" alt="" loading="lazy" decoding="async" style="--pos:50% 4%"></span></span><span class="bk-sheen" aria-hidden="true"></span><span class="bk-copy"><span class="bk-k">교회 관리 · 엑셀 등록</span><span class="bk-t">교회 인명부</span><span class="bk-d">가상 인물 12명으로 열어 보고, 우리 교회 명단으로 바꾸면 됩니다.</span><span class="bk-go">인명부 열기<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></div>
+<div class="pl-banner"><a class="bk bk--A bk--roulette" href="roulette.html" aria-label="경품 추첨기 — 자세히 보기"><span class="fan" aria-hidden="true"><span class="fan-card" style="--w:214px;--h:120px;left:474px;top:-44px;--r:7deg;--dur:19s;--delay:-8s;--op:.45"><img src="assets/img/roulette-169-admin.png" alt="" loading="lazy" decoding="async" style="--pos:66% 48%"></span><span class="fan-card" style="--w:184px;--h:104px;left:338px;top:12px;--r:-9deg;--dur:15s;--delay:-4s"><img src="assets/img/roulette-169-idle.png" alt="" loading="lazy" decoding="async" style="--pos:46% 46%"></span><span class="fan-card" style="--w:300px;--h:169px;left:428px;top:12px;--r:2.5deg;--dur:11s;--delay:-1.5s"><img src="assets/img/roulette-169-win.png" alt="" loading="lazy" decoding="async" style="--pos:50% 44%"></span></span><span class="art--m" aria-hidden="true"><span style="left:-4%;top:52px;width:42%;aspect-ratio:16/9;--r:-4deg;z-index:1"><img src="assets/img/roulette-169-idle.png" alt="" loading="lazy" decoding="async" style="--pos:46% 46%"></span><span style="left:23%;top:22px;width:48%;aspect-ratio:16/9;--r:2deg;z-index:2"><img src="assets/img/roulette-169-win.png" alt="" loading="lazy" decoding="async" style="--pos:50% 46%"></span><span style="left:66%;top:46px;width:44%;aspect-ratio:16/9;--r:5deg;z-index:1;--pos:66% 48%"><img src="assets/img/roulette-169-admin.png" alt="" loading="lazy" decoding="async" style="--pos:66% 48%"></span></span><span class="bk-sheen" aria-hidden="true"></span><span class="bk-copy"><span class="bk-k">행사 · 1라이선스</span><span class="bk-t">경품 추첨기</span><span class="bk-d">이름·노회·교회를 세 줄로. 여러 교회가 모인 자리에서도 당첨자가 바로 보입니다.</span><span class="bk-go">자세히 보기<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></div>
+<div class="pl-banner" aria-hidden="true"><a class="bk bk--A bk--directory" href="directory.html" aria-label="교회 인명부 — 인명부 열기" tabindex="-1"><span class="fan" aria-hidden="true"><span class="fan-card" style="--w:86px;--h:140px;left:590px;top:32px;--r:9deg;--dur:14s;--delay:-6s"><img src="assets/img/directory-phone-search.png" alt="" loading="lazy" decoding="async" style="--pos:50% 4%"></span><span class="fan-card" style="--w:94px;--h:154px;left:372px;top:24px;--r:-9deg;--dur:12s;--delay:-2s"><img src="assets/img/directory-phone-detail.png" alt="" loading="lazy" decoding="async" style="--pos:50% 6%"></span><span class="fan-card" style="--w:122px;--h:172px;left:468px;top:6px;--r:3deg;--dur:15s;--delay:-4s"><img src="assets/img/directory-phone-cover.png" alt="" loading="lazy" decoding="async" style="--pos:50% 1%"></span></span><span class="art--m" aria-hidden="true"><span style="left:3%;top:12px;width:76px;height:138px;--r:-4deg;z-index:1"><img src="assets/img/directory-phone-cover.png" alt="" loading="lazy" decoding="async" style="--pos:50% 2%"></span><span style="left:35%;top:6px;width:80px;height:144px;--r:1deg;z-index:2"><img src="assets/img/directory-phone-detail.png" alt="" loading="lazy" decoding="async" style="--pos:50% 6%"></span><span style="left:69%;top:14px;width:76px;height:136px;--r:4deg;z-index:1"><img src="assets/img/directory-phone-search.png" alt="" loading="lazy" decoding="async" style="--pos:50% 4%"></span></span><span class="bk-sheen" aria-hidden="true"></span><span class="bk-copy"><span class="bk-k">교회 관리 · 엑셀 등록</span><span class="bk-t">교회 인명부</span><span class="bk-d">가상 인물 12명으로 열어 보고, 우리 교회 명단으로 바꾸면 됩니다.</span><span class="bk-go">인명부 열기<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></div>
+<div class="pl-banner" aria-hidden="true"><a class="bk bk--A bk--roulette" href="roulette.html" aria-label="경품 추첨기 — 자세히 보기" tabindex="-1"><span class="fan" aria-hidden="true"><span class="fan-card" style="--w:214px;--h:120px;left:474px;top:-44px;--r:7deg;--dur:19s;--delay:-8s;--op:.45"><img src="assets/img/roulette-169-admin.png" alt="" loading="lazy" decoding="async" style="--pos:66% 48%"></span><span class="fan-card" style="--w:184px;--h:104px;left:338px;top:12px;--r:-9deg;--dur:15s;--delay:-4s"><img src="assets/img/roulette-169-idle.png" alt="" loading="lazy" decoding="async" style="--pos:46% 46%"></span><span class="fan-card" style="--w:300px;--h:169px;left:428px;top:12px;--r:2.5deg;--dur:11s;--delay:-1.5s"><img src="assets/img/roulette-169-win.png" alt="" loading="lazy" decoding="async" style="--pos:50% 44%"></span></span><span class="art--m" aria-hidden="true"><span style="left:-4%;top:52px;width:42%;aspect-ratio:16/9;--r:-4deg;z-index:1"><img src="assets/img/roulette-169-idle.png" alt="" loading="lazy" decoding="async" style="--pos:46% 46%"></span><span style="left:23%;top:22px;width:48%;aspect-ratio:16/9;--r:2deg;z-index:2"><img src="assets/img/roulette-169-win.png" alt="" loading="lazy" decoding="async" style="--pos:50% 46%"></span><span style="left:66%;top:46px;width:44%;aspect-ratio:16/9;--r:5deg;z-index:1;--pos:66% 48%"><img src="assets/img/roulette-169-admin.png" alt="" loading="lazy" decoding="async" style="--pos:66% 48%"></span></span><span class="bk-sheen" aria-hidden="true"></span><span class="bk-copy"><span class="bk-k">행사 · 1라이선스</span><span class="bk-t">경품 추첨기</span><span class="bk-d">이름·노회·교회를 세 줄로. 여러 교회가 모인 자리에서도 당첨자가 바로 보입니다.</span><span class="bk-go">자세히 보기<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></div>
+<div class="pl-banner" aria-hidden="true"><a class="bk bk--A bk--directory" href="directory.html" aria-label="교회 인명부 — 인명부 열기" tabindex="-1"><span class="fan" aria-hidden="true"><span class="fan-card" style="--w:86px;--h:140px;left:590px;top:32px;--r:9deg;--dur:14s;--delay:-6s"><img src="assets/img/directory-phone-search.png" alt="" loading="lazy" decoding="async" style="--pos:50% 4%"></span><span class="fan-card" style="--w:94px;--h:154px;left:372px;top:24px;--r:-9deg;--dur:12s;--delay:-2s"><img src="assets/img/directory-phone-detail.png" alt="" loading="lazy" decoding="async" style="--pos:50% 6%"></span><span class="fan-card" style="--w:122px;--h:172px;left:468px;top:6px;--r:3deg;--dur:15s;--delay:-4s"><img src="assets/img/directory-phone-cover.png" alt="" loading="lazy" decoding="async" style="--pos:50% 1%"></span></span><span class="art--m" aria-hidden="true"><span style="left:3%;top:12px;width:76px;height:138px;--r:-4deg;z-index:1"><img src="assets/img/directory-phone-cover.png" alt="" loading="lazy" decoding="async" style="--pos:50% 2%"></span><span style="left:35%;top:6px;width:80px;height:144px;--r:1deg;z-index:2"><img src="assets/img/directory-phone-detail.png" alt="" loading="lazy" decoding="async" style="--pos:50% 6%"></span><span style="left:69%;top:14px;width:76px;height:136px;--r:4deg;z-index:1"><img src="assets/img/directory-phone-search.png" alt="" loading="lazy" decoding="async" style="--pos:50% 4%"></span></span><span class="bk-sheen" aria-hidden="true"></span><span class="bk-copy"><span class="bk-k">교회 관리 · 엑셀 등록</span><span class="bk-t">교회 인명부</span><span class="bk-d">가상 인물 12명으로 열어 보고, 우리 교회 명단으로 바꾸면 됩니다.</span><span class="bk-go">인명부 열기<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></div>
+<div class="pl-banner" aria-hidden="true"><a class="bk bk--A bk--roulette" href="roulette.html" aria-label="경품 추첨기 — 자세히 보기" tabindex="-1"><span class="fan" aria-hidden="true"><span class="fan-card" style="--w:214px;--h:120px;left:474px;top:-44px;--r:7deg;--dur:19s;--delay:-8s;--op:.45"><img src="assets/img/roulette-169-admin.png" alt="" loading="lazy" decoding="async" style="--pos:66% 48%"></span><span class="fan-card" style="--w:184px;--h:104px;left:338px;top:12px;--r:-9deg;--dur:15s;--delay:-4s"><img src="assets/img/roulette-169-idle.png" alt="" loading="lazy" decoding="async" style="--pos:46% 46%"></span><span class="fan-card" style="--w:300px;--h:169px;left:428px;top:12px;--r:2.5deg;--dur:11s;--delay:-1.5s"><img src="assets/img/roulette-169-win.png" alt="" loading="lazy" decoding="async" style="--pos:50% 44%"></span></span><span class="art--m" aria-hidden="true"><span style="left:-4%;top:52px;width:42%;aspect-ratio:16/9;--r:-4deg;z-index:1"><img src="assets/img/roulette-169-idle.png" alt="" loading="lazy" decoding="async" style="--pos:46% 46%"></span><span style="left:23%;top:22px;width:48%;aspect-ratio:16/9;--r:2deg;z-index:2"><img src="assets/img/roulette-169-win.png" alt="" loading="lazy" decoding="async" style="--pos:50% 46%"></span><span style="left:66%;top:46px;width:44%;aspect-ratio:16/9;--r:5deg;z-index:1;--pos:66% 48%"><img src="assets/img/roulette-169-admin.png" alt="" loading="lazy" decoding="async" style="--pos:66% 48%"></span></span><span class="bk-sheen" aria-hidden="true"></span><span class="bk-copy"><span class="bk-k">행사 · 1라이선스</span><span class="bk-t">경품 추첨기</span><span class="bk-d">이름·노회·교회를 세 줄로. 여러 교회가 모인 자리에서도 당첨자가 바로 보입니다.</span><span class="bk-go">자세히 보기<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></div>
+<div class="pl-banner" aria-hidden="true"><a class="bk bk--A bk--directory" href="directory.html" aria-label="교회 인명부 — 인명부 열기" tabindex="-1"><span class="fan" aria-hidden="true"><span class="fan-card" style="--w:86px;--h:140px;left:590px;top:32px;--r:9deg;--dur:14s;--delay:-6s"><img src="assets/img/directory-phone-search.png" alt="" loading="lazy" decoding="async" style="--pos:50% 4%"></span><span class="fan-card" style="--w:94px;--h:154px;left:372px;top:24px;--r:-9deg;--dur:12s;--delay:-2s"><img src="assets/img/directory-phone-detail.png" alt="" loading="lazy" decoding="async" style="--pos:50% 6%"></span><span class="fan-card" style="--w:122px;--h:172px;left:468px;top:6px;--r:3deg;--dur:15s;--delay:-4s"><img src="assets/img/directory-phone-cover.png" alt="" loading="lazy" decoding="async" style="--pos:50% 1%"></span></span><span class="art--m" aria-hidden="true"><span style="left:3%;top:12px;width:76px;height:138px;--r:-4deg;z-index:1"><img src="assets/img/directory-phone-cover.png" alt="" loading="lazy" decoding="async" style="--pos:50% 2%"></span><span style="left:35%;top:6px;width:80px;height:144px;--r:1deg;z-index:2"><img src="assets/img/directory-phone-detail.png" alt="" loading="lazy" decoding="async" style="--pos:50% 6%"></span><span style="left:69%;top:14px;width:76px;height:136px;--r:4deg;z-index:1"><img src="assets/img/directory-phone-search.png" alt="" loading="lazy" decoding="async" style="--pos:50% 4%"></span></span><span class="bk-sheen" aria-hidden="true"></span><span class="bk-copy"><span class="bk-k">교회 관리 · 엑셀 등록</span><span class="bk-t">교회 인명부</span><span class="bk-d">가상 인물 12명으로 열어 보고, 우리 교회 명단으로 바꾸면 됩니다.</span><span class="bk-go">인명부 열기<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></div>
+<div class="pl-banner" aria-hidden="true"><a class="bk bk--A bk--roulette" href="roulette.html" aria-label="경품 추첨기 — 자세히 보기" tabindex="-1"><span class="fan" aria-hidden="true"><span class="fan-card" style="--w:214px;--h:120px;left:474px;top:-44px;--r:7deg;--dur:19s;--delay:-8s;--op:.45"><img src="assets/img/roulette-169-admin.png" alt="" loading="lazy" decoding="async" style="--pos:66% 48%"></span><span class="fan-card" style="--w:184px;--h:104px;left:338px;top:12px;--r:-9deg;--dur:15s;--delay:-4s"><img src="assets/img/roulette-169-idle.png" alt="" loading="lazy" decoding="async" style="--pos:46% 46%"></span><span class="fan-card" style="--w:300px;--h:169px;left:428px;top:12px;--r:2.5deg;--dur:11s;--delay:-1.5s"><img src="assets/img/roulette-169-win.png" alt="" loading="lazy" decoding="async" style="--pos:50% 44%"></span></span><span class="art--m" aria-hidden="true"><span style="left:-4%;top:52px;width:42%;aspect-ratio:16/9;--r:-4deg;z-index:1"><img src="assets/img/roulette-169-idle.png" alt="" loading="lazy" decoding="async" style="--pos:46% 46%"></span><span style="left:23%;top:22px;width:48%;aspect-ratio:16/9;--r:2deg;z-index:2"><img src="assets/img/roulette-169-win.png" alt="" loading="lazy" decoding="async" style="--pos:50% 46%"></span><span style="left:66%;top:46px;width:44%;aspect-ratio:16/9;--r:5deg;z-index:1;--pos:66% 48%"><img src="assets/img/roulette-169-admin.png" alt="" loading="lazy" decoding="async" style="--pos:66% 48%"></span></span><span class="bk-sheen" aria-hidden="true"></span><span class="bk-copy"><span class="bk-k">행사 · 1라이선스</span><span class="bk-t">경품 추첨기</span><span class="bk-d">이름·노회·교회를 세 줄로. 여러 교회가 모인 자리에서도 당첨자가 바로 보입니다.</span><span class="bk-go">자세히 보기<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></div>
   </div>
   </div>
 </div>
@@ -250,79 +277,6 @@
   </div>
 </div></section>
 
-<section class="free" id="free" aria-labelledby="freeTitle"><div class="shell">
-  <div class="free-head">
-    <div>
-      <p class="eyebrow">무료 나눔</p>
-      <h2 class="free-title" id="freeTitle">무료 나눔</h2>
-      <p class="free-lead" data-free-intro>목사님이 교회들을 위해 무료로 나눕니다. 코드를 받으신 자료는 아래 칸에서 여실 수 있습니다.</p>
-    </div>
-    <span class="free-badge">코드로 여는 무료 나눔</span>
-  </div>
-  <div class="free-note" role="note" aria-label="무료 나눔 안내">
-    <div class="free-note-body">
-      <p class="free-note-k">무료 나눔 안내</p>
-      <p class="free-note-p">무료 나눔은 <b>「AI 목회 도구」 유튜브 채널</b>을 <b>구독</b>하고 <b>좋아요</b>를 눌러 주신 분께만 드립니다. 「코드 필요」 자료는 받으신 코드를 맨 아래 칸에 넣으면 열립니다.</p>
-    </div>
-    <a class="btn btn-gold btn-sm free-note-btn" href="https://www.youtube.com/@aichurchsystem?sub_confirmation=1" target="_blank" rel="noopener">유튜브 채널 열고 구독하기</a>
-  </div>
-  <div class="free-grid" id="freeGrid">
-    <noscript><p class="free-lead">자료 목록은 화면 스크립트로 열립니다.</p></noscript>
-  </div>
-
-  <!-- 코드 칸 — 목록 아래. 코드 확인 → 신청 네 칸 → 유튜브 구독·좋아요 안내 → 자료 열기 -->
-  <div class="free-code" id="freeCode">
-    <div class="fc-top">
-      <p class="fc-k">무료 나눔 코드</p>
-      <h3 class="fc-t">받으신 코드를 넣어 주세요</h3>
-      <p class="fc-p">무료로 드리는 자료입니다. 코드 하나는 한 번만 쓸 수 있습니다.</p>
-    </div>
-
-    <div class="fc-step" id="fcStep1">
-      <label class="fc-label" for="fcCode">코드</label>
-      <div class="fc-row">
-        <input id="fcCode" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="GV-XXXX-XXXX" aria-describedby="fcMsg">
-        <button type="button" class="btn btn-gold" id="fcCheck">코드 확인</button>
-      </div>
-      <p class="fc-msg" id="fcMsg" role="status" aria-live="polite"></p>
-    </div>
-
-    <form class="fc-form" id="fcForm" hidden novalidate>
-      <p class="fc-found"><b id="fcTitle">자료</b><span>코드가 확인되었습니다. 받으실 분 정보를 적어 주세요.</span></p>
-      <div class="fc-grid2">
-        <div class="fc-field" data-f="pastor">
-          <label for="fcPastor">목사 이름</label>
-          <input id="fcPastor" name="pastor" type="text" placeholder="홍길동" autocomplete="name">
-        </div>
-        <div class="fc-field" data-f="denomination">
-          <label for="fcDenom">교단</label>
-          <input id="fcDenom" name="denomination" type="text" placeholder="예장백석" autocomplete="organization">
-        </div>
-        <div class="fc-field fc-wide" data-f="address">
-          <label for="fcAddr">교회 주소</label>
-          <input id="fcAddr" name="address" type="text" placeholder="○○시 ○○구 ○○로 12, 2층" autocomplete="street-address">
-        </div>
-        <div class="fc-field" data-f="phone">
-          <label for="fcPhone">전화번호</label>
-          <input id="fcPhone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
-        </div>
-      </div>
-      <p class="fc-msg" id="fcFormMsg" role="status" aria-live="polite"></p>
-      <button type="submit" class="btn btn-gold fc-submit" id="fcGet">확인하고 받기</button>
-    </form>
-
-    <div class="fc-have" id="fcHave" hidden>
-      <p class="fc-have-k" id="fcHaveK">이미 받으신 자료</p>
-      <p class="fc-have-t" id="fcHaveTitle"></p>
-      <p class="fc-have-p" id="fcHaveNote"></p>
-      <div class="fc-have-act" id="fcHaveLink"></div>
-      <p class="fc-have-when" id="fcHaveWhen"></p>
-    </div>
-
-    <p class="fc-fine">코드가 없으신가요? <a href="https://www.youtube.com/@aichurchsystem?sub_confirmation=1" target="_blank" rel="noopener">유튜브 채널</a>로 오시거나 <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a>으로 문의해 주세요.</p>
-  </div>
-</div></section>
-
 <section class="shelf" id="books" aria-labelledby="booksTitle"><div class="shell">
   <div class="shelf-head">
     <div>
@@ -404,7 +358,7 @@
       <p>박재용 목사가 교회 현장에서 쓰려고 만들고, 함께 쓰고 있는 목회 프로그램입니다. 경품 추첨기 · 설교 노트 · 성경 골든벨 · 성경 1년 1독 · 교회 인명부 · 모자이크 플레이어.</p>
       <div class="foot-biz">
         <b>상호</b> 목회지원센터 엔학고레 · <b>대표</b> 박재용<br>
-        <b>사업자등록·통신판매업 신고</b> 정식 판매 전 등록<br>
+        <b>사업자등록·통신판매업 신고</b> <b>691-97-02008</b> · <b>제2026-서울강동-1973호</b><br>
         <b>입금 계좌</b> 신청 후 문자로 안내
       </div>
     </div>
@@ -450,5 +404,47 @@
 <script src="assets/js/admin-gate.js?v=20261207b"></script>
 <script src="assets/js/store-home.js?v=20261216a"></script>
 <script src="assets/js/pwa.js?v=20261207a"></script>
+<script>
+/* 무료 나눔 — 한 줄로 흐르게 (2026-12-17 목사님 지시)
+   · free.js 가 그린 카드를 그대로 이어 붙여 끊김 없이 흐르게 한다
+   · 복제 카드는 data-clone 으로 표시하고 다시 세지 않는다 (끝없이 불어나 화면이 멈추던 문제)
+   · 카드를 누르면 그 카드의 받기 단추를 대신 눌러 바로 받게 한다 */
+(function(){
+  var flow = document.getElementById('freeFlow');
+  var grid = document.getElementById('freeGrid');
+  if (!flow || !grid) return;
+  function sourceCards(){
+    return [].filter.call(grid.children, function(el){
+      return el.classList && el.classList.contains('free-card') && !el.hasAttribute('data-clone');
+    });
+  }
+  function wrap(){
+    var src = sourceCards();
+    if (!src.length) return;
+    var clones = grid.querySelectorAll('[data-clone]');
+    if (clones.length === src.length) { flow.classList.add('is-flowing'); return; }
+    [].forEach.call(clones, function(n){ n.remove(); });
+    src.forEach(function(c){
+      var d = c.cloneNode(true);
+      d.setAttribute('data-clone','1');
+      d.setAttribute('aria-hidden','true');
+      d.querySelectorAll('a,button').forEach(function(b){ b.tabIndex = -1; });
+      grid.appendChild(d);
+    });
+    flow.classList.add('is-flowing');
+  }
+  new MutationObserver(wrap).observe(grid, { childList: true });
+  wrap();
+  /* 카드를 누르면 바로 받기 */
+  flow.addEventListener('click', function(ev){
+    if (ev.target.closest('a,button')) return;
+    var card = ev.target.closest('.free-card');
+    if (!card) return;
+    var btn = card.querySelector('.free-act a, .free-act button');
+    if (btn) btn.click();
+  });
+})();
+</script>
+
 </body>
 </html>
