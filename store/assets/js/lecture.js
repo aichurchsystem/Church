@@ -302,6 +302,26 @@
     setTimeout(function () { copyBtn.textContent = '계좌번호 복사'; }, 2000);
   });
 
+  /* ── 카카오뱅크 앱 바로 열기 (계좌번호는 함께 복사) ── */
+  var openBtn = document.getElementById('payOpenBank');
+  if (openBtn) openBtn.addEventListener('click', function () {
+    var a = acct();
+    if (!a.no) return;
+    copyText(a.no);
+    var msg = document.getElementById('copyMsg');
+    if (msg) msg.textContent = a.bank + ' ' + a.no + ' 계좌번호를 복사했습니다. 앱에 붙여넣어 주세요.';
+    openBtn.textContent = '앱을 여는 중…';
+    var t = Date.now();
+    var to = setTimeout(function () {
+      if (Date.now() - t < 2200) location.href = 'https://kakaobank.com/';
+    }, 1600);
+    location.href = 'kakaobank://';
+    setTimeout(function () {
+      clearTimeout(to);
+      openBtn.textContent = '카카오뱅크 열기';
+    }, 2600);
+  });
+
   /* ── 다시 작성 ── */
   var again = document.getElementById('doneAgain');
   if (again) again.addEventListener('click', function () {
