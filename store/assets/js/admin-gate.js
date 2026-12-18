@@ -37,7 +37,7 @@
     + '.ag-form input{width:100%;min-height:48px;border-radius:10px;border:1px solid rgba(201,169,109,.38);background:rgba(0,0,0,.34);color:#FBF5E6;font:inherit;font-size:15px;padding:11px 13px}'
     + '.ag-form input:focus{outline:2px solid rgba(201,169,109,.6);outline-offset:1px}'
     + '.ag-form .ag-submit{min-height:48px;border-radius:10px;border:0;background:linear-gradient(172deg,#F1DDB0,#C9A96D);color:#22190A;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}'
-    + '.ag-err{margin:0;font-size:12px;font-weight:700;color:#F2B7A9}'
+    + '.ag-err{margin:2px 0 0;font-size:15px;font-weight:800;line-height:1.5;color:#FFF;background:rgba(168,66,47,.55);border:1px solid rgba(242,183,169,.6);border-radius:9px;padding:10px 12px}'
     + '.ag-err[hidden]{display:none}'
     + '.ag-panel{margin-top:14px;display:grid;gap:9px}'
     + '.ag-panel[hidden]{display:none}'
@@ -119,6 +119,10 @@
     pw.value = '';
   }
 
+  var shakeTimer = null, errTimer = null;
+  pw.addEventListener('input', function () {
+    if (!err.hidden) { clearTimeout(errTimer); err.hidden = true; }
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (pw.value.trim() === PW) {
@@ -130,10 +134,10 @@
     }
     err.hidden = false;
     card.classList.add('is-shake');
-    setTimeout(function () {
-      card.classList.remove('is-shake');
-      closeGate();
-    }, 520);
+    clearTimeout(shakeTimer);
+    clearTimeout(errTimer);
+    shakeTimer = setTimeout(function () { card.classList.remove('is-shake'); }, 520);
+    errTimer = setTimeout(function () { err.hidden = true; }, 3000);
   });
 
   back.addEventListener('click', function (e) {

@@ -128,7 +128,11 @@
     var pw = input ? input.value.trim() : '';
     var errBox = $('#keyErr');
     function fail(msg, focus) {
-      if (errBox) { errBox.textContent = msg; errBox.classList.add('is-on'); }
+      if (errBox) {
+        errBox.textContent = msg; errBox.classList.add('is-on');
+        clearTimeout(errBox._t);
+        errBox._t = setTimeout(function () { errBox.classList.remove('is-on'); }, 3000);
+      }
       if (focus) focus.focus();
     }
     if (pw !== ADMIN_PW) { fail('비밀번호가 맞지 않습니다.', input); return; }
@@ -318,7 +322,11 @@
 
   function failIssue(msg) {
     var e = $('#issErr');
-    if (e) { e.textContent = msg; e.classList.add('is-on'); }
+    if (e) {
+      e.textContent = msg; e.classList.add('is-on');
+      clearTimeout(e._t);
+      e._t = setTimeout(function () { e.classList.remove('is-on'); }, 3000);
+    }
   }
 
   if (form) form.addEventListener('submit', function (e) {
