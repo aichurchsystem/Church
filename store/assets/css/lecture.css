@@ -1,0 +1,257 @@
+/* ═══════════════════════════════════════════════════════════════
+   목회 스토어 — 제11차 조직신학 강의 접수 페이지 (2026-12-18)
+   store.css + store-gold.css + store-play.css 위에 한 겹.
+   색·글꼴은 흑금(--t-*), .field·.btn 같은 규칙은 스토어 기본을 그대로 쓴다.
+   · .lec-wrap   : 내용 폭 980px (스토어 머리·발치 1180px 안에서 읽기 좋게)
+   · .lec-intro  : 포스터(폭 320~360px) + 강의 안내 — 좁은 화면에선 세로로
+   · .lec-sched  : 다섯 차례 일정 (모바일 2열, 넓은 화면 5열)
+   · .lec-done   : 제출 뒤 폼 위에 뜨는 완료 카드 — 입금 계좌를 크게
+   · .lec-form * : 접수 폼 (이름·연락처·소속·입금자명·동의)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* store-play.css 의 .pl-page .shell(1180px)보다 좁게 — 읽기와 입력에 알맞은 폭 */
+.pl-page .lec-wrap { max-width: 960px; padding-bottom: 46px; }
+.lec-crumb { padding-top: 16px; }
+
+/* ── 머리 ───────────────────────────────────────────────── */
+.lec-hero { padding: 10px 0 4px; }
+.lec-eyebrow { font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: var(--t-eyebrow); }
+.lec-hero h1 {
+  margin-top: 6px; font-family: var(--serif); font-size: 29px; font-weight: 800;
+  letter-spacing: -.03em; line-height: 1.18; color: var(--t-display);
+}
+.lec-sub { margin-top: 5px; font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; color: var(--t-tagline); }
+.lec-span { margin-top: 6px; font-size: 12.5px; letter-spacing: .02em; color: var(--t-muted); }
+@media (min-width: 700px) {
+  .lec-hero h1 { font-size: 34px; }
+  .lec-sub { font-size: 17px; }
+}
+
+/* ── 강의 소개 카드 — 포스터 + 안내 ─────────────────────── */
+.lec-intro {
+  margin-top: 14px; display: grid; grid-template-columns: 1fr; gap: 18px;
+  padding: 14px; border-radius: 18px;
+  background:
+    radial-gradient(320px 180px at 88% -12%, rgba(201, 169, 109, .13), transparent 70%),
+    linear-gradient(178deg, #1B1710, var(--t-card-bg) 62%, #14110B);
+  border: 1px solid var(--t-card-border);
+  box-shadow: var(--t-shadow-1), inset 0 1px 0 rgba(201, 169, 109, .06);
+}
+.lec-poster {
+  margin: 0 auto; width: 100%; max-width: 320px; border-radius: 12px; overflow: hidden;
+  background: #0E0C08; border: 1px solid var(--t-hair-strong);
+  box-shadow: 0 24px 44px -30px #000;
+}
+.lec-poster img { display: block; width: 100%; height: auto; }
+
+.lec-kicker { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--t-accent-link); }
+.lec-summary h2 {
+  margin-top: 6px; font-family: var(--serif); font-size: 21px; font-weight: 800;
+  letter-spacing: -.02em; color: var(--t-card-title);
+}
+.lec-lead { margin-top: 8px; font-size: 13.5px; line-height: 1.75; color: var(--t-card-body); }
+.lec-info { margin-top: 12px; border-top: 1px solid var(--t-hair); }
+.lec-info > div {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid var(--t-hair); font-size: 13px; line-height: 1.6;
+}
+.lec-info dt { color: var(--t-muted); }
+.lec-info dd { margin: 0; color: var(--t-card-body); font-weight: 600; }
+.lec-info dd b { color: var(--t-card-title); }
+.lec-info dd a { color: var(--t-accent-link); text-decoration: underline; text-underline-offset: 2px; }
+
+@media (min-width: 760px) {
+  .lec-intro {
+    grid-template-columns: 320px minmax(0, 1fr); gap: 26px;
+    padding: 18px; align-items: start;
+  }
+  .lec-poster { max-width: 320px; }
+}
+@media (min-width: 960px) {
+  .lec-intro { grid-template-columns: 360px minmax(0, 1fr); }
+  .lec-poster { max-width: 360px; }
+}
+
+/* ── 일정 ───────────────────────────────────────────────── */
+.lec-sched {
+  margin-top: 16px; padding: 16px 14px; border-radius: 18px;
+  background: var(--t-card-bg); border: 1px solid var(--t-card-border);
+  box-shadow: var(--t-shadow-1);
+}
+.lec-sched-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.lec-sched-head h2 {
+  font-family: var(--serif); font-size: 18px; font-weight: 800;
+  letter-spacing: -.02em; color: var(--t-card-title);
+}
+.lec-sched-head span { font-size: 11.5px; letter-spacing: .02em; color: var(--t-muted); }
+.lec-dates { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lec-dates li {
+  display: flex; flex-direction: column; gap: 2px; padding: 11px 12px;
+  border-radius: 12px; background: rgba(255, 255, 255, .03);
+  border: 1px solid var(--t-hair); text-align: center;
+}
+.lec-dates .n { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; color: var(--t-accent-link); }
+.lec-dates .d {
+  font-family: var(--serif); font-size: 19px; font-weight: 800;
+  letter-spacing: -.01em; color: var(--t-card-title); font-variant-numeric: tabular-nums;
+}
+.lec-dates .w { font-size: 12px; color: var(--t-muted); }
+.lec-when { margin-top: 10px; font-size: 12.5px; line-height: 1.6; color: var(--t-muted); }
+/* 홀수 회차(다섯 차례)는 마지막 카드가 한 줄을 다 써서 2열을 채운다 */
+@media (max-width: 699px) {
+  .lec-dates li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 700px) {
+  .lec-sched { padding: 18px; }
+  .lec-dates { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .lec-dates .d { font-size: 17px; }
+  .lec-dates .w { font-size: 11.5px; }
+}
+@media (min-width: 860px) {
+  .lec-dates .d { font-size: 19px; }
+  .lec-dates .w { font-size: 12px; }
+}
+@media (min-width: 960px) {
+  .lec-dates .d { font-size: 21px; }
+}
+
+/* ── 접수 자리 ──────────────────────────────────────────── */
+.lec-reg { margin-top: 16px; }
+.lec-done[hidden], .lec-formwrap[hidden] { display: none; }
+
+/* 제출 뒤 — 완료 카드 */
+.lec-done {
+  padding: 22px 16px 18px; border-radius: 18px;
+  background:
+    radial-gradient(420px 220px at 88% 0%, rgba(201, 169, 109, .18), transparent 62%),
+    linear-gradient(165deg, #1B1710, #14110C 60%, #0D0B07);
+  border: 1px solid var(--t-accent);
+  box-shadow: 0 26px 50px -32px #000, inset 0 1px 0 rgba(201, 169, 109, .14);
+}
+.lec-done .ck {
+  width: 52px; height: 52px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center;
+  color: #F6E6C0;
+  background: radial-gradient(circle at 34% 26%, rgba(246, 230, 192, .34), rgba(201, 169, 109, .1) 62%, transparent 72%);
+  border: 1px solid rgba(201, 169, 109, .55);
+  box-shadow: 0 18px 34px -24px rgba(201, 169, 109, .9);
+}
+.lec-done .ck svg { width: 26px; height: 26px; }
+.lec-done h2 {
+  margin-top: 10px; text-align: center; font-family: var(--serif); font-size: 23px;
+  font-weight: 800; letter-spacing: -.02em; color: var(--t-display);
+}
+.lec-done-no { margin-top: 4px; text-align: center; font-size: 12.5px; color: var(--t-muted); }
+.lec-done-no b {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px; letter-spacing: .01em; color: var(--t-accent-link);
+}
+.lec-done-sub { margin-top: 8px; text-align: center; font-size: 13px; line-height: 1.65; color: var(--t-card-body); }
+
+.lec-pay {
+  margin-top: 15px; padding: 15px 14px 14px; border-radius: 14px;
+  background: var(--t-price-bg); border: 1px solid var(--t-hair-strong);
+  box-shadow: var(--t-shadow-2);
+}
+.lec-pay .k { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--t-accent-text); }
+.lec-pay .bank { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--t-card-title); }
+.lec-pay-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+.lec-pay .no {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 23px; font-weight: 700; letter-spacing: .01em; color: var(--t-price-num);
+  font-variant-numeric: tabular-nums; user-select: all; -webkit-user-select: all;
+  word-break: break-all;
+}
+.lec-pay-row .btn { margin-left: auto; min-height: 44px; padding: 0 14px; font-size: 13px; white-space: nowrap; }
+.lec-pay-row .btn[hidden] { display: none; }
+.lec-pay .holder { margin-top: 5px; font-size: 12px; color: var(--t-card-body); }
+.lec-pay .holder b { color: var(--t-card-title); }
+.lec-pay-info { margin-top: 11px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lec-pay-info > div {
+  padding: 8px 10px; border-radius: 9px;
+  background: rgba(255, 255, 255, .04); border: 1px solid var(--t-hair);
+}
+.lec-pay-info dt { font-size: 11px; color: var(--t-muted); }
+.lec-pay-info dd { margin: 2px 0 0; font-size: 14px; font-weight: 700; color: var(--t-card-title); word-break: break-all; }
+.lec-pay-note { margin-top: 9px; font-size: 11.5px; line-height: 1.6; color: var(--t-muted); }
+
+.lec-done-rows { margin-top: 14px; border-top: 1px solid var(--t-hair); }
+.lec-done-rows .row {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px;
+  padding: 7px 2px; border-bottom: 1px solid var(--t-hair); font-size: 12.5px; line-height: 1.55;
+}
+.lec-done-rows .row span { color: var(--t-muted); }
+.lec-done-rows .row b { color: var(--t-card-body); font-weight: 600; word-break: break-all; }
+
+.lec-done-foot { margin-top: 12px; text-align: center; font-size: 13px; font-weight: 700; color: var(--t-accent-link); }
+.lec-done-server {
+  margin-top: 8px; padding: 9px 12px; border-radius: 9px; text-align: center;
+  font-size: 12px; line-height: 1.6; color: var(--t-warn);
+  background: rgba(201, 169, 109, .08); border: 1px solid rgba(201, 169, 109, .3);
+}
+.lec-done-server[hidden] { display: none; }
+.lec-done-acts { margin-top: 14px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+@media (max-width: 420px) {
+  .lec-pay-row .btn { margin-left: 0; width: 100%; min-height: 46px; }
+  .lec-done-acts .btn { flex: 1 1 100%; }
+}
+
+/* ── 접수 폼 ────────────────────────────────────────────── */
+.lec-formwrap {
+  padding: 18px 14px 20px; border-radius: 18px;
+  background: var(--t-card-bg); border: 1px solid var(--t-card-border);
+  box-shadow: var(--t-shadow-1);
+}
+.lec-formhead h2 {
+  font-family: var(--serif); font-size: 20px; font-weight: 800;
+  letter-spacing: -.02em; color: var(--t-card-title);
+}
+.lec-formhead p { margin-top: 5px; font-size: 12.5px; line-height: 1.6; color: var(--t-muted); }
+.lec-formhead p b { color: var(--t-accent-link); }
+
+.lec-fields { margin-top: 13px; display: grid; grid-template-columns: 1fr; gap: 13px; }
+.lec-consent {
+  margin-top: 16px; padding: 13px 13px 12px; border-radius: 12px;
+  border: 1px solid var(--t-hair-strong);
+  background: linear-gradient(180deg, #1B1710, #14110C);
+}
+.lec-consent.is-bad { box-shadow: 0 0 0 3px rgba(176, 86, 60, .24); }
+.lec-check {
+  display: flex; align-items: flex-start; gap: 9px; cursor: pointer;
+  font-size: 13px; font-weight: 700; line-height: 1.55; color: var(--t-card-title);
+}
+.lec-check input { margin-top: 2px; width: 17px; height: 17px; accent-color: var(--t-accent); flex: 0 0 auto; }
+.lec-consent-err { margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--t-danger); }
+.lec-consent-err[hidden] { display: none; }
+.lec-ctbl { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.lec-ctbl th {
+  width: 64px; text-align: left; vertical-align: top;
+  font-size: 11px; font-weight: 700; color: var(--t-accent-link);
+  padding: 4px 8px 4px 0; border-top: 1px solid var(--t-hair);
+}
+.lec-ctbl td {
+  font-size: 11.5px; line-height: 1.55; color: var(--t-card-body);
+  padding: 4px 0; border-top: 1px solid var(--t-hair);
+}
+.lec-ctbl tr:first-child th, .lec-ctbl tr:first-child td { border-top: 0; }
+.lec-fine { margin-top: 8px; font-size: 11px; line-height: 1.6; color: var(--t-muted); }
+.lec-fine a { color: var(--t-accent-link); text-decoration: underline; }
+
+.lec-submit { margin-top: 16px; width: 100%; min-height: 52px; font-size: 16px; }
+.lec-submit[disabled] { opacity: .68; cursor: wait; transform: none; }
+
+@media (min-width: 700px) {
+  .lec-formwrap { padding: 20px 20px 22px; }
+  .lec-fields { grid-template-columns: 1fr 1fr; gap: 15px 16px; }
+  .lec-submit { width: auto; min-width: 220px; padding-left: 30px; padding-right: 30px; }
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* 움직임 줄이기 설정을 존중한다 */
+@media (prefers-reduced-motion: reduce) {
+  .lec-submit, .lec-done .btn, .lec-pay-row .btn { transition: none !important; }
+}
