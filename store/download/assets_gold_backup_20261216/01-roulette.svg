@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="경품 추첨기">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1C1810"/><stop offset=".55" stop-color="#231C13"/><stop offset="1" stop-color="#2A2318"/>
+    </linearGradient>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="14" y1="10" x2="82" y2="86">
+      <stop offset="0" stop-color="#D9B968"/><stop offset=".42" stop-color="#F0DBA0"/><stop offset=".72" stop-color="#C9A74E"/><stop offset="1" stop-color="#E6C77F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".24" cy=".08" r=".95">
+      <stop offset="0" stop-color="#C9A74E" stop-opacity=".2"/><stop offset="1" stop-color="#C2A263" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="94" height="94" rx="23" fill="url(#bg)"/>
+  <rect x="1" y="1" width="94" height="94" rx="23" fill="url(#glow)"/>
+  <rect x="1.6" y="1.6" width="92.8" height="92.8" rx="22.4" fill="none" stroke="#C9A74E" stroke-opacity=".6" stroke-width="1.1"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="48" cy="52" r="18"/>
+  <path d="M48 52V34M63.6 43 48 52M63.6 61 48 52M48 70v-18M32.4 61 48 52M32.4 43 48 52"/>
+  <circle cx="48" cy="52" r="4" fill="url(#gold)" stroke="none"/>
+  <path d="M41 22h14l-7 10Z" fill="url(#gold)" stroke="none"/>
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+{
+  "builtAt": "2026-12-19",
+  "files": [
+    {
+      "key": "roulette",
+      "name": "경품 추첨기",
+      "version": "v19",
+      "zip": "경품-추첨기.zip",
+      "bytes": 606132,
+      "mb": 0.58,
+      "sha256": "2e558eabd4762287ad9ea46e526a15ab0d3dded983af899c5cd517a5c3672ee8",
+      "files": 12,
+      "top_index": true,
+      "guide": true,
+      "source": "work/Church/roulette"
+    },
+    {
+      "key": "snote",
+      "name": "설교 노트",
+      "version": "v2026.12.19",
+      "zip": "설교-노트.zip",
+      "bytes": 1452811,
+      "mb": 1.39,
+      "sha256": "4188aa87947b1d31f36997baeea93cb627b797fdecc404246cceb82c83ed021a",
+      "files": 22,
+      "top_index": true,
+      "guide": true,
+      "source": "work/Church/snote"
+    },
+    {
+      "key": "goldenbell",
+      "name": "성경 골든벨",
+      "version": "2026.12.19",
+      "zip": "성경-골든벨.zip",
+      "bytes": 4496050,
+      "mb": 4.29,
+      "sha256": "f6e1b0d283ec1b9893006a125dfb78752c68d7041be09d23cc4b09f72d70bfd8",
+      "files": 35,
+      "top_index": true,
+      "guide": true,
+      "source": "work/gb-rev/goldenbell"
+    },
+    {
+      "key": "bible2027",
+      "name": "성경 1년 1독",
+      "version": "v1.5.0",
+      "zip": "성경-1년-1독.zip",
+      "bytes": 4622498,
+      "mb": 4.41,
+      "sha256": "4c2ce733bb143fc16f5991bdacb64e97bdf63bc9fd244bf1bbe2877aa38b1f6d",
+      "files": 30,
+      "top_index": true,
+      "guide": true,
+      "source": "work/gb-rev/bible2027"
+    },
+    {
+      "key": "presbytery",
+      "name": "노회 인명부",
+      "version": "v7",
+      "zip": "노회-인명부.zip",
+      "bytes": 4003991,
+      "mb": 3.82,
+      "sha256": "d9627631d776d37bbd94a540183979718e740fe463e0811cbb381a8c346a0d95",
+      "files": 30,
+      "top_index": true,
+      "guide": true,
+      "source": "work/gb-rev/dongno-demo"
+    },
+    {
+      "key": "directory",
+      "name": "교회 인명부",
+      "version": "v28",
+      "zip": "교회-인명부.zip",
+      "bytes": 2767538,
+      "mb": 2.64,
+      "sha256": "58cff50e0638ae0a3204cd1ed5ea9a6ae0b429dfbadf747c32219c164a47f3d6",
+      "files": 16,
+      "top_index": true,
+      "guide": true,
+      "source": "work/gb-rev/apps/church-directory"
+    },
+    {
+      "key": "mosaic",
+      "name": "모자이크 플레이어",
+      "version": "2026.12.19",
+      "zip": "모자이크-플레이어.zip",
+      "bytes": 682878,
+      "mb": 0.65,
+      "sha256": "620bf8768f1f3f3556c88c4363fb7ac9c65dde927a21d2b2ea648f0ffd6fadea",
+      "files": 28,
+      "top_index": true,
+      "guide": true,
+      "source": "work/gb-rev/mosaic-player"
+    }
+  ]
+}
