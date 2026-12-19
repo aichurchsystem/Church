@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#12100C">
-<title>모자이크 플레이어 — 목회 스토어</title>
+<title>교회 전광판 및 교회 게시판 — 모자이크 플레이어 | 목회 스토어</title>
 <link rel="canonical" href="https://aichurchsystem.github.io/Church/store/mosaic.html">
 <meta property="og:url" content="https://aichurchsystem.github.io/Church/store/mosaic.html">
 <meta property="og:site_name" content="목회 스토어">
@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="모자이크 플레이어 — 목회 스토어">
 <meta name="twitter:description" content="교회 전광판 사진 모자이크 재생 프로그램.">
 <meta name="description" content="교회 외부 전광판(3200×1920mm)용 사진 모자이크 재생 프로그램. 사진을 끌어다 놓으면 여러 크기 칸으로 자동 구성, 무한 반복 재생. 인터넷 없는 전광판 PC용 단일 HTML 파일로 내보냅니다.">
-<meta property="og:title" content="모자이크 플레이어 — 목회 스토어">
+<meta property="og:title" content="교회 전광판 및 교회 게시판 — 모자이크 플레이어 | 목회 스토어">
 <meta property="og:description" content="교회 외부 전광판(3200×1920mm)용 사진 모자이크 재생 프로그램. 사진을 끌어다 놓으면 여러 크기 칸으로 자동 구성, 무한 반복 재생. 인터넷 없는 전광판 PC용 단일 HTML 파일로 내보냅니다.">
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
@@ -65,7 +65,7 @@
   <div class="pl-hero" id="hero">
     <img class="pl-hero-icon" src="assets/img/apps/06-mosaic.svg" alt="" width="96" height="96">
     <div class="pl-hero-body">
-      <h1>모자이크 플레이어</h1>
+      <h1>교회 전광판 및 교회 게시판</h1>
       <p class="pl-seller"><b>목회지원센터 엔학고레</b> <i>· 교회용 목회 도구</i></p>
       <p class="pl-tagline">교회 밖 전광판에 사진을 모자이크로 계속. 인터넷 없이도 재생됩니다.</p>
       <p class="pl-meta"><span>3200×1920mm · 5:3</span><span>사진 끌어다 놓기</span><span>무한 반복</span><span>USB 오프라인 파일</span></p>
@@ -83,6 +83,31 @@
     <div class="pl-stat"><b>파일 하나</b><span>인터넷 없이</span></div>
   </div>
 
+
+  <style>
+  .pl-uses{margin-top:20px}
+  .pl-uses .k{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--t-accent-link)}
+  .pl-uses-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}
+  .pl-use{padding:14px 16px;border:1px solid var(--t-hair);border-radius:14px;background:var(--t-card,#fff)}
+  .pl-use.is-pick{border-color:var(--t-accent-link);box-shadow:0 0 0 1px var(--t-accent-link) inset}
+  .pl-use b{display:block;font-family:var(--serif);font-size:14.5px;font-weight:800;color:var(--t-card-title);letter-spacing:-.01em;margin-bottom:4px}
+  .pl-use b em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.02em;color:var(--t-accent-link);border:1px solid currentColor;border-radius:999px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+  .pl-use p{margin:0;font-size:12.5px;line-height:1.62;color:var(--t-muted);word-break:keep-all}
+  .pl-use-note{margin:10px 0 0;font-size:12.5px;line-height:1.62;color:var(--t-muted);word-break:keep-all}
+  .pl-use-note b{color:var(--t-card-title)}
+  @media (max-width:760px){.pl-uses-grid{grid-template-columns:1fr}}
+  </style>
+
+  <section class="pl-uses" aria-labelledby="usesTitle">
+    <span class="k" id="usesTitle">활용 범위</span>
+    <div class="pl-uses-grid">
+      <div class="pl-use is-pick"><b>교회 외벽 전광판<em>추천</em></b><p>가로 5:3 (3200×1920mm) 화면에 예배·행사 사진이 모자이크로 무한 반복됩니다.</p></div>
+      <div class="pl-use"><b>실내 모니터</b><p>로비·예배당 입구·식당·교육관 TV에 HDMI로 연결해도 같은 화면이 재생됩니다.</p></div>
+      <div class="pl-use"><b>게시판 대신</b><p>사진을 인쇄해 붙이고 떼는 일 없이, 그날 찍은 사진이 저절로 돌아갑니다.</p></div>
+      <div class="pl-use"><b>인터넷 없이 (오프라인)</b><p>USB에 재생 파일 하나를 담아 꽂으면 그대로 재생됩니다. 현장에 인터넷이 없어도 됩니다.</p></div>
+    </div>
+    <p class="pl-use-note">처음 설치하실 때는 <b>예배당 입구 실내 모니터에 USB로 걸어 두는 쪽</b>을 권합니다. 설정할 것이 가장 적고, 예배 사진이 저절로 돌아갑니다.</p>
+  </section>
 
   <!-- 2026-12-19 목사님 지시 — 1.5초마다 비율·칸 구성이 바뀌는 미리보기 -->
   <div class="pl-live" id="mlLive">
