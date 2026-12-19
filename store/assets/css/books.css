@@ -195,6 +195,8 @@ body.bk-lock { overflow: hidden; }
 .free-meta { font-size: 11.5px; color: rgba(239, 231, 214, .5); font-variant-numeric: tabular-nums; }
 .free-act { margin-top: auto; padding-top: 9px; }
 .free-btn { width: 100%; justify-content: center; }
+.free-sub { display: block; margin-top: 7px; text-align: center; font-size: 11.5px; line-height: 1.4; color: #E8D3A6; text-decoration: underline; text-underline-offset: 2px; }
+.free-sub:hover { color: #FBF5E6; }
 .free-soon { display: inline-block; font-size: 12px; font-weight: 700; color: rgba(239, 231, 214, .45); border: 1px dashed rgba(201, 169, 109, .35); border-radius: 8px; padding: 8px 11px; width: 100%; text-align: center; }
 .free-trow { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .free-tag { flex: 0 0 auto; margin-top: 2px; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; color: #2A1E0A; background: linear-gradient(180deg, #E8D2A0, #C9A96D); border-radius: 99px; padding: 3px 8px; white-space: nowrap; }

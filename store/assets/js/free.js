@@ -110,7 +110,9 @@
     } else if (it.code) {
       act = '<button type="button" class="btn btn-gold btn-sm free-btn" data-code="1">코드 넣고 받기</button>';
     } else if (it.file) {
-      act = '<a class="btn btn-gold btn-sm free-btn" href="' + esc(it.file) + '" download data-gate="file">' + esc(it.cta || '내려받기') + '</a>';
+      act = '<a class="btn btn-gold btn-sm free-btn" href="' + esc(it.file) + '" download data-gate="file">' + esc(it.cta || '내려받기') + '</a>'
+          + (it.sample ? '<a class="free-sub" href="' + esc(it.sample) + '" target="_blank" rel="noopener" data-gate="link">예시 보기</a>' : '')
+          + (it.pack ? '<a class="free-sub" href="' + esc(it.pack) + '" download data-gate="file">전체 묶음(ZIP) 내려받기</a>' : '');
     } else if (it.href) {
       act = '<a class="btn btn-gold btn-sm free-btn" href="' + esc(it.href) + '" target="_blank" rel="noopener" data-gate="link">' + esc(it.cta || '열어 보기') + '</a>';
     } else {
@@ -168,7 +170,7 @@
   });
 
   function paint(items) {
-    var list = (items || []).slice(0, 6);
+    var list = (items || []).slice(0, 8);
     var html = list.map(card).join('');
     if (list.length < 3) html += placeholders(3 - list.length);
     grid.innerHTML = html;
