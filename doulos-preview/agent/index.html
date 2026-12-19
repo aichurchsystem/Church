@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>둘로스 에이전트 · 목회 비서</title>
+<meta name="theme-color" content="#0C1B33">
+<meta name="description" content="둘로스 에이전트 — ChatGPT·클로드 유료 구독 없이 둘로스 AI로 대화하는 목회 비서. 하루 기본 사용량은 무료, 더 쓰면 리셋 쿠폰으로 이어 씁니다.">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="theme-a">
+
+<!-- 아이콘 심볼 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.2 5h12.6a2 2 0 0 1 2 2v6.2a2 2 0 0 1-2 2H10l-4 3.2v-3.2H4.2A1.7 1.7 0 0 1 2.5 13.5V7a2 2 0 0 1 1.7-2z"/><path d="M7.5 8.7h6.5M7.5 11.7h4.2"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15" rx="2.6"/><path d="M3.6 10h16.8M8 3.2v4M16 3.2v4"/><path d="M8 13.8h2.2v2.2H8z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8M12 3.6c2.5 2.3 3.9 5.2 3.9 8.4s-1.4 6.1-3.9 8.4c-2.5-2.3-3.9-5.2-3.9-8.4S9.5 5.9 12 3.6z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.2" y="5.4" width="17.6" height="13.2" rx="2.6"/><path d="M4 7.6 12 13l8-5.4"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><rect x="3.2" y="4.4" width="17.6" height="15.2" rx="2.6"/><path d="M3.2 8.8h17.6"/><path d="M6 6.6h.01M8.4 6.6h.01" stroke-width="2.2"/><circle cx="13.6" cy="14.2" r="3"/><path d="m15.8 16.4 2.1 2.1"/></symbol>
+<symbol id="i-gov" viewBox="0 0 24 24"><path d="M3.4 9.6 12 4.2l8.6 5.4"/><path d="M5.2 10v8M9.7 10v8M14.3 10v8M18.8 10v8M3.2 20h17.6"/></symbol>
+<symbol id="i-news" viewBox="0 0 24 24"><rect x="3.6" y="4.8" width="16.8" height="14.4" rx="2.4"/><path d="M7.2 9.2h6.4M7.2 12.4h9.6M7.2 15.6h5"/><circle cx="16.4" cy="9.2" r="1.3"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.8 12h14.4M13.2 6l6 6-6 6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5.6M6.2 11.4 12 5.6l5.8 5.8"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.4" width="6" height="11" rx="3"/><path d="M5.4 11.4a6.6 6.6 0 0 0 13.2 0M12 18v3"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M19.6 11.6 11.4 19.8a4.5 4.5 0 0 1-6.4-6.4l8.5-8.5a3 3 0 0 1 4.3 4.3l-8.4 8.4a1.5 1.5 0 0 1-2.2-2.2l7.7-7.7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6.5 9.2 5.5 5.5 5.5-5.5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.4" y="8.4" width="11.2" height="11.2" rx="2.2"/><path d="M15.6 8.4V6.6a2.2 2.2 0 0 0-2.2-2.2H6.6a2.2 2.2 0 0 0-2.2 2.2v6.8a2.2 2.2 0 0 0 2.2 2.2h1.8"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.6 4.4L19 7.2"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10.2 13.8a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.4 1.4"/><path d="M13.8 10.2a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.4-1.4"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 8.2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1.6a2.2 2.2 0 0 0 0 4.4v1.6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1.6a2.2 2.2 0 0 0 0-4.4z"/><path d="M14.4 7.6v1.6M14.4 11.2v1.6M14.4 14.8v1.6"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4.6H6.4a1.8 1.8 0 0 0-1.8 1.8v11.2a1.8 1.8 0 0 0 1.8 1.8H10"/><path d="M9.6 12h10M15.8 8.4 19.4 12l-3.6 3.6"/></symbol>
+<symbol id="i-cal-plus" viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15" rx="2.6"/><path d="M3.6 10h16.8M8 3.2v4M16 3.2v4M12 12.6v5M9.5 15.1h5"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M13.6 5H19v5.4M19 5l-8.2 8.2"/><path d="M17 13.4V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.6"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3.2" y="6" width="12.8" height="12" rx="2.6"/><path d="m16 10.6 4.4-2.6v8l-4.4-2.6z"/></symbol>
+<symbol id="i-webtoon" viewBox="0 0 24 24"><rect x="4.4" y="3.6" width="15.2" height="16.8" rx="2.6"/><path d="M8 8.2h8M8 12h8M8 15.8h5"/></symbol>
+<symbol id="i-reserve" viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15" rx="2.6"/><path d="M3.6 10h16.8M8 3.2v4M16 3.2v4"/><circle cx="12" cy="14.8" r="2.7"/><path d="M12 13.5V14.8l.9.6"/></symbol>
+</defs></svg>
+
+<!-- 부팅 -->
+<div id="boot" class="boot"><span class="logo on-dark"><span class="logo-txt"><span class="logo-en">DOULOS<i></i></span><span class="logo-kr">종 · 비서</span></span></span></div>
+
+<!-- ── 로그인 ── -->
+<section id="login" class="login hidden" aria-label="라이선스 코드 로그인">
+  <div class="login-inner">
+    <a class="logo on-dark logo--xl-login" href="#" aria-label="둘로스"><span class="logo-txt"><span class="logo-en">DOULOS<i></i></span><span class="logo-kr">종 · 비서</span></span></a>
+    <form id="login-form" class="login-card" autocomplete="off" novalidate>
+      <div class="eyebrow">둘로스 에이전트 · 라이선스 코드</div>
+      <h1>라이선스 코드로<br>시작합니다</h1>
+      <p class="login-desc">둘로스 에이전트는 ChatGPT·클로드 유료 구독 없이 둘로스 AI로 대화합니다. 받으신 코드를 입력해 주세요 — 코드 하나에 기기 1~2대까지 등록됩니다.</p>
+      <label for="login-code">라이선스 코드</label>
+      <input id="login-code" name="code" type="text" inputmode="text" placeholder="DLS-XXXX-XXXX-XXXX" maxlength="22" spellcheck="false" autocapitalize="characters" autocomplete="off">
+      <div id="login-err" class="login-err hidden" role="alert"></div>
+      <button type="submit" id="login-btn" class="btn-gold">시작하기 <svg class="ico ico-sm"><use href="#i-arrow"/></svg></button>
+      <div class="login-foot">
+        <span class="login-note"><i class="dot-live"></i>이름·전화번호 같은 개인정보는 받지 않습니다</span>
+        <button type="button" id="login-help" class="link-gold">코드가 없으신가요?</button>
+      </div>
+    </form>
+    <p class="login-copy">둘로스 에이전트 — 우리 AI로 대화 · 하루 기본 사용량 무료, 더 쓰면 리셋 쿠폰</p>
+  </div>
+</section>
+
+<!-- ── 앱 (A안 · 대화 중심) ── -->
+<div id="app" class="app-a hidden">
+
+  <!-- 사이드 -->
+  <aside class="side" id="side" aria-label="사이드 메뉴">
+    <div class="side-head">
+      <a class="logo on-dark" href="#" id="logo-home"><span class="logo-txt"><span class="logo-en">DOULOS<i></i></span><span class="logo-kr">종 · 비서</span></span></a>
+      <span class="edition-tag" id="edition-tag">에이전트</span>
+      <button type="button" class="side-close" id="btn-drawer-close" aria-label="메뉴 닫기"><svg class="ico ico-sm"><use href="#i-x"/></svg></button>
+    </div>
+
+    <button type="button" class="side-user" id="side-user" title="계정·기기 정보">
+      <span class="avatar on-dark" id="side-avatar">은</span>
+      <span class="nm"><b id="side-name">—</b><span id="side-church">—</span></span>
+      <svg class="ico"><use href="#i-chev"/></svg>
+    </button>
+
+    <!-- 오늘 일정 -->
+    <div class="side-label"><b>오늘 일정</b><span id="cal-status"><i class="dot-live"></i>구글 캘린더</span></div>
+    <ul class="tlv" id="tlv" aria-live="polite"><li class="tlv-empty">일정을 불러오는 중…</li></ul>
+    <button type="button" class="side-link" id="btn-cal"><svg class="ico ico-xs"><use href="#i-cal-plus"/></svg><span id="btn-cal-txt">구글 캘린더 연동</span></button>
+
+    <div class="side-div"></div>
+
+    <!-- 할 수 있는 일 11가지 -->
+    <div class="side-label"><b>할 수 있는 일</b><span>10가지</span></div>
+    <ul class="side-tools" id="side-tools">
+      <li><button type="button" data-tool="chat" data-short="대화" title="대화 — 말로 일 시키기"><svg class="ico"><use href="#i-chat"/></svg><span class="t-name">대화</span><span class="t-desc">말로 일 시키기</span></button></li>
+      <li><button type="button" data-tool="schedule" data-short="오늘 일정" title="오늘 일정 — 구글 캘린더"><svg class="ico"><use href="#i-cal"/></svg><span class="t-name">오늘 일정</span><span class="t-desc">구글 캘린더</span></button></li>
+      <li><button type="button" data-tool="site" data-short="홈페이지" title="홈페이지 — 웹 주소 만들기"><svg class="ico"><use href="#i-globe"/></svg><span class="t-name">홈페이지</span><span class="t-desc">웹 주소 만들기</span></button></li>
+      <li><button type="button" data-tool="newsletter" data-short="소식지" title="소식지 — 만들고 발송"><svg class="ico"><use href="#i-mail"/></svg><span class="t-name">소식지</span><span class="t-desc">만들고 발송</span></button></li>
+      <li><button type="button" data-tool="inspect" data-short="웹 검사" title="웹 검사 — 링크·오류·모바일"><svg class="ico"><use href="#i-scan"/></svg><span class="t-name">웹 검사</span><span class="t-desc">링크·오류·모바일</span></button></li>
+      <li><button type="button" data-tool="gov" data-short="행정" title="행정 — 정부24·홈택스"><svg class="ico"><use href="#i-gov"/></svg><span class="t-name">행정</span><span class="t-desc">정부24·홈택스</span></button></li>
+      <li><button type="button" data-tool="news" data-short="뉴스·검색" title="뉴스·검색 — 찾아 요약"><svg class="ico"><use href="#i-news"/></svg><span class="t-name">뉴스·검색</span><span class="t-desc">찾아 요약</span></button></li>
+      <li><button type="button" data-tool="reservation" data-short="예약" title="예약 — 식당·미용실"><svg class="ico"><use href="#i-reserve"/></svg><span class="t-name">예약</span><span class="t-desc">식당·미용실</span></button></li>
+      <li><button type="button" data-tool="video" data-short="영상" title="영상 — 대본·유튜브"><svg class="ico"><use href="#i-video"/></svg><span class="t-name">영상</span><span class="t-desc">대본·유튜브</span></button></li>
+      <li><button type="button" data-tool="webtoon" data-short="웹툰" title="웹툰 — 컷 나눔·대사"><svg class="ico"><use href="#i-webtoon"/></svg><span class="t-name">웹툰</span><span class="t-desc">컷 나눔·대사</span></button></li>
+    </ul>
+
+    <div class="side-div"></div>
+
+    <!-- 오늘 사용량 (에이전트판 — 하루 기본 사용량은 무료, 더 쓰면 리셋 쿠폰) -->
+    <div class="side-label"><b>오늘 사용량</b><span>매일 새벽 4시 초기화</span></div>
+    <div class="usage" id="usage-box">
+      <div class="usage-top"><span>남은 양 게이지</span><b id="usage-state">확인 중…</b></div>
+      <div class="usage-bar" role="progressbar" aria-label="오늘 사용량" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="usage-bar"><i id="usage-fill"></i></div>
+      <div class="usage-foot">
+        <span id="usage-note">매일 새벽 4시 초기화</span>
+        <button type="button" class="usage-link" id="btn-coupon">리셋 쿠폰 사서 이어 쓰기</button>
+      </div>
+      <p class="usage-store" id="usage-store">다 쓰면 새벽 4시까지 멈춥니다 · 리셋 쿠폰은 목회 스토어에서 (1장 2,500원 · 10장 2만 원)</p>
+    </div>
+
+    <div class="side-div"></div>
+
+    <!-- 이 판 안내 -->
+    <div class="side-label"><b>둘로스 에이전트</b><span id="edu-plan">우리 AI</span></div>
+    <div class="edition-card" id="edition-card">
+      <p><b>ChatGPT·클로드 유료 구독 없이</b> 둘로스 AI가 대화·검색·도구 실행을 맡습니다.</p>
+      <p>하루 기본 사용량은 무료 — 매일 새벽 4시에 다시 채워집니다.</p>
+      <p>다 쓰면 그날은 멈춥니다. 리셋 쿠폰을 사서 이어 쓰세요.</p>
+    </div>
+
+    <!-- 연결 (앱 및 서비스 연결하기 13가지) -->
+    <div class="side-label"><b>연결</b><span id="conn-count">불러오는 중</span></div>
+    <ul class="side-tools conn-list" id="conn-list">
+      <li><button type="button" disabled>불러오는 중…</button></li>
+    </ul>
+
+    <div class="side-div"></div>
+
+    <!-- 자율성 등급 -->
+    <div class="side-label"><b>자율성 등급</b><span id="autonomy-status">반자율</span></div>
+    <div class="autonomies" role="radiogroup" aria-label="자율성 등급">
+      <button type="button" class="mode-opt aut-opt" data-autonomy="ask" role="radio" aria-checked="false">
+        <b>1</b><span><strong>묻기형</strong><em>하기 전에 먼저 묻습니다 · 결제는 확인 후</em></span>
+      </button>
+      <button type="button" class="mode-opt aut-opt" data-autonomy="semi" role="radio" aria-checked="false">
+        <b>2</b><span><strong>반자율</strong><em>웬만하면 알아서 · 어려운 일·결제는 묻습니다</em></span>
+      </button>
+      <button type="button" class="mode-opt aut-opt" data-autonomy="auto" role="radio" aria-checked="false">
+        <b>3</b><span><strong>완전자율</strong><em>다 알아서 합니다 · 결제는 반드시 묻습니다</em></span>
+      </button>
+    </div>
+
+    <div class="side-foot">
+      <span class="pill on-dark" id="foot-pill"><i class="dot"></i><span id="foot-pill-txt">연결 중</span></span>
+      <span class="ver" id="side-ver">v1.0.0</span>
+    </div>
+  </aside>
+
+  <div class="drawer-ov hidden" id="drawer-ov"></div>
+
+  <!-- 대화 -->
+  <main class="conv">
+
+    <!-- 모바일 상단 -->
+    <div class="m-top">
+      <div class="m-top-l">
+        <button type="button" class="m-menu-btn" id="btn-menu" aria-label="메뉴 열기"><svg class="ico ico-sm"><use href="#i-menu"/></svg></button>
+        <a class="logo" href="#" id="logo-home-m"><span class="logo-txt"><span class="logo-en">DOULOS<i></i></span><span class="logo-kr">종 · 비서</span></span></a>
+      </div>
+      <button type="button" class="m-user" id="m-user" aria-label="메뉴·계정">
+        <span id="m-name">—</span><span class="avatar" id="m-avatar">은</span>
+      </button>
+    </div>
+
+    <div class="conv-top">
+      <button type="button" class="btn-new" id="btn-new"><svg class="ico"><use href="#i-plus"/></svg>새 대화</button>
+      <div class="top-right">
+        <span class="pill" id="top-pill"><i class="dot"></i><span id="top-pill-txt">연결 중</span></span>
+        <button type="button" class="avatar avatar-btn" id="top-avatar" title="계정·기기 정보"><span id="top-avatar-txt">은</span></button>
+      </div>
+    </div>
+
+    <!-- 새 버전 알림 -->
+    <div class="upd-banner hidden" id="upd-banner" role="status">
+      <span id="upd-banner-txt">새 버전이 나왔습니다</span>
+      <button type="button" id="upd-banner-btn">지금 갱신</button>
+    </div>
+
+    <!-- 한도 소진 안내 (오늘 사용량을 다 썼을 때) -->
+    <div class="limit-notice hidden" id="limit-notice" role="alert"></div>
+
+    <section class="greet">
+      <div class="greet-photo">
+        <img src="img/study-light.jpg" alt="아침 햇살이 드는 서재 책상">
+        <div class="greet-cap"><i></i>오늘의 묵상 · 사 9:6 “한 아기가 우리에게 났고”</div>
+      </div>
+      <div class="greet-txt">
+        <div class="eyebrow" id="greet-date">—</div>
+        <h1 id="greet-title">목사님,<br>무엇을 도와드릴까요?</h1>
+        <p class="greet-line"><img class="greet-mascot" src="img/mascot/avatar-hi.png" alt="둘로스" draggable="false"><span>말로 시키시면 나머지는 둘로스가 챙깁니다.</span></p>
+      </div>
+    </section>
+
+    <section class="thread" id="thread" aria-live="polite">
+      <div class="thread-inner" id="thread-inner"></div>
+    </section>
+
+    <footer class="composer">
+      <div class="comp-inner">
+        <div class="attach-chips hidden" id="attach-chips"></div>
+        <div class="chips" id="chips">
+          <button type="button" class="chip" data-chip="오늘 일정 알려줘">오늘 일정 알려줘</button>
+          <button type="button" class="chip" data-chip="홈페이지 점검해줘">홈페이지 점검해줘</button>
+          <button type="button" class="chip" data-chip="성탄 소식지 초안 만들어 줘">소식지 만들어줘</button>
+          <button type="button" class="chip" data-chip="정부24 서류 신청 — 주민등록등본">정부24 서류 신청</button>
+          <button type="button" class="chip" data-chip="교계 뉴스 요약">교계 뉴스 요약</button>
+        </div>
+        <div class="composer-box" id="composer-box">
+          <button type="button" class="icon-btn" id="btn-attach" title="파일 첨부 (텍스트·원고)" aria-label="파일 첨부"><svg class="ico ico-sm"><use href="#i-clip"/></svg></button>
+          <input type="file" id="file-input" hidden accept=".txt,.md,.markdown,.csv,.json,.text,text/plain">
+          <textarea id="composer-input" rows="1" placeholder="무엇이든 말로 시키세요 — 예) 오늘 일정 정리해 줘" aria-label="둘로스에게 할 말"></textarea>
+          <button type="button" class="icon-btn" id="btn-mic" title="음성 입력" aria-label="음성 입력"><svg class="ico ico-sm"><use href="#i-mic"/></svg></button>
+          <button type="button" class="send-btn" id="btn-send" title="보내기 (Enter)" aria-label="보내기"><svg class="ico"><use href="#i-up"/></svg></button>
+        </div>
+        <div class="comp-foot">
+          <span class="note"><i class="dot-live"></i><span id="foot-note">둘로스 AI로 대화합니다 · 대화 내용은 이 컴퓨터에만 저장됩니다</span></span>
+          <span class="note sp">Enter 전송 · Shift+Enter 줄바꿈</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 모바일: 8가지 기능 -->
+    <section class="m-tools">
+      <div class="side-label"><b>할 수 있는 일 10가지</b><span>모두 대화로 이어집니다</span></div>
+      <div class="m-grid" id="m-grid">
+        <button type="button" data-tool="chat" data-short="대화"><svg class="ico"><use href="#i-chat"/></svg>대화</button>
+        <button type="button" data-tool="schedule" data-short="오늘 일정"><svg class="ico"><use href="#i-cal"/></svg>오늘 일정</button>
+        <button type="button" data-tool="site" data-short="홈페이지"><svg class="ico"><use href="#i-globe"/></svg>홈페이지</button>
+        <button type="button" data-tool="newsletter" data-short="소식지"><svg class="ico"><use href="#i-mail"/></svg>소식지</button>
+        <button type="button" data-tool="inspect" data-short="웹 검사"><svg class="ico"><use href="#i-scan"/></svg>웹 검사</button>
+        <button type="button" data-tool="gov" data-short="행정"><svg class="ico"><use href="#i-gov"/></svg>행정</button>
+        <button type="button" data-tool="news" data-short="뉴스·검색" title="뉴스·검색 — 찾아 요약"><svg class="ico"><use href="#i-news"/></svg><span class="t-name">뉴스·검색</span><span class="t-desc">찾아 요약</span></button>
+        <button type="button" data-tool="reservation" data-short="예약" title="예약 — 식당·미용실"><svg class="ico"><use href="#i-reserve"/></svg><span class="t-name">예약</span><span class="t-desc">식당·미용실</span></button>
+        <button type="button" data-tool="video" data-short="영상" title="영상 — 대본·유튜브"><svg class="ico"><use href="#i-video"/></svg><span class="t-name">영상</span><span class="t-desc">대본·유튜브</span></button>
+        <button type="button" data-tool="webtoon" data-short="웹툰"><svg class="ico"><use href="#i-webtoon"/></svg>웹툰</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- 공용 모달 -->
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-back" id="modal-back"></div>
+  <div class="modal-card" id="modal-card">
+    <button type="button" class="modal-x" id="modal-x" aria-label="닫기"><svg class="ico ico-sm"><use href="#i-x"/></svg></button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>window.DOULOS_PREVIEW = true;</script>
+<script src="app.js"></script>
+</body>
+</html>

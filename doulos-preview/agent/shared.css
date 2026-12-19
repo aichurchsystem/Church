@@ -1,0 +1,200 @@
+/* 둘로스(DOULOS) · 목회 비서 — 공통 스타일 (시안 2026-12-19) */
+@font-face{font-family:'Pretendard Variable';font-weight:45 920;font-style:normal;font-display:swap;src:url('fonts/PretendardVariable.woff2') format('woff2-variations');}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-style:normal;font-display:swap;src:url('fonts/CormorantGaramond-latin.woff2') format('woff2');}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;font-style:normal;font-display:swap;src:url('fonts/CormorantGaramond-latin.woff2') format('woff2');}
+
+:root{
+  --navy-950:#081527;
+  --navy-900:#0C1B33;
+  --navy-800:#12264A;
+  --navy-700:#1B355F;
+  --navy-600:#294A7B;
+  --ink:#17202D;
+  --ink-2:#3A4555;
+  --muted:#667080;
+  --faint:#8E96A3;
+  --ivory-50:#FDFBF6;
+  --ivory-100:#F8F3E9;
+  --ivory-200:#F1EADB;
+  --ivory-300:#E7DDCA;
+  --line:#E4DBC9;
+  --line-soft:#EDE6D8;
+  --gold:#B9924F;
+  --gold-deep:#96763A;
+  --gold-2:#D9BA7C;
+  --gold-soft:#F3E8CF;
+  --paper:#FFFEFB;
+  --green:#3E9B6B;
+  --shadow-sm:0 1px 2px rgba(12,27,51,.06),0 8px 22px -14px rgba(12,27,51,.22);
+  --shadow-md:0 2px 4px rgba(12,27,51,.05),0 22px 48px -22px rgba(12,27,51,.32);
+  --shadow-lg:0 4px 8px rgba(12,27,51,.05),0 32px 68px -28px rgba(12,27,51,.40);
+  --r-lg:24px;
+  --r-md:18px;
+  --r-sm:12px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Pretendard Variable','Noto Sans CJK KR',-apple-system,BlinkMacSystemFont,sans-serif;
+  color:var(--ink);
+  background:var(--ivory-100);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  letter-spacing:-.01em;
+}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;letter-spacing:inherit}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico-sm{width:18px;height:18px}
+.ico-xs{width:14px;height:14px}
+
+/* 종이 질감 — 아주 옅은 결 */
+.paper-bg{position:relative;isolation:isolate}
+.paper-bg::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.33  0 0 0 0 0.20  0 0 0 0.055 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size:180px 180px;
+}
+
+/* ── 로고 (가로형 워드마크: DOULOS / 종 · 비서) ───────────────── */
+.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.logo-txt{display:flex;flex-direction:column;line-height:1}
+.logo-en{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:'Cormorant Garamond',serif;font-weight:700;font-size:27px;line-height:.9;
+  letter-spacing:.27em;color:#0E1116;
+  padding-right:.02em;
+}
+.logo-en i{display:inline-block;width:5px;height:5px;background:var(--gold);transform:rotate(45deg) translateY(-1px);border-radius:.6px;margin-left:-4px}
+.logo-kr{
+  font-family:'Pretendard Variable',sans-serif;font-weight:600;font-size:10px;
+  letter-spacing:.34em;color:var(--gold-deep);margin-top:7px;padding-left:1px;
+}
+.logo--sm .logo-en{font-size:22px}
+.logo--sm .logo-kr{font-size:9px;margin-top:6px}
+.logo--xl .logo-en{font-size:64px;letter-spacing:.24em}
+.logo--xl .logo-kr{font-size:18px;letter-spacing:.46em;margin-top:16px}
+.logo--xl .logo-en i{width:9px;height:9px;margin-left:-8px}
+.logo.on-dark .logo-en{color:#FFFFFF}
+.logo.on-dark .logo-kr{color:var(--gold-2)}
+.logo.on-dark .logo-en i{background:var(--gold-2)}
+
+/* ── 공통 조각 ───────────────────────────────────────────── */
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--gold-deep)}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:999px;
+  font-size:12px;font-weight:600;color:var(--ink-2);
+  background:var(--paper);border:1px solid var(--line);white-space:nowrap;
+}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(62,155,107,.16)}
+.pill.on-dark{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.86)}
+.avatar{
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:linear-gradient(145deg,#FBF0D8,#E9D3A4);color:var(--navy-800);
+  font-weight:700;font-size:14px;border:1px solid rgba(185,146,79,.45);
+}
+.avatar.on-dark{background:linear-gradient(145deg,#28497A,#162D54);color:var(--gold-2);border-color:rgba(217,186,124,.5)}
+.tag{
+  display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;
+  font-size:11px;font-weight:700;letter-spacing:.02em;
+  background:var(--ivory-200);color:var(--ink-2);
+}
+.tag.gold{background:var(--gold-soft);color:var(--gold-deep)}
+.tag.navy{background:var(--navy-800);color:#fff}
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-sm);
+}
+
+/* ── 대화 말풍선 ──────────────────────────────────────────── */
+.msg{display:flex;max-width:100%}
+.msg.user{justify-content:flex-end}
+.msg.user .bubble{
+  background:linear-gradient(160deg,#18325E,#0F2244);color:#F6F1E6;
+  padding:15px 20px;border-radius:20px 20px 6px 20px;font-size:16px;line-height:1.62;font-weight:500;
+  max-width:560px;box-shadow:0 14px 30px -16px rgba(12,27,51,.55);
+}
+.msg.ai{gap:12px;align-items:flex-start}
+.ai-avatar{
+  width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(150deg,#1B355F,#0C1B33);color:var(--gold-2);
+  font-family:'Cormorant Garamond',serif;font-weight:700;font-size:17px;letter-spacing:.02em;
+  box-shadow:0 6px 14px -8px rgba(12,27,51,.6);border:1px solid rgba(217,186,124,.4);
+}
+.msg.ai .bubble{
+  background:var(--paper);border:1px solid var(--line);border-radius:6px 20px 20px 20px;
+  padding:18px 22px;font-size:15px;line-height:1.65;color:var(--ink-2);
+  box-shadow:var(--shadow-sm);max-width:620px;
+}
+.msg.ai .bubble>p{margin:0 0 10px}
+.msg.ai .bubble>p:last-child{margin-bottom:0}
+.msg .stamp{font-size:11.5px;color:var(--faint);margin-top:6px;text-align:right}
+.msg.ai .stamp{text-align:left;padding-left:46px}
+.ai-list{display:grid;gap:8px;margin:4px 0 14px}
+.ai-list li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.55;color:var(--ink)}
+.ai-list b{font-weight:700;color:var(--navy-800)}
+.num{
+  flex:none;width:20px;height:20px;border-radius:50%;margin-top:1px;
+  background:var(--gold-soft);color:var(--gold-deep);
+  font-size:11px;font-weight:700;display:grid;place-items:center;
+}
+
+/* 첨부 카드 */
+.attach-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.attach{
+  display:flex;align-items:center;gap:10px;padding:9px 12px 9px 9px;border-radius:14px;
+  background:var(--ivory-50);border:1px solid var(--line-soft);min-width:210px;flex:1;
+}
+.attach .th{width:44px;height:44px;border-radius:10px;overflow:hidden;flex:none;background:var(--ivory-200)}
+.attach .th img{width:100%;height:100%;object-fit:cover}
+.attach .th.tile{display:grid;place-items:center;background:var(--gold-soft);color:var(--gold-deep)}
+.attach .tt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.attach .tt b{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.attach .tt span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble-actions{display:flex;gap:14px;margin-top:12px;font-size:12.5px;font-weight:600;color:var(--gold-deep)}
+.bubble-actions span{display:inline-flex;align-items:center;gap:4px}
+
+/* ── 입력창(컴포저) ──────────────────────────────────────── */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:999px;
+  font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--paper);
+  border:1px solid var(--line);white-space:nowrap;
+}
+.chip:hover{border-color:var(--gold);color:var(--gold-deep)}
+.composer-box{
+  display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);
+  border-radius:22px;padding:8px 10px 8px 14px;box-shadow:var(--shadow-md);
+}
+.composer-box .ph{flex:1;font-size:15.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.icon-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--muted);flex:none}
+.icon-btn:hover{background:var(--ivory-200);color:var(--ink)}
+.send-btn{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:linear-gradient(150deg,#D9BA7C,#B4883F);color:#10203C;
+  box-shadow:0 8px 18px -8px rgba(180,136,63,.8);
+}
+.send-btn .ico{width:20px;height:20px;stroke-width:2}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 0 3px rgba(62,155,107,.16)}
+.note{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--faint)}
+
+/* ── 휴대폰 전용 헤더(모바일에서만) ─────────────────────── */
+.m-top{display:none}
+
+@media (max-width:900px){
+  body{background:var(--ivory-100)}
+  .m-top{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 18px 12px;position:relative;z-index:5;
+  }
+  .m-top .m-user{display:flex;align-items:center;gap:8px}
+  .m-top .m-user span{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+  .m-top .avatar{width:32px;height:32px;font-size:12.5px}
+  .m-top .logo-en{font-size:21px}
+  .m-top .logo-kr{font-size:8.5px;margin-top:5px}
+  .hide-m{display:none !important}
+}

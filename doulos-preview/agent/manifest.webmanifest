@@ -1,0 +1,19 @@
+{
+  "name": "둘로스 에이전트 · 목회 비서",
+  "short_name": "둘로스 에이전트",
+  "description": "둘로스 에이전트 — ChatGPT·클로드 유료 구독 없이 둘로스 AI로 대화하는 목회 비서. 하루 기본 사용량은 무료, 더 쓰면 리셋 쿠폰으로 이어 씁니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0C1B33",
+  "background_color": "#F8F3E9",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
