@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /Church/store/
+Disallow: /Church/store/admin-
+Disallow: /Church/store/verify.html
+Disallow: /Church/store/download/
+Disallow: /Church/store/banner-samples/
+Disallow: /Church/store/design-books/
+Disallow: /Church/webtoon/
+
+Sitemap: https://aichurchsystem.github.io/Church/sitemap.xml
