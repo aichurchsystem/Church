@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="assets/css/store.css">
 <link rel="stylesheet" href="assets/css/store-gold.css">
 <link rel="stylesheet" href="assets/css/store-play.css?v=20261218d">
+<link rel="stylesheet" href="assets/css/mosaic-live.css?v=20261219a">
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body class="pl-page is-detail">
@@ -82,6 +83,34 @@
     <div class="pl-stat"><b>파일 하나</b><span>인터넷 없이</span></div>
   </div>
 
+
+  <!-- 2026-12-19 목사님 지시 — 1.5초마다 비율·칸 구성이 바뀌는 미리보기 -->
+  <div class="pl-live" id="mlLive">
+    <div class="ml-head">
+      <span class="k">실제 재생 화면</span>
+      <span class="ml-badge" id="mlBadge">5 : 3 · 5장 히어로</span>
+      <span class="ml-live"><i></i><b>재생 중</b></span>
+      <button class="ml-pause" id="mlPause" type="button" aria-label="미리보기 멈춤" aria-pressed="false">
+        <svg class="ml-ic-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7.6" y="5.6" width="3.6" height="12.8" rx="1.2" fill="currentColor"/><rect x="12.8" y="5.6" width="3.6" height="12.8" rx="1.2" fill="currentColor"/></svg>
+        <svg class="ml-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.6l9.4 6.4L9 18.4Z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <div class="ml-stage" aria-hidden="true">
+      <div class="ml-screen">
+        <div class="ml-layer ml-l1 is-on">
+          <div class="ml-grid">
+            <div class="ml-cell" style="grid-area:a"><img src="assets/img/mosaic-live/02.jpg" alt="" width="640" height="427" decoding="async"></div>
+            <div class="ml-cell" style="grid-area:b"><img src="assets/img/mosaic-live/19.jpg" alt="" width="427" height="640" decoding="async"></div>
+            <div class="ml-cell" style="grid-area:c"><img src="assets/img/mosaic-live/14.jpg" alt="" width="427" height="640" decoding="async"></div>
+            <div class="ml-cell" style="grid-area:d"><img src="assets/img/mosaic-live/16.jpg" alt="" width="427" height="640" decoding="async"></div>
+            <div class="ml-cell" style="grid-area:e"><img src="assets/img/mosaic-live/11.jpg" alt="" width="640" height="427" decoding="async"></div>
+          </div>
+        </div>
+        <div class="ml-layer"></div>
+      </div>
+    </div>
+    <p class="ml-note">1.5초마다 <b>화면 비율과 칸 구성</b>이 바뀝니다. 실제 프로그램에서 고른 비율<span class="nb">(5:3 · 16:9 · 4:3)</span>과 칸 수 그대로 전체화면에 재생됩니다. 사진은 프로그램의 예시 사진입니다.</p>
+  </div>
 
   <div class="pl-shots" id="shots">
     <div class="pl-shots-head">
@@ -294,6 +323,7 @@
 <script src="assets/js/order-lock.js?v=20261207c"></script>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/app-detail.js?v=20261218c"></script>
+<script src="assets/js/mosaic-live.js?v=20261219a"></script>
 <script src="assets/js/buy-sheet.js?v=20261218d"></script>
 <script src="assets/js/admin-gate.js?v=20261207b"></script>
 <script src="assets/js/pwa.js?v=20261207a"></script>
