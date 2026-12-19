@@ -1147,20 +1147,23 @@ html { scroll-behavior: smooth; }
   content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   box-shadow: inset 14px 0 26px -16px #000;
 }
-.ma-grid {
-  display: grid;
-  grid-template-columns: 1.45fr 1fr 1fr .74fr;
-  grid-template-rows: 1fr 1fr;
-  grid-template-areas:
-    "a b b e"
-    "a c d e";
-  gap: 3px;
+.ma-frames {
+  position: relative;
   aspect-ratio: 5 / 3;
   border-radius: 10px;
   overflow: hidden;
   background: #050403;
   box-shadow: 0 0 0 1px rgba(201, 169, 109, .18), inset 0 0 40px rgba(0, 0, 0, .6);
 }
+.ma-grid {
+  position: absolute; inset: 0;
+  display: grid;
+  gap: 3px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+.ma-grid.is-on { opacity: 1; }
 .ma-cell { position: relative; overflow: hidden; border-radius: 2px; background: #0C0A07; pointer-events: none; }
 .ma-cell::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
@@ -1211,12 +1214,14 @@ html { scroll-behavior: smooth; }
   .ma-title { font-size: 27px; }
   .ma-lead { margin-top: 8px; font-size: 13.5px; }
   .ma-act { margin-top: 14px; }
-  .ma-grid { gap: 2px; border-radius: 8px; }
+  .ma-frames { border-radius: 8px; }
+  .ma-grid { gap: 2px; }
   .ma-live { right: 16px; bottom: 16px; font-size: 10px; }
   .ma-credit { text-align: left; font-size: 10.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ma-cell img { transition: none; }
+  .ma-grid { transition: none; }
   .ma-live i { animation: none; }
 }
 
