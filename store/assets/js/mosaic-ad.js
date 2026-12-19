@@ -4,7 +4,7 @@
        a b b e
        a c d e
    · assets/img/mosaic-ad/01.jpg~50.jpg (CC0·PD·CC BY·CC BY-SA 예배 사진 50장) 가운데
-     화면에는 늘 5장만 놓고, 5초마다 한 칸씩 스르륵 바꾼다(실제 플레이어와 같은 방식).
+     화면에는 늘 5장만 놓고, 1초마다 한 칸씩 차례대로 스르륵 바꾼다.
    · 배너가 화면 밖이면 IntersectionObserver 로, 탭이 숨으면 멈춘다.
    · prefers-reduced-motion 이면 정지 이미지 한 장으로 보여 준다.
    · 다른 스크립트·인라인 스크립트와 서로 건드리지 않는다 (이 파일만의 일).
@@ -18,7 +18,7 @@
   if (!root || !grid || !stage) return;
 
   var TOTAL = 50;      /* 사진 수: 01.jpg ~ 50.jpg */
-  var SWAP_MS = 5000;  /* 이 간격마다 한 칸씩, 스르륵 바꾼다 */
+  var SWAP_MS = 1000;  /* 1초에 한 칸씩, 차례대로 스르륵 바꾼다 */
   var AREAS = ['a', 'b', 'c', 'd', 'e'];   /* 실제 프로그램 p5h · 5장 히어로 */
 
   var mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -100,6 +100,7 @@
 
   function build() {
     stop();
+    step = 0;
     grid.innerHTML = '';
     cells = [];
     built = true;
@@ -144,17 +145,15 @@
     if (timer) { clearTimeout(timer); timer = null; }
   }
 
+  var step = 0;
   function tick() {
     timer = null;
     if (!canRun()) return;
-    var count = 1;   /* 한 번에 한 칸만 — 갑자기 여러 칸이 바뀌지 않게 */
-    var pool = cells.slice();
-    for (var k = 0; k < count && pool.length; k++) {
-      var j = Math.floor(Math.random() * pool.length);
-      var cell = pool.splice(j, 1)[0];
-      var np = pickFreePhoto(cell.photo);
-      if (np) changePhoto(cell, np);
-    }
+    /* 한 번에 한 칸만, a → b → c → d → e 차례대로 */
+    var cell = cells[step % cells.length];
+    step++;
+    var np = pickFreePhoto(cell.photo);
+    if (np) changePhoto(cell, np);
     schedule();
   }
 
