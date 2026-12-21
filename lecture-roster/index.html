@@ -295,6 +295,11 @@
     display:grid; place-items:center;
     font-family:Hahmlet,Pretendard,serif; font-size:15px; font-weight:700;
   }
+  .att-row .att-no{
+    flex:0 0 20px; text-align:right; font-variant-numeric:tabular-nums;
+    font-size:13px; font-weight:800; color:var(--ink-2); letter-spacing:0;
+  }
+  .att-row[aria-pressed="true"] .att-no{color:#a1e9cf}
   .att-row .att-id{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px}
   .att-row .att-nm{
     font-size:15.5px; font-weight:700; letter-spacing:-.01em;
@@ -930,6 +935,11 @@
       b.className = 'att-row';
       b.setAttribute('aria-pressed', String(on));
 
+      var noEl = document.createElement('span');
+      noEl.className = 'att-no';
+      noEl.setAttribute('aria-hidden', 'true');
+      noEl.textContent = String(idx + 1);
+
       var av = document.createElement('span');
       av.className = 'att-av';
       av.setAttribute('aria-hidden', 'true');
@@ -953,6 +963,7 @@
       chk.setAttribute('aria-hidden', 'true');
       chk.textContent = '✓';
 
+      b.appendChild(noEl);
       b.appendChild(av);
       b.appendChild(idc);
       b.appendChild(chk);
