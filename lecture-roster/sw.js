@@ -7,7 +7,7 @@
    · Apps Script 요청(다른 출처)은 손대지 않는다.
    · 내용을 바꾸면 아래 VERSION 을 올리면 옛 캐시가 지워집니다.
    ──────────────────────────────────────────────────────────────── */
-var VERSION = 'lecture-roster-v3';
+var VERSION = 'lecture-roster-v4';
 
 var SHELL = [
   './',
@@ -18,7 +18,13 @@ var SHELL = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './icons/badge-round-96.png',
+  './icons/badge-round-128.png',
+  './icons/badge-round-160.png',
+  './icons/badge-circle-96.png',
+  './icons/badge-circle-128.png',
+  './icons/badge-circle-160.png'
 ];
 
 function warm(c, url) {

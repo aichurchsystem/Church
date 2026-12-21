@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#11223a">
+<meta name="theme-color" content="#0e3032">
 <meta name="robots" content="noindex,nofollow">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -26,24 +26,20 @@
   }
 
   /*
-   * Three things this page could be:
-   * 1. A deep-navy leather-bound seminary attendance ledger with antique brass-gold clasps and warm parchment pages.
-   * 2. A warm linen-and-walnut conference registration desk with printed name badges.
-   * 3. A dark slate lecture-hall lectern with amber reading light.
-   *
-   * Chosen: (1) Deep-navy seminary attendance ledger (#0f1d32 hero, #c99a3b antique brass gold)
-   * paired with warm parchment ground (#f6f2ea) in light mode and deep walnut-navy (#101622) in dark mode.
+   * Symbol D (2026-12-21 확정): a mint glass graduation cap on deep teal (#0e3032).
+   * The palette moved with it — deep-teal cover, mint accent and crystal-mint glints,
+   * paired with a cool paper-mint ground (#f2f6f3) in light mode and deep teal-night (#0a1517) in dark mode.
    */
   :root{
-    --bg:#f6f2ea; --paper:#fffdf9; --paper-2:#f0ebe0; --ink:#171c26; --ink-2:#5f6470; --line:#e3dccf;
-    --navy:#11223a; --navy-2:#1a3152; --gold:#c99a3b; --gold-soft:#f6ebd2; --gold-ink:#7c5a12;
+    --bg:#f2f6f3; --paper:#fcfefd; --paper-2:#e7f0ec; --ink:#13262a; --ink-2:#566a6c; --line:#d6e3de;
+    --teal:#0e3032; --teal-2:#17514e; --mint:#5fc7aa; --mint-soft:#dff3ec; --mint-ink:#135c4b;
     --ok:#196f48; --ok-soft:#e2f3ea; --warn:#a85517; --warn-soft:#fcecd9;
-    --shadow:0 8px 24px rgba(17,34,58,.06);
+    --shadow:0 8px 24px rgba(14,48,50,.07);
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#0d131f; --paper:#151d2c; --paper-2:#1c2638; --ink:#f2eee6; --ink-2:#9ba3b4; --line:#273247;
-      --navy:#0b1526; --navy-2:#14243e; --gold:#e2b75b; --gold-soft:#342a15; --gold-ink:#f2cf7e;
+      --bg:#0a1517; --paper:#112023; --paper-2:#172b2e; --ink:#eef6f2; --ink-2:#93aba8; --line:#223b3d;
+      --teal:#0a2426; --teal-2:#123b3a; --mint:#8fe3c7; --mint-soft:#143830; --mint-ink:#9fe7cd;
       --ok:#6dd39e; --ok-soft:#143123; --warn:#eb9f5b; --warn-soft:#352212;
       --shadow:0 10px 28px rgba(0,0,0,.32);
     }
@@ -62,25 +58,25 @@
   /* Hero Ledger Cover */
   .hero{
     position:relative; overflow:hidden;
-    background:linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%);
+    background:linear-gradient(155deg, var(--teal) 0%, var(--teal-2) 100%);
     color:#f8f4ec; padding:22px 18px 20px;
-    border-bottom:2px solid rgba(201,154,59,.45);
+    border-bottom:2px solid rgba(161,233,207,.30);
   }
   .hero::before{
     content:""; position:absolute; right:-48px; top:-54px; width:210px; height:210px; border-radius:50%;
-    background:radial-gradient(circle, rgba(201,154,59,.22) 0%, rgba(201,154,59,0) 70%);
+    background:radial-gradient(circle, rgba(161,233,207,.16) 0%, rgba(161,233,207,0) 70%);
     pointer-events:none;
   }
   .hero-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; position:relative}
-  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand{display:flex; align-items:center; gap:11px; min-width:0}
   .emblem{
-    flex:0 0 auto; width:40px; height:40px; border-radius:12px;
-    background:rgba(201,154,59,.14); border:1px solid rgba(201,154,59,.45);
-    display:grid; place-items:center;
+    flex:0 0 auto; width:44px; height:44px;
+    filter:drop-shadow(0 4px 10px rgba(0,0,0,.28));
   }
+  .emblem img{display:block; width:100%; height:100%}
   .eyebrow{
     display:inline-flex; align-items:center; gap:6px;
-    font-size:11px; font-weight:600; color:#e7c87d; letter-spacing:.02em;
+    font-size:11px; font-weight:600; color:#9fe7cd; letter-spacing:.02em;
   }
   .dot{width:7px; height:7px; border-radius:50%; background:#5fe09b; box-shadow:0 0 0 3px rgba(95,224,155,.22)}
   .dot.cached{background:#f0a85b; box-shadow:0 0 0 3px rgba(240,168,91,.22)}
@@ -102,7 +98,7 @@
   .view-switch{
     position:relative; display:grid; grid-template-columns:1fr 1fr; gap:4px;
     margin-top:14px; padding:4px; border-radius:14px;
-    background:rgba(255,255,255,.08); border:1px solid rgba(201,154,59,.28);
+    background:rgba(255,255,255,.08); border:1px solid rgba(161,233,207,.26);
   }
   .vs-btn{
     min-height:44px; border:0; border-radius:10px; background:transparent;
@@ -111,7 +107,7 @@
     cursor:pointer;
   }
   .vs-btn[aria-selected="true"]{
-    background:linear-gradient(180deg,#f2cf7e,#c99a3b); color:#11223a;
+    background:linear-gradient(180deg,#bdf4e0,#5ec8aa); color:#082a28;
     box-shadow:0 3px 10px rgba(0,0,0,.22);
   }
   .vs-btn:active{transform:scale(.98)}
@@ -121,38 +117,38 @@
     display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px; position:relative;
   }
   .kpi{
-    background:rgba(255,255,255,.07); border:1px solid rgba(201,154,59,.28);
+    background:rgba(255,255,255,.07); border:1px solid rgba(161,233,207,.26);
     border-radius:14px; padding:11px 11px 10px; backdrop-filter:blur(6px);
   }
   .kpi span{display:block; font-size:11px; color:rgba(248,244,236,.72)}
   .kpi b{display:block; margin-top:3px; font-size:18px; font-weight:700; letter-spacing:-.02em; color:#fff}
-  .kpi.gold b{color:#f2cf7e}
+  .kpi.gold b{color:#a1e9cf}
 
   .prog-wrap{margin-top:12px; position:relative}
   .prog-meta{display:flex; justify-content:space-between; font-size:11px; color:rgba(248,244,236,.78); margin-bottom:5px}
   .prog-bar{height:6px; border-radius:999px; background:rgba(255,255,255,.12); overflow:hidden}
-  .prog-fill{height:100%; border-radius:999px; background:linear-gradient(90deg, #c99a3b, #f2cf7e); transition:width .3s ease}
+  .prog-fill{height:100%; border-radius:999px; background:linear-gradient(90deg, #4bb89b, #a1e9cf); transition:width .3s ease}
 
   /* 출석 요약 (히어로 안) */
   .att-summary{margin-top:16px; position:relative}
   .att-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:8px}
   .att-count{font-size:18px; font-weight:800; letter-spacing:-.01em; color:#fff}
-  .att-pct{font-size:14px; font-weight:700; color:#f2cf7e}
+  .att-pct{font-size:14px; font-weight:700; color:#a1e9cf}
   .att-summary .prog-bar{height:8px}
   .att-btns{display:flex; gap:8px; margin-top:13px}
   .att-btn{
     flex:1 1 0; min-height:44px; padding:0 10px; border-radius:12px;
-    border:1px solid rgba(201,154,59,.5); background:rgba(255,255,255,.08);
+    border:1px solid rgba(161,233,207,.42); background:rgba(255,255,255,.08);
     color:#f8f4ec; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer;
   }
-  .att-btn.gold{background:linear-gradient(180deg,#f2cf7e,#c99a3b); border-color:transparent; color:#11223a}
+  .att-btn.gold{background:linear-gradient(180deg,#bdf4e0,#5ec8aa); border-color:transparent; color:#082a28}
   .att-btn:active{transform:scale(.98)}
   .att-btn:disabled{opacity:.45; cursor:default}
 
   /* 홈 화면에 추가 (설치 가능할 때만 보인다) */
   .install-btn{
     width:100%; min-height:44px; margin-top:12px; padding:0 14px; border:0; border-radius:12px;
-    background:linear-gradient(180deg,#f2cf7e,#c99a3b); color:#11223a;
+    background:linear-gradient(180deg,#bdf4e0,#5ec8aa); color:#082a28;
     font-family:inherit; font-size:13.5px; font-weight:800;
     display:flex; align-items:center; justify-content:center; gap:7px; cursor:pointer;
     box-shadow:0 5px 14px rgba(0,0,0,.2); position:relative;
@@ -168,8 +164,8 @@
     font-size:13px; font-weight:600; white-space:nowrap; cursor:pointer; font-family:inherit;
   }
   .tab[aria-selected="true"]{
-    background:var(--navy); border-color:var(--navy); color:#f8f4ec;
-    box-shadow:0 4px 12px rgba(17,34,58,.18);
+    background:var(--teal); border-color:var(--teal); color:#f8f4ec;
+    box-shadow:0 4px 12px rgba(14,48,50,.2);
   }
   .tab .tab-date{font-size:11px; font-weight:600; opacity:.78; margin-left:2px}
 
@@ -186,7 +182,7 @@
     border:1px solid var(--line); background:var(--paper); color:var(--ink); font-size:15px;
     box-shadow:var(--shadow);
   }
-  .search:focus{outline:2px solid var(--gold); outline-offset:1px}
+  .search:focus{outline:2px solid var(--mint); outline-offset:1px}
   .dl{
     flex:0 0 auto; height:44px; padding:0 14px; border-radius:12px;
     border:1px solid var(--line); background:var(--paper); color:var(--ink);
@@ -203,7 +199,7 @@
     font-size:12px; font-weight:600; cursor:pointer;
   }
   .pill[aria-pressed="true"]{
-    background:var(--gold-soft); border-color:var(--gold); color:var(--gold-ink);
+    background:var(--mint-soft); border-color:var(--mint); color:var(--mint-ink);
   }
 
   .note{
@@ -231,8 +227,8 @@
   .card-head{display:flex; align-items:center; gap:11px; min-width:0}
   .avatar{
     flex:0 0 auto; width:42px; height:42px; border-radius:13px;
-    background:var(--gold-soft); color:var(--gold-ink);
-    border:1px solid rgba(201,154,59,.35);
+    background:var(--mint-soft); color:var(--mint-ink);
+    border:1px solid rgba(95,199,170,.35);
     display:grid; place-items:center;
     font-family:Hahmlet,Pretendard,serif; font-size:16px; font-weight:700;
   }
@@ -267,8 +263,8 @@
     display:block; color:var(--ink); text-decoration:none; font-weight:500;
     overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
   }
-  .info-item a{color:var(--gold-ink)}
-  @media (prefers-color-scheme: dark){ .info-item a{color:var(--gold)} }
+  .info-item a{color:var(--mint-ink)}
+  @media (prefers-color-scheme: dark){ .info-item a{color:var(--mint)} }
 
   .card-foot{
     display:flex; align-items:center; justify-content:space-between; gap:8px;
@@ -294,8 +290,8 @@
   .att-row:active{transform:scale(.985)}
   .att-row .att-av{
     flex:0 0 auto; width:38px; height:38px; border-radius:12px;
-    background:var(--gold-soft); color:var(--gold-ink);
-    border:1px solid rgba(201,154,59,.35);
+    background:var(--mint-soft); color:var(--mint-ink);
+    border:1px solid rgba(95,199,170,.35);
     display:grid; place-items:center;
     font-family:Hahmlet,Pretendard,serif; font-size:15px; font-weight:700;
   }
@@ -314,17 +310,17 @@
     color:transparent; font-size:16px; font-weight:800; line-height:1;
   }
   .att-row[aria-pressed="true"]{
-    background:linear-gradient(155deg,var(--navy) 0%,var(--navy-2) 100%);
-    border-color:var(--gold);
-    box-shadow:0 7px 18px rgba(17,34,58,.24);
+    background:linear-gradient(155deg,var(--teal) 0%,var(--teal-2) 100%);
+    border-color:var(--mint);
+    box-shadow:0 7px 18px rgba(14,48,50,.24);
   }
   .att-row[aria-pressed="true"] .att-nm{color:#fff}
   .att-row[aria-pressed="true"] .att-aff{color:rgba(248,244,236,.78)}
   .att-row[aria-pressed="true"] .att-av{
-    background:linear-gradient(180deg,#f2cf7e,#c99a3b); color:#11223a; border-color:transparent;
+    background:linear-gradient(180deg,#bdf4e0,#5ec8aa); color:#082a28; border-color:transparent;
   }
   .att-row[aria-pressed="true"] .att-chk{
-    background:rgba(242,207,126,.16); border-color:#f2cf7e; color:#f2cf7e;
+    background:rgba(161,233,207,.16); border-color:#a1e9cf; color:#a1e9cf;
   }
   .att-row.is-tap{animation:attTap .22s ease}
   @keyframes attTap{0%{transform:scale(1)}45%{transform:scale(.97)}100%{transform:scale(1)}}
@@ -336,32 +332,32 @@
   .lock{
     position:fixed; inset:0; z-index:9000; display:flex; align-items:flex-start; justify-content:center;
     overflow-y:auto; padding:calc(28px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));
-    background:radial-gradient(120% 70% at 50% 0%, #1d3557 0%, #11223a 45%, #0b1628 100%);
+    background:radial-gradient(120% 70% at 50% 0%, #1b5551 0%, #0e3032 45%, #072022 100%);
     -webkit-overflow-scrolling:touch;
   }
   .lock-card{
     width:100%; max-width:380px; margin:auto 0; padding:26px 22px 22px; border-radius:20px;
     background:linear-gradient(165deg, rgba(255,255,255,.075), rgba(255,255,255,.02));
-    border:1px solid rgba(201,154,59,.42);
+    border:1px solid rgba(161,233,207,.32);
     box-shadow:0 28px 70px -28px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.07);
     color:#f8f4ec; text-align:center;
   }
   .lock-emblem{
-    width:56px; height:56px; margin:0 auto 12px; border-radius:16px;
-    background:rgba(201,154,59,.14); border:1px solid rgba(201,154,59,.5);
-    display:grid; place-items:center;
+    width:64px; height:64px; margin:0 auto 12px;
+    filter:drop-shadow(0 6px 16px rgba(0,0,0,.4));
   }
-  .lock-eyebrow{font-size:11px; font-weight:700; color:#e7c87d; letter-spacing:.08em}
-  .lock-title{margin:4px 0 0; font-family:Hahmlet,Pretendard,serif; font-size:24px; font-weight:700; color:#fff9ec; letter-spacing:-.01em}
+  .lock-emblem img{display:block; width:100%; height:100%}
+  .lock-eyebrow{font-size:11px; font-weight:700; color:#9fe7cd; letter-spacing:.08em}
+  .lock-title{margin:4px 0 0; font-family:Hahmlet,Pretendard,serif; font-size:24px; font-weight:700; color:#f2fbf7; letter-spacing:-.01em}
   .lock-lead{margin:9px 0 0; font-size:12.5px; line-height:1.6; color:rgba(248,244,236,.74)}
   .lock-form{margin-top:18px; display:grid; gap:8px; text-align:left}
-  .lock-form label{font-size:12.5px; font-weight:700; color:#eadcc0}
+  .lock-form label{font-size:12.5px; font-weight:700; color:#cfe9df}
   .lock-hint{margin:0; font-size:11.5px; line-height:1.55; color:rgba(248,244,236,.66)}
   .lock-form input{
-    width:100%; min-height:48px; border-radius:11px; border:1px solid rgba(201,154,59,.42);
-    background:rgba(0,0,0,.32); color:#fbf5e6; font-family:inherit; font-size:16px; padding:11px 13px;
+    width:100%; min-height:48px; border-radius:11px; border:1px solid rgba(161,233,207,.32);
+    background:rgba(0,0,0,.32); color:#f0faf6; font-family:inherit; font-size:16px; padding:11px 13px;
   }
-  .lock-form input:focus{outline:2px solid rgba(201,154,59,.65); outline-offset:1px}
+  .lock-form input:focus{outline:2px solid rgba(161,233,207,.6); outline-offset:1px}
   .lock-form input::placeholder{color:rgba(248,244,236,.4)}
   .lock-err{
     margin:2px 0 0; font-size:13px; font-weight:700; line-height:1.5; color:#fff;
@@ -369,7 +365,7 @@
   }
   .lock-btn{
     min-height:48px; margin-top:4px; border:0; border-radius:11px;
-    background:linear-gradient(180deg,#f2cf7e,#c99a3b); color:#11223a;
+    background:linear-gradient(180deg,#bdf4e0,#5ec8aa); color:#082a28;
     font-family:inherit; font-size:15px; font-weight:800; cursor:pointer;
   }
   .lock-btn:active{transform:translateY(1px)}
@@ -384,11 +380,7 @@
 <div class="lock" id="lock" hidden>
   <div class="lock-card" id="lockCard">
     <div class="lock-emblem" aria-hidden="true">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f2cf7e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-        <path d="M12 6v6M9.5 8.5h5"/>
-      </svg>
+      <img src="icons/badge-circle-160.png" alt="" width="64" height="64">
     </div>
     <p class="lock-eyebrow">강의 신청 명부</p>
     <h2 class="lock-title">강의 명부</h2>
@@ -416,11 +408,7 @@
     <div class="hero-top">
       <div class="brand">
         <div class="emblem" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f2cf7e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-            <path d="M12 6v6M9.5 8.5h5"/>
-          </svg>
+          <img src="icons/badge-round-96.png" alt="" width="44" height="44">
         </div>
         <div style="min-width:0">
           <div class="eyebrow"><span class="dot" id="liveDot"></span><span id="liveText">강의 신청 명부</span></div>
