@@ -49,28 +49,44 @@
 (function () {
   'use strict';
 
-  var mount = document.getElementById('buySheet');
-  if (!mount) return;
-
   var PUB = window.MJ_STORE || {};
   var ENDPOINT = PUB.verifyEndpoint || '';
   var ACCT = PUB.account || null;
 
-  var NAME = mount.getAttribute('data-name') || '';
-  var KEY = mount.getAttribute('data-key') || '';
-  var ZIP = mount.getAttribute('data-zip') || '';
-  var ICON = mount.getAttribute('data-icon') || '';
-  var SUBTITLE = mount.getAttribute('data-subtitle') || '';
-  var PRICE = {
-    base: Number(mount.getAttribute('data-base')) || 0,
-    ai: Number(mount.getAttribute('data-ai')) || 0,
-    self: Number(mount.getAttribute('data-self')) || 0,
-    both: Number(mount.getAttribute('data-both')) || 0
-  };
+  /* 2026-12-21 — 구매 창을 「한 번 만들어 두는 부품」에서 「열 때 만드는 함수(buildSheet)」로 바꿈.
+     · 상품 페이지: #buySheet 의 data-* 로 한 번 만들어 두고 [구매](.js-buy) 단추에 붙인다.
+     · 첫 화면: 상품 카드의 [바로 결제](.js-quickbuy) 가 가진 data-* 로 그 자리에서 새로 만들어
+       바로 연다(페이지 이동 없음). 새로 만들 때마다 앞 창은 destroy() 로 걷어낸다.
+     · 창 안: 주문을 마치면 계좌이체 QR(assets/js/pay-qr.js)을 그린다. 나이스페이 자리는
+       assets/js/pay-nicepay.js — 지금은 MID 가 비어 있어 「준비 중」. */
+  function readAttrs(el) {
+    return {
+      name: el.getAttribute('data-name') || '',
+      key: el.getAttribute('data-key') || '',
+      zip: el.getAttribute('data-zip') || '',
+      icon: el.getAttribute('data-icon') || '',
+      subtitle: el.getAttribute('data-subtitle') || '',
+      base: Number(el.getAttribute('data-base')) || 0,
+      ai: Number(el.getAttribute('data-ai')) || 0,
+      self: Number(el.getAttribute('data-self')) || 0,
+      both: Number(el.getAttribute('data-both')) || 0,
+      hosting: el.getAttribute('data-hosting') === '1' || el.getAttribute('data-hosting') === 'true',
+      deliveryDefault: el.getAttribute('data-delivery-default') || ''
+    };
+  }
+
+  function buildSheet(attrs) {
+  attrs = attrs || {};
+  var NAME = attrs.name || '';
+  var KEY = attrs.key || '';
+  var ZIP = attrs.zip || '';
+  var ICON = attrs.icon || '';
+  var SUBTITLE = attrs.subtitle || '';
+  var PRICE = { base: attrs.base || 0, ai: attrs.ai || 0, self: attrs.self || 0, both: attrs.both || 0 };
   /* 이용 방식 — 호스팅이 붙는 프로그램만(교회 인명부·성경 1년 1독·성경 골든벨) 고를 수 있다 */
-  var HOSTING = mount.getAttribute('data-hosting') === '1' || mount.getAttribute('data-hosting') === 'true';
+  var HOSTING = !!attrs.hosting;
   var PRESBY = /노회\s*인명부/.test(NAME);   /* 노회 인명부 — 파일형 기본 + 브라우저 안내 */
-  var DELIVERY_DEFAULT = (mount.getAttribute('data-delivery-default') || (PRESBY ? 'file' : 'server')) === 'file' ? 'file' : 'server';
+  var DELIVERY_DEFAULT = (attrs.deliveryDefault || (PRESBY ? 'file' : 'server')) === 'file' ? 'file' : 'server';
   var FILE_NOTE_PRESBY = '파일형은 홈 화면 앱 설치까지는 안 되고 브라우저로 열어 씁니다.';
   var PRESBY_LEAD = '노회 인명부는 파일형이 기본이고, 서버형도 고를 수 있습니다.';
 
@@ -188,11 +204,11 @@
               '<span><b data-acct="bank"></b> <b data-acct="no"></b><br><small>예금주 <span data-acct="holder"></span></small></span>' +
               '<button class="cp" type="button" data-copy-acct>복사</button>' +
             '</div>' +
-            '<label class="pl-pay-item is-dim is-off" aria-disabled="true">' +
+            '<label class="pl-pay-item is-dim is-off" aria-disabled="true" id="cardPayItem">' +
               '<input type="radio" name="pay" value="card" disabled>' +
               '<span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.8" y="5.5" width="18.4" height="13" rx="2.6" stroke="currentColor" stroke-width="1.7"/><path d="M2.8 10h18.4M6.5 14.6h3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>' +
-              '<span class="tx"><b>카드 결제</b><span>나이스페이 가맹 심사 뒤 열립니다</span></span>' +
-              '<span class="st st--soon">준비 중</span>' +
+              '<span class="tx"><b>신용카드 · QR 결제</b><span id="cardPayNote">나이스페이 가맹 심사 뒤 열립니다</span></span>' +
+              '<span class="st st--soon" id="cardPaySt">준비 중</span>' +
             '</label>' +
           '</div>' +
 
@@ -213,7 +229,28 @@
           '<div class="pl-done">' +
             '<div class="ck"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
             '<h3>주문이 접수되었습니다</h3>' +
-            '<p>아래 계좌로 입금하시면 확인 뒤 받기 버튼이 열립니다.</p>' +
+            '<p>아래 QR로 입금하시면 확인 뒤 받기 버튼이 열립니다.</p>' +
+          '</div>' +
+          '<div class="pl-qr" id="qrBlock" hidden>' +
+            '<div class="pl-qr-hd"><b>계좌이체 QR</b><span class="chk" id="qrChk">주문번호·금액·상품명 일치</span></div>' +
+            '<div class="pl-qr-body">' +
+              '<div class="pl-qr-code" id="qrCode" role="img" aria-label="계좌이체 입금 QR"></div>' +
+              '<div class="pl-qr-info">' +
+                '<p class="amt" id="qrAmt"></p>' +
+                '<p class="acct"><b data-acct="bank"></b> <b data-acct="no"></b></p>' +
+                '<p class="holder">예금주 <span data-acct="holder"></span></p>' +
+                '<div class="pl-qr-btns">' +
+                  '<button class="btn btn-gold btn-sm" type="button" id="qrSave">QR 저장</button>' +
+                  '<button class="btn btn-line btn-sm" type="button" data-copy-acct>계좌 복사</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<p class="pl-qr-guide">휴대폰 <b>카메라</b>로 QR을 찍으면 계좌·금액·주문번호가 보입니다. 은행 앱에서 <b id="qrAmt2"></b>을 보내 주시고, 입금자명에 주문번호(<b id="qrNo"></b>)를 적어 주시면 확인이 빨라요.</p>' +
+            '<p class="pl-qr-bad" id="qrBad" hidden>QR 내용이 주문과 맞지 않습니다. 창을 닫았다 다시 열어 주세요.</p>' +
+          '</div>' +
+          '<div class="pl-acct" id="qrFallback" hidden>' +
+            '<span><b data-acct="bank"></b> <b data-acct="no"></b><br><small>예금주 <span data-acct="holder"></span></small></span>' +
+            '<button class="cp" type="button" data-copy-acct>복사</button>' +
           '</div>' +
           '<div class="pl-receipt">' +
             '<div class="r"><span>주문번호</span><b id="rcNo"></b></div>' +
@@ -222,22 +259,19 @@
             '<div class="r"><span>결제 금액</span><b id="rcAmount"></b></div>' +
             '<div class="r"><span>입금자명</span><b id="rcDeposit"></b></div>' +
           '</div>' +
-          '<div class="pl-acct">' +
-            '<span><b data-acct="bank"></b> <b data-acct="no"></b><br><small>예금주 <span data-acct="holder"></span></small></span>' +
-            '<button class="cp" type="button" data-copy-acct>복사</button>' +
-          '</div>' +
           '<p class="pl-total-note" id="rcNote"></p>' +
           '<div class="pl-sheet-actions">' +
             '<button class="btn btn-gold" type="button" id="getBtn">받기</button>' +
             '<button class="btn btn-line" type="button" data-close>닫기</button>' +
           '</div>' +
+          '<button class="pl-neworder" type="button" id="newOrderBtn">새 주문하기</button>' +
           '<p class="pl-get-msg" id="getMsg" role="status" aria-live="polite">입금 확인 뒤에 받을 수 있습니다.</p>' +
           '<p class="pl-sheet-foot">나중에 <a href="download/index.html">다운로드 페이지</a>에서 주문번호로도 받으실 수 있습니다.</p>' +
         '</div>' +
       '</div>' +
     '</div>';
 
-  mount.insertAdjacentHTML('afterend', HTML);
+  document.body.insertAdjacentHTML('beforeend', HTML);
   var sheet = document.getElementById('sheet');
   var panel = document.getElementById('sheetPanel');
   var form = document.getElementById('buyForm');
@@ -281,12 +315,36 @@
   var subState = 'idle';     /* idle | checking | ok | none | error */
   var subSeq = 0;
   var busy = false;
-  var CURRENT = { no: '', amount: 0, opened: false };
+  var CURRENT = { no: '', amount: 0, deposit: '', opened: false, qrText: '' };
+
+  /* ── 나이스페이(신용카드·QR) 자리 — assets/js/pay-nicepay.js ──
+     MID·상점키·승인 서버 주소가 다 채워져 MJNice.isReady() 가 참이 될 때만 고를 수 있다.
+     지금은 MID 가 비어 있어 늘 false → 「준비 중」. 가짜 성공은 만들지 않는다. */
+  var cardPayItem = document.getElementById('cardPayItem');
+  var cardPayRadio = sheet.querySelector('input[name="pay"][value="card"]');
+  var cardPayNote = document.getElementById('cardPayNote');
+  var cardPaySt = document.getElementById('cardPaySt');
+  function niceReady() { return !!(window.MJNice && window.MJNice.isReady && window.MJNice.isReady()); }
+  function paintNicepay() {
+    if (!cardPayItem || !cardPayRadio) return;
+    var ready = niceReady();
+    cardPayRadio.disabled = !ready;
+    cardPayItem.classList.toggle('is-off', !ready);
+    cardPayItem.classList.toggle('is-dim', !ready);
+    cardPayItem.setAttribute('aria-disabled', ready ? 'false' : 'true');
+    if (cardPayNote) cardPayNote.textContent = ready ? '나이스페이 결제창으로 카드·QR 결제' : '나이스페이 가맹 심사 뒤 열립니다';
+    if (cardPaySt) {
+      cardPaySt.textContent = ready ? '열림' : '준비 중';
+      cardPaySt.className = 'st ' + (ready ? 'st--ok' : 'st--soon');
+    }
+    if (!ready) cardPayRadio.checked = false;
+  }
+  paintNicepay();
 
   /* ── 입금 계좌 (assets/js/config.js 한 곳) ── */
   function paintAccount() {
     if (!ACCT) return;
-    [].slice.call(document.querySelectorAll('[data-acct]')).forEach(function (el) {
+    [].slice.call(sheet.querySelectorAll('[data-acct]')).forEach(function (el) {
       var k = el.getAttribute('data-acct');
       el.textContent = ACCT[k] || '';
     });
@@ -311,6 +369,51 @@
       done();
     }
   }
+
+  /* ── 계좌이체 QR (assets/js/pay-qr.js) ──
+     QR 글에는 계좌·금액·주문번호·상품명이 들어간다. 그리기 전에 늘 대조한다 —
+     받은 주문(주문번호·금액·상품명)과 QR 금액이 다르면 그리지 않고 경고만 남긴다. */
+  var qrBlock = document.getElementById('qrBlock');
+  var qrCode = document.getElementById('qrCode');
+  var qrChk = document.getElementById('qrChk');
+  var qrBad = document.getElementById('qrBad');
+  var qrAmt = document.getElementById('qrAmt');
+  var qrAmt2 = document.getElementById('qrAmt2');
+  var qrNo = document.getElementById('qrNo');
+  var qrFallback = document.getElementById('qrFallback');
+  var qrSaveBtn = document.getElementById('qrSave');
+
+  function renderQr(no, amount, product) {
+    if (!qrBlock || !qrCode) return false;
+    var QR = window.MJPayQR;
+    if (!ACCT || !QR || !no || !(Number(amount) > 0)) {
+      qrBlock.hidden = true; CURRENT.qrText = '';
+      if (qrFallback) qrFallback.hidden = false;
+      return false;
+    }
+    var text = QR.buildText({
+      bank: ACCT.bank, account: ACCT.no, holder: ACCT.holder,
+      amount: amount, no: no, product: product
+    });
+    var v = QR.verify(text, { no: no, amount: amount, product: product, account: ACCT.no });
+    var ok = !!(v && v.ok);
+    qrBlock.hidden = false;
+    if (qrChk) { qrChk.textContent = ok ? '주문번호·금액·상품명 일치' : '확인 필요'; qrChk.classList.toggle('is-bad', !ok); }
+    if (qrBad) qrBad.hidden = ok;
+    if (qrFallback) qrFallback.hidden = ok;
+    if (!ok) { qrCode.innerHTML = ''; CURRENT.qrText = ''; return false; }
+    qrCode.innerHTML = QR.svg(text, '입금 QR — ' + product + ' ' + won(amount));
+    if (qrAmt) qrAmt.textContent = won(amount);
+    if (qrAmt2) qrAmt2.textContent = won(amount);
+    if (qrNo) qrNo.textContent = no;
+    CURRENT.qrText = text;
+    return true;
+  }
+
+  if (qrSaveBtn) qrSaveBtn.addEventListener('click', function () {
+    if (!CURRENT.qrText || !window.MJPayQR) return;
+    window.MJPayQR.savePng(CURRENT.qrText, '목회스토어-입금QR-' + (CURRENT.no || '') + '.png');
+  });
 
   /* ── 금액 계산 ──
      정가에서 '확인된' 할인만 뺍니다.
@@ -549,6 +652,20 @@
     if (errs.length) { sayBuy(errs[0]); return; }
     if (!ENDPOINT) { sayBuy('지금은 주문 연결이 닿지 않습니다. 잠시 뒤 다시 해 주세요.'); return; }
 
+    /* 결제 수단 — 지금 고를 수 있는 것은 무통장(계좌이체)뿐이다.
+       나이스페이(신용카드·QR)는 MID·상점키가 채워져 isReady() 가 참이 된 뒤에만 열린다.
+       준비 전에는 결제창도, 가짜 성공도 없다. */
+    var paySel = sheet.querySelector('input[name="pay"]:checked');
+    var payVal = paySel ? paySel.value : 'bank';
+    if (payVal === 'card') {
+      if (!niceReady()) {
+        sayBuy('나이스페이 신용카드·QR 결제는 가맹 심사가 끝난 뒤에 열립니다. 지금은 계좌이체(무통장)로 진행해 주세요.');
+        return;
+      }
+      sayBuy('나이스페이 결제창 연결은 승인 뒤에 켭니다. 지금은 계좌이체(무통장)로 진행해 주세요.');
+      return;
+    }
+
     var tierLabel = c.aiOk && c.self ? 'AI 목회 도구 구매자 + 미자립 교회 구매자(확인 대기)'
       : c.aiOk ? 'AI 목회 도구 구매자'
       : c.self ? '미자립 교회 구매자(확인 대기)' : '정가';
@@ -602,7 +719,9 @@
     var amount = (typeof res.amount === 'number' && res.amount > 0) ? res.amount : compute().amt;
     CURRENT.no = res.no || '';
     CURRENT.amount = amount;
+    CURRENT.deposit = ctx.deposit || '';
     CURRENT.opened = false;
+    CURRENT.qrText = '';
     if (form) form.hidden = true;
     if (result) result.hidden = false;
     setText('rcNo', CURRENT.no || '확인 중');
@@ -630,19 +749,81 @@
       notes.push('이용 방식: 파일형 — 기간 제한·갱신 비용 없음, 브라우저로 열어 씁니다.');
     }
     setText('rcNote', notes.join(' '));
+    /* 계좌이체 QR — 서버가 돌려준 주문번호·금액·상품명 그대로 QR을 만들고 대조한다 */
+    renderQr(CURRENT.no, amount, NAME);
     if (getMsg) {
       getMsg.className = 'pl-get-msg';
       getMsg.textContent = '위 금액을 입금해 주시면 확인 뒤 받기 버튼이 열립니다.';
     }
     if (getBtn) { getBtn.disabled = false; getBtn.textContent = '받기'; }
     if (panel) panel.scrollTop = 0;
+    writeSaved({
+      no: CURRENT.no, product: NAME, key: KEY, zip: ZIP, amount: amount, deposit: CURRENT.deposit,
+      at: Date.now(), delivery: ctx.delivery, hostingTerm: ctx.hostingTerm
+    });
+  }
+
+  /* ── 접수해 둔 주문 — 상품(KEY)마다 하나씩 이 기기에 남긴다 ──
+     닫았다 다시 열어도, 다른 상품을 산 뒤에도 이 상품의 주문번호·QR 을 그대로 다시 보여 준다. */
+  var LS_KEY = 'mokoe.lastOrders.v1';
+  function savedKey() { return KEY || NAME; }
+  function readSaved() {
     try {
-      localStorage.setItem('mokoe.lastOrder.v1', JSON.stringify({
-        no: CURRENT.no, product: NAME, key: KEY, zip: ZIP, at: Date.now(),
-        delivery: ctx.delivery, hostingTerm: ctx.hostingTerm
-      }));
+      var all = JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {};
+      return all[savedKey()] || null;
+    } catch (e) { return null; }
+  }
+  function writeSaved(entry) {
+    try {
+      var all = JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {};
+      all[savedKey()] = entry;
+      localStorage.setItem(LS_KEY, JSON.stringify(all));
+      localStorage.setItem('mokoe.lastOrder.v1', JSON.stringify(entry));
     } catch (e) {}
   }
+  function clearSaved() {
+    try {
+      var all = JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {};
+      delete all[savedKey()];
+      localStorage.setItem(LS_KEY, JSON.stringify(all));
+    } catch (e) {}
+  }
+
+  /* ── 닫았다 다시 열어도 같은 주문번호 — 접수해 둔 주문이 있으면 같은 QR을 다시 보여 준다 ── */
+  function restoreSaved() {
+    var saved = readSaved();
+    if (!saved || !saved.no || saved.product !== NAME) return false;
+    if (!saved.at || (Date.now() - saved.at) > 24 * 60 * 60 * 1000) return false;
+    var amount = Number(saved.amount) || 0;
+    if (!amount) return false;
+    CURRENT.no = saved.no;
+    CURRENT.amount = amount;
+    CURRENT.deposit = saved.deposit || '';
+    CURRENT.opened = false;
+    CURRENT.qrText = '';
+    if (form) form.hidden = true;
+    if (result) result.hidden = false;
+    setText('rcNo', CURRENT.no);
+    setText('rcProduct', NAME);
+    setText('rcDelivery', deliveryText(saved.delivery || currentDelivery(), saved.hostingTerm || ''));
+    setText('rcAmount', won(amount));
+    setText('rcDeposit', CURRENT.deposit || '—');
+    setText('rcNote', '앞서 접수한 주문입니다. 같은 주문번호로 입금 QR을 다시 보여 드립니다.');
+    renderQr(CURRENT.no, amount, NAME);
+    if (getMsg) { getMsg.className = 'pl-get-msg'; getMsg.textContent = '위 금액을 입금해 주시면 확인 뒤 받기 버튼이 열립니다.'; }
+    if (getBtn) { getBtn.disabled = false; getBtn.textContent = '받기'; }
+    if (panel) panel.scrollTop = 0;
+    return true;
+  }
+
+  var newOrderBtn = document.getElementById('newOrderBtn');
+  if (newOrderBtn) newOrderBtn.addEventListener('click', function () {
+    clearSaved();
+    CURRENT = { no: '', amount: 0, deposit: '', opened: false, qrText: '' };
+    if (result) result.hidden = true;
+    if (form) form.hidden = false;
+    if (panel) panel.scrollTop = 0;
+  });
 
   function setText(id, text) {
     var el = document.getElementById(id);
@@ -692,8 +873,8 @@
     });
   });
 
-  /* ── 계좌 복사 ── */
-  document.addEventListener('click', function (e) {
+  /* ── 계좌 복사 (이 창 안에서만) ── */
+  sheet.addEventListener('click', function (e) {
     var cp = e.target.closest ? e.target.closest('[data-copy-acct]') : null;
     if (!cp || !ACCT) return;
     copyText(ACCT.no || '', cp);
@@ -702,6 +883,8 @@
   /* ── 열기·닫기 ── */
   function openSheet() {
     lastFocus = document.activeElement;
+    /* 접수해 둔 주문이 있고 지금 폼이 보이면 → 같은 주문번호의 QR 결과 화면을 다시 연다 */
+    if (result && result.hidden && form && !form.hidden) restoreSaved();
     if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
     sheet.classList.add('is-open');
     document.body.style.overflow = 'hidden';
@@ -722,16 +905,68 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
+  sheet.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.closest && t.closest('[data-close]')) closeSheet();
+  });
+
+  function onKey(e) {
+    if (e.key === 'Escape' && sheet.classList.contains('is-open')) closeSheet();
+  }
+  document.addEventListener('keydown', onKey);
+
+  function destroy() {
+    document.removeEventListener('keydown', onKey);
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    if (document.body.style.overflow === 'hidden') document.body.style.overflow = '';
+    if (sheet && sheet.parentNode) sheet.parentNode.removeChild(sheet);
+  }
+
+  update();
+
+  return { el: sheet, open: openSheet, close: closeSheet, destroy: destroy };
+  }   /* buildSheet 끝 */
+
+  /* ── 창 하나만 살려 둔다 ──
+     · 상품 페이지: #buySheet 의 data-* 로 한 번 만들어 둔다.
+     · 첫 화면(#buySheet[data-multi="1"]): [바로 결제](.js-quickbuy) 단추를 누를 때
+       그 단추의 data-* 로 새로 만들어 바로 연다. 페이지는 옮기지 않는다. */
+  var current = null;
+  function rebuild(attrs) {
+    if (current) { current.destroy(); current = null; }
+    current = buildSheet(attrs);
+    return current;
+  }
+  function openFrom(el) {
+    if (!el) return;
+    rebuild(readAttrs(el));
+    if (current) current.open();
+  }
+
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t.closest) return;
-    if (t.closest('.js-buy')) { e.preventDefault(); openSheet(); return; }
-    if (t.closest('[data-close]')) { closeSheet(); }
+    var quick = t.closest('.js-quickbuy');
+    if (quick) {
+      e.preventDefault();
+      if (quick.disabled) return;
+      openFrom(quick);
+      return;
+    }
+    if (t.closest('.js-buy')) {
+      e.preventDefault();
+      if (!current) {
+        var m = document.getElementById('buySheet');
+        if (m) rebuild(readAttrs(m));
+      }
+      if (current) current.open();
+    }
   });
 
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && sheet.classList.contains('is-open')) closeSheet();
-  });
+  var mountEl = document.getElementById('buySheet');
+  if (mountEl && mountEl.getAttribute('data-multi') !== '1') {
+    current = buildSheet(readAttrs(mountEl));
+  }
 
-  update();
+  window.MJ_BUY = { openFrom: openFrom, rebuild: rebuild };
 })();
