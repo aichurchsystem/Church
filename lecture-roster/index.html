@@ -693,9 +693,17 @@
       for (var m = 0; m < keys.length; m++) {
         rec[keys[m]] = String(rec[keys[m]] == null ? '' : rec[keys[m]]).trim();
       }
+      rec.when = fmtWhen(rec.when);
       out.push(rec);
     }
     return out;
+  }
+
+  function fmtWhen(v) {
+    /* 시트의 날짜 셀이 ISO(2026-12-21T17:11:00.000Z)로 올 때도 화면에는 '2026-12-21 17:11'처럼 보이게 */
+    var s = String(v == null ? '' : v).trim();
+    var m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(s);
+    return m ? (m[1] + ' ' + m[2]) : s;
   }
 
   function paidOf(r) { return r.paid === '확인' || r.paid === '입금확인' || r.paid === '완료'; }
