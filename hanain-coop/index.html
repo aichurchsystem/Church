@@ -275,6 +275,13 @@ textarea{min-height:160px;width:100%;resize:vertical}
 /* 모바일 햄버거 메뉴: header의 backdrop-filter가 fixed 자손(nav)의 기준 상자를 가두어 메뉴가 50px만 보이던 문제 해결 */
 html.navopen header{backdrop-filter:none;-webkit-backdrop-filter:none}
 @media(max-width:600px){.hd{gap:8px}.logo{flex:1;min-width:0;font-size:15px;line-height:1.2;letter-spacing:-.5px}.logo span{display:block;min-width:0}.logo small{display:none}.logo svg,.logo img.lg{flex:none}}
+/* 후원금 내역 표(자료실 「2013년 후원금 내역」) */
+.dwrap{overflow-x:auto;margin:0 0 18px}
+.dtbl{font-size:15px}
+.dtbl th,.dtbl td{padding:11px 8px}
+.dtbl td.amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.dtbl tr.tot td{border-top:2px solid var(--ink)}
+@media(max-width:600px){.dtbl{font-size:12px}.dtbl th,.dtbl td{padding:8px 3px;word-break:break-all}.dtbl td:first-child,.dtbl th:first-child,.dtbl td:last-child,.dtbl th:last-child{white-space:nowrap;word-break:normal}.dtbl td.amt{font-size:12px}}
 </style>
 </head>
 <body>
@@ -500,6 +507,8 @@ const pd=d=>{const m=String(d||'').match(/(\d{4})\D*(\d{1,2})\D*(\d{1,2})/);retu
 const fmt=d=>{const x=pd(d);return x.getTime()?`${x.getFullYear()}.${String(x.getMonth()+1).padStart(2,'0')}.${String(x.getDate()).padStart(2,'0')}`:''};
 const isNew=d=>(Date.now()-pd(d))/864e5<=7;
 const byDate=(a,b)=>pd(b.date)-pd(a.date);
+/* 후원금 내역 「2013년 후원금 내역」 후원인 이름: false=데모(가림, 배포 기본) / true=오픈(실명). 이 한 줄만 바꾸면 됩니다. */
+const DONOR_REAL_NAMES=false;
 const D={};const BOARDS=['notice','welfare','data','free','donors'];
 const demoPosts=()=>{let m={};try{m=JSON.parse(localStorage.getItem('hanain-demo-posts')||'{}')}catch{};return m&&typeof m==='object'?m:{}};
 const addPost=(k,p)=>{const m=demoPosts();m[k]=[p,...(m[k]||[])];try{localStorage.setItem('hanain-demo-posts',JSON.stringify(m))}catch{}};
@@ -521,6 +530,8 @@ const md=t=>fx(body(t||''));const il=t=>fx(esc(t||'').replace(/\n/g,'<br>'));
 const I=k=>D[k]||{};const L=a=>Array.isArray(a)?a:[];
 const img=(src,alt)=>`<div class="ph img"><img src="${esc(src)}" alt="${esc(alt||'')}" loading="lazy"></div>`;
 const SN=k=>I(k).sample?S:'';
+/* 후원금 내역 표: DONOR_REAL_NAMES=false(데모·기본)이면 후원인 이름을 가림(mask), true(오픈)이면 실명(real)을 보여 준다 */
+const postBody=r=>{if(!r.donors)return r.body?body(r.body):'<p>내용이 없습니다.</p>';const t=r.donors,k=DONOR_REAL_NAMES?'real':'mask';const rows=(t.rows||[]).map(x=>`<tr><td>${esc(x.date)}</td><td class="t">${esc(x[k])}</td><td class="t">${esc(x.kind)}</td><td class="amt">${esc(x.amount)}</td><td>${esc(x.note||'')}</td></tr>`).join('');const tot=`<tr class="tot"><td colspan="3">합계</td><td class="amt">${esc(t.total||'')}</td><td></td></tr>`;const aft=(t.after?.[k]||[]).map(p=>`<p>${esc(p)}</p>`).join('');return `${r.body?body(r.body):''}<div class="dwrap"><table class="dtbl"><thead><tr>${(t.columns||[]).map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}${tot}</tbody></table></div>${aft}`};
 
 /* ===== 병설기관 페이지 순서 (data/orgs.json) ===== */
 const ORG=['daycare','gabern','relief','lev','vol','volt'];
@@ -684,7 +695,7 @@ const bindBoard=(id,n)=>{
  const rows=items(id);
  $('bs').onsubmit=e=>{e.preventDefault();const q=$('bq').value.trim();[...$('brows').rows].forEach(r=>r.hidden=q&&!(rows[r.dataset.i]?.title||'').includes(q))};
  const open=tr=>{if(!tr||!rows[tr.dataset.i])return;const r=rows[tr.dataset.i];
-  $('ctb').innerHTML=`<div class="post"><h3>${esc(r.title)}</h3><div class="meta">${esc(n)} · ${esc(r.writer||'관리자')} · 작성일 ${esc(fmt(r.date))}</div>${r.image?`<img class="pimg1" src="${esc(r.image)}" alt="">`:''}${r.body?body(r.body):'<p>내용이 없습니다.</p>'}${r.file?`<p><a class="sbtn line" style="display:inline-flex;align-items:center" href="${esc(r.file)}">📎 첨부파일 내려받기</a></p>`:''}<p style="margin-top:28px"><button class="sbtn line" id="back">← 목록으로</button></p></div>`;
+  $('ctb').innerHTML=`<div class="post"><h3>${esc(r.title)}</h3><div class="meta">${esc(n)} · ${esc(r.writer||'관리자')} · 작성일 ${esc(fmt(r.date))}</div>${r.image?`<img class="pimg1" src="${esc(r.image)}" alt="">`:''}${postBody(r)}${r.file?`<p><a class="sbtn line" style="display:inline-flex;align-items:center" href="${esc(r.file)}">📎 첨부파일 내려받기</a></p>`:''}<p style="margin-top:28px"><button class="sbtn line" id="back">← 목록으로</button></p></div>`;
   $('back').onclick=()=>{$('ctb').innerHTML=R[id]();bindBoard(id,n)};scrollTo(0,0)};
  $('brows').onclick=e=>open(e.target.closest('tr'));
  $('brows').onkeydown=e=>{if(e.key==='Enter')open(e.target.closest('tr'))};
