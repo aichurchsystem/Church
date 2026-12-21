@@ -10,7 +10,7 @@
 (function () {
   'use strict';
 
-  var LECTURE = '제11차-조직신학-강의';
+  var LECTURE = '제11차 조직신학 강의';
   var AMOUNT = 100000;
   var REGS_KEY = 'mj_lecture_regs_v1';
   var ENDPOINT = (window.MJ_STORE && window.MJ_STORE.verifyEndpoint) || '';
@@ -88,12 +88,14 @@
   var rules = {
     name: function () { return val('name').length >= 2; },
     phone: function () { var d = digits(val('phone')).length; return d >= 9 && d <= 11; },
+    gender: function () { return val('gender') === '남' || val('gender') === '여'; },
+    email: function () { var v = val('email'); return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); },
     affiliation: function () { return val('affiliation').length >= 2; }
   };
 
-  ['name', 'phone', 'affiliation'].forEach(function (n) {
+  ['name', 'phone', 'gender', 'email', 'affiliation'].forEach(function (n) {
     var el = form.querySelector('[name="' + n + '"]');
-    if (el) el.addEventListener('input', function () { bad(n, false); });
+    if (el) { el.addEventListener('input', function () { bad(n, false); }); el.addEventListener('change', function () { bad(n, false); }); }
   });
   if (agree) {
     agree.addEventListener('change', function () {
@@ -136,7 +138,9 @@
   function rowsOf(rec) {
     var rows = [
       ['이름', rec.name],
+      ['성별', rec.gender || '-'],
       ['연락처', rec.phone],
+      ['이메일', rec.email || '-'],
       ['소속', rec.affiliation],
       ['입금자명', rec.payer + (rec.payerSame ? ' (이름과 같음)' : '')],
       ['강의', '제11차 조직신학 강의'],
@@ -192,6 +196,8 @@
       lecture: LECTURE,
       name: name,
       phone: val('phone'),
+      gender: val('gender'),
+      email: val('email'),
       affiliation: val('affiliation'),
       payer: payer || name,
       amount: AMOUNT,

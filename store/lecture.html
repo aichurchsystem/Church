@@ -146,6 +146,20 @@
             <input id="f-phone" name="phone" type="tel" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel">
             <span class="err">연락처를 숫자로 9~11자리 적어 주세요.</span>
           </div>
+          <div class="field" data-field="gender">
+            <label for="f-gender">성별<span class="req">*</span></label>
+            <select id="f-gender" name="gender" autocomplete="sex">
+              <option value="">선택해 주세요</option>
+              <option value="남">남</option>
+              <option value="여">여</option>
+            </select>
+            <span class="err">성별을 선택해 주세요.</span>
+          </div>
+          <div class="field" data-field="email">
+            <label for="f-email">이메일 <span class="hint">강의 자료 받으실 곳 (선택)</span></label>
+            <input id="f-email" name="email" type="email" placeholder="name@example.com" autocomplete="email" inputmode="email">
+            <span class="err">이메일 주소를 확인해 주세요.</span>
+          </div>
           <div class="field" data-field="affiliation">
             <label for="f-affiliation">소속 <span class="hint">교회 또는 신대원</span><span class="req">*</span></label>
             <input id="f-affiliation" name="affiliation" type="text" placeholder="○○교회 · ○○신학대학원" autocomplete="organization">
@@ -164,7 +178,7 @@
           <table class="lec-ctbl">
             <tbody>
               <tr><th>수집 목적</th><td>제11차 조직신학 강의 접수, 입금 확인, 강의 안내</td></tr>
-              <tr><th>수집 항목</th><td>이름, 연락처, 소속, 입금자명</td></tr>
+              <tr><th>수집 항목</th><td>이름, 성별, 연락처, 이메일(선택), 소속, 입금자명</td></tr>
               <tr><th>보관 기간</th><td>강의 종료 후 1년</td></tr>
               <tr><th>동의 거부</th><td>동의를 거부하실 수 있고, 거부하시면 접수가 어렵습니다</td></tr>
               <tr><th>철회·삭제</th><td>pjy53283683@gmail.com으로 요청하시면 지체 없이 파기합니다</td></tr>
@@ -232,7 +246,7 @@
 </div></footer>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/store.js"></script>
-<script src="assets/js/lecture.js?v=20261218a"></script>
+<script src="assets/js/lecture.js?v=20261221a"></script>
 <script src="assets/js/admin-gate.js?v=20261207b"></script>
 <script src="assets/js/pwa.js?v=20261207a"></script>
 </body>
