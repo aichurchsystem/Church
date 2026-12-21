@@ -1084,7 +1084,7 @@
     e.preventDefault();
     var pw = document.getElementById('pwInput');
     var err = document.getElementById('pwErr');
-    if (pw.value.trim() === PW) {
+    if (pw.value.trim().toLowerCase() === PW.toLowerCase()) {
       pw.value = '';
       err.hidden = true;
       document.getElementById('pwForm').hidden = true;
