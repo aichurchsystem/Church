@@ -89,9 +89,37 @@
     name: function () { return val('name').length >= 2; },
     phone: function () { var d = digits(val('phone')).length; return d >= 9 && d <= 11; },
     gender: function () { return val('gender') === '남' || val('gender') === '여'; },
-    email: function () { var v = val('email'); return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); },
+    email: function () { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')); },
     affiliation: function () { return val('affiliation').length >= 2; }
   };
+
+  /* ── 연락처 자동 하이픈 (숫자만 적어도 010-0000-0000) ── */
+  function fmtPhone(raw) {
+    var d = digits(raw).slice(0, 11);
+    if (!d) return '';
+    if (d.length < 4) return d;
+    if (d.slice(0, 2) === '02') {
+      if (d.length < 6) return d.slice(0, 2) + '-' + d.slice(2);
+      return d.length <= 9
+        ? d.slice(0, 2) + '-' + d.slice(2, d.length - 4) + '-' + d.slice(-4)
+        : d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6);
+    }
+    if (d.length < 7) return d.slice(0, 3) + '-' + d.slice(3);
+    return d.length <= 10
+      ? d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6)
+      : d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+  var phoneEl = form.querySelector('[name="phone"]');
+  if (phoneEl) {
+    phoneEl.addEventListener('input', function () {
+      var atEnd = phoneEl.selectionStart === phoneEl.value.length;
+      var next = fmtPhone(phoneEl.value);
+      if (next !== phoneEl.value) {
+        phoneEl.value = next;
+        if (atEnd) { try { phoneEl.setSelectionRange(next.length, next.length); } catch (e) {} }
+      }
+    });
+  }
 
   ['name', 'phone', 'gender', 'email', 'affiliation'].forEach(function (n) {
     var el = form.querySelector('[name="' + n + '"]');
