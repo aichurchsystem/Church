@@ -131,9 +131,13 @@
 
   /* 출석 요약 (히어로 안) */
   .att-summary{margin-top:16px; position:relative}
-  .att-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:8px}
-  .att-count{font-size:18px; font-weight:800; letter-spacing:-.01em; color:#fff}
-  .att-pct{font-size:14px; font-weight:700; color:#a1e9cf}
+  .att-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:8px}
+  .att-count{font-size:15px; line-height:1.35; font-weight:800; letter-spacing:-.01em; color:#fff}
+  .att-count .c-att{color:#a1e9cf}
+  .att-count .c-late{color:#ffcf9a}
+  .att-count .c-abs{color:#d7e6e2}
+  .att-count .c-tot{color:rgba(248,244,236,.82); font-weight:700}
+  .att-pct{flex:0 0 auto; font-size:14px; font-weight:700; color:#a1e9cf}
   .att-summary .prog-bar{height:8px}
   .att-btns{display:flex; gap:8px; margin-top:13px}
   .att-btn{
@@ -285,13 +289,12 @@
   #roundTabs{padding-top:14px}
   .att-list{padding:12px 18px 0; display:flex; flex-direction:column; gap:9px}
   .att-row{
-    width:100%; min-height:56px; padding:10px 13px; border-radius:14px;
+    width:100%; padding:10px 11px 11px; border-radius:14px;
     border:1px solid var(--line); background:var(--paper); color:var(--ink);
-    font-family:inherit; text-align:left; display:flex; align-items:center; gap:11px;
-    cursor:pointer; box-shadow:var(--shadow);
-    transition:background .15s, border-color .15s, transform .08s;
+    display:flex; flex-direction:column; gap:8px; box-shadow:var(--shadow);
+    transition:background .15s, border-color .15s;
   }
-  .att-row:active{transform:scale(.985)}
+  .att-head{display:flex; align-items:center; gap:9px; min-width:0; padding:0 2px}
   .att-row .att-av{
     flex:0 0 auto; width:38px; height:38px; border-radius:12px;
     background:var(--mint-soft); color:var(--mint-ink);
@@ -303,7 +306,6 @@
     flex:0 0 20px; text-align:right; font-variant-numeric:tabular-nums;
     font-size:13px; font-weight:800; color:var(--ink-2); letter-spacing:0;
   }
-  .att-row[aria-pressed="true"] .att-no{color:#a1e9cf}
   .att-row .att-id{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px}
   .att-row .att-nm{
     font-size:15.5px; font-weight:700; letter-spacing:-.01em;
@@ -313,23 +315,52 @@
     font-size:12.5px; color:var(--ink-2);
     overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
   }
-  .att-row .att-chk{
-    flex:0 0 auto; width:30px; height:30px; border-radius:50%;
-    border:1.5px solid var(--line); display:grid; place-items:center;
-    color:transparent; font-size:16px; font-weight:800; line-height:1;
+  /* 세 상태 버튼: [출석][지각][결석] — 같은 것을 다시 누르면 해제 */
+  .att-seg{display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+  .att-opt{
+    min-height:42px; padding:0 6px; border-radius:10px; border:1px solid var(--line);
+    background:var(--paper-2); color:var(--ink-2);
+    font-family:inherit; font-size:13.5px; font-weight:700; letter-spacing:-.01em;
+    display:inline-flex; align-items:center; justify-content:center;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+    transition:background .12s, border-color .12s, color .12s, transform .08s;
   }
-  .att-row[aria-pressed="true"]{
+  .att-opt:active{transform:scale(.96)}
+  .att-opt[aria-pressed="true"].s-att{
+    background:linear-gradient(180deg,#bdf4e0,#5ec8aa); border-color:transparent; color:#082a28;
+    box-shadow:0 3px 9px rgba(14,48,50,.22);
+  }
+  .att-opt[aria-pressed="true"].s-late{
+    background:var(--warn); border-color:transparent; color:#fff;
+    box-shadow:0 3px 9px rgba(168,85,23,.24);
+  }
+  .att-opt[aria-pressed="true"].s-abs{
+    background:var(--ink-2); border-color:transparent; color:var(--paper);
+    box-shadow:0 3px 9px rgba(19,38,42,.2);
+  }
+  @media (prefers-color-scheme: dark){
+    .att-opt[aria-pressed="true"].s-late{color:#201208}
+  }
+  .att-row[data-state="출석"]{
     background:linear-gradient(155deg,var(--teal) 0%,var(--teal-2) 100%);
     border-color:var(--mint);
     box-shadow:0 7px 18px rgba(14,48,50,.24);
   }
-  .att-row[aria-pressed="true"] .att-nm{color:#fff}
-  .att-row[aria-pressed="true"] .att-aff{color:rgba(248,244,236,.78)}
-  .att-row[aria-pressed="true"] .att-av{
+  .att-row[data-state="출석"] .att-no{color:#a1e9cf}
+  .att-row[data-state="출석"] .att-nm{color:#fff}
+  .att-row[data-state="출석"] .att-aff{color:rgba(248,244,236,.78)}
+  .att-row[data-state="출석"] .att-av{
     background:linear-gradient(180deg,#bdf4e0,#5ec8aa); color:#082a28; border-color:transparent;
   }
-  .att-row[aria-pressed="true"] .att-chk{
-    background:rgba(161,233,207,.16); border-color:#a1e9cf; color:#a1e9cf;
+  .att-row[data-state="지각"]{border-color:var(--warn); background:var(--warn-soft)}
+  .att-row[data-state="지각"] .att-no{color:var(--warn)}
+  .att-row[data-state="지각"] .att-av{background:var(--warn); color:#fff; border-color:transparent}
+  .att-row[data-state="결석"]{background:var(--paper-2)}
+  .att-row[data-state="결석"] .att-no,
+  .att-row[data-state="결석"] .att-nm{color:var(--ink-2)}
+  .att-row[data-state="결석"] .att-av{background:var(--line); color:var(--ink-2); border-color:transparent}
+  @media (prefers-color-scheme: dark){
+    .att-row[data-state="지각"] .att-av{color:#201208}
   }
   .att-row.is-tap{animation:attTap .22s ease}
   @keyframes attTap{0%{transform:scale(1)}45%{transform:scale(.97)}100%{transform:scale(1)}}
@@ -464,7 +495,7 @@
     <div id="heroAttend" hidden>
       <div class="att-summary">
         <div class="att-top">
-          <b class="att-count" id="attCount">출석 0 / 0명</b>
+          <b class="att-count" id="attCount">출석 0 · 지각 0 · 결석 0 / 0명</b>
           <span class="att-pct" id="attPct">0%</span>
         </div>
         <div class="prog-bar"><div class="prog-fill" id="attFill" style="width:0%"></div></div>
@@ -880,11 +911,17 @@
   }
 
   /* ── 출석부 (이 기기 localStorage) ──
-     키: att|<강의>|<회차>|<접수번호> = "1" */
+     키: att|<강의>|<회차>|<접수번호> = "출석" | "지각" | "결석"
+     예전 값 "1"은 출석으로 읽는다. */
+  var ATT_STATES = ['출석', '지각', '결석'];
   function attKey(title, roundNo, no) { return 'att|' + title + '|' + roundNo + '회차|' + no; }
-  function isAtt(title, roundNo, no) { return lsGet(attKey(title, roundNo, no)) === '1'; }
-  function setAtt(title, roundNo, no, on) {
-    if (on) lsSet(attKey(title, roundNo, no), '1');
+  function attState(title, roundNo, no) {
+    var v = lsGet(attKey(title, roundNo, no));
+    if (v === '1') return '출석';
+    return (v === '출석' || v === '지각' || v === '결석') ? v : '';
+  }
+  function setAtt(title, roundNo, no, state) {
+    if (state) lsSet(attKey(title, roundNo, no), state);
     else lsDel(attKey(title, roundNo, no));
   }
   function roundHasDate(title) { return !!title && title.indexOf(DATES_FOR) > -1; }
@@ -924,15 +961,23 @@
     var rows = lec.rows || [];
     var title = lec.title || '강의 명부';
 
-    var n = 0;
-    rows.forEach(function (r) { if (isAtt(title, round, r.no)) n++; });
-    var pct = rows.length ? Math.round((n / rows.length) * 100) : 0;
+    var counts = { '출석': 0, '지각': 0, '결석': 0 };
+    var marked = 0;
+    rows.forEach(function (r) {
+      var st = attState(title, round, r.no);
+      if (st) { counts[st]++; marked++; }
+    });
+    var pct = rows.length ? Math.round((counts['출석'] / rows.length) * 100) : 0;
 
-    document.getElementById('attCount').textContent = '출석 ' + n + ' / ' + rows.length + '명';
+    document.getElementById('attCount').innerHTML =
+      '<span class="c-att">출석 ' + counts['출석'] + '</span> · ' +
+      '<span class="c-late">지각 ' + counts['지각'] + '</span> · ' +
+      '<span class="c-abs">결석 ' + counts['결석'] + '</span>' +
+      '<span class="c-tot"> / ' + rows.length + '명</span>';
     document.getElementById('attPct').textContent = pct + '%';
     document.getElementById('attFill').style.width = pct + '%';
-    document.getElementById('attAll').disabled = !rows.length || n === rows.length;
-    document.getElementById('attNone').disabled = !n;
+    document.getElementById('attAll').disabled = !rows.length || counts['출석'] === rows.length;
+    document.getElementById('attNone').disabled = !marked;
 
     var box = document.getElementById('attList');
     box.innerHTML = '';
@@ -942,11 +987,15 @@
     }
 
     rows.forEach(function (r, idx) {
-      var on = isAtt(title, round, r.no);
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'att-row';
-      b.setAttribute('aria-pressed', String(on));
+      var st = attState(title, round, r.no);
+      var row = document.createElement('div');
+      row.className = 'att-row';
+      row.setAttribute('data-state', st || 'none');
+      row.setAttribute('role', 'group');
+      row.setAttribute('aria-label', (r.name || '') + ' 출석 상태');
+
+      var head = document.createElement('div');
+      head.className = 'att-head';
 
       var noEl = document.createElement('span');
       noEl.className = 'att-no';
@@ -971,29 +1020,35 @@
         idc.appendChild(af);
       }
 
-      var chk = document.createElement('span');
-      chk.className = 'att-chk';
-      chk.setAttribute('aria-hidden', 'true');
-      chk.textContent = '✓';
+      head.appendChild(noEl);
+      head.appendChild(av);
+      head.appendChild(idc);
 
-      b.appendChild(noEl);
-      b.appendChild(av);
-      b.appendChild(idc);
-      b.appendChild(chk);
-
-      b.addEventListener('click', function () {
-        var want = !isAtt(title, round, r.no);
-        setAtt(title, round, r.no, want);
-        drawAtt();
-        var again = box.children[idx];
-        if (again && again.classList) {
-          again.classList.add('is-tap');
-          setTimeout(function () { if (again && again.classList) again.classList.remove('is-tap'); }, 240);
-        }
-        if (navigator.vibrate) { try { navigator.vibrate(10); } catch (e) {} }
+      var seg = document.createElement('div');
+      seg.className = 'att-seg';
+      ATT_STATES.forEach(function (label) {
+        var opt = document.createElement('button');
+        opt.type = 'button';
+        opt.className = 'att-opt ' + (label === '출석' ? 's-att' : (label === '지각' ? 's-late' : 's-abs'));
+        opt.setAttribute('aria-pressed', String(st === label));
+        opt.textContent = label;
+        opt.addEventListener('click', function () {
+          var next = attState(title, round, r.no) === label ? '' : label;
+          setAtt(title, round, r.no, next);
+          drawAtt();
+          var again = box.children[idx];
+          if (again && again.classList) {
+            again.classList.add('is-tap');
+            setTimeout(function () { if (again && again.classList) again.classList.remove('is-tap'); }, 240);
+          }
+          if (navigator.vibrate) { try { navigator.vibrate(10); } catch (e) {} }
+        });
+        seg.appendChild(opt);
       });
 
-      box.appendChild(b);
+      row.appendChild(head);
+      row.appendChild(seg);
+      box.appendChild(row);
     });
   }
 
@@ -1195,7 +1250,7 @@
     var lec = current();
     var rows = lec.rows || [];
     var title = lec.title || '강의 명부';
-    rows.forEach(function (r) { setAtt(title, round, r.no, true); });
+    rows.forEach(function (r) { setAtt(title, round, r.no, '출석'); });
     drawAtt();
   });
   document.getElementById('attNone').addEventListener('click', function () {
@@ -1203,10 +1258,10 @@
     var rows = lec.rows || [];
     var title = lec.title || '강의 명부';
     var n = 0;
-    rows.forEach(function (r) { if (isAtt(title, round, r.no)) n++; });
+    rows.forEach(function (r) { if (attState(title, round, r.no)) n++; });
     if (!n) return;
-    if (!window.confirm(round + '회차 출석을 모두 해제할까요?')) return;
-    rows.forEach(function (r) { setAtt(title, round, r.no, false); });
+    if (!window.confirm(round + '회차 출석 기록을 모두 지울까요?')) return;
+    rows.forEach(function (r) { setAtt(title, round, r.no, ''); });
     drawAtt();
   });
 
