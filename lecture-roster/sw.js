@@ -7,7 +7,7 @@
    · Apps Script 요청(다른 출처)은 손대지 않는다.
    · 내용을 바꾸면 아래 VERSION 을 올리면 옛 캐시가 지워집니다.
    ──────────────────────────────────────────────────────────────── */
-var VERSION = 'lecture-roster-v12';
+var VERSION = 'lecture-roster-v13';
 
 var SHELL = [
   './',

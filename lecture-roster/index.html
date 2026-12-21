@@ -380,46 +380,51 @@
     border:1px dashed var(--line); border-radius:16px;
   }
 
-  /* ── 출석부 ─────────────────────────────────────── */
+  /* ── 출석부: 한 줄에 [작은 사진][번호·이름·소속][출석][지각][결석] ── */
   #roundTabs{padding-top:14px}
-  .att-list{padding:12px 18px 0; display:flex; flex-direction:column; gap:9px}
+  .att-list{padding:10px 12px 0; display:flex; flex-direction:column; gap:6px}
   .att-row{
-    width:100%; padding:10px 11px 11px; border-radius:14px;
+    width:100%; min-height:54px; padding:6px 8px; border-radius:12px;
     border:1px solid var(--line); background:var(--paper); color:var(--ink);
-    display:flex; flex-direction:column; gap:8px; box-shadow:var(--shadow);
+    display:flex; align-items:center; gap:7px; box-shadow:var(--shadow);
     transition:background .15s, border-color .15s;
   }
-  .att-head{display:flex; align-items:center; gap:9px; min-width:0; padding:0 2px}
   .att-row .att-av{
-    flex:0 0 auto; width:38px; height:38px; border-radius:12px;
+    position:relative;
+    flex:0 0 auto; width:36px; height:36px; border-radius:9px; overflow:hidden;
     background:var(--mint-soft); color:var(--mint-ink);
     border:1px solid rgba(95,199,170,.35);
     display:grid; place-items:center;
     font-family:Hahmlet,Pretendard,serif; font-size:15px; font-weight:700;
   }
-  .att-row .att-no{
-    flex:0 0 20px; text-align:right; font-variant-numeric:tabular-nums;
-    font-size:13px; font-weight:800; color:var(--ink-2); letter-spacing:0;
+  .att-row .att-av img{
+    position:absolute; inset:0; display:block; width:100%; height:100%;
+    object-fit:cover; object-position:center top; background:#fff;
   }
-  .att-row .att-id{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px}
+  .att-row .att-id{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:0}
   .att-row .att-nm{
-    font-size:15.5px; font-weight:700; letter-spacing:-.01em;
+    display:block; font-size:14.5px; line-height:1.25; font-weight:700; letter-spacing:-.01em;
     overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .att-row .att-no{
+    display:inline-block; margin-right:4px; font-variant-numeric:tabular-nums;
+    font-size:11px; font-weight:700; color:var(--ink-2); letter-spacing:0; vertical-align:1px;
   }
   .att-row .att-aff{
-    font-size:12.5px; color:var(--ink-2);
+    display:block; font-size:11.5px; line-height:1.3; color:var(--ink-2);
     overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
   }
-  /* 세 상태 버튼: [출석][지각][결석] — 같은 것을 다시 누르면 해제 */
-  .att-seg{display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+  /* 세 상태 버튼: [출석][지각][결석] 한 줄에 — 같은 것을 다시 누르면 해제 */
+  .att-seg{flex:0 0 auto; display:flex; gap:3px}
   .att-opt{
-    min-height:42px; padding:0 6px; border-radius:10px; border:1px solid var(--line);
+    min-width:41px; min-height:40px; padding:0 5px; border-radius:9px; border:1px solid var(--line);
     background:var(--paper-2); color:var(--ink-2);
-    font-family:inherit; font-size:13.5px; font-weight:700; letter-spacing:-.01em;
+    font-family:inherit; font-size:12.5px; font-weight:700; letter-spacing:-.03em; white-space:nowrap;
     display:inline-flex; align-items:center; justify-content:center;
     cursor:pointer; -webkit-tap-highlight-color:transparent;
     transition:background .12s, border-color .12s, color .12s, transform .08s;
   }
+  .att-opt:focus-visible{outline:2px solid var(--mint); outline-offset:1px}
   .att-opt:active{transform:scale(.96)}
   .att-opt[aria-pressed="true"].s-att{
     background:linear-gradient(180deg,#bdf4e0,#5ec8aa); border-color:transparent; color:#082a28;
@@ -447,6 +452,7 @@
   .att-row[data-state="출석"] .att-av{
     background:linear-gradient(180deg,#bdf4e0,#5ec8aa); color:#082a28; border-color:transparent;
   }
+  .att-row[data-state="출석"] .att-opt[aria-pressed="false"]{background:rgba(255,255,255,.1); border-color:rgba(248,244,236,.3); color:rgba(248,244,236,.86)}
   .att-row[data-state="지각"]{border-color:var(--warn); background:var(--warn-soft)}
   .att-row[data-state="지각"] .att-no{color:var(--warn)}
   .att-row[data-state="지각"] .att-av{background:var(--warn); color:#fff; border-color:transparent}
@@ -460,7 +466,9 @@
   .att-row.is-tap{animation:attTap .22s ease}
   @keyframes attTap{0%{transform:scale(1)}45%{transform:scale(.97)}100%{transform:scale(1)}}
   @media (min-width:720px){
-    .att-list{padding-left:26px; padding-right:26px}
+    .att-list{padding-left:26px; padding-right:26px; gap:8px}
+    .att-row{padding:7px 10px; gap:10px}
+    .att-opt{min-width:52px; font-size:13px}
   }
 
   /* ── 잠금 화면 (처음 한 번) ─────────────────────── */
@@ -827,6 +835,7 @@
         if (d && d.ok && d.dataUrl) {
           photoCacheSet(d.photoId || id, d.dataUrl);
           drawList();
+          if (view === 'attend') drawAtt();
         }
         next();
       }).catch(function () {
@@ -1625,24 +1634,32 @@
       row.setAttribute('role', 'group');
       row.setAttribute('aria-label', (r.name || '') + ' 출석 상태');
 
-      var head = document.createElement('div');
-      head.className = 'att-head';
-
-      var noEl = document.createElement('span');
-      noEl.className = 'att-no';
-      noEl.setAttribute('aria-hidden', 'true');
-      noEl.textContent = String(idx + 1);
-
+      /* 작은 사진(36px) — 있으면 사진, 없으면 이름 첫 글자. 표시 전용 */
       var av = document.createElement('span');
       av.className = 'att-av';
       av.setAttribute('aria-hidden', 'true');
-      av.textContent = (r.name || '?').trim().slice(0, 1);
+      var pdata = photoCacheGet(r.photoId);
+      if (pdata) {
+        var avImg = document.createElement('img');
+        avImg.src = pdata;
+        avImg.alt = '';
+        avImg.loading = 'lazy';
+        avImg.decoding = 'async';
+        av.appendChild(avImg);
+      } else {
+        av.textContent = (r.name || '?').trim().slice(0, 1);
+      }
 
       var idc = document.createElement('span');
       idc.className = 'att-id';
       var nm = document.createElement('span');
       nm.className = 'att-nm';
-      nm.textContent = r.name || '(이름 없음)';
+      var noEl = document.createElement('span');
+      noEl.className = 'att-no';
+      noEl.setAttribute('aria-hidden', 'true');
+      noEl.textContent = String(idx + 1);
+      nm.appendChild(noEl);
+      nm.appendChild(document.createTextNode(r.name || '(이름 없음)'));
       idc.appendChild(nm);
       if (r.aff) {
         var af = document.createElement('span');
@@ -1650,10 +1667,6 @@
         af.textContent = r.aff;
         idc.appendChild(af);
       }
-
-      head.appendChild(noEl);
-      head.appendChild(av);
-      head.appendChild(idc);
 
       var seg = document.createElement('div');
       seg.className = 'att-seg';
@@ -1677,7 +1690,8 @@
         seg.appendChild(opt);
       });
 
-      row.appendChild(head);
+      row.appendChild(av);
+      row.appendChild(idc);
       row.appendChild(seg);
       box.appendChild(row);
     });
