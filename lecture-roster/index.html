@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11223a">
+<meta name="robots" content="noindex,nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="강의 명부">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="강의 신청 명부와 회차별 출석부">
+<title>강의 명부</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  /* ── 글꼴 (이 앱 안에 담아 둔 파일) ── */
+  @font-face{
+    font-family:'Pretendard'; font-style:normal; font-weight:45 930; font-display:swap;
+    src:url('fonts/Pretendard.woff2') format('woff2');
+  }
+  @font-face{
+    font-family:'Hahmlet'; font-style:normal; font-weight:700; font-display:swap;
+    src:url('fonts/Hahmlet-700.woff2') format('woff2');
+  }
+
+  /*
+   * Three things this page could be:
+   * 1. A deep-navy leather-bound seminary attendance ledger with antique brass-gold clasps and warm parchment pages.
+   * 2. A warm linen-and-walnut conference registration desk with printed name badges.
+   * 3. A dark slate lecture-hall lectern with amber reading light.
+   *
+   * Chosen: (1) Deep-navy seminary attendance ledger (#0f1d32 hero, #c99a3b antique brass gold)
+   * paired with warm parchment ground (#f6f2ea) in light mode and deep walnut-navy (#101622) in dark mode.
+   */
+  :root{
+    --bg:#f6f2ea; --paper:#fffdf9; --paper-2:#f0ebe0; --ink:#171c26; --ink-2:#5f6470; --line:#e3dccf;
+    --navy:#11223a; --navy-2:#1a3152; --gold:#c99a3b; --gold-soft:#f6ebd2; --gold-ink:#7c5a12;
+    --ok:#196f48; --ok-soft:#e2f3ea; --warn:#a85517; --warn-soft:#fcecd9;
+    --shadow:0 8px 24px rgba(17,34,58,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d131f; --paper:#151d2c; --paper-2:#1c2638; --ink:#f2eee6; --ink-2:#9ba3b4; --line:#273247;
+      --navy:#0b1526; --navy-2:#14243e; --gold:#e2b75b; --gold-soft:#342a15; --gold-ink:#f2cf7e;
+      --ok:#6dd39e; --ok-soft:#143123; --warn:#eb9f5b; --warn-soft:#352212;
+      --shadow:0 10px 28px rgba(0,0,0,.32);
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,system-ui,sans-serif;
+    padding:0 0 calc(36px + env(safe-area-inset-bottom));
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:960px; margin:0 auto}
+
+  /* Hero Ledger Cover */
+  .hero{
+    position:relative; overflow:hidden;
+    background:linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%);
+    color:#f8f4ec; padding:22px 18px 20px;
+    border-bottom:2px solid rgba(201,154,59,.45);
+  }
+  .hero::before{
+    content:""; position:absolute; right:-48px; top:-54px; width:210px; height:210px; border-radius:50%;
+    background:radial-gradient(circle, rgba(201,154,59,.22) 0%, rgba(201,154,59,0) 70%);
+    pointer-events:none;
+  }
+  .hero-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; position:relative}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .emblem{
+    flex:0 0 auto; width:40px; height:40px; border-radius:12px;
+    background:rgba(201,154,59,.14); border:1px solid rgba(201,154,59,.45);
+    display:grid; place-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:11px; font-weight:600; color:#e7c87d; letter-spacing:.02em;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:#5fe09b; box-shadow:0 0 0 3px rgba(95,224,155,.22)}
+  .dot.cached{background:#f0a85b; box-shadow:0 0 0 3px rgba(240,168,91,.22)}
+  h1{
+    margin:3px 0 0; font-family:Hahmlet,Pretendard,serif;
+    font-size:21px; font-weight:700; letter-spacing:-.02em; line-height:1.25;
+  }
+  .sub{margin:4px 0 0; font-size:12px; color:rgba(248,244,236,.72)}
+  .refresh-btn{
+    flex:0 0 auto; min-width:44px; height:44px; padding:0 12px; border-radius:12px;
+    border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08);
+    color:#f8f4ec; font-size:12px; font-weight:600; display:inline-flex; align-items:center; gap:5px;
+    cursor:pointer; font-family:inherit;
+  }
+  .refresh-btn:active{transform:scale(.97); background:rgba(255,255,255,.14)}
+  .refresh-btn:disabled{opacity:.55}
+
+  /* 보기 전환 — 명부 / 출석 */
+  .view-switch{
+    position:relative; display:grid; grid-template-columns:1fr 1fr; gap:4px;
+    margin-top:14px; padding:4px; border-radius:14px;
+    background:rgba(255,255,255,.08); border:1px solid rgba(201,154,59,.28);
+  }
+  .vs-btn{
+    min-height:44px; border:0; border-radius:10px; background:transparent;
+    color:rgba(248,244,236,.84); font-family:inherit; font-size:14px; font-weight:700;
+    letter-spacing:.01em; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    cursor:pointer;
+  }
+  .vs-btn[aria-selected="true"]{
+    background:linear-gradient(180deg,#f2cf7e,#c99a3b); color:#11223a;
+    box-shadow:0 3px 10px rgba(0,0,0,.22);
+  }
+  .vs-btn:active{transform:scale(.98)}
+
+  /* KPI Strip inside Hero */
+  .kpis{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px; position:relative;
+  }
+  .kpi{
+    background:rgba(255,255,255,.07); border:1px solid rgba(201,154,59,.28);
+    border-radius:14px; padding:11px 11px 10px; backdrop-filter:blur(6px);
+  }
+  .kpi span{display:block; font-size:11px; color:rgba(248,244,236,.72)}
+  .kpi b{display:block; margin-top:3px; font-size:18px; font-weight:700; letter-spacing:-.02em; color:#fff}
+  .kpi.gold b{color:#f2cf7e}
+
+  .prog-wrap{margin-top:12px; position:relative}
+  .prog-meta{display:flex; justify-content:space-between; font-size:11px; color:rgba(248,244,236,.78); margin-bottom:5px}
+  .prog-bar{height:6px; border-radius:999px; background:rgba(255,255,255,.12); overflow:hidden}
+  .prog-fill{height:100%; border-radius:999px; background:linear-gradient(90deg, #c99a3b, #f2cf7e); transition:width .3s ease}
+
+  /* 출석 요약 (히어로 안) */
+  .att-summary{margin-top:16px; position:relative}
+  .att-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:8px}
+  .att-count{font-size:18px; font-weight:800; letter-spacing:-.01em; color:#fff}
+  .att-pct{font-size:14px; font-weight:700; color:#f2cf7e}
+  .att-summary .prog-bar{height:8px}
+  .att-btns{display:flex; gap:8px; margin-top:13px}
+  .att-btn{
+    flex:1 1 0; min-height:44px; padding:0 10px; border-radius:12px;
+    border:1px solid rgba(201,154,59,.5); background:rgba(255,255,255,.08);
+    color:#f8f4ec; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer;
+  }
+  .att-btn.gold{background:linear-gradient(180deg,#f2cf7e,#c99a3b); border-color:transparent; color:#11223a}
+  .att-btn:active{transform:scale(.98)}
+  .att-btn:disabled{opacity:.45; cursor:default}
+
+  /* 홈 화면에 추가 (설치 가능할 때만 보인다) */
+  .install-btn{
+    width:100%; min-height:44px; margin-top:12px; padding:0 14px; border:0; border-radius:12px;
+    background:linear-gradient(180deg,#f2cf7e,#c99a3b); color:#11223a;
+    font-family:inherit; font-size:13.5px; font-weight:800;
+    display:flex; align-items:center; justify-content:center; gap:7px; cursor:pointer;
+    box-shadow:0 5px 14px rgba(0,0,0,.2); position:relative;
+  }
+  .install-btn:active{transform:scale(.98)}
+
+  /* Lecture Tabs */
+  .tabs{display:flex; gap:8px; overflow-x:auto; padding:14px 18px 2px; scrollbar-width:none; min-width:0}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto; min-height:44px; padding:10px 15px; border-radius:999px;
+    border:1px solid var(--line); background:var(--paper); color:var(--ink-2);
+    font-size:13px; font-weight:600; white-space:nowrap; cursor:pointer; font-family:inherit;
+  }
+  .tab[aria-selected="true"]{
+    background:var(--navy); border-color:var(--navy); color:#f8f4ec;
+    box-shadow:0 4px 12px rgba(17,34,58,.18);
+  }
+  .tab .tab-date{font-size:11px; font-weight:600; opacity:.78; margin-left:2px}
+
+  /* Controls */
+  .controls{padding:14px 18px 6px}
+  .bar{display:flex; gap:8px; min-width:0}
+  .search-box{position:relative; flex:1 1 auto; min-width:0}
+  .search-ico{
+    position:absolute; left:13px; top:50%; transform:translateY(-50%);
+    width:16px; height:16px; color:var(--ink-2); pointer-events:none;
+  }
+  .search{
+    width:100%; height:44px; padding:0 14px 0 38px; border-radius:12px;
+    border:1px solid var(--line); background:var(--paper); color:var(--ink); font-size:15px;
+    box-shadow:var(--shadow);
+  }
+  .search:focus{outline:2px solid var(--gold); outline-offset:1px}
+  .dl{
+    flex:0 0 auto; height:44px; padding:0 14px; border-radius:12px;
+    border:1px solid var(--line); background:var(--paper); color:var(--ink);
+    font-size:13px; font-weight:600; display:inline-flex; align-items:center; gap:6px;
+    box-shadow:var(--shadow); cursor:pointer;
+  }
+  .dl:active{transform:scale(.97)}
+
+  .filters{display:flex; gap:7px; margin-top:10px; overflow-x:auto; scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .pill{
+    flex:0 0 auto; min-height:36px; padding:6px 13px; border-radius:999px;
+    border:1px solid var(--line); background:var(--paper-2); color:var(--ink-2);
+    font-size:12px; font-weight:600; cursor:pointer;
+  }
+  .pill[aria-pressed="true"]{
+    background:var(--gold-soft); border-color:var(--gold); color:var(--gold-ink);
+  }
+
+  .note{
+    margin:8px 18px 0; padding:10px 13px; border-radius:12px;
+    background:var(--warn-soft); color:var(--warn); font-size:12px; font-weight:600;
+  }
+
+  /* Registrant Cards */
+  .list{
+    padding:10px 18px 0;
+    display:grid; grid-template-columns:1fr; gap:10px;
+  }
+  @media (min-width:720px){
+    .hero{padding:26px 26px 22px; border-radius:0 0 22px 22px}
+    .tabs,.controls,.list{padding-left:26px; padding-right:26px}
+    .note{margin-left:26px; margin-right:26px}
+    .list{grid-template-columns:repeat(2,1fr); gap:12px}
+  }
+
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:16px;
+    padding:14px 15px; box-shadow:var(--shadow);
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .card-head{display:flex; align-items:center; gap:11px; min-width:0}
+  .avatar{
+    flex:0 0 auto; width:42px; height:42px; border-radius:13px;
+    background:var(--gold-soft); color:var(--gold-ink);
+    border:1px solid rgba(201,154,59,.35);
+    display:grid; place-items:center;
+    font-family:Hahmlet,Pretendard,serif; font-size:16px; font-weight:700;
+  }
+  .avatar.paid{background:var(--ok-soft); color:var(--ok); border-color:rgba(25,111,72,.22)}
+  .id-col{flex:1 1 auto; min-width:0}
+  .name-row{display:flex; align-items:center; gap:6px; min-width:0}
+  .nm{font-size:16px; font-weight:700; letter-spacing:-.01em}
+  .gd{
+    font-size:11px; font-weight:600; padding:2px 7px; border-radius:999px;
+    background:var(--paper-2); color:var(--ink-2);
+  }
+  .aff{
+    margin-top:2px; font-size:13px; color:var(--ink-2);
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+
+  .seal{
+    flex:0 0 auto; min-height:44px; padding:0 13px; border-radius:12px; border:1px solid transparent;
+    font-size:12px; font-weight:700; display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-family:inherit;
+  }
+  .seal:active{transform:scale(.96)}
+  .seal.paid{background:var(--ok-soft); color:var(--ok); border-color:rgba(25,111,72,.22)}
+  .seal.npaid{background:var(--warn-soft); color:var(--warn); border-color:rgba(168,85,23,.22)}
+
+  .grid-info{
+    display:grid; grid-template-columns:1fr 1fr; gap:7px 12px;
+    padding-top:9px; border-top:1px dashed var(--line); font-size:12.5px;
+  }
+  .info-item{min-width:0}
+  .info-item label{display:block; font-size:10.5px; color:var(--ink-2); margin-bottom:1px}
+  .info-item span,.info-item a{
+    display:block; color:var(--ink); text-decoration:none; font-weight:500;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .info-item a{color:var(--gold-ink)}
+  @media (prefers-color-scheme: dark){ .info-item a{color:var(--gold)} }
+
+  .card-foot{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    font-size:11px; color:var(--ink-2);
+  }
+  .memo{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .empty{
+    grid-column:1/-1; padding:42px 18px; text-align:center;
+    color:var(--ink-2); font-size:14px; background:var(--paper);
+    border:1px dashed var(--line); border-radius:16px;
+  }
+
+  /* ── 출석부 ─────────────────────────────────────── */
+  #roundTabs{padding-top:14px}
+  .att-list{padding:12px 18px 0; display:flex; flex-direction:column; gap:9px}
+  .att-row{
+    width:100%; min-height:56px; padding:10px 13px; border-radius:14px;
+    border:1px solid var(--line); background:var(--paper); color:var(--ink);
+    font-family:inherit; text-align:left; display:flex; align-items:center; gap:11px;
+    cursor:pointer; box-shadow:var(--shadow);
+    transition:background .15s, border-color .15s, transform .08s;
+  }
+  .att-row:active{transform:scale(.985)}
+  .att-row .att-av{
+    flex:0 0 auto; width:38px; height:38px; border-radius:12px;
+    background:var(--gold-soft); color:var(--gold-ink);
+    border:1px solid rgba(201,154,59,.35);
+    display:grid; place-items:center;
+    font-family:Hahmlet,Pretendard,serif; font-size:15px; font-weight:700;
+  }
+  .att-row .att-id{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px}
+  .att-row .att-nm{
+    font-size:15.5px; font-weight:700; letter-spacing:-.01em;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .att-row .att-aff{
+    font-size:12.5px; color:var(--ink-2);
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .att-row .att-chk{
+    flex:0 0 auto; width:30px; height:30px; border-radius:50%;
+    border:1.5px solid var(--line); display:grid; place-items:center;
+    color:transparent; font-size:16px; font-weight:800; line-height:1;
+  }
+  .att-row[aria-pressed="true"]{
+    background:linear-gradient(155deg,var(--navy) 0%,var(--navy-2) 100%);
+    border-color:var(--gold);
+    box-shadow:0 7px 18px rgba(17,34,58,.24);
+  }
+  .att-row[aria-pressed="true"] .att-nm{color:#fff}
+  .att-row[aria-pressed="true"] .att-aff{color:rgba(248,244,236,.78)}
+  .att-row[aria-pressed="true"] .att-av{
+    background:linear-gradient(180deg,#f2cf7e,#c99a3b); color:#11223a; border-color:transparent;
+  }
+  .att-row[aria-pressed="true"] .att-chk{
+    background:rgba(242,207,126,.16); border-color:#f2cf7e; color:#f2cf7e;
+  }
+  .att-row.is-tap{animation:attTap .22s ease}
+  @keyframes attTap{0%{transform:scale(1)}45%{transform:scale(.97)}100%{transform:scale(1)}}
+  @media (min-width:720px){
+    .att-list{padding-left:26px; padding-right:26px}
+  }
+
+  /* ── 잠금 화면 (처음 한 번) ─────────────────────── */
+  .lock{
+    position:fixed; inset:0; z-index:9000; display:flex; align-items:flex-start; justify-content:center;
+    overflow-y:auto; padding:calc(28px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));
+    background:radial-gradient(120% 70% at 50% 0%, #1d3557 0%, #11223a 45%, #0b1628 100%);
+    -webkit-overflow-scrolling:touch;
+  }
+  .lock-card{
+    width:100%; max-width:380px; margin:auto 0; padding:26px 22px 22px; border-radius:20px;
+    background:linear-gradient(165deg, rgba(255,255,255,.075), rgba(255,255,255,.02));
+    border:1px solid rgba(201,154,59,.42);
+    box-shadow:0 28px 70px -28px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.07);
+    color:#f8f4ec; text-align:center;
+  }
+  .lock-emblem{
+    width:56px; height:56px; margin:0 auto 12px; border-radius:16px;
+    background:rgba(201,154,59,.14); border:1px solid rgba(201,154,59,.5);
+    display:grid; place-items:center;
+  }
+  .lock-eyebrow{font-size:11px; font-weight:700; color:#e7c87d; letter-spacing:.08em}
+  .lock-title{margin:4px 0 0; font-family:Hahmlet,Pretendard,serif; font-size:24px; font-weight:700; color:#fff9ec; letter-spacing:-.01em}
+  .lock-lead{margin:9px 0 0; font-size:12.5px; line-height:1.6; color:rgba(248,244,236,.74)}
+  .lock-form{margin-top:18px; display:grid; gap:8px; text-align:left}
+  .lock-form label{font-size:12.5px; font-weight:700; color:#eadcc0}
+  .lock-hint{margin:0; font-size:11.5px; line-height:1.55; color:rgba(248,244,236,.66)}
+  .lock-form input{
+    width:100%; min-height:48px; border-radius:11px; border:1px solid rgba(201,154,59,.42);
+    background:rgba(0,0,0,.32); color:#fbf5e6; font-family:inherit; font-size:16px; padding:11px 13px;
+  }
+  .lock-form input:focus{outline:2px solid rgba(201,154,59,.65); outline-offset:1px}
+  .lock-form input::placeholder{color:rgba(248,244,236,.4)}
+  .lock-err{
+    margin:2px 0 0; font-size:13px; font-weight:700; line-height:1.5; color:#fff;
+    background:rgba(168,66,47,.62); border:1px solid rgba(242,183,169,.55); border-radius:9px; padding:9px 11px;
+  }
+  .lock-btn{
+    min-height:48px; margin-top:4px; border:0; border-radius:11px;
+    background:linear-gradient(180deg,#f2cf7e,#c99a3b); color:#11223a;
+    font-family:inherit; font-size:15px; font-weight:800; cursor:pointer;
+  }
+  .lock-btn:active{transform:translateY(1px)}
+  .lock-btn:disabled{opacity:.6}
+  .lock-card.is-shake{animation:lockShake .36s ease}
+  @keyframes lockShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+</style>
+</head>
+<body>
+
+<!-- 처음 한 번만 여는 잠금 화면: 비밀번호 → (키가 없으면) 서버 키 -->
+<div class="lock" id="lock" hidden>
+  <div class="lock-card" id="lockCard">
+    <div class="lock-emblem" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f2cf7e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        <path d="M12 6v6M9.5 8.5h5"/>
+      </svg>
+    </div>
+    <p class="lock-eyebrow">강의 신청 명부</p>
+    <h2 class="lock-title">강의 명부</h2>
+    <p class="lock-lead" id="lockLead">관리자 비밀번호를 넣어 주세요.</p>
+
+    <form class="lock-form" id="pwForm" autocomplete="off">
+      <label for="pwInput">관리자 비밀번호</label>
+      <input id="pwInput" type="password" inputmode="text" autocomplete="current-password" placeholder="비밀번호" spellcheck="false">
+      <p class="lock-err" id="pwErr" role="alert" hidden></p>
+      <button class="lock-btn" type="submit">열기</button>
+    </form>
+
+    <form class="lock-form" id="keyForm" hidden autocomplete="off">
+      <label for="keyInput">서버 키 32자리</label>
+      <p class="lock-hint">처음 한 번만 넣습니다. 이 기기에만 저장되고 화면에 다시 보이지 않습니다.</p>
+      <input id="keyInput" type="password" autocomplete="off" autocapitalize="off" placeholder="서버 키 32자리" spellcheck="false">
+      <p class="lock-err" id="keyErr" role="alert" hidden></p>
+      <button class="lock-btn" type="submit" id="keySubmit">확인하고 열기</button>
+    </form>
+  </div>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <section class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f2cf7e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            <path d="M12 6v6M9.5 8.5h5"/>
+          </svg>
+        </div>
+        <div style="min-width:0">
+          <div class="eyebrow"><span class="dot" id="liveDot"></span><span id="liveText">강의 신청 명부</span></div>
+          <h1 id="heroTitle">강의 명부</h1>
+          <p class="sub" id="sub">신청자 명단을 불러오는 중입니다.</p>
+        </div>
+      </div>
+      <button class="refresh-btn" id="refreshBtn" type="button" aria-label="새로고침">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
+        </svg>
+        새로고침
+      </button>
+    </div>
+
+    <div class="view-switch" role="tablist" aria-label="보기 전환">
+      <button class="vs-btn" id="vsRoster" type="button" role="tab" aria-selected="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/>
+        </svg>
+        명부
+      </button>
+      <button class="vs-btn" id="vsAttend" type="button" role="tab" aria-selected="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/>
+        </svg>
+        출석
+      </button>
+    </div>
+
+    <div id="heroRoster">
+      <div class="kpis">
+        <div class="kpi"><span>총 신청</span><b id="sCount">–</b></div>
+        <div class="kpi"><span>회비 납부</span><b id="sPaid">–</b></div>
+        <div class="kpi gold"><span>납부 합계</span><b id="sMoney">–</b></div>
+      </div>
+
+      <div class="prog-wrap">
+        <div class="prog-meta"><span>회비 납부 현황</span><span id="progLabel">0%</span></div>
+        <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div id="heroAttend" hidden>
+      <div class="att-summary">
+        <div class="att-top">
+          <b class="att-count" id="attCount">출석 0 / 0명</b>
+          <span class="att-pct" id="attPct">0%</span>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="attFill" style="width:0%"></div></div>
+        <div class="att-btns">
+          <button class="att-btn gold" id="attAll" type="button">전체 출석</button>
+          <button class="att-btn" id="attNone" type="button">전체 해제</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="install-btn" id="installBtn" type="button" hidden>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
+      </svg>
+      홈 화면에 추가
+    </button>
+  </section>
+
+  <div id="viewRoster">
+    <div class="tabs" id="tabs" role="tablist" hidden></div>
+
+    <div class="controls">
+      <div class="bar">
+        <div class="search-box">
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input class="search" id="q" type="search" placeholder="이름·소속·연락처·이메일 찾기" autocomplete="off">
+        </div>
+        <button class="dl" id="dl" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          명단 저장
+        </button>
+      </div>
+
+      <div class="filters" role="group" aria-label="납부 상태 걸러보기">
+        <button class="pill" type="button" data-f="all" aria-pressed="true">전체</button>
+        <button class="pill" type="button" data-f="paid" aria-pressed="false">회비 납부</button>
+        <button class="pill" type="button" data-f="unpaid" aria-pressed="false">미납</button>
+      </div>
+    </div>
+
+    <div class="note" id="note" hidden></div>
+    <div class="list" id="list"></div>
+  </div>
+
+  <div id="viewAttend" hidden>
+    <div class="tabs" id="attLecTabs" role="tablist" hidden></div>
+    <div class="tabs" id="roundTabs" role="tablist" aria-label="회차 선택"></div>
+    <div class="att-list" id="attList"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── 설정 ─────────────────────────────────────────────────
+     목회 스토어(store/assets/js/config.js)와 같은 Apps Script 웹앱 주소.
+     관리자 키(32자리)는 코드에 넣지 않는다 — 기기 localStorage 'mj_adm_key'에만 있다. */
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwwDuv6FR03aUWF9qBEfRSUnidnydrZHoNF0lobUxXw4JIfObZLTBjwfjWq08um0nApBQ/exec';
+  var PW = 'Church0515';
+  var KEY_STORE = 'mj_adm_key';
+  var CACHE_KEY = 'lecture_roster_cache_v1';
+  var HEAD = ['no', 'when', 'lecture', 'name', 'gender', 'phone', 'email', 'aff', 'payer', 'amount', 'paid', 'memo'];
+  var ROUNDS = [
+    { n: 1, date: '12/21(월)' },
+    { n: 2, date: '12/28(월)' },
+    { n: 3, date: '1/7(목)' },
+    { n: 4, date: '1/11(월)' },
+    { n: 5, date: '1/21(목)' }
+  ];
+  var DATES_FOR = '제11차';   /* 위 회차 날짜는 제11차 조직신학 강의 기준 */
+
+  var state = { lectures: [], total: 0, cached: false, error: '' };
+  var sel = 0;
+  var q = '';
+  var filter = 'all';
+  var view = 'roster';        /* 'roster' | 'attend' */
+  var round = 1;
+  var unlocked = false;
+  var deferredPrompt = null;
+
+  /* ── 저장소 도우미 ── */
+  function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function readKey() { return lsGet(KEY_STORE).trim(); }
+  function saveKey(v) { lsSet(KEY_STORE, v); }
+
+  /* ── Apps Script 직접 호출 (스토어 orders-admin.js의 api()와 같은 방식) ── */
+  function api(payload, keyOverride) {
+    var body = {};
+    for (var k in payload) body[k] = payload[k];
+    body.key = keyOverride || readKey();
+    return fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      if (!r.ok) throw new Error('서버 응답 ' + r.status);
+      return r.json();
+    });
+  }
+
+  function fetchRows(keyOverride) {
+    return api({ action: 'lectureList' }, keyOverride).then(function (d) {
+      if (!d || !d.ok) {
+        var err = new Error((d && (d.message || d.code)) || '명부를 읽지 못했습니다.');
+        err.code = (d && d.code) || '';
+        throw err;
+      }
+      return d.rows || [];
+    });
+  }
+
+  function confirmOnServer(no, st) {
+    return api({ action: 'lectureConfirm', no: no, state: st }).then(function (d) {
+      if (!d || !d.ok) {
+        var err = new Error((d && d.message) || '바꾸지 못했습니다.');
+        err.code = (d && d.code) || '';
+        throw err;
+      }
+      return d;
+    });
+  }
+
+  /* ── app.py의 변환 로직 그대로 ── */
+  function toRecords(raw) {
+    var out = [];
+    var list = raw || [];
+    for (var i = 0; i < list.length; i++) {
+      var row = Array.isArray(list[i]) ? list[i].slice() : [];
+      while (row.length < HEAD.length) row.push('');
+      var rec = {};
+      for (var j = 0; j < HEAD.length; j++) rec[HEAD[j]] = row[j];
+      var phone = String(rec.phone == null ? '' : rec.phone).replace(/^'+/, '').trim();
+      rec.phone = phone;
+      var amount = String(rec.amount == null ? '' : rec.amount).trim();
+      var num = parseFloat(amount);
+      rec.amount = amount && isFinite(num) ? Math.trunc(num) : 0;
+      var keys = ['no', 'when', 'lecture', 'name', 'gender', 'email', 'aff', 'payer', 'paid', 'memo'];
+      for (var m = 0; m < keys.length; m++) {
+        rec[keys[m]] = String(rec[keys[m]] == null ? '' : rec[keys[m]]).trim();
+      }
+      out.push(rec);
+    }
+    return out;
+  }
+
+  function paidOf(r) { return r.paid === '확인' || r.paid === '입금확인' || r.paid === '완료'; }
+
+  function group(records) {
+    var lectures = {}, order = [];
+    (records || []).forEach(function (rec) {
+      var title = (rec.lecture || '제11차 조직신학 강의').replace(/-/g, ' ');
+      if (!lectures[title]) { lectures[title] = []; order.push(title); }
+      lectures[title].push(rec);
+    });
+    var items = order.map(function (title) {
+      var rows = lectures[title];
+      var paid = rows.filter(paidOf).length;
+      var latest = '';
+      rows.forEach(function (r) { if ((r.when || '') > latest) latest = r.when || ''; });
+      return { title: title, count: rows.length, paid: paid, latest: latest, rows: rows };
+    });
+    items.sort(function (a, b) {
+      var x = a.latest || '', y = b.latest || '';
+      return x < y ? 1 : (x > y ? -1 : 0);
+    });
+    return items;
+  }
+
+  function buildState(records, cached, error) {
+    return { lectures: group(records), total: (records || []).length, cached: !!cached, error: error || '' };
+  }
+
+  /* ── 마지막 성공 결과 캐시 (오프라인·실패 시 보여 준다) ── */
+  function saveCache(records) {
+    try { lsSet(CACHE_KEY, JSON.stringify({ at: Date.now(), records: records })); } catch (e) {}
+  }
+  function readCache() {
+    try {
+      var raw = lsGet(CACHE_KEY);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (obj && Array.isArray(obj.records)) return obj.records;
+    } catch (e) {}
+    return null;
+  }
+  function patchCache(no, paid) {
+    var recs = readCache();
+    if (!recs) return;
+    recs.forEach(function (r) { if (String(r.no) === String(no)) r.paid = paid; });
+    saveCache(recs);
+  }
+
+  function applyRows(raw, cached, error) {
+    var records = toRecords(raw);
+    if (!cached) saveCache(records);
+    state = buildState(records, cached, error);
+  }
+
+  function load() {
+    return fetchRows().then(function (raw) {
+      applyRows(raw, false, '');
+      return state;
+    }).catch(function (err) {
+      var cached = readCache();
+      var msg = String((err && err.message) || err).slice(0, 120);
+      if (cached && cached.length) {
+        state = buildState(cached, true, msg);
+      } else {
+        state = { lectures: [], total: 0, cached: true, error: msg };
+      }
+      return state;
+    });
+  }
+
+  /* ── 화면 그리기 (원래 미니앱 디자인 그대로) ── */
+  function fmtMoney(n) {
+    n = Number(n) || 0;
+    if (n >= 10000 && n % 10000 === 0) return (n / 10000).toLocaleString('ko-KR') + '만원';
+    return n.toLocaleString('ko-KR') + '원';
+  }
+  function digits(s) { return String(s || '').replace(/[^0-9]/g, ''); }
+  function current() { return state.lectures[sel] || { rows: [], count: 0, paid: 0, title: '강의 명부' }; }
+
+  function drawLecTabs(id) {
+    var box = document.getElementById(id);
+    if (!box) return;
+    if (state.lectures.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    var sl = box.scrollLeft;
+    box.innerHTML = '';
+    state.lectures.forEach(function (lec, i) {
+      var b = document.createElement('button');
+      b.className = 'tab';
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(i === sel));
+      b.textContent = lec.title + ' · ' + lec.count + '명';
+      b.onclick = function () { sel = i; draw(); };
+      box.appendChild(b);
+    });
+    box.scrollLeft = sl;
+  }
+
+  function drawSummary() {
+    var lec = current();
+    var rows = lec.rows || [];
+    var paid = rows.filter(paidOf);
+    var money = paid.reduce(function (a, r) { return a + (Number(r.amount) || 0); }, 0);
+    var pct = rows.length ? Math.round((paid.length / rows.length) * 100) : 0;
+
+    document.getElementById('heroTitle').textContent = lec.title || '강의 명부';
+    document.getElementById('sub').textContent = lec.latest
+      ? '최근 접수 ' + lec.latest
+      : (state.lectures.length ? '새 신청이 들어오면 자동으로 보입니다' : '신청자 명단을 불러오는 중입니다.');
+    document.getElementById('sCount').textContent = rows.length + '명';
+    document.getElementById('sPaid').textContent = paid.length + '명';
+    document.getElementById('sMoney').textContent = fmtMoney(money);
+    document.getElementById('progLabel').textContent = paid.length + ' / ' + rows.length + '명 (' + pct + '%)';
+    document.getElementById('progFill').style.width = pct + '%';
+
+    var dot = document.getElementById('liveDot');
+    var liveText = document.getElementById('liveText');
+    var note = document.getElementById('note');
+    if (state.cached) {
+      dot.classList.add('cached');
+      liveText.textContent = '임시 보관 명단';
+      note.hidden = false;
+      note.textContent = state.lectures.length
+        ? '서버 연결이 잠시 막혀 마지막으로 받아 둔 명단을 보여 드립니다.'
+        : '명부를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';
+    } else {
+      dot.classList.remove('cached');
+      liveText.textContent = '실시간 자동 연동';
+      note.hidden = true;
+    }
+
+    var pills = document.querySelectorAll('.pill');
+    pills.forEach(function (p) {
+      var f = p.getAttribute('data-f');
+      p.setAttribute('aria-pressed', String(f === filter));
+      if (f === 'all') p.textContent = '전체 ' + rows.length;
+      if (f === 'paid') p.textContent = '회비 납부 ' + paid.length;
+      if (f === 'unpaid') p.textContent = '미납 ' + (rows.length - paid.length);
+    });
+  }
+
+  function filtered() {
+    var rows = current().rows || [];
+    if (filter === 'paid') rows = rows.filter(paidOf);
+    if (filter === 'unpaid') rows = rows.filter(function (r) { return !paidOf(r); });
+    var k = q.trim().toLowerCase();
+    if (!k) return rows;
+    var d = digits(k);
+    return rows.filter(function (r) {
+      return (r.name || '').toLowerCase().indexOf(k) > -1 ||
+        (r.aff || '').toLowerCase().indexOf(k) > -1 ||
+        (r.email || '').toLowerCase().indexOf(k) > -1 ||
+        (d && digits(r.phone).indexOf(d) > -1);
+    });
+  }
+
+  function infoItem(label, value, href) {
+    var box = document.createElement('div');
+    box.className = 'info-item';
+    var lb = document.createElement('label');
+    lb.textContent = label;
+    box.appendChild(lb);
+    if (href && value) {
+      var a = document.createElement('a');
+      a.href = href;
+      a.textContent = value;
+      box.appendChild(a);
+    } else {
+      var sp = document.createElement('span');
+      sp.textContent = value || '—';
+      box.appendChild(sp);
+    }
+    return box;
+  }
+
+  function drawList() {
+    var box = document.getElementById('list');
+    box.innerHTML = '';
+    var rows = filtered();
+    if (!rows.length) {
+      box.innerHTML = '<div class="empty">' + (q || filter !== 'all' ? '조건에 맞는 신청자가 없습니다.' : '아직 신청자가 없습니다.') + '</div>';
+      return;
+    }
+    rows.forEach(function (r) {
+      var paid = paidOf(r);
+      var card = document.createElement('article');
+      card.className = 'card';
+
+      var head = document.createElement('div');
+      head.className = 'card-head';
+
+      var av = document.createElement('div');
+      av.className = 'avatar ' + (paid ? 'paid' : '');
+      av.textContent = (r.name || '?').trim().slice(0, 1);
+
+      var idCol = document.createElement('div');
+      idCol.className = 'id-col';
+
+      var nameRow = document.createElement('div');
+      nameRow.className = 'name-row';
+      var nm = document.createElement('div');
+      nm.className = 'nm';
+      nm.textContent = r.name || '(이름 없음)';
+      nameRow.appendChild(nm);
+      if (r.gender) {
+        var gd = document.createElement('span');
+        gd.className = 'gd';
+        gd.textContent = r.gender;
+        nameRow.appendChild(gd);
+      }
+
+      var aff = document.createElement('div');
+      aff.className = 'aff';
+      aff.textContent = r.aff || '소속 미입력';
+
+      idCol.appendChild(nameRow);
+      idCol.appendChild(aff);
+
+      var seal = document.createElement('button');
+      seal.type = 'button';
+      seal.className = 'seal ' + (paid ? 'paid' : 'npaid');
+      seal.textContent = paid ? '✓ 회비 납부' : '미납';
+      seal.onclick = function () { toggle(r, !paid, seal); };
+
+      head.appendChild(av);
+      head.appendChild(idCol);
+      head.appendChild(seal);
+
+      var grid = document.createElement('div');
+      grid.className = 'grid-info';
+      grid.appendChild(infoItem('연락처', r.phone, r.phone ? 'tel:' + digits(r.phone) : ''));
+      grid.appendChild(infoItem('신청일시', r.when));
+      grid.appendChild(infoItem('이메일', r.email, r.email ? 'mailto:' + r.email : ''));
+      var payTxt = (r.amount ? fmtMoney(r.amount) : '10만원') + (r.payer && r.payer !== r.name ? ' · ' + r.payer : '');
+      grid.appendChild(infoItem('회비 / 입금자', payTxt));
+
+      var foot = document.createElement('div');
+      foot.className = 'card-foot';
+      var no = document.createElement('span');
+      no.textContent = r.no || '';
+      var memo = document.createElement('span');
+      memo.className = 'memo';
+      memo.textContent = r.memo || '';
+      foot.appendChild(no);
+      foot.appendChild(memo);
+
+      card.appendChild(head);
+      card.appendChild(grid);
+      card.appendChild(foot);
+      box.appendChild(card);
+    });
+  }
+
+  /* ── 출석부 (이 기기 localStorage) ──
+     키: att|<강의>|<회차>|<접수번호> = "1" */
+  function attKey(title, roundNo, no) { return 'att|' + title + '|' + roundNo + '회차|' + no; }
+  function isAtt(title, roundNo, no) { return lsGet(attKey(title, roundNo, no)) === '1'; }
+  function setAtt(title, roundNo, no, on) {
+    if (on) lsSet(attKey(title, roundNo, no), '1');
+    else lsDel(attKey(title, roundNo, no));
+  }
+  function roundHasDate(title) { return !!title && title.indexOf(DATES_FOR) > -1; }
+  function roundDate(n) {
+    for (var i = 0; i < ROUNDS.length; i++) if (ROUNDS[i].n === n) return ROUNDS[i].date;
+    return '';
+  }
+
+  function drawRoundTabs() {
+    var box = document.getElementById('roundTabs');
+    var title = current().title || '';
+    var withDate = roundHasDate(title);
+    var sl = box.scrollLeft;
+    box.innerHTML = '';
+    ROUNDS.forEach(function (rd) {
+      var b = document.createElement('button');
+      b.className = 'tab';
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(rd.n === round));
+      b.appendChild(document.createTextNode(rd.n + '회차'));
+      if (withDate) {
+        var sp = document.createElement('span');
+        sp.className = 'tab-date';
+        sp.textContent = ' · ' + roundDate(rd.n);
+        b.appendChild(sp);
+      }
+      b.onclick = function () { round = rd.n; drawAtt(); };
+      box.appendChild(b);
+    });
+    box.scrollLeft = sl;
+  }
+
+  function drawAtt() {
+    drawRoundTabs();
+    var lec = current();
+    var rows = lec.rows || [];
+    var title = lec.title || '강의 명부';
+
+    var n = 0;
+    rows.forEach(function (r) { if (isAtt(title, round, r.no)) n++; });
+    var pct = rows.length ? Math.round((n / rows.length) * 100) : 0;
+
+    document.getElementById('attCount').textContent = '출석 ' + n + ' / ' + rows.length + '명';
+    document.getElementById('attPct').textContent = pct + '%';
+    document.getElementById('attFill').style.width = pct + '%';
+    document.getElementById('attAll').disabled = !rows.length || n === rows.length;
+    document.getElementById('attNone').disabled = !n;
+
+    var box = document.getElementById('attList');
+    box.innerHTML = '';
+    if (!rows.length) {
+      box.innerHTML = '<div class="empty">이 강의 신청자가 없습니다.</div>';
+      return;
+    }
+
+    rows.forEach(function (r, idx) {
+      var on = isAtt(title, round, r.no);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'att-row';
+      b.setAttribute('aria-pressed', String(on));
+
+      var av = document.createElement('span');
+      av.className = 'att-av';
+      av.setAttribute('aria-hidden', 'true');
+      av.textContent = (r.name || '?').trim().slice(0, 1);
+
+      var idc = document.createElement('span');
+      idc.className = 'att-id';
+      var nm = document.createElement('span');
+      nm.className = 'att-nm';
+      nm.textContent = r.name || '(이름 없음)';
+      idc.appendChild(nm);
+      if (r.aff) {
+        var af = document.createElement('span');
+        af.className = 'att-aff';
+        af.textContent = r.aff;
+        idc.appendChild(af);
+      }
+
+      var chk = document.createElement('span');
+      chk.className = 'att-chk';
+      chk.setAttribute('aria-hidden', 'true');
+      chk.textContent = '✓';
+
+      b.appendChild(av);
+      b.appendChild(idc);
+      b.appendChild(chk);
+
+      b.addEventListener('click', function () {
+        var want = !isAtt(title, round, r.no);
+        setAtt(title, round, r.no, want);
+        drawAtt();
+        var again = box.children[idx];
+        if (again && again.classList) {
+          again.classList.add('is-tap');
+          setTimeout(function () { if (again && again.classList) again.classList.remove('is-tap'); }, 240);
+        }
+        if (navigator.vibrate) { try { navigator.vibrate(10); } catch (e) {} }
+      });
+
+      box.appendChild(b);
+    });
+  }
+
+  function draw() {
+    drawLecTabs('tabs');
+    drawLecTabs('attLecTabs');
+    drawSummary();
+    drawList();
+    drawAtt();
+  }
+
+  /* ── 회비 납부 인장 토글 ── */
+  function toggle(r, want, btn) {
+    btn.disabled = true;
+    btn.textContent = want ? '확인 중…' : '취소 중…';
+    confirmOnServer(r.no, want ? '확인' : '미확인').then(function () {
+      r.paid = want ? '확인' : '미확인';
+      patchCache(r.no, r.paid);
+      draw();
+      return refresh();
+    }).catch(function (err) {
+      btn.disabled = false;
+      btn.textContent = paidOf(r) ? '✓ 회비 납부' : '미납';
+      var note = document.getElementById('note');
+      note.hidden = false;
+      note.textContent = (err && err.code === 'auth')
+        ? '관리자 키가 맞지 않아 바꾸지 못했습니다.'
+        : '바꾸지 못했습니다. 잠시 뒤 다시 눌러 주세요.';
+    });
+  }
+
+  function refresh() {
+    var btn = document.getElementById('refreshBtn');
+    btn.disabled = true;
+    return load().then(function () {
+      if (sel >= state.lectures.length) sel = 0;
+      draw();
+    }).catch(function () {}).then(function () { btn.disabled = false; });
+  }
+
+  function csv() {
+    var rows = filtered();
+    var head = ['접수번호', '접수일시', '강의', '이름', '성별', '휴대폰', '이메일', '소속', '입금자명', '금액', '입금확인', '관리 메모'];
+    var lines = [head.join(',')];
+    rows.forEach(function (r) {
+      var cells = [r.no, r.when, r.lecture, r.name, r.gender, r.phone, r.email, r.aff, r.payer, r.amount, r.paid, r.memo];
+      lines.push(cells.map(function (c) {
+        var s = String(c === undefined || c === null ? '' : c);
+        return '"' + s.replace(/"/g, '""') + '"';
+      }).join(','));
+    });
+    var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var name = (current().title || '강의') + ' 신청자 명부 ' + new Date().toISOString().slice(0, 10) + '.csv';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  /* ── 보기 전환: 명부 / 출석 ── */
+  function setView(v) {
+    view = v === 'attend' ? 'attend' : 'roster';
+    var r = view === 'roster';
+    document.getElementById('vsRoster').setAttribute('aria-selected', String(r));
+    document.getElementById('vsAttend').setAttribute('aria-selected', String(!r));
+    document.getElementById('heroRoster').hidden = !r;
+    document.getElementById('heroAttend').hidden = r;
+    document.getElementById('viewRoster').hidden = !r;
+    document.getElementById('viewAttend').hidden = r;
+    draw();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  /* ── 잠금 화면 ── */
+  function lockShake() {
+    var card = document.getElementById('lockCard');
+    card.classList.remove('is-shake');
+    void card.offsetWidth;
+    card.classList.add('is-shake');
+    setTimeout(function () { card.classList.remove('is-shake'); }, 420);
+  }
+
+  function showApp() {
+    document.getElementById('lock').hidden = true;
+    document.getElementById('app').hidden = false;
+    unlocked = true;
+  }
+
+  function startApp() {
+    showApp();
+    draw();
+    refresh();
+  }
+
+  function boot() {
+    if ('serviceWorker' in navigator) {
+      try { navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {}); } catch (e) {}
+    }
+    hookInstall();
+    if (readKey()) {
+      startApp();
+    } else {
+      document.getElementById('lock').hidden = false;
+      document.getElementById('app').hidden = true;
+      setTimeout(function () { try { document.getElementById('pwInput').focus(); } catch (e) {} }, 80);
+    }
+  }
+
+  document.getElementById('pwForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pw = document.getElementById('pwInput');
+    var err = document.getElementById('pwErr');
+    if (pw.value.trim() === PW) {
+      pw.value = '';
+      err.hidden = true;
+      document.getElementById('pwForm').hidden = true;
+      document.getElementById('keyForm').hidden = false;
+      document.getElementById('lockLead').textContent = '서버 키를 넣으면 이 기기에 저장하고 명부를 엽니다.';
+      setTimeout(function () { try { document.getElementById('keyInput').focus(); } catch (e) {} }, 60);
+      return;
+    }
+    err.textContent = '비밀번호가 맞지 않습니다.';
+    err.hidden = false;
+    lockShake();
+  });
+
+  document.getElementById('keyForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = document.getElementById('keyInput');
+    var btn = document.getElementById('keySubmit');
+    var err = document.getElementById('keyErr');
+    var v = input.value.trim();
+    if (v.length < 8) {
+      err.textContent = '서버 키를 넣어 주세요.';
+      err.hidden = false;
+      try { input.focus(); } catch (e2) {}
+      return;
+    }
+    err.hidden = true;
+    btn.disabled = true;
+    btn.textContent = '확인 중…';
+    fetchRows(v).then(function (raw) {
+      saveKey(v);
+      input.value = '';
+      applyRows(raw, false, '');
+      sel = 0;
+      showApp();
+      draw();
+    }).catch(function (ex) {
+      btn.disabled = false;
+      btn.textContent = '확인하고 열기';
+      try { input.focus(); input.select(); } catch (e2) {}
+      err.textContent = (ex && ex.code === 'auth')
+        ? '서버 키가 맞지 않습니다.'
+        : '서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+      err.hidden = false;
+      lockShake();
+    });
+  });
+
+  /* ── 홈 화면에 추가 (Android Chrome이 설치를 권할 수 있을 때) ── */
+  function hookInstall() {
+    var btn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      btn.hidden = false;
+    });
+    window.addEventListener('appinstalled', function () {
+      deferredPrompt = null;
+      btn.hidden = true;
+    });
+    btn.addEventListener('click', function () {
+      if (!deferredPrompt) { btn.hidden = true; return; }
+      var p = deferredPrompt;
+      deferredPrompt = null;
+      btn.hidden = true;
+      try { p.prompt(); } catch (e) {}
+      if (p.userChoice && p.userChoice.then) p.userChoice.then(function () {});
+    });
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) btn.hidden = true;
+    } catch (e) {}
+  }
+
+  /* ── 사건 연결 ── */
+  document.getElementById('q').addEventListener('input', function (e) { q = e.target.value; drawList(); });
+  document.getElementById('dl').addEventListener('click', csv);
+  document.getElementById('refreshBtn').addEventListener('click', refresh);
+  document.querySelectorAll('.pill').forEach(function (p) {
+    p.addEventListener('click', function () { filter = p.getAttribute('data-f'); draw(); });
+  });
+  document.getElementById('vsRoster').addEventListener('click', function () { setView('roster'); });
+  document.getElementById('vsAttend').addEventListener('click', function () { setView('attend'); });
+
+  document.getElementById('attAll').addEventListener('click', function () {
+    var lec = current();
+    var rows = lec.rows || [];
+    var title = lec.title || '강의 명부';
+    rows.forEach(function (r) { setAtt(title, round, r.no, true); });
+    drawAtt();
+  });
+  document.getElementById('attNone').addEventListener('click', function () {
+    var lec = current();
+    var rows = lec.rows || [];
+    var title = lec.title || '강의 명부';
+    var n = 0;
+    rows.forEach(function (r) { if (isAtt(title, round, r.no)) n++; });
+    if (!n) return;
+    if (!window.confirm(round + '회차 출석을 모두 해제할까요?')) return;
+    rows.forEach(function (r) { setAtt(title, round, r.no, false); });
+    drawAtt();
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && unlocked) refresh();
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>
