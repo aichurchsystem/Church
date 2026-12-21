@@ -225,6 +225,10 @@
     display:flex; flex-direction:column; gap:10px;
   }
   .card-head{display:flex; align-items:center; gap:11px; min-width:0}
+  .card-no{
+    flex:0 0 auto; min-width:18px; text-align:right; font-variant-numeric:tabular-nums;
+    font-size:13px; font-weight:800; color:var(--ink-2);
+  }
   .avatar{
     flex:0 0 auto; width:42px; height:42px; border-radius:13px;
     background:var(--mint-soft); color:var(--mint-ink);
@@ -796,13 +800,18 @@
       box.innerHTML = '<div class="empty">' + (q || filter !== 'all' ? '조건에 맞는 신청자가 없습니다.' : '아직 신청자가 없습니다.') + '</div>';
       return;
     }
-    rows.forEach(function (r) {
+    rows.forEach(function (r, idx) {
       var paid = paidOf(r);
       var card = document.createElement('article');
       card.className = 'card';
 
       var head = document.createElement('div');
       head.className = 'card-head';
+
+      var noEl = document.createElement('span');
+      noEl.className = 'card-no';
+      noEl.setAttribute('aria-hidden', 'true');
+      noEl.textContent = String(idx + 1);
 
       var av = document.createElement('div');
       av.className = 'avatar ' + (paid ? 'paid' : '');
@@ -837,6 +846,7 @@
       seal.textContent = paid ? '✓ 회비 납부' : '미납';
       seal.onclick = function () { toggle(r, !paid, seal); };
 
+      head.appendChild(noEl);
       head.appendChild(av);
       head.appendChild(idCol);
       head.appendChild(seal);
