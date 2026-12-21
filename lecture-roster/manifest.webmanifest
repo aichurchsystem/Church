@@ -1,7 +1,7 @@
 {
-  "name": "강의 명부",
-  "short_name": "강의 명부",
-  "description": "강의 신청 명부와 회차별 출석부",
+  "name": "학생 명부",
+  "short_name": "학생 명부",
+  "description": "학생 명부와 회차별 출석부 — 학생 사진 등록",
   "lang": "ko",
   "dir": "ltr",
   "id": "./",
