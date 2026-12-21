@@ -112,20 +112,16 @@
   }
   .vs-btn:active{transform:scale(.98)}
 
-  /* KPI Strip inside Hero */
-  .kpis{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px; position:relative;
+  /* 총 신청 인원 (히어로 안) */
+  .kpis{display:grid; grid-template-columns:1fr; gap:8px; margin-top:16px; position:relative}
+  .kpi.total{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    background:rgba(255,255,255,.08); border:1px solid rgba(161,233,207,.30);
+    border-radius:16px; padding:14px 18px; backdrop-filter:blur(6px);
   }
-  .kpi{
-    background:rgba(255,255,255,.07); border:1px solid rgba(161,233,207,.26);
-    border-radius:14px; padding:11px 11px 10px; backdrop-filter:blur(6px);
-  }
-  .kpi span{display:block; font-size:11px; color:rgba(248,244,236,.72)}
-  .kpi b{display:block; margin-top:3px; font-size:18px; font-weight:700; letter-spacing:-.02em; color:#fff}
-  .kpi.gold b{color:#a1e9cf}
+  .kpi.total span{font-size:14px; font-weight:700; color:rgba(248,244,236,.86); letter-spacing:.01em}
+  .kpi.total b{font-size:32px; line-height:1; font-weight:800; letter-spacing:-.02em; color:#a1e9cf}
 
-  .prog-wrap{margin-top:12px; position:relative}
-  .prog-meta{display:flex; justify-content:space-between; font-size:11px; color:rgba(248,244,236,.78); margin-bottom:5px}
   .prog-bar{height:6px; border-radius:999px; background:rgba(255,255,255,.12); overflow:hidden}
   .prog-fill{height:100%; border-radius:999px; background:linear-gradient(90deg, #4bb89b, #a1e9cf); transition:width .3s ease}
 
@@ -278,7 +274,46 @@
     display:flex; align-items:center; justify-content:space-between; gap:8px;
     font-size:11px; color:var(--ink-2);
   }
-  .memo{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .memo{flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .edit-btn{
+    flex:0 0 auto; min-height:44px; padding:0 13px; border-radius:11px;
+    border:1px solid var(--line); background:var(--paper-2); color:var(--ink);
+    font-family:inherit; font-size:12.5px; font-weight:700;
+    display:inline-flex; align-items:center; gap:5px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .edit-btn:active{transform:scale(.97)}
+  .edit-btn svg{width:13px; height:13px}
+
+  /* 카드 안 연락처 수정 */
+  .edit-form{
+    display:flex; flex-direction:column; gap:10px;
+    padding-top:10px; border-top:1px dashed var(--line);
+  }
+  .ef-field{display:flex; flex-direction:column; gap:4px; min-width:0}
+  .ef-field span{font-size:11.5px; font-weight:700; color:var(--ink-2)}
+  .ef-field input{
+    width:100%; min-height:46px; padding:0 12px; border-radius:11px;
+    border:1px solid var(--line); background:var(--bg); color:var(--ink);
+    font-family:inherit; font-size:16px; font-weight:500;
+  }
+  .ef-field input:focus{outline:2px solid var(--mint); outline-offset:1px; border-color:var(--mint)}
+  .ef-actions{display:grid; grid-template-columns:1fr 1.4fr; gap:8px; margin-top:2px}
+  .ef-btn{min-height:46px; border-radius:11px; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer}
+  .ef-btn:active{transform:scale(.98)}
+  .ef-btn.cancel{border:1px solid var(--line); background:var(--paper-2); color:var(--ink-2)}
+  .ef-btn.save{border:0; background:linear-gradient(180deg,#bdf4e0,#5ec8aa); color:#082a28; box-shadow:0 3px 10px rgba(14,48,50,.2)}
+  .ef-btn:disabled{opacity:.55}
+  .ef-msg{margin:0; font-size:12.5px; font-weight:700; line-height:1.5; color:var(--warn); background:var(--warn-soft); border-radius:9px; padding:8px 10px}
+  .seal:disabled{opacity:.5}
+
+  .toast{
+    position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%);
+    z-index:8000; padding:11px 18px; border-radius:999px;
+    background:var(--teal); color:#f8f4ec; border:1px solid rgba(161,233,207,.4);
+    font-size:13px; font-weight:700; box-shadow:0 10px 28px rgba(0,0,0,.28);
+    white-space:nowrap; pointer-events:none;
+  }
   .empty{
     grid-column:1/-1; padding:42px 18px; text-align:center;
     color:var(--ink-2); font-size:14px; background:var(--paper);
@@ -481,14 +516,7 @@
 
     <div id="heroRoster">
       <div class="kpis">
-        <div class="kpi"><span>총 신청</span><b id="sCount">–</b></div>
-        <div class="kpi"><span>회비 납부</span><b id="sPaid">–</b></div>
-        <div class="kpi gold"><span>납부 합계</span><b id="sMoney">–</b></div>
-      </div>
-
-      <div class="prog-wrap">
-        <div class="prog-meta"><span>회비 납부 현황</span><span id="progLabel">0%</span></div>
-        <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+        <div class="kpi total"><span>총 신청 인원</span><b id="sCount">–</b></div>
       </div>
     </div>
 
@@ -551,6 +579,8 @@
   </div>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
 <script>
 (function () {
   'use strict';
@@ -580,6 +610,11 @@
   var round = 1;
   var unlocked = false;
   var deferredPrompt = null;
+
+  var editingNo = '';
+  var editDraft = null;
+  var savingEdit = false;
+  var toastTimer = null;
 
   /* ── 저장소 도우미 ── */
   function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
@@ -618,6 +653,21 @@
     return api({ action: 'lectureConfirm', no: no, state: st }).then(function (d) {
       if (!d || !d.ok) {
         var err = new Error((d && d.message) || '바꾸지 못했습니다.');
+        err.code = (d && d.code) || '';
+        throw err;
+      }
+      return d;
+    });
+  }
+
+  function updateOnServer(no, fields) {
+    var payload = { action: 'lectureUpdate', no: no };
+    if (fields.phone !== undefined) payload.phone = fields.phone;
+    if (fields.email !== undefined) payload.email = fields.email;
+    if (fields.affiliation !== undefined) payload.affiliation = fields.affiliation;
+    return api(payload).then(function (d) {
+      if (!d || !d.ok) {
+        var err = new Error((d && d.message) || '저장하지 못했습니다.');
         err.code = (d && d.code) || '';
         throw err;
       }
@@ -697,6 +747,15 @@
     recs.forEach(function (r) { if (String(r.no) === String(no)) r.paid = paid; });
     saveCache(recs);
   }
+  function patchCacheFields(no, fields) {
+    var recs = readCache();
+    if (!recs) return;
+    recs.forEach(function (r) {
+      if (String(r.no) !== String(no)) return;
+      for (var k in fields) r[k] = fields[k];
+    });
+    saveCache(recs);
+  }
 
   function applyRows(raw, cached, error) {
     var records = toRecords(raw);
@@ -753,18 +812,12 @@
     var lec = current();
     var rows = lec.rows || [];
     var paid = rows.filter(paidOf);
-    var money = paid.reduce(function (a, r) { return a + (Number(r.amount) || 0); }, 0);
-    var pct = rows.length ? Math.round((paid.length / rows.length) * 100) : 0;
 
     document.getElementById('heroTitle').textContent = lec.title || '강의 명부';
     document.getElementById('sub').textContent = lec.latest
       ? '최근 접수 ' + lec.latest
       : (state.lectures.length ? '새 신청이 들어오면 자동으로 보입니다' : '신청자 명단을 불러오는 중입니다.');
     document.getElementById('sCount').textContent = rows.length + '명';
-    document.getElementById('sPaid').textContent = paid.length + '명';
-    document.getElementById('sMoney').textContent = fmtMoney(money);
-    document.getElementById('progLabel').textContent = paid.length + ' / ' + rows.length + '명 (' + pct + '%)';
-    document.getElementById('progFill').style.width = pct + '%';
 
     var dot = document.getElementById('liveDot');
     var liveText = document.getElementById('liveText');
@@ -836,6 +889,7 @@
     }
     rows.forEach(function (r, idx) {
       var paid = paidOf(r);
+      var editing = !!editingNo && String(editingNo) === String(r.no);
       var card = document.createElement('article');
       card.className = 'card';
 
@@ -878,36 +932,166 @@
       seal.type = 'button';
       seal.className = 'seal ' + (paid ? 'paid' : 'npaid');
       seal.textContent = paid ? '✓ 회비 납부' : '미납';
+      seal.disabled = editing;
       seal.onclick = function () { toggle(r, !paid, seal); };
 
       head.appendChild(noEl);
       head.appendChild(av);
       head.appendChild(idCol);
       head.appendChild(seal);
-
-      var grid = document.createElement('div');
-      grid.className = 'grid-info';
-      grid.appendChild(infoItem('연락처', r.phone, r.phone ? 'tel:' + digits(r.phone) : ''));
-      grid.appendChild(infoItem('신청일시', r.when));
-      grid.appendChild(infoItem('이메일', r.email, r.email ? 'mailto:' + r.email : ''));
-      var payTxt = (r.amount ? fmtMoney(r.amount) : '10만원') + (r.payer && r.payer !== r.name ? ' · ' + r.payer : '');
-      grid.appendChild(infoItem('회비 / 입금자', payTxt));
-
-      var foot = document.createElement('div');
-      foot.className = 'card-foot';
-      var no = document.createElement('span');
-      no.textContent = r.no || '';
-      var memo = document.createElement('span');
-      memo.className = 'memo';
-      memo.textContent = r.memo || '';
-      foot.appendChild(no);
-      foot.appendChild(memo);
-
       card.appendChild(head);
-      card.appendChild(grid);
-      card.appendChild(foot);
+
+      if (editing) {
+        card.appendChild(buildEditForm(r));
+      } else {
+        var grid = document.createElement('div');
+        grid.className = 'grid-info';
+        grid.appendChild(infoItem('연락처', r.phone, r.phone ? 'tel:' + digits(r.phone) : ''));
+        grid.appendChild(infoItem('신청일시', r.when));
+        grid.appendChild(infoItem('이메일', r.email, r.email ? 'mailto:' + r.email : ''));
+        var payTxt = (r.amount ? fmtMoney(r.amount) : '10만원') + (r.payer && r.payer !== r.name ? ' · ' + r.payer : '');
+        grid.appendChild(infoItem('회비 / 입금자', payTxt));
+
+        var foot = document.createElement('div');
+        foot.className = 'card-foot';
+        var no = document.createElement('span');
+        no.textContent = r.no || '';
+        var memo = document.createElement('span');
+        memo.className = 'memo';
+        memo.textContent = r.memo || '';
+        var edit = document.createElement('button');
+        edit.type = 'button';
+        edit.className = 'edit-btn';
+        edit.setAttribute('aria-label', (r.name || '이 신청자') + ' 연락처 수정');
+        edit.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>수정</span>';
+        edit.onclick = function () {
+          editingNo = String(r.no || '');
+          editDraft = { no: editingNo, phone: r.phone || '', email: r.email || '', affiliation: r.aff || '' };
+          drawList();
+        };
+        foot.appendChild(no);
+        foot.appendChild(memo);
+        foot.appendChild(edit);
+
+        card.appendChild(grid);
+        card.appendChild(foot);
+      }
       box.appendChild(card);
     });
+  }
+
+  /* ── 카드 안에서 연락처·이메일·소속 고치기 ── */
+  function buildEditForm(r) {
+    var draft = (editDraft && String(editDraft.no) === String(r.no)) ? editDraft : {
+      no: String(r.no || ''), phone: r.phone || '', email: r.email || '', affiliation: r.aff || ''
+    };
+    editDraft = draft;
+
+    var form = document.createElement('div');
+    form.className = 'edit-form';
+
+    function field(label, key, type, inputmode, ph) {
+      var lb = document.createElement('label');
+      lb.className = 'ef-field';
+      var sp = document.createElement('span');
+      sp.textContent = label;
+      var inp = document.createElement('input');
+      inp.type = type;
+      if (inputmode) inp.setAttribute('inputmode', inputmode);
+      inp.autocomplete = 'off';
+      inp.setAttribute('autocapitalize', 'off');
+      inp.spellcheck = false;
+      inp.placeholder = ph || '';
+      inp.value = draft[key] || '';
+      inp.addEventListener('input', function () { draft[key] = inp.value; });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); onSave(); } });
+      lb.appendChild(sp);
+      lb.appendChild(inp);
+      form.appendChild(lb);
+      return inp;
+    }
+
+    var phoneIn = field('휴대폰', 'phone', 'tel', 'tel', '010-0000-0000');
+    var emailIn = field('이메일', 'email', 'email', 'email', 'name@example.com');
+    var affIn = field('소속', 'affiliation', 'text', '', '소속');
+
+    var msg = document.createElement('p');
+    msg.className = 'ef-msg';
+    msg.hidden = true;
+
+    var actions = document.createElement('div');
+    actions.className = 'ef-actions';
+    var cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.className = 'ef-btn cancel';
+    cancel.textContent = '취소';
+    cancel.onclick = function () { editingNo = ''; editDraft = null; drawList(); };
+    var save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'ef-btn save';
+    save.textContent = savingEdit ? '저장 중…' : '저장';
+    save.disabled = savingEdit;
+    save.addEventListener('click', onSave);
+    actions.appendChild(cancel);
+    actions.appendChild(save);
+
+    function onSave() {
+      if (savingEdit) return;
+      var phone = phoneIn.value.trim();
+      var email = emailIn.value.trim();
+      var aff = affIn.value.trim();
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.textContent = '이메일 주소 형식을 확인해 주세요.';
+        msg.hidden = false;
+        try { emailIn.focus(); } catch (e) {}
+        return;
+      }
+      if (phone === (r.phone || '') && email === (r.email || '') && aff === (r.aff || '')) {
+        editingNo = '';
+        editDraft = null;
+        drawList();
+        return;
+      }
+      savingEdit = true;
+      save.disabled = true;
+      save.textContent = '저장 중…';
+      cancel.disabled = true;
+      msg.hidden = true;
+      updateOnServer(r.no, { phone: phone, email: email, affiliation: aff }).then(function () {
+        r.phone = phone;
+        r.email = email;
+        r.aff = aff;
+        patchCacheFields(r.no, { phone: phone, email: email, aff: aff });
+        savingEdit = false;
+        editingNo = '';
+        editDraft = null;
+        draw();
+        showToast((r.name ? r.name + ' ' : '') + '연락처를 저장했습니다');
+        refresh();
+      }).catch(function (err) {
+        savingEdit = false;
+        save.disabled = false;
+        save.textContent = '저장';
+        cancel.disabled = false;
+        msg.textContent = (err && err.code === 'auth')
+          ? '관리자 키가 맞지 않아 저장하지 못했습니다.'
+          : ((err && err.message) ? '저장하지 못했습니다. ' + err.message : '저장하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.');
+        msg.hidden = false;
+      });
+    }
+
+    form.appendChild(msg);
+    form.appendChild(actions);
+    return form;
+  }
+
+  function showToast(text) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 2400);
   }
 
   /* ── 출석부 (이 기기 localStorage) ──
