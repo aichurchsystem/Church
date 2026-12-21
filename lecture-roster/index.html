@@ -627,7 +627,10 @@
       lectures[title].push(rec);
     });
     var items = order.map(function (title) {
-      var rows = lectures[title];
+      var rows = lectures[title].slice().sort(function (a, b) {
+        return String(a.name || '').localeCompare(String(b.name || ''), 'ko') ||
+          String(a.no || '').localeCompare(String(b.no || ''));
+      });
       var paid = rows.filter(paidOf).length;
       var latest = '';
       rows.forEach(function (r) { if ((r.when || '') > latest) latest = r.when || ''; });
