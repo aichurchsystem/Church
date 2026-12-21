@@ -2,12 +2,12 @@
 "app": "박재용 목사 목회 일지",
 "source": "google-calendar",
 "calendar": "pjy53283683@gmail.com",
-"generated": "2026-12-21T08:01:32+09:00",
+"generated": "2026-12-22T08:05:17+09:00",
 "range": {
-"from": "2026-11-06",
-"to": "2027-09-17"
+"from": "2026-11-07",
+"to": "2027-09-18"
 },
-"count": 989,
+"count": 993,
 "events": [
 {
 "uid": "i5le3mvcad74482ggjvgtcs78o",
@@ -1147,7 +1147,7 @@
 "location": "",
 "desc": "",
 "allDay": true,
-"color": ""
+"color": "3"
 },
 {
 "uid": "ha9lkkdu80gk9t8cs2qi33t57c_20261228T150000Z",
@@ -1186,6 +1186,16 @@
 "summary": "운동(피트니스)",
 "location": "",
 "desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "3brud0kghq6phkp5r49tv1qdds",
+"start": "2026-12-29T17:00:00",
+"end": "2026-12-29T19:00:00",
+"summary": "2026 홍왕 송년회",
+"location": "예수비전교회 (서울 구로구 신도림로15길 22, 주식회사 홍왕 2공장 옆)",
+"desc": "2026 홍왕 송년회 초대. 준비물: 소정의 선물 교환할 품목 1가지.",
 "allDay": false,
 "color": ""
 },
@@ -9893,6 +9903,36 @@
 "uid": "nse4n9m7in836t4dhkfciakbs0_20270915T230000Z",
 "start": "2027-09-16T08:00:00",
 "end": "2027-09-16T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270916T203000Z",
+"start": "2027-09-17T05:30:00",
+"end": "2027-09-17T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270916T220000Z",
+"start": "2027-09-17T07:00:00",
+"end": "2027-09-17T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270916T230000Z",
+"start": "2027-09-17T08:00:00",
+"end": "2027-09-17T10:00:00",
 "summary": "운동(피트니스)",
 "location": "",
 "desc": "",
