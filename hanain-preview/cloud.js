@@ -1,13 +1,16 @@
-/* cloud.js — 하나인 홈페이지 서버 (Google Apps Script 웹앱 + 구글 시트)
+/* cloud.js — 하나인 홈페이지 서버 (Netlify Function + Netlify Blobs)
  *
- * 2026-12-22: Firebase(gd27-checkin)가 사라져 앱스크립트 웹앱으로 바꿨습니다.
- * · 한 앱스크립트가 두 기관(센터·협동조합)의 서버이고, cloud-config.js 의 site 코드로 자료를 나눕니다.
+ * 2026-12-22: Firebase(gd27-checkin)가 사라져 앱스크립트로 바꿨다가, 같은 날 Netlify Function 서버로 옮겼습니다.
+ * · 한 서버가 두 기관(센터·협동조합)의 서버이고, cloud-config.js 의 site 코드로 자료를 나눕니다.
  * · 주소는 cloud-config.js 의 apiUrl 한 곳입니다. 비어 있으면 서버 없이 data/*.json 파일만으로 동작합니다.
  * · 요청: fetch POST(text/plain, JSON) → { action, site, token?, … }
- *     공개  content · photos · siteInfo · qnaSubmit · memberRegister · applySubmit
- *           boardPostAdd · boardPostEdit · boardPostDelete
- *     관리  login · logout · me · saveContent · deleteContent · savePhoto · deletePhoto
- *           qnaList/Update/Delete · memberList/Update/Delete · applyList/Update/Delete · csv
+ *     공개  content · photos · siteInfo · qnaSubmit · memberRegister · applySubmit · memberLogin
+ *           boardPostEdit · boardPostDelete (운영자·관리자, 또는 글 비밀번호)
+ *     회원  logout · me · memberChangePassword · memberWithdraw
+ *     운영자  saveContent · deleteContent · savePhoto · deletePhoto · boardPostAdd/Edit/Delete
+ *             qnaList · memberList · applyList (관리자가 회원 중에서 지정)
+ *     관리  login · saveContent · deleteContent · savePhoto · deletePhoto
+ *           qnaList/Update/Delete · memberList/Update/Delete · memberSetRole · applyList/Update/Delete · csv
  *           changeAdminPassword · createSite
  * · 관리자 들어가기: 아이디 Church / 처음 비밀번호 0000, 바꾸면 0000 은 막힙니다.
  *   마스터키(대소문자 무시, 아이디 없이)는 어느 사이트든 관리자로 통과합니다.
@@ -15,7 +18,7 @@
  *     관리자  sha256(auth.salt + ':' + 'Church' + ':' + 비밀번호)   → adminProof
  *     마스터  sha256(auth.masterSalt + 대소문자·공백을 지운 비밀번호) → masterProof
  *   게시글 비밀번호만 PBKDF2-SHA256(같은 소금·10만 번, 소문자) proof 를 씁니다.
- *   해시 값(관리자 기본 해시·마스터 해시)은 서버(앱스크립트)에만 있습니다.
+ *   해시 값(관리자 기본 해시·마스터 해시)은 서버에만 있습니다.
  * · 관리자 표는 localStorage 에 토큰으로만 둡니다(원래 비밀번호는 저장하지 않습니다).
  * · 이 파일은 두 사이트에서 글자 그대로 같습니다. 기관 차이는 cloud-config.js 에서 옵니다.
  */
@@ -25,6 +28,7 @@
   const SITE = CFG.site || '';
   const NET_MS = 15000;
   const SKEY = 'hn-cloud-session:' + SITE;
+  const MKEY = 'hn-cloud-member:' + SITE;   /* 회원 로그인 표 — 관리자 표(SKEY)와 따로 둔다 */
 
   /* ── 시험용 갈고리: 같은 기기에서 모의 서버를 붙일 때만 씁니다 ── */
   function apiUrl() {
@@ -84,6 +88,11 @@
   /* ── 관리자 세션(토큰) ── */
   function getSess() { try { return JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) { return null; } }
   function setSess(s) { try { s ? localStorage.setItem(SKEY, JSON.stringify(s)) : localStorage.removeItem(SKEY); } catch (e) { /* 무시 */ } }
+
+  /* ── 회원 세션(토큰) — 관리자 표와 따로 둔다 ── */
+  function getMember() { try { return JSON.parse(localStorage.getItem(MKEY) || 'null'); } catch (e) { return null; } }
+  function setMember(s) { try { s ? localStorage.setItem(MKEY, JSON.stringify(s)) : localStorage.removeItem(MKEY); } catch (e) { /* 무시 */ } }
+  function memberToken() { const s = getMember(); return (s && s.token) || ''; }
 
   function apiErr(out) {
     const e = new Error((out && out.message) || 'error');
@@ -184,11 +193,13 @@
       });
       const pids = Object.keys(need);
       let photos = {};
-      if (pids.length) {
-        const pr = await call('photos', { pids: pids }, { readOnly: true });
-        photos = (pr && pr.photos) || {};
-        out.photos = Object.keys(photos).length;
+      /* 사진은 4장씩 나눠 부릅니다 — 한 응답이 서버 응답 크기 한도(6MB)를 넘지 않게 */
+      for (let i = 0; i < pids.length; i += 4) {
+        const pr = await call('photos', { pids: pids.slice(i, i + 4) }, { readOnly: true });
+        const got = (pr && pr.photos) || {};
+        for (const k in got) photos[k] = got[k];
       }
+      if (pids.length) out.photos = Object.keys(photos).length;
       for (const k of keys) {
         let target = '';
         if (k.indexOf('data-') === 0) target = k.slice(5);
@@ -219,12 +230,74 @@
     return unwrap(await call('qnaSubmit', doc, { noToken: true }));
   }
 
-  /** 회원 등록 — 이름 · 연락처 */
+  /** 회원 등록 — 이름 · 연락처 · 아이디 · 비밀번호 */
   async function memberRegister(o) {
     const clean = (s, n) => String(s == null ? '' : s).trim().slice(0, n);
     const doc = { name: clean(o.name, 40), tel: clean(o.tel, 40), relation: clean(o.relation, 60), memo: clean(o.memo, 500) };
     if (!doc.name || !doc.tel) throw new Error('이름과 연락처를 적어 주세요.');
+    if (o.login) { const lg = clean(o.login, 20).toLowerCase(); if (!/^[a-z0-9][a-z0-9_.-]{3,19}$/.test(lg)) throw new Error('아이디는 영문 소문자·숫자로 4~20자로 정해 주세요.'); doc.login = lg; }
+    if (o.password) {
+      const pw = String(o.password);
+      if (pw.length < 8) throw new Error('비밀번호는 8자 이상으로 정해 주세요.');
+      doc.pwProof = await proof(pw.trim());
+    }
     return unwrap(await call('memberRegister', doc, { noToken: true }));
+  }
+
+  /* ───────────── 회원 로그인 · 내 정보 ───────────── */
+
+  /** 회원 로그인 — 아이디(또는 연락처) + 비밀번호(PBKDF2 proof). 성공하면 회원 세션을 이 기기에 둔다. */
+  async function memberLogin(login, pw) {
+    const lg = String(login == null ? '' : login).trim();
+    const raw = String(pw == null ? '' : pw);
+    if (!lg) throw new Error('아이디를 적어 주세요.');
+    if (!raw) throw new Error('비밀번호를 적어 주세요.');
+    const out = await call('memberLogin', { login: lg, proof: await proof(raw.trim()) }, { noToken: true });
+    if (out && out.ok) {
+      setMember({
+        token: out.token, role: out.role || 'member', memberId: out.memberId || '',
+        login: out.login || lg, name: out.name || '', status: out.status || 'pending',
+        approved: out.approved === true || out.role === 'editor'
+      });
+      return { ok: true, role: out.role || 'member' };
+    }
+    return { ok: false, code: (out && out.code) || 'auth', error: (out && out.message) || '아이디 또는 비밀번호가 맞지 않습니다.' };
+  }
+
+  /** 이 기기의 회원 세션을 서버에 확인하고, 운영자 지정·승인 상태를 새로 받는다. */
+  async function memberMe() {
+    const s = getMember();
+    if (!s || !s.token || !hasSdk()) return { ok: false };
+    const out = await call('me', { token: s.token }, { noToken: true, timeout: 8000 });
+    if (out && out.ok) {
+      const m = out.member || {};
+      const role = out.role || 'member';
+      const next = Object.assign({}, s, {
+        role: role, memberId: m.id || s.memberId || '', login: m.login || s.login || '',
+        name: m.name || s.name || '', status: m.status || s.status || 'pending',
+        approved: role === 'editor' || m.status === 'approved'
+      });
+      setMember(next);
+      return { ok: true, role: role, member: m };
+    }
+    if (out && out.code === 'auth') setMember(null);
+    return { ok: false, code: (out && out.code) || 'auth' };
+  }
+
+  async function memberLogout() {
+    const s = getMember();
+    try { if (s && s.token) await call('logout', { token: s.token }, { noToken: true, timeout: 6000 }); } catch (e) { /* 무시 */ }
+    setMember(null);
+  }
+
+  async function memberChangePassword(newPw) {
+    const raw = String(newPw == null ? '' : newPw);
+    if (raw.length < 8) throw new Error('비밀번호는 8자 이상으로 정해 주세요.');
+    return unwrap(await call('memberChangePassword', { token: memberToken(), proof: await proof(raw.trim()) }, { noToken: true }));
+  }
+
+  async function memberWithdraw() {
+    return unwrap(await call('memberWithdraw', { token: memberToken() }, { noToken: true }));
   }
 
   /** 신청 접수 — 자원봉사 · 후원 · 이용 · 조합원 등 */
@@ -240,13 +313,17 @@
 
   /* ───────────── 게시글 (공개 글쓰기·수정·삭제 — 글 비밀번호) ───────────── */
 
+  /* 게시판은 회원 세션(운영자) 또는 관리자 세션 토큰으로 쓴다. 글 비밀번호는 예전 글 호환으로 받는다. */
+  function boardToken() { return memberToken() || ((getSess() || {}).token || ''); }
   async function boardPostAdd(o) {
-    const pw = String(o.password == null ? '' : o.password).trim();
-    if (pw.length < 4) throw new Error('글 비밀번호를 4자 이상으로 정해 주세요.');
-    return unwrap(await call('boardPostAdd', {
-      board: o.board, title: o.title, writer: o.writer || '', body: o.body,
-      passwordProof: await proof(pw)
-    }, { noToken: true }));
+    const data = { board: o.board, title: o.title, writer: o.writer || '', body: o.body };
+    if (o.password) {
+      const pw = String(o.password).trim();
+      if (pw.length < 4) throw new Error('글 비밀번호를 4자 이상으로 정해 주세요.');
+      data.passwordProof = await proof(pw);
+    }
+    const tok = boardToken(); if (tok) data.token = tok;
+    return unwrap(await call('boardPostAdd', data, { noToken: true }));
   }
   async function boardPostEdit(o) {
     const patch = {};
@@ -255,15 +332,13 @@
     if (o.writer != null) patch.writer = o.writer;
     const data = { board: o.board, id: o.id, patch: patch };
     if (o.password) data.passwordProof = await proof(String(o.password).trim());
-    const sess = getSess();
-    if (sess && sess.token) data.token = sess.token;
+    const tok = boardToken(); if (tok) data.token = tok;
     return unwrap(await call('boardPostEdit', data, { noToken: true }));
   }
   async function boardPostDelete(o) {
     const data = { board: o.board, id: o.id };
     if (o.password) data.passwordProof = await proof(String(o.password).trim());
-    const sess = getSess();
-    if (sess && sess.token) data.token = sess.token;
+    const tok = boardToken(); if (tok) data.token = tok;
     return unwrap(await call('boardPostDelete', data, { noToken: true }));
   }
 
@@ -349,6 +424,8 @@
   async function listMembers() { const out = await call('memberList', {}); return (out && out.items) || []; }
   async function updateMember(id, patch) { return unwrap(await call('memberUpdate', { id: id, patch: patch })); }
   async function deleteMember(id) { return unwrap(await call('memberDelete', { id: id })); }
+  /** 운영자 지정/해제 — 관리자만. role: 'editor' | 'member' */
+  async function setMemberRole(id, role) { return unwrap(await call('memberSetRole', { id: id, role: role })); }
 
   async function listApply() { const out = await call('applyList', {}); return (out && out.items) || []; }
   async function updateApply(id, patch) { return unwrap(await call('applyUpdate', { id: id, patch: patch })); }
@@ -362,13 +439,15 @@
     hasSdk: hasSdk, apiUrl: apiUrl, init: () => Promise.resolve(true), applyTo: applyTo, resolveDeep: resolveDeep,
     proof: proof, adminProof: adminProof, masterProof: masterProof, sha256Hex: sha256Hex, errText: errText,
     submitQna: submitQna, memberRegister: memberRegister, applySubmit: applySubmit,
+    memberLogin: memberLogin, memberMe: memberMe, memberLogout: memberLogout, getMember: getMember,
+    memberChangePassword: memberChangePassword, memberWithdraw: memberWithdraw,
     boardPostAdd: boardPostAdd, boardPostEdit: boardPostEdit, boardPostDelete: boardPostDelete,
     myRole: myRole, login: login, logout: logout,
     getSite: getSite, createSite: createSite, changeAdminPassword: changeAdminPassword,
     loadContent: loadContent, loadPhotos: loadPhotos, saveContent: saveContent, deleteContent: deleteContent,
     savePhoto: savePhoto, deletePhoto: deletePhoto,
     listQna: listQna, updateQna: updateQna, deleteQna: deleteQna,
-    listMembers: listMembers, updateMember: updateMember, deleteMember: deleteMember,
+    listMembers: listMembers, updateMember: updateMember, deleteMember: deleteMember, setMemberRole: setMemberRole,
     listApply: listApply, updateApply: updateApply, deleteApply: deleteApply,
     csv: csv
   };

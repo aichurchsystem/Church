@@ -349,16 +349,24 @@ const MST={pending:'승인 대기',approved:'승인',rejected:'거절'};
 function renderMember(){
   const list=S.members||[];
   $('panel').innerHTML=`<div class="card">
-   <div class="row"><div><h2>회원 등록</h2><span class="muted">홈페이지 「회원가입」으로 들어온 이름·연락처입니다. 관리자만 볼 수 있습니다.</span></div><button class="btn ghost xs" type="button" id="mCsv">CSV 내려받기</button></div>
+   <div class="row"><div><h2>회원 등록</h2><span class="muted">홈페이지 「회원가입」으로 들어온 이름·연락처입니다. 관리자만 볼 수 있습니다.<br>「운영자 지정」한 회원은 게시판 글 올리기·고치기·내리기와 사진·자료 저장만 할 수 있고, 관리자 비밀번호·회원 관리·CSV 내려받기는 할 수 없습니다.</span></div><button class="btn ghost xs" type="button" id="mCsv">CSV 내려받기</button></div>
    ${list.length?`<ul class="list">${list.map(m=>`<li>
-     <div class="qmeta"><span class="tag ${m.status==='pending'?'':'done'}">${esc(MST[m.status]||m.status)}</span><span>${m.createdAt?new Date(Number(m.createdAt)).toLocaleString('ko-KR'):''}</span></div>
-     <b>${esc(m.name||'')}</b>
-     <div class="qmeta"><span>${esc(m.tel||'')}</span>${m.relation?`<span>${esc(m.relation)}</span>`:''}</div>
+     <div class="qmeta"><span class="tag ${m.status==='pending'?'':'done'}">${esc(MST[m.status]||m.status)}</span>${m.role==='editor'?'<span class="tag">운영자</span>':''}<span>${m.createdAt?new Date(Number(m.createdAt)).toLocaleString('ko-KR'):''}</span></div>
+     <b>${esc(m.name||'')}${m.role==='editor'?'<span class="badge">운영자</span>':''}</b>
+     <div class="qmeta"><span>${esc(m.tel||'')}</span>${m.login?`<span>아이디 ${esc(m.login)}</span>`:''}${m.relation?`<span>${esc(m.relation)}</span>`:''}</div>
      ${m.memo?`<div>${esc(m.memo)}</div>`:''}
-     <div class="row"><button class="btn xs ghost" type="button" data-ma="approved" data-id="${esc(m._id)}">승인</button><button class="btn xs ghost" type="button" data-ma="rejected" data-id="${esc(m._id)}">거절</button><button class="btn xs ghost" type="button" data-ma="pending" data-id="${esc(m._id)}">대기로</button><button class="btn xs ghost" type="button" data-mdel="${esc(m._id)}">삭제</button></div>
+     <div class="row"><button class="btn xs ghost" type="button" data-ma="approved" data-id="${esc(m._id)}">승인</button><button class="btn xs ghost" type="button" data-ma="rejected" data-id="${esc(m._id)}">거절</button><button class="btn xs ghost" type="button" data-ma="pending" data-id="${esc(m._id)}">대기로</button><button class="btn xs ${m.role==='editor'?'ghost':''}" type="button" data-mrole="${m.role==='editor'?'member':'editor'}" data-id="${esc(m._id)}">${m.role==='editor'?'운영자 해제':'운영자 지정'}</button><button class="btn xs ghost" type="button" data-mdel="${esc(m._id)}">삭제</button></div>
     </li>`).join('')}</ul>`:'<p class="muted">아직 등록된 회원이 없습니다.</p>'}
   </div>`;
   $('mCsv').onclick=()=>downloadCsv('members');
+  $('panel').querySelectorAll('[data-mrole]').forEach(b=>b.onclick=async()=>{
+    const id=b.dataset.id, next=b.dataset.mrole, m=S.members.find(x=>x._id===id), nm=m?m.name:'';
+    const msg=next==='editor'?`「${nm}」 회원을 운영자로 지정할까요?\n\n운영자는 게시판 글쓰기·수정·삭제와 사진·자료 저장만 할 수 있고, 관리자 비밀번호·회원 관리·CSV 내려받기는 할 수 없습니다.`
+      :`「${nm}」 회원의 운영자 지정을 풀까요?\n\n푼 그 순간부터 글쓰기와 글 삭제가 바로 막힙니다.`;
+    if(!confirm(msg))return; b.disabled=true;
+    try{await C.setMemberRole(id,next); if(m)m.role=next; renderMember(); toast(next==='editor'?'운영자로 지정했습니다.':'운영자 지정을 풀었습니다.','ok');}
+    catch(err){toast('⚠ 바꾸지 못했습니다 — '+C.errText(err),'err');b.disabled=false;}
+  });
   $('panel').querySelectorAll('[data-ma]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const id=b.dataset.id,st=b.dataset.ma;await C.updateMember(id,{status:st});const m=S.members.find(x=>x._id===id);if(m)m.status=st;renderMember();toast('회원 상태를 바꿨습니다.','ok');}catch(err){toast('⚠ 저장하지 못했습니다 — '+C.errText(err),'err');b.disabled=false;}});
   $('panel').querySelectorAll('[data-mdel]').forEach(b=>b.onclick=async()=>{if(!confirm('이 회원을 지울까요? 되돌릴 수 없습니다.'))return;try{await C.deleteMember(b.dataset.mdel);S.members=S.members.filter(x=>x._id!==b.dataset.mdel);renderMember();toast('지웠습니다.','ok');}catch(err){toast('⚠ 지우지 못했습니다 — '+C.errText(err),'err');}});
 }
@@ -507,7 +515,7 @@ function renderSetting(){
    </div>`:`''`}
    <div class="card">
     <h2>안내</h2>
-    <p class="muted">· 문의: ${esc(sup.name||'')} ${sup.email?'· '+esc(sup.email):''}<br>· 저장된 자료는 구글 시트(앱스크립트)의 <b>${esc(CFG.site)}</b> 줄에만 있습니다. 다른 기관 사이트의 자료는 보이지 않습니다.<br>· 관리자 계정은 아이디 <b>Church</b> 하나이고 처음 비밀번호는 <b>0000</b> 입니다. 바꾸면 0000 은 막히고 마스터키만 남습니다. 마스터키는 이 화면에서 바꾸지 않습니다.<br>· 「서버에 저장됨」은 서버가 확인을 돌려준 것만 표시합니다. 인터넷이 끊긴 채 저장하면 <b>저장하지 못했습니다</b>라고 표시되고, 그 내용은 서버에 남지 않습니다.</p>
+    <p class="muted">· 문의: ${esc(sup.name||'')} ${sup.email?'· '+esc(sup.email):''}<br>· 저장된 자료는 서버의 <b>${esc(CFG.site)}</b> 자리에만 있습니다. 다른 기관 사이트의 자료는 보이지 않습니다.<br>· 관리자 계정은 아이디 <b>Church</b> 하나이고 처음 비밀번호는 <b>0000</b> 입니다. 바꾸면 0000 은 막히고 마스터키만 남습니다. 마스터키는 이 화면에서 바꾸지 않습니다.<br>· 「서버에 저장됨」은 서버가 확인을 돌려준 것만 표시합니다. 인터넷이 끊긴 채 저장하면 <b>저장하지 못했습니다</b>라고 표시되고, 그 내용은 서버에 남지 않습니다.</p>
    </div>`;
   const cs=$('createSiteBtn');if(cs)cs.onclick=async e=>{
     const name=($('siteNameIn').value||'').trim();const pw=($('sitePwIn').value||'').trim()||'0000';
