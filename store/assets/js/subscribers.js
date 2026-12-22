@@ -8,7 +8,9 @@
 
   var KEY_STORE = 'mj_adm_key';
   var API_STORE = 'mj_api';
-  var ADMIN_PW = 'Church0515';
+  var ADMIN_PW = 'Church0515';   /* 마스터키 — 대소문자·공백 무시(2026-12-22) */
+  var INITIAL_PW = '0000';      /* 2026-12-22 초기 비밀번호 */
+  function pwOk(v) { var t = String(v == null ? '' : v).trim(); return t.toLowerCase() === ADMIN_PW.toLowerCase() || t === INITIAL_PW; }
 
   var $ = function (s) { return document.querySelector(s); };
   function esc(s) {
@@ -62,7 +64,7 @@
   if (gateBtn) gateBtn.addEventListener('click', function () {
     var pw = ($('#pwInput') || {}).value || '';
     var typed = (($('#keyInput') || {}).value || '').trim();
-    if (pw.trim() !== ADMIN_PW) { say('비밀번호가 맞지 않습니다.'); return; }
+    if (!pwOk(pw)) { say('비밀번호가 맞지 않습니다.'); return; }
     var k = typed || key;
     if (!k) { say('서버 키를 넣어 주세요.'); return; }
     key = k;

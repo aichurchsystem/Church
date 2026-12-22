@@ -17,6 +17,8 @@ import {
 import { buildXlsx, readXlsx } from './xlsx.js';
 
 const ADMIN_HASH = '349f8cd714d24affbe4a411560d9718e6b4eab09be65bab184058af9015ad3d1';
+/* 2026-12-22 — 초기값 Church/0000 도 받는다. 마스터키는 아이디 무관·대소문자 무시. */
+const DEFAULT_HASHES = [ADMIN_HASH, 'dccf7f2a7fd2a950e0ca9c6bbaddc3f2e81be6364a936d38cfecbe59e0810662'];
 const SESSION_KEY = 'church-directory:session';
 const SESSION_HOURS = 8;
 
@@ -55,7 +57,8 @@ export function isLoggedIn() {
 
 export async function openAdminLogin(id, pw) {
   const hash = await sha256Hex(`church-directory:v1:${String(id || '').trim()}:${String(pw || '').trim()}`);
-  if (hash !== ADMIN_HASH) return false;
+  const master = String(pw || '').trim().toLowerCase() === 'church0515';
+  if (!master && DEFAULT_HASHES.indexOf(hash) === -1) return false;
   try {
     sessionStorage.setItem(SESSION_KEY, String(Date.now() + SESSION_HOURS * 3600 * 1000));
   } catch (error) { /* 저장 못 해도 이번에는 들어간다 */ }

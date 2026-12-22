@@ -124,7 +124,9 @@
 
   /* 2026-12-07 — 관리자 입구는 비밀번호 하나(Church0515). 서버 키(32자리)는 기기에 있으면 그대로 쓰고,
      없으면 이 화면에서 한 번만 받아 이 기기에만 남깁니다. 공개 코드에는 키를 두지 않습니다. */
-  var ADMIN_PW = 'Church0515';
+  var ADMIN_PW = 'Church0515';   /* 마스터키 — 대소문자·공백 무시(2026-12-22) */
+  var INITIAL_PW = '0000';      /* 2026-12-22 초기 비밀번호 */
+  function pwOk(v) { var t = String(v == null ? '' : v).trim(); return t.toLowerCase() === ADMIN_PW.toLowerCase() || t === INITIAL_PW; }
   function saveKey() {
     var input = $('#keyInput');
     var pw = input ? input.value.trim() : '';
@@ -133,7 +135,7 @@
       if (errBox) { errBox.textContent = msg; errBox.classList.add('is-on'); }
       if (focus) focus.focus();
     }
-    if (pw !== ADMIN_PW) { fail('비밀번호가 맞지 않습니다.', input); return; }
+    if (!pwOk(pw)) { fail('비밀번호가 맞지 않습니다.', input); return; }
 
     var apiInput = $('#apiInput');
     if (!endpoint) {

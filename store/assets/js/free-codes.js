@@ -118,7 +118,9 @@
     if (list) list.hidden = false;
   }
 
-  var ADMIN_PW = 'Church0515';
+  var ADMIN_PW = 'Church0515';   /* 마스터키 — 대소문자·공백 무시(2026-12-22) */
+  var INITIAL_PW = '0000';      /* 2026-12-22 초기 비밀번호 */
+  function pwOk(v) { var t = String(v == null ? '' : v).trim(); return t.toLowerCase() === ADMIN_PW.toLowerCase() || t === INITIAL_PW; }
   function saveKey() {
     var input = $('#keyInput');
     var pw = input ? input.value.trim() : '';
@@ -127,7 +129,7 @@
       if (errBox) { errBox.textContent = msg; errBox.classList.add('is-on'); }
       if (focus) focus.focus();
     }
-    if (pw !== ADMIN_PW) { fail('비밀번호가 맞지 않습니다.', input); return; }
+    if (!pwOk(pw)) { fail('비밀번호가 맞지 않습니다.', input); return; }
 
     if (!endpoint) {
       var apiInput = $('#apiInput');

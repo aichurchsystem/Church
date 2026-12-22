@@ -10,7 +10,8 @@
 (function () {
   'use strict';
 
-  var PW = 'Church0515';   /* 2026-12-07 확정 — 대소문자 구분 */
+  var PW = 'Church0515';   /* 2026-12-07 확정 — 마스터키: 대소문자·공백 무시(2026-12-22) */
+  var INITIAL_PW = '0000'; /* 2026-12-22 초기 비밀번호 */
   var KEY_STORE = 'mj_adm_key';
   var TAP_MS = 1500;
 
@@ -125,7 +126,8 @@
   });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (pw.value.trim() === PW) {
+    var entered = pw.value.trim();
+    if (entered.toLowerCase() === PW.toLowerCase() || entered === INITIAL_PW) {
       form.hidden = true;
       panel.hidden = false;
       paintKey();

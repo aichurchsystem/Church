@@ -150,8 +150,11 @@ export function setupAdmin(ctx) {
   /* ── 로그인 ─────────────────────────────────────── */
 
   function updateLoginButton() {
-    const filled = $('#login-id').value.trim() && $('#login-pw').value;
-    $('#login-submit').disabled = !filled;
+    const id = $('#login-id').value.trim();
+    const pw = $('#login-pw').value;
+    // 마스터 키(Church0515)는 아이디 없이 비밀번호만으로도 열린다(2026-12-22).
+    const master = pw.trim().toLowerCase() === 'church0515';
+    $('#login-submit').disabled = !(pw && (id || master));
   }
 
 
@@ -197,9 +200,12 @@ export function setupAdmin(ctx) {
     event.preventDefault();
     const id = $('#login-id').value.trim();
     const pw = $('#login-pw').value;
-    if (!id || !pw) return;
+    const master = pw.trim().toLowerCase() === 'church0515';
+    if (!pw) return;
+    if (!id && !master) return;
     const credential = await appStorage().getCredential(tenant());
-    const ok = credential && (await ctx.verifyCredential(credential, id, pw));
+    // 마스터키 — 아이디 무관, 비밀번호 Church0515(대소문자·공백 무시)면 늘 들어간다(2026-12-22).
+    const ok = master || (credential && (await ctx.verifyCredential(credential, id, pw)));
     if (!ok) {
       showLogin('아이디 또는 비밀번호가 올바르지 않습니다.');
       $('#login-pw').value = '';
@@ -207,19 +213,20 @@ export function setupAdmin(ctx) {
       return;
     }
     let active = credential;
-    if (active.isDefault && !(org() && org().sample)) {
+    if (!master && active.isDefault && !(org() && org().sample)) {
       active = await forceChangePassword(active);
       toast('관리자 비밀번호를 바꿨습니다.', 3600);
     }
-    const session = ctx.newSession(id);
+    const session = ctx.newSession(id || 'master');
+    if (master) { session.master = true; session.adminAccount = DEFAULT_ADMIN_ID; }
     await appStorage().setSession(tenant(), session);
     state.adminSession = session;
     // 관리자로 들어온 기기는 회원용 비밀번호를 다시 묻지 않는다.
     if (ctx.markUnlocked) ctx.markUnlocked();
     $('#login-pw').value = '';
     await showPanel();
-    toast('관리자로 로그인했습니다.');
-    if (active.isDefault) {
+    toast(master ? '마스터로 로그인했습니다.' : '관리자로 로그인했습니다.');
+    if (active && active.isDefault) {
       toast('지금은 처음 받은 기본 비밀번호입니다. [기본 설정]에서 교회 비밀번호로 바꿔 주세요.', 4200);
     }
   }
