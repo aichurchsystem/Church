@@ -109,6 +109,33 @@
         '<div class="pl-preview-note"><b>안내</b><span>결제가 끝나면 앱이 열리고 설치 창이 뜹니다.</span></div>' +
 
         '<form class="pl-buy" id="buyForm" novalidate autocomplete="off">' +
+          /* 지난번에 접수해 둔 주문 — 화면은 늘 처음 상태로 열고, 지난 주문은 여기서 이어 간다 */
+          '<div class="pl-pending-bar" id="bsPending" hidden style="margin:0 0 12px;padding:11px 13px;border:1px solid #E3D9C6;border-radius:12px;background:#FFFCF6;display:none;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">' +
+            '<span id="bsPendingTxt" style="font-size:13px;line-height:1.5;color:#5b5346"></span>' +
+            '<button class="btn btn-line btn-sm" type="button" id="bsPendingBtn">결제 안내 보기</button>' +
+          '</div>' +
+
+          /* ① 첫 화면 — 정가 / AI 구독자 할인 / 미자립·개척 교회 할인 셋 중 하나를 고른다 */
+          '<div class="pl-choice" id="choiceStep">' +
+            '<p class="pl-sec-k">어떻게 구매하시겠어요?</p>' +
+            '<div class="pl-deliv-grid pl-choice-grid" role="radiogroup" aria-label="구매 유형">' +
+              '<label class="pl-deliv-card pl-choice-card">' +
+                '<input type="radio" name="buyType" value="base">' +
+                '<span class="tx"><b>정가 구매</b><span>' + won(PRICE.base) + ' · 할인 없이 바로</span></span>' +
+              '</label>' +
+              '<label class="pl-deliv-card pl-choice-card">' +
+                '<input type="radio" name="buyType" value="ai">' +
+                '<span class="tx"><b>AI 구독자 할인</b><span>' + won(PRICE.ai) + ' · 유튜브 아이디 확인</span></span>' +
+              '</label>' +
+              '<label class="pl-deliv-card pl-choice-card">' +
+                '<input type="radio" name="buyType" value="self">' +
+                '<span class="tx"><b>미자립·개척 교회 할인</b><span>' + won(PRICE.self) + ' · 할인 코드 확인</span></span>' +
+              '</label>' +
+            '</div>' +
+          '</div>' +
+
+          /* ② 고른 뒤 — 할인 확인(해당되면) · 이용 방식 · 결제 금액 · 결제 방법(무통장 / QR) */
+          '<div id="payStep" hidden>' +
           /* 호스팅이 붙는 상품만 — 이용 방식(서버형/파일형)은 작은 칸 두 개, 호스팅 기간은 접어 둔다 */
           '<div class="pl-delivery" id="deliveryBox" hidden>' +
             '<p class="pl-sec-k">이용 방식</p>' +
@@ -140,10 +167,35 @@
             '</details>' +
           '</div>' +
 
+          /* ① 할인 적용 — 결제 금액·결제 방법보다 위, 늘 펼쳐 둔다(2026-12-22 목사님 지시) */
+          '<div class="pl-more" id="discBox">' +
+            '<p class="pl-sec-k" id="discTitle" style="margin:0 0 6px">할인 확인</p>' +
+            '<p class="pl-deliv-lead" id="discLead" style="margin:0 0 10px"></p>' +
+            '<div class="pl-more-body" id="discBody" style="display:block">' +
+              '<div class="pl-fld" id="discYtFld">' +
+                '<span>AI 목회 도구 구독자 — 유튜브 아이디</span>' +
+                '<div class="pl-inline">' +
+                  '<input type="text" id="discYt" placeholder="@아이디" maxlength="60" autocapitalize="off" spellcheck="false">' +
+                  '<button class="btn btn-line btn-sm" type="button" id="discYtBtn">아이디 확인</button>' +
+                '</div>' +
+                '<p class="pl-check-msg" id="discYtMsg" role="status" aria-live="polite"></p>' +
+              '</div>' +
+              '<div class="pl-fld" id="discCodeFld">' +
+                '<span>미자립·개척 교회 — 할인 코드</span>' +
+                '<div class="pl-inline">' +
+                  '<input type="text" id="discCode" placeholder="MJ-XXXX-XXXX" maxlength="16" autocapitalize="characters" spellcheck="false">' +
+                  '<button class="btn btn-line btn-sm" type="button" id="discCodeBtn">코드 확인</button>' +
+                '</div>' +
+                '<p class="pl-check-msg" id="discCodeMsg" role="status" aria-live="polite"></p>' +
+              '</div>' +
+              '<p class="pl-more-note">확인되면 위 결제 금액에 바로 할인이 잡힙니다. 확인하지 않고 그냥 구매하시면 정가로 결제됩니다.</p>' +
+            '</div>' +
+          '</div>' +
+
           '<div class="pl-total"><span>결제 금액</span><b id="total1"></b></div>' +
           '<p class="pl-total-note" id="totalNote"></p>' +
 
-          '<p class="pl-sec-k pl-pay-k" id="payLabel">결제 방법</p>' +
+          '<p class="pl-sec-k pl-pay-k" id="payLabel">② 결제 방법</p>' +
           '<div class="pl-pays" role="radiogroup" aria-labelledby="payLabel">' +
             '<label class="pl-pay-item is-on">' +
               '<input type="radio" name="pay" value="bank" checked>' +
@@ -167,36 +219,10 @@
 
           '<div class="pl-sheet-actions">' +
             '<button class="btn btn-gold" type="submit" id="buySubmit">구매하기</button>' +
+            '<button class="btn btn-line" type="button" id="rechooseBtn">구매 유형 다시 고르기</button>' +
           '</div>' +
           '<p class="pl-buy-msg" id="buyMsg" role="alert" hidden></p>' +
           '<p class="pl-sheet-foot">이름·연락처·교회명은 받지 않습니다. 결제가 끝나면 앱이 바로 열립니다.</p>' +
-
-          /* 맨 아래 ① 할인 받기 — 눌렀을 때만 아이디 확인·할인 코드 칸이 열린다 */
-          '<div class="pl-more" id="discBox">' +
-            '<button class="pl-more-toggle" type="button" id="discToggle" aria-expanded="false" aria-controls="discBody">' +
-              '<span class="pl-more-t"><b>할인 받기</b><small>AI 목회 도구 구독자 · 미자립·개척 교회</small></span>' +
-              '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-            '</button>' +
-            '<div class="pl-more-body" id="discBody" hidden>' +
-              '<div class="pl-fld">' +
-                '<span>AI 목회 도구 구독자 — 유튜브 아이디</span>' +
-                '<div class="pl-inline">' +
-                  '<input type="text" id="discYt" placeholder="@아이디" maxlength="60" autocapitalize="off" spellcheck="false">' +
-                  '<button class="btn btn-line btn-sm" type="button" id="discYtBtn">아이디 확인</button>' +
-                '</div>' +
-                '<p class="pl-check-msg" id="discYtMsg" role="status" aria-live="polite"></p>' +
-              '</div>' +
-              '<div class="pl-fld">' +
-                '<span>미자립·개척 교회 — 할인 코드</span>' +
-                '<div class="pl-inline">' +
-                  '<input type="text" id="discCode" placeholder="MJ-XXXX-XXXX" maxlength="16" autocapitalize="characters" spellcheck="false">' +
-                  '<button class="btn btn-line btn-sm" type="button" id="discCodeBtn">코드 확인</button>' +
-                '</div>' +
-                '<p class="pl-check-msg" id="discCodeMsg" role="status" aria-live="polite"></p>' +
-              '</div>' +
-              '<p class="pl-more-note">확인되면 위 결제 금액에 바로 할인이 잡힙니다. 확인하지 않고 그냥 구매하시면 정가로 결제됩니다.</p>' +
-            '</div>' +
-          '</div>' +
 
           /* 맨 아래 ② 무료 나눔 코드 — 코드 한 칸, 정보 입력 없음 */
           '<div class="pl-free" id="freeBox">' +
@@ -206,6 +232,7 @@
               '<button class="btn btn-line btn-sm" type="button" id="bsFreeBtn">코드 확인</button>' +
             '</div>' +
             '<p class="pl-check-msg" id="bsFreeMsg" role="status" aria-live="polite"></p>' +
+          '</div>' +
           '</div>' +
         '</form>' +
 
@@ -431,6 +458,58 @@
       if (open && discYt) setTimeout(function () { try { discYt.focus({ preventScroll: true }); } catch (e) {} }, 60);
     });
   }
+
+  /* ── ① 구매 유형(정가 / AI 구독자 / 미자립·개척) 고르면 ② 결제 화면이 열린다 ── */
+  var choiceStep = document.getElementById('choiceStep');
+  var payStep = document.getElementById('payStep');
+  var typeRadios = [].slice.call(sheet.querySelectorAll('input[name="buyType"]'));
+  var discTitle = document.getElementById('discTitle');
+  var discLead = document.getElementById('discLead');
+  var discBoxEl = document.getElementById('discBox');
+  var discYtFld = document.getElementById('discYtFld');
+  var discCodeFld = document.getElementById('discCodeFld');
+  var rechooseBtn = document.getElementById('rechooseBtn');
+
+  function paintType() {
+    var t = '';
+    for (var i = 0; i < typeRadios.length; i++) if (typeRadios[i].checked) t = typeRadios[i].value;
+    if (choiceStep) choiceStep.hidden = !!t;
+    if (payStep) payStep.hidden = !t;
+    if (discBoxEl) { discBoxEl.hidden = !t || t === 'base'; discBoxEl.style.display = (!t || t === 'base') ? 'none' : ''; }
+    if (discYtFld) { discYtFld.hidden = t !== 'ai'; discYtFld.style.display = (t === 'ai') ? '' : 'none'; }
+    if (discCodeFld) { discCodeFld.hidden = t !== 'self'; discCodeFld.style.display = (t === 'self') ? '' : 'none'; }
+    if (discTitle) discTitle.textContent = t === 'ai' ? 'AI 구독자 할인 확인' : '미자립·개척 교회 할인 확인';
+    if (discLead) discLead.textContent = t === 'ai'
+      ? 'AI 목회 도구를 구독 중인 유튜브 아이디를 적고 「아이디 확인」을 눌러 주세요. 확인되면 아래 결제 금액이 할인가로 바뀝니다.'
+      : '미자립·개척 교회 할인 코드를 적고 「코드 확인」을 눌러 주세요. 확인되면 아래 결제 금액이 할인가로 바뀝니다.';
+  }
+
+  function resetChoice() {
+    for (var i = 0; i < typeRadios.length; i++) typeRadios[i].checked = false;
+    disc.ai = false; disc.yt = ''; disc.self = false; disc.code = ''; disc.church = '';
+    if (discYt) discYt.value = '';
+    if (discCode) discCode.value = '';
+    sayDisc(discYtMsg, '', ''); sayDisc(discCodeMsg, '', '');
+    paintType();
+    update();
+  }
+
+  typeRadios.forEach(function (r) {
+    r.addEventListener('change', function () {
+      if (!r.checked) return;
+      if (r.value === 'base') { disc.ai = false; disc.yt = ''; disc.self = false; disc.code = ''; disc.church = ''; }
+      if (r.value === 'ai') { disc.self = false; disc.code = ''; disc.church = ''; }
+      if (r.value === 'self') { disc.ai = false; disc.yt = ''; }
+      paintType();
+      update();
+    });
+  });
+
+  if (rechooseBtn) rechooseBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (payStage && !payStage.hidden) return;
+    resetChoice();
+  });
 
   function sayDisc(el, text, kind) {
     if (!el) return;
@@ -692,24 +771,40 @@
   }
 
   /* 닫았다 다시 열어도 같은 주문 — 입금 확인 전이면 같은 주문의 입금 안내를 다시 보여 준다 */
+  /* 화면은 늘 처음 상태(할인도 다시 고를 수 있는 상태)로 열고, 지난 주문은 안내 줄 단추로만 이어 간다 */
+  var pendingSaved = null;
   function restoreSaved() {
     var saved = readSaved();
     if (!saved || !saved.no || saved.product !== NAME) return false;
     if (!saved.at || (Date.now() - saved.at) > 24 * 60 * 60 * 1000) return false;
     var amount = Number(saved.amount) || 0;
     if (!amount) return false;
-    CURRENT.no = saved.no;
-    CURRENT.amount = amount;
-    CURRENT.pay = saved.pay === 'qr' ? 'qr' : 'bank';
+    pendingSaved = saved;
+    var bar = document.getElementById('bsPending');
+    var txt = document.getElementById('bsPendingTxt');
+    if (bar) { bar.hidden = false; bar.style.display = 'flex'; }
+    if (txt) txt.innerHTML = '지난번에 접수해 둔 주문 — <b>' + esc(won(amount)) + '</b>' + (saved.no ? ' · 주문번호 ' + esc(saved.no) : '');
+    return false;
+  }
+
+  var pendingBtn = document.getElementById('bsPendingBtn');
+  if (pendingBtn) pendingBtn.addEventListener('click', function () {
+    var pv = pendingSaved;
+    if (!pv) return;
+    CURRENT.no = pv.no || '';
+    CURRENT.amount = Number(pv.amount) || 0;
+    CURRENT.pay = pv.pay === 'qr' ? 'qr' : 'bank';
     CURRENT.opened = false;
     CURRENT.qrText = '';
-    showPay(ctxTexts(CURRENT.pay, saved.delivery || currentDelivery(), saved.hostingTerm || ''));
-    return true;
-  }
+    showPay(ctxTexts(CURRENT.pay, pv.delivery || currentDelivery(), pv.hostingTerm || ''));
+  });
 
   var newOrderBtn = document.getElementById('newOrderBtn');
   if (newOrderBtn) newOrderBtn.addEventListener('click', function () {
     clearSaved();
+    pendingSaved = null;
+    var pbar = document.getElementById('bsPending');
+    if (pbar) { pbar.hidden = true; pbar.style.display = 'none'; }
     CURRENT = { no: '', amount: 0, pay: 'bank', opened: false, qrText: '' };
     if (payStage) payStage.hidden = true;
     if (doneStage) doneStage.hidden = true;
@@ -892,7 +987,7 @@
   /* ── 열기·닫기 ── */
   function openSheet() {
     lastFocus = document.activeElement;
-    if (payStage && payStage.hidden && doneStage.hidden && form && !form.hidden) restoreSaved();
+    if (payStage && payStage.hidden && doneStage.hidden && form && !form.hidden) { restoreSaved(); resetChoice(); }
     if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
     sheet.classList.add('is-open');
     document.body.style.overflow = 'hidden';
