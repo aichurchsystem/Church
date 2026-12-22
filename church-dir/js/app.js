@@ -10,8 +10,13 @@ import {
 } from './store.js';
 import {
   initAdmin, renderAdmin, openAdminLogin, isLoggedIn, resetAuth, resetEntryCode,
-  checkEntryCode, isEntryOpen, markEntryOpen
+  checkEntryCode, isEntryOpen, markEntryOpen, clearEntrySession
 } from './admin.js';
+import {
+  initCloud, getChurchCode, checkMembership, joinChurch, isJoinedFlag, subscribeRoster,
+  touchLastSeen, cloudStatus, onRoster, onCloudStatus, suspendSync,
+  retryConnection, lastJoinedCode, isJoinedFlagFor, PLANS, won, SUPPORT
+} from './cloud.js';
 
 const $ = (sel, root) => (root || document).querySelector(sel);
 const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
@@ -777,6 +782,7 @@ function bindAdminGate() {
       reset();
     } catch (error) { /* 무시 */ }
     try {
+      suspendSync();
       Object.keys(localStorage).forEach((k) => {
         if (k.indexOf('church-directory') === 0) localStorage.removeItem(k);
       });
@@ -786,7 +792,7 @@ function bindAdminGate() {
     document.body.classList.remove('sheet-open');
     renderCover();
     showView('cover');
-    toastReset('초기화되었습니다 · 0000 / 0000');
+    toastReset('초기화되었습니다 · 관리자 Church / 0000');
   };
 
   $('#open-admin').addEventListener('click', () => openAdmin('member'));
@@ -838,6 +844,213 @@ function bindAdminGate() {
 
 /* ══════════ 교인 입장 번호 문 ══════════ */
 
+/* 교회별 서버에 붙어 있는 기기면 서버 명단을 따라가고 마지막 접속을 남긴다. */
+function startServerSync() {
+  const st = cloudStatus();
+  if (!getChurchCode() || !st.joined) return;
+  subscribeRoster();
+  touchLastSeen();
+}
+
+/* ══════════ 서버 연결 안내 · 호스팅 만료 화면 ══════════
+   index.html 을 고치지 않고 여기서 요소와 스타일을 만들어 붙인다.
+   · 끊김 안내 띠: '서버에 연결하지 못했습니다 — 마지막으로 받은 자료'
+   · 만료 차단 화면: 호스팅 기간이 끝나면 서버 자료를 볼 수 없다 (다시 확인 버튼)
+   · 만료 30일 전 팝업: 하루 한 번, 닫을 수 있다 — 1년 3만 원 / 3년 선납 6만 원 */
+
+let srvBannerEl = null;
+let expBlockEl = null;
+let expPopEl = null;
+
+function ensureUiStyle() {
+  if (document.getElementById('srv-ui-style')) return;
+  const st = document.createElement('style');
+  st.id = 'srv-ui-style';
+  st.textContent = [
+    '.srv-banner{position:relative;z-index:5;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#FFF6E0;border:1px solid #E6D4AE;color:#6F5322;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:12.5px;line-height:1.5}',
+    '.srv-banner[hidden]{display:none}',
+    '.srv-banner b{display:block;font-size:13px;color:#5A4318}',
+    '.srv-banner span{display:block;font-size:11.5px;color:#7A6435;margin-top:2px}',
+    '.srv-banner.is-off{background:#FBF0ED;border-color:#EBC7BE}',
+    '.srv-banner.is-off b{color:#8E3B2E}',
+    '.srv-banner.is-off span{color:#9A5A4A}',
+    '.srv-banner button{flex:none;border:1px solid #C9A96D;background:#fff;color:#5A4318;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}',
+    '.srv-banner button[hidden]{display:none}',
+    '.exp-block{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(120% 80% at 50% 0%,#234268 0%,#16293F 45%,#0F2036 100%)}',
+    '.exp-block[hidden]{display:none}',
+    '.exp-block-card{width:100%;max-width:360px;text-align:center;padding:30px 24px 24px;border-radius:22px;background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid rgba(233,204,150,.24);box-shadow:0 24px 60px -28px rgba(0,0,0,.85)}',
+    '.exp-block-ico{width:42px;height:42px;color:#E6D4AE;margin:0 auto 12px}',
+    '.exp-block-title{margin:0;font-family:var(--serif);font-size:21px;font-weight:700;color:#FFF9EC;letter-spacing:.01em}',
+    '.exp-block-text{margin:10px 0 0;font-size:13px;line-height:1.7;color:rgba(246,241,228,.78)}',
+    '.exp-block-box{margin:16px 0 0;padding:12px 14px;border-radius:12px;border:1px solid rgba(233,204,150,.28);background:rgba(6,14,24,.35);font-size:12.5px;line-height:1.65;color:#F6E9C9}',
+    '.exp-block-box b{color:#FFF3D6}',
+    '.exp-block-actions{margin-top:16px;display:flex;gap:8px;justify-content:center}',
+    '.exp-block-actions button{padding:10px 16px;border-radius:10px;border:1px solid rgba(233,204,150,.4);background:transparent;color:#F3E5C6;font-size:12.5px;font-weight:700;cursor:pointer}',
+    '.exp-pop-box{padding-bottom:8px;border-radius:18px}',
+    '.exp-pop-price{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#F8F1E0;border:1px solid #E6D4AE;font-size:13px;font-weight:700;color:#6F5322;text-align:center}',
+    '.exp-pop-note{margin:8px 0 0;font-size:11.5px;color:#7A6435}'
+  ].join('\n');
+  document.head.appendChild(st);
+}
+
+function clockText(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getMonth() + 1}월 ${d.getDate()}일 ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function ensureServerBanner() {
+  if (srvBannerEl && document.body.contains(srvBannerEl)) return srvBannerEl;
+  const page = document.getElementById('page-cover');
+  if (!page) return null;
+  ensureUiStyle();
+  const host = page.querySelector('.scene-inner') || page;
+  srvBannerEl = document.createElement('div');
+  srvBannerEl.id = 'srv-banner';
+  srvBannerEl.className = 'srv-banner';
+  srvBannerEl.setAttribute('role', 'status');
+  srvBannerEl.hidden = true;
+  srvBannerEl.innerHTML = '<div class="srv-banner-txt"><b id="srv-banner-title"></b><span id="srv-banner-sub"></span></div>'
+    + '<button type="button" id="srv-banner-retry">다시 연결</button>';
+  host.insertBefore(srvBannerEl, host.firstChild);
+  srvBannerEl.querySelector('#srv-banner-retry').addEventListener('click', async () => {
+    const btn = srvBannerEl.querySelector('#srv-banner-retry');
+    btn.disabled = true;
+    btn.textContent = '연결 중…';
+    try { await retryConnection(); } catch (error) { /* 무시 */ }
+    btn.disabled = false;
+    btn.textContent = '다시 연결';
+    updateServerBanner();
+    updateExpiryUi();
+  });
+  return srvBannerEl;
+}
+
+function updateServerBanner() {
+  const el = ensureServerBanner();
+  if (!el) return;
+  const st = cloudStatus();
+  let show = false;
+  let retry = false;
+  let title = '';
+  let sub = '';
+  if (st.code && !st.expired) {
+    const hasCache = st.joined || isJoinedFlag() || isJoinedFlagFor(st.code);
+    if (st.conn === 'offline' && hasCache) {
+      show = true;
+      retry = true;
+      title = st.lastSync ? '서버에 연결하지 못했습니다 — 마지막으로 받은 자료' : '서버에 연결하지 못했습니다 — 이 기기에 저장된 자료';
+      sub = st.lastSync
+        ? ('마지막 받은 시각 ' + clockText(st.lastSync) + ' · 인터넷이 연결되면 최신 자료를 다시 받습니다.')
+        : '인터넷이 연결되면 교회 서버에서 명단을 받아 옵니다.';
+    } else if (st.conn === 'connected' && st.joined && st.rosterState === 'empty' && st.role !== 'admin') {
+      show = true;
+      title = '교회 서버에 아직 명단이 올라오지 않았습니다';
+      sub = '관리자 기기에서 명단을 올리면 여기에 보입니다.';
+    }
+  }
+  el.hidden = !show;
+  el.classList.toggle('is-off', show && st.conn === 'offline');
+  if (!show) return;
+  el.querySelector('#srv-banner-title').textContent = title;
+  el.querySelector('#srv-banner-sub').textContent = sub;
+  el.querySelector('#srv-banner-retry').hidden = !retry;
+}
+
+function ensureExpiryBlock() {
+  if (expBlockEl && document.body.contains(expBlockEl)) return expBlockEl;
+  ensureUiStyle();
+  expBlockEl = document.createElement('div');
+  expBlockEl.id = 'expiry-block';
+  expBlockEl.className = 'exp-block';
+  expBlockEl.hidden = true;
+  expBlockEl.setAttribute('role', 'alertdialog');
+  expBlockEl.setAttribute('aria-modal', 'true');
+  expBlockEl.setAttribute('aria-labelledby', 'exp-block-title');
+  expBlockEl.innerHTML = '<div class="exp-block-card">'
+    + '<svg class="exp-block-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4.2" y="10.2" width="15.6" height="10.4" rx="3"></rect><path d="M8.2 10.2V7.6a3.8 3.8 0 0 1 7.6 0v2.6"></path><circle cx="12" cy="15.2" r="1.35"></circle><path d="M12 16.5v1.9"></path></svg>'
+    + '<h2 class="exp-block-title" id="exp-block-title">호스팅 기간이 끝났습니다</h2>'
+    + '<p class="exp-block-text" id="exp-block-text"></p>'
+    + '<div class="exp-block-box" id="exp-block-box"></div>'
+    + '<div class="exp-block-actions"><button type="button" id="exp-block-retry">다시 확인</button></div>'
+    + '</div>';
+  document.body.appendChild(expBlockEl);
+  expBlockEl.querySelector('#exp-block-retry').addEventListener('click', async () => {
+    const btn = expBlockEl.querySelector('#exp-block-retry');
+    btn.disabled = true;
+    btn.textContent = '확인 중…';
+    try { await retryConnection(); } catch (error) { /* 무시 */ }
+    btn.disabled = false;
+    btn.textContent = '다시 확인';
+    updateExpiryUi();
+  });
+  return expBlockEl;
+}
+
+function updateExpiryUi() {
+  const el = ensureExpiryBlock();
+  if (!el) return;
+  const st = cloudStatus();
+  if (!st.expired) { el.hidden = true; return; }
+  const exp = st.expiry || {};
+  const m = st.meta || {};
+  const churchName = m.name || (state.church && state.church.name) || '';
+  el.querySelector('#exp-block-text').textContent = exp.date
+    ? (churchName ? churchName + '의 ' : '') + '인명부 서버 이용 기간이 ' + exp.date + '에 끝났습니다. 계속 사용하시려면 갱신해 주세요.'
+    : '인명부 서버 이용 기간이 끝났습니다. 계속 사용하시려면 갱신해 주세요.';
+  const prices = (PLANS || []).map((p) => p.label + ' ' + won(p.price)).join(' · ');
+  el.querySelector('#exp-block-box').innerHTML = '<b>갱신 안내</b> — ' + esc(prices)
+    + '<br>문의 — ' + esc(SUPPORT.name) + ' · ' + esc(SUPPORT.email);
+  el.hidden = false;
+  if (expPopEl) expPopEl.hidden = true;
+}
+
+function ensureExpiryPopup() {
+  if (expPopEl && document.body.contains(expPopEl)) return expPopEl;
+  ensureUiStyle();
+  expPopEl = document.createElement('div');
+  expPopEl.id = 'expiry-popup';
+  expPopEl.className = 'layer';
+  expPopEl.hidden = true;
+  expPopEl.innerHTML = '<div class="sheet confirm-sheet exp-pop-box" role="dialog" aria-modal="true" aria-labelledby="exp-pop-title">'
+    + '<h2 class="confirm-title" id="exp-pop-title"></h2>'
+    + '<p class="confirm-text" id="exp-pop-text"></p>'
+    + '<p class="exp-pop-price" id="exp-pop-price">갱신: 1년 3만 원 / 3년 선납 6만 원</p>'
+    + '<p class="exp-pop-note" id="exp-pop-note"></p>'
+    + '<div class="sheet-foot"><button type="button" class="btn-ghost" id="exp-pop-close">닫기</button></div>'
+    + '</div>';
+  document.body.appendChild(expPopEl);
+  expPopEl.querySelector('#exp-pop-close').addEventListener('click', () => {
+    expPopEl.hidden = true;
+    document.body.classList.remove('sheet-open');
+  });
+  return expPopEl;
+}
+
+/** 만료 30일 전부터 — 앱을 열 때 하루 한 번만 팝업을 띄운다(관리자·교인 기기 모두, 닫기 가능). */
+function maybeShowExpiryPopup() {
+  const st = cloudStatus();
+  if (!st.code || st.expired) return;
+  if (!st.joined && !isEntryOpen()) return;
+  const exp = st.expiry || {};
+  if (exp.state !== 'soon' || exp.days == null) return;
+  const key = 'church-directory-dist:expiry-popup:' + st.code;
+  const today = todayISO();
+  try {
+    if (localStorage.getItem(key) === today) return;
+    localStorage.setItem(key, today);
+  } catch (error) { return; }
+  const el = ensureExpiryPopup();
+  el.querySelector('#exp-pop-title').textContent = exp.days <= 0 ? '호스팅 기간이 오늘 만료됩니다' : '호스팅 기간이 ' + exp.days + '일 남았습니다';
+  el.querySelector('#exp-pop-text').textContent = exp.days <= 0
+    ? '오늘까지입니다. 기간이 지나면 서버 자료가 차단되니 갱신해 주세요.'
+    : exp.date + '까지입니다. 기간이 지나면 서버 자료가 차단되니 갱신해 주세요.';
+  el.querySelector('#exp-pop-note').textContent = '문의 — ' + SUPPORT.name + ' · ' + SUPPORT.email;
+  el.hidden = false;
+  document.body.classList.add('sheet-open');
+}
+
 function bindEntryGate() {
   const gate = $('#gate');
   if (!gate) return;
@@ -852,11 +1065,47 @@ function bindEntryGate() {
     document.body.classList.remove('sheet-open');
   };
 
-  if (isEntryOpen()) closeGate();
-  else openGate();
+  const churchCode = getChurchCode();
+  const st = cloudStatus();
+  const gateFoot = gate.querySelector('.gate-foot');
+  if (gateFoot && churchCode) {
+    gateFoot.innerHTML = '교회코드 <b>' + esc(churchCode) + '</b><br>번호를 잊으셨으면 교회 관리자에게 문의해 주세요.';
+  }
 
-  const fail = () => {
-    $('#gate-err').hidden = false;
+  /* 교회코드를 잘못 적은 주소로 열었을 때 — 이 기기가 전에 들어가 있던 교회로 돌아가는 길 */
+  const lastCode = lastJoinedCode();
+  if (churchCode && !st.joined && lastCode && lastCode !== churchCode
+      && isJoinedFlagFor(lastCode) && !gate.querySelector('#gate-back')) {
+    const card = gate.querySelector('.gate-card');
+    if (card) {
+      const wrap = document.createElement('div');
+      wrap.id = 'gate-back-wrap';
+      wrap.style.marginTop = '12px';
+      wrap.innerHTML = '<button type="button" id="gate-back" style="border:1px solid rgba(233,204,150,.4);background:transparent;color:#F3E5C6;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer">지난번 보던 교회로 돌아가기 (' + esc(lastCode) + ')</button>';
+      card.insertBefore(wrap, gateFoot || null);
+      wrap.querySelector('#gate-back').addEventListener('click', () => {
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set('c', lastCode);
+          location.href = u.toString();
+        } catch (error) { location.href = location.pathname + '?c=' + encodeURIComponent(lastCode); }
+      });
+    }
+  }
+
+  /* 서버 교회로 이미 들어온 기기(people/{uid})는 입장 번호를 다시 묻지 않는다. */
+  const allowed = (churchCode && st.joined) || isEntryOpen();
+  if (allowed) {
+    closeGate();
+    startServerSync();
+  } else {
+    openGate();
+  }
+
+  const fail = (message) => {
+    const err = $('#gate-err');
+    if (err && message) err.textContent = message;
+    err.hidden = false;
     gate.classList.remove('shake');
     void gate.offsetWidth;
     gate.classList.add('shake');
@@ -866,15 +1115,29 @@ function bindEntryGate() {
 
   $('#gate-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const code = $('#gate-code').value;
+    const value = $('#gate-code').value;
     $('#gate-err').hidden = true;
-    if (await checkEntryCode(code)) {
+    const code = getChurchCode();
+    if (code) {
+      const res = await joinChurch(code, value);
+      if (res.ok) {
+        markEntryOpen();
+        closeGate();
+        renderCover();
+        fitCells();
+        startServerSync();
+      } else {
+        fail(res.error || '교회코드 또는 입장 번호가 맞지 않습니다.');
+      }
+      return;
+    }
+    if (await checkEntryCode(value)) {
       markEntryOpen();
       closeGate();
       renderCover();
       fitCells();
     } else {
-      fail();
+      fail('입장 번호가 맞지 않습니다.');
     }
   });
 
@@ -979,7 +1242,13 @@ function bindGlobalKeys() {
   });
 }
 
-function boot() {
+async function boot() {
+  /* 교회별 서버(?c=<교회코드>) — 먼저 이 기기가 그 교회에 들어와 있는지 확인한다. */
+  try {
+    await initCloud();
+    if (getChurchCode()) await checkMembership();
+  } catch (error) { /* 서버가 없어도 기기 저장만으로 열린다 */ }
+
   bindEntryGate();
   renderCover();
   renderResults();
@@ -989,6 +1258,22 @@ function boot() {
   bindInstall();
   bindGlobalKeys();
   initAdmin({ renderCover, openDetail, showView, openInstall, openSearch, toast, ask: askConfirm });
+
+  /* 서버 명단이 바뀌면 화면을 다시 그린다. */
+  onRoster(() => {
+    renderCover();
+    if (!$('#page-results').hidden) renderResults();
+    if (!$('#view-admin').hidden) { try { renderAdmin(); } catch (error) { /* 무시 */ } }
+    updateServerBanner();
+  });
+  onCloudStatus(() => {
+    updateServerBanner();
+    updateExpiryUi();
+    maybeShowExpiryPopup();
+  });
+  updateServerBanner();
+  updateExpiryUi();
+  maybeShowExpiryPopup();
 
   const p = new URLSearchParams(location.search);
   if (p.get('view') === 'admin') openAdmin(p.get('tab') || 'member');
@@ -1009,4 +1294,4 @@ function boot() {
 }
 
 document.body.classList.add('frame-b');
-boot();
+boot().catch(() => { /* 어떤 이유로든 화면은 열린다 */ });

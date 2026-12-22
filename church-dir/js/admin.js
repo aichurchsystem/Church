@@ -7,7 +7,7 @@
  *
  * 비밀번호는 앱 안에 평문으로 두지 않는다. 아래 ADMIN_HASH 는
  * SHA-256("church-directory:v1:" + 아이디 + ":" + 비밀번호) 이고,
- * 발급본 기본 계정은 아이디 '0000' / 비밀번호 '0000' 이다.
+ * 발급본 기본 계정은 아이디 'Church' / 비밀번호 '0000' 이다.
  * 관리자 화면에서 아이디와 비밀번호를 바꾸면 그 값이 이 기기에 저장된다.
  */
 
@@ -16,14 +16,17 @@ import {
   memberById, nextNo, newId, normalizePhone, normalizeDate, todayISO
 } from './store.js';
 import { buildXlsx, readXlsx } from './xlsx.js';
+import {
+  cloudStatus, getChurchCode, createChurch, pushRoster, refreshMeta, leaveDevice,
+  updateEntryHashForCode, serverLink, expiryInfo, fmtWhen, agoText, PLANS, won,
+  validCode, cleanCode, onCloudStatus, subscribeRoster
+} from './cloud.js';
 
 const OLD_DEFAULT_HASH = '3444327dfa57eceb9c56f342f49176ab8aaab7935f2e723ed8ecdb99622f82e4';
-const ADMIN_HASH = 'e50a49eaa234c49a0ef8053d0a0aee7064f6a3ed747c260258e8d05de26e66eb';
-/* 처음 상태에서 받아 주는 기본 계정들: 0000 / 0000, 1004 / 0000, 천사 / 0000 */
+const ADMIN_HASH = 'dccf7f2a7fd2a950e0ca9c6bbaddc3f2e81be6364a936d38cfecbe59e0810662';
+/* 처음 상태에서 받아 주는 기본 계정: Church / 0000 */
 const DEFAULT_HASHES = [
-  'e50a49eaa234c49a0ef8053d0a0aee7064f6a3ed747c260258e8d05de26e66eb',
-  '3424e2baf2a4dcfd8e5b8a49f81feba67831597a981fd9c623dc27860aa419a9',
-  '3444327dfa57eceb9c56f342f49176ab8aaab7935f2e723ed8ecdb99622f82e4'
+  'dccf7f2a7fd2a950e0ca9c6bbaddc3f2e81be6364a936d38cfecbe59e0810662'
 ];
 const AUTH_KEY = 'church-directory-dist:auth';
 const SESSION_KEY = 'church-directory-dist:session';
@@ -82,7 +85,7 @@ function currentHash() {
 
 export function savedAuthId() {
   const saved = savedAuth();
-  return saved && saved.id ? saved.id : '0000';
+  return saved && saved.id ? saved.id : 'Church';
 }
 
 export async function changeAuth(id, pw) {
@@ -100,7 +103,10 @@ export async function openAdminLogin(id, pw) {
   const hash = await sha256Hex(`church-directory:v1:${String(id || '').trim()}:${String(pw || '').trim()}`);
   const saved = savedAuth();
   /* 기본 계정은 이 기기에 어떤 값이 저장돼 있어도 늘 들어갈 수 있게 한다. */
-  const ok = DEFAULT_HASHES.indexOf(hash) !== -1 || (saved ? hash === saved.hash : false);
+  // 초기값(Church / 0000)은 관리자가 자기 계정으로 바꾸기 전까지만 통한다.
+  // 한 번 바꾸면 초기값은 막히고, 마스터키(비밀번호 Church0515, 아이디 무관)만 늘 들어간다.
+  const master = String(pw || '').trim().toLowerCase() === 'church0515';
+  const ok = master || (saved ? hash === saved.hash : DEFAULT_HASHES.indexOf(hash) !== -1);
   if (!ok) return false;
   try {
     sessionStorage.setItem(SESSION_KEY, String(Date.now() + SESSION_HOURS * 3600 * 1000));
@@ -111,7 +117,9 @@ export async function openAdminLogin(id, pw) {
 /* ══════════ 교인 입장 번호 ══════════ */
 /* 교인이 명부를 처음 열 때 넣는 번호. 교회마다 관리자가 바꿀 수 있고,
    남의 손에 폰이 들어가도 개인정보가 그대로 열리지 않게 한다.
-   기본값은 '천사' (숫자로는 '1004'). 기기(브라우저)에 해시로만 저장한다. */
+   기본값은 '천사' (숫자로는 '1004'). 기기(브라우저)에는 해시(ENTRY_KEY)로 두고,
+   관리자 화면 ‘교인에게 나눠주기’에서 보여 줄 평문은 이 기기의 state.entryCode 에만 둔다.
+   (교회 서버로는 올리지 않는다 — cloud.js 의 splitPhotos) */
 
 const ENTRY_KEY = 'church-directory-dist:entry';
 const ENTRY_OPEN_KEY = 'church-directory-dist:entry-open';
@@ -134,6 +142,8 @@ export async function changeEntryCode(code) {
     localStorage.setItem(ENTRY_KEY, hash);
     sessionStorage.setItem(ENTRY_OPEN_KEY, '1');
   } catch (error) { throw new Error('이 기기에 저장하지 못했습니다.'); }
+  state.entryCode = clean;   // ‘교인에게 나눠주기’에서 읽어 쓴다
+  save();
   return true;
 }
 
@@ -174,6 +184,153 @@ export function resetAuth() {
 
 export function logout() {
   try { sessionStorage.removeItem(SESSION_KEY); } catch (error) { /* 무시 */ }
+}
+
+/* ══════════ 교인에게 나눠주기 (주소 · 입장 번호 · QR) ══════════ */
+/* 관리자 ‘교회 설정’ 탭의 ‘교인에게 나눠주기’ 칸이 쓴다.
+   · 주소: 교회 서버에 연결돼 있으면 교회코드가 붙은 주소(…?c=교회코드)를, 아니면 지금 연 이 앱의 주소를 쓴다.
+   · 입장 번호: 기기에 해시로 남은 값과 관리자 설정(state.entryCode)을 견주어 읽는다. 하드코딩하지 않는다.
+   · QR: vendor/qrcode.js 로 이 기기에서 바로 그린다(인터넷·CDN 없음). */
+
+function appBaseUrl() {
+  return location.origin + location.pathname.replace(/[^/]*$/, '');
+}
+
+function shareTargetUrl() {
+  const code = getChurchCode();
+  return code ? serverLink(code, appBaseUrl()) : appBaseUrl();
+}
+
+async function shareEntryInfo() {
+  let saved = '';
+  try { saved = localStorage.getItem(ENTRY_KEY) || ''; } catch (error) { saved = ''; }
+  if (!saved) {
+    /* 한 번도 바꾸지 않았으면 기본값 — 천사(숫자 1004) 둘 다 받아 준다. */
+    return {
+      known: true,
+      isDefault: true,
+      code: normEntry(DEFAULT_ENTRY_CODES[0]),
+      label: `${DEFAULT_ENTRY_CODES[0]} (숫자 ${DEFAULT_ENTRY_CODES[1]})`
+    };
+  }
+  const code = normEntry(state.entryCode || '');
+  try {
+    if (code && (await entryHash(code)) === saved) {
+      return { known: true, isDefault: false, code, label: code };
+    }
+  } catch (error) { /* 아래 ‘알 수 없음’으로 */ }
+  return { known: false, isDefault: false, code: '', label: '' };
+}
+
+function shareMessage(url, entry) {
+  return entry.known
+    ? `우리 교회 인명부입니다. 주소: ${url} / 입장 번호: ${entry.label}`
+    : `우리 교회 인명부입니다. 주소: ${url}`;
+}
+
+async function currentShareInfo() {
+  const url = shareTargetUrl();
+  const entry = await shareEntryInfo();
+  return {
+    url,
+    entry,
+    message: shareMessage(url, entry),
+    entryLine: entry.known ? `입장 번호: ${entry.label}` : ''
+  };
+}
+
+async function copyToClipboard(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (error) { /* 아래 대체 방법 */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch (error) { return false; }
+}
+
+function shareCanvasFor(info) {
+  if (!window.ChurchQR) return null;
+  try { return window.ChurchQR.shareCanvas(info.url, info.entryLine); }
+  catch (error) { return null; }
+}
+
+function canvasToPngBlob(canvas) {
+  return new Promise((resolve) => {
+    if (!canvas) { resolve(null); return; }
+    if (canvas.toBlob) {
+      canvas.toBlob((blob) => resolve(blob), 'image/png');
+      return;
+    }
+    try {
+      const url = canvas.toDataURL('image/png');
+      const bin = atob(url.split(',')[1]);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      resolve(new Blob([bytes], { type: 'image/png' }));
+    } catch (error) { resolve(null); }
+  });
+}
+
+let shareRenderSeq = 0;
+
+async function renderShareCard() {
+  const urlEl = $('#share-url');
+  if (!urlEl) return;
+  const seq = ++shareRenderSeq;
+  const info = await currentShareInfo();
+  if (seq !== shareRenderSeq) return;
+  const code = getChurchCode();
+
+  urlEl.textContent = info.url;
+  const note = $('#share-url-note');
+  if (note) {
+    note.textContent = code
+      ? `교회 서버에 연결된 주소입니다(교회코드 ${code}). 교인은 이 주소로 열어야 우리 교회 명부에 연결됩니다.`
+      : '지금 열려 있는 이 앱의 주소입니다. 교회 서버를 만들면 교회코드가 붙은 주소로 바뀝니다.';
+  }
+  const entryEl = $('#share-entry');
+  if (entryEl) entryEl.textContent = info.entry.known ? info.entry.label : '알 수 없음';
+  const entryNote = $('#share-entry-note');
+  if (entryNote) {
+    entryNote.textContent = info.entry.known
+      ? (info.entry.isDefault ? '처음 값입니다.' : '‘입장 번호 (교인용)’에서 정한 번호입니다.')
+      : '';
+  }
+  const unknown = $('#share-unknown');
+  if (unknown) unknown.hidden = info.entry.known;
+  const prev = $('#share-preview');
+  if (prev) prev.textContent = info.message;
+
+  const qrUrl = $('#share-qr-url');
+  if (qrUrl) qrUrl.textContent = info.url;
+  const qrEntry = $('#share-qr-entry');
+  if (qrEntry) qrEntry.textContent = info.entryLine;
+
+  const canvas = $('#share-qr');
+  if (canvas && window.ChurchQR) {
+    try { window.ChurchQR.draw(canvas, info.url, { size: 280 }); }
+    catch (error) { /* QR을 못 그려도 복사·보내기는 그대로 쓴다 */ }
+  }
+  const canQr = !!window.ChurchQR;
+  ['#share-qr-save', '#share-qr-share'].forEach((sel) => {
+    const b = $(sel);
+    if (b) b.disabled = !canQr;
+  });
 }
 
 /* ══════════ 공통 도우미 ══════════ */
@@ -293,7 +450,7 @@ function setTab(tab) {
     b.classList.toggle('is-on', on);
     b.setAttribute('aria-selected', String(on));
   });
-  ['member', 'excel', 'org', 'worship', 'edu', 'ads', 'stats'].forEach((t) => {
+  ['member', 'excel', 'org', 'worship', 'edu', 'ads', 'stats', 'server'].forEach((t) => {
     const panel = $('#tab-' + t);
     if (panel) panel.hidden = t !== currentTab;
   });
@@ -309,7 +466,166 @@ export function renderAdmin(tab) {
   renderEduEditor();
   renderAdsEditor();
   renderStats();
+  renderServer();
   setTab(currentTab);
+}
+
+/* ══════════ 교회 서버 ══════════
+   한 교회의 성도들이 같은 명단을 보도록 Firestore churches/{교회코드} 에 붙인다.
+   · 접속할 때마다 lastSeen·appVersion 만 갱신한다.
+   · 호스팅 만료일(expiresAt)은 안내용 값이다 — 지나도 잠그지 않는다. */
+
+function priceLine() {
+  return PLANS.map((p) => `${p.label} ${won(p.price)}`).join(' · ');
+}
+
+function serverNoticeHtml(exp) {
+  if (!exp || exp.state === 'none' || exp.state === 'ok') return '';
+  const lines = [];
+  if (exp.state === 'soon') {
+    lines.push(`<b>호스팅 이용 기간이 ${esc(exp.date)}까지입니다</b> (약 ${Math.max(0, exp.days)}일 남음).`);
+  } else {
+    lines.push(`<b>호스팅 만료일(${esc(exp.date)})이 지났습니다.</b> 잠금 장치는 없어 앱은 그대로 계속 사용하실 수 있습니다.`);
+  }
+  lines.push(`연장 안내 — ${esc(priceLine())}. 기간이 지나도 이 앱은 잠기지 않습니다.`);
+  return `<div class="srv-notice is-${exp.state}">
+    <span class="srv-notice-tag">${exp.state === 'soon' ? '곧 만료 안내' : '만료 안내'}</span>
+    <p>${lines.join('<br>')}</p>
+  </div>`;
+}
+
+function renderServer() {
+  const body = $('#srv-body');
+  if (!body) return;
+  const pill = $('#srv-state');
+  const st = cloudStatus();
+  const code = getChurchCode();
+
+  if (pill) {
+    if (!st.online) { pill.textContent = '서버 연결 안 됨'; pill.className = 'srv-state is-off'; }
+    else if (code && st.joined) {
+      pill.textContent = st.role === 'admin' ? '서버 연결됨 · 관리자' : '서버 연결됨 · 성도 보기';
+      pill.className = 'srv-state is-on';
+    } else if (code) { pill.textContent = '입장 확인 필요'; pill.className = 'srv-state is-wait'; }
+    else { pill.textContent = '기기 저장만 사용 중'; pill.className = 'srv-state is-off'; }
+  }
+
+  /* 입력 칸에 글을 쓰는 중이면 다시 그리지 않는다(친 글자가 지워지지 않게). */
+  const act = document.activeElement;
+  if (act && body.contains(act) && /INPUT|TEXTAREA|SELECT/.test(act.tagName)) return;
+
+  let html = '';
+
+  if (!st.online) {
+    html += `<div class="srv-empty"><p>지금은 서버에 연결할 수 없어 이 기기에만 저장됩니다. 인터넷이 연결된 뒤 다시 열어 주세요.</p></div>`;
+    body.innerHTML = html;
+    return;
+  }
+
+  if (!code) {
+    html += `<div class="srv-setup">
+      <p class="srv-lead">이 기기는 아직 교회 서버에 연결되지 않았습니다. 지금 명단을 그대로 올려 이 교회의 서버를 만들 수 있습니다.
+        이미 만들어진 교회는 받은 주소(<code>…?c=교회코드</code>)로 열어 입장 번호를 넣으면 연결됩니다.</p>
+      <div class="form-grid form-grid-narrow">
+        <label class="fld"><span>교회코드 (영문 소문자·숫자 4~20자)</span>
+          <input class="field" id="srv-code" type="text" inputmode="latin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: grace01"></label>
+        <label class="fld"><span>교회 이름</span>
+          <input class="field" id="srv-name" type="text" value="${esc((state.church && state.church.name) || '')}" autocomplete="off"></label>
+        <label class="fld"><span>교회 입장 번호 (교인용)</span>
+          <input class="field" id="srv-entry" type="password" autocomplete="off" placeholder="지금 쓴 입장 번호 그대로"></label>
+      </div>
+      <p class="panel-note dim">입장 번호는 교회 설정의 ‘입장 번호(교인용)’에 정한 값과 같게 넣어 주세요. 처음 값이면 <b>천사</b>(1004)입니다.
+        서버에는 번호 그대로가 아니라 해시로만 남습니다.</p>
+      <div class="row-btns"><button type="button" class="btn-primary sm" id="srv-create">이 교회를 서버에 만들기</button></div>
+      <p class="panel-note dim">만든 뒤에는 이 기기가 관리자 기기가 되고, 호스팅 기간은 오늘부터 1년으로 적힙니다(안내용 · 잠금 없음).</p>
+    </div>`;
+    body.innerHTML = html;
+    return;
+  }
+
+  const meta = st.meta || {};
+  const exp = expiryInfo(meta.expiresAt);
+  const link = serverLink(code);
+  const isAdmin = st.role === 'admin' && st.joined;
+  const count = state.members.length;
+  const badgeClass = exp.state === 'soon' ? 'is-soon' : (exp.state === 'expired' ? 'is-expired' : 'is-ok');
+
+  html += `<div class="srv-grid">
+    <div class="srv-item"><span class="srv-k">교회명</span><b>${esc(meta.name || (state.church && state.church.name) || '')}</b></div>
+    <div class="srv-item"><span class="srv-k">교회코드</span><b class="srv-code">${esc(code)}</b></div>
+    <div class="srv-item"><span class="srv-k">이 기기</span><b>${isAdmin ? '관리자 기기 · 명단을 올릴 수 있음' : '성도 보기 · 읽기만 함'}</b></div>
+    <div class="srv-item"><span class="srv-k">성도 수</span><b>${count}명</b></div>
+    <div class="srv-item"><span class="srv-k">마지막 접속일</span><b>${esc(fmtWhen(meta.lastSeen))}</b>${meta.lastSeen ? `<em>${esc(agoText(meta.lastSeen))}</em>` : ''}</div>
+    <div class="srv-item"><span class="srv-k">호스팅 만료일</span><b>${esc(exp.date || '미정')}</b><span class="srv-badge ${badgeClass}">${esc(exp.label)}</span></div>
+    <div class="srv-item wide"><span class="srv-k">성도에게 보내는 주소</span>
+      <b class="srv-link">${esc(link)}</b>
+      <button type="button" class="btn-ghost sm" id="srv-link-copy">주소 복사</button></div>
+    <div class="srv-item"><span class="srv-k">이 기기의 마지막 동기화</span><b>${esc(st.lastSync ? fmtWhen(st.lastSync) : '아직 없음')}</b></div>
+  </div>
+  ${serverNoticeHtml(exp)}
+  <div class="srv-actions">
+    ${isAdmin ? '<button type="button" class="btn-primary sm" id="srv-push">명단 지금 올리기</button>' : ''}
+    <button type="button" class="btn-ghost sm" id="srv-refresh">서버 상태 다시 읽기</button>
+    ${isAdmin ? '' : '<button type="button" class="link-btn srv-leave" id="srv-leave">이 기기를 서버에서 해제</button>'}
+  </div>
+  ${isAdmin
+    ? '<p class="panel-note dim">교인을 고치면 이 기기에서 자동으로 서버에 올라갑니다(약 1초 뒤). ‘입장 번호(교인용)’를 바꾸면 서버의 입장 번호도 함께 바뀝니다.</p>'
+    : '<p class="panel-note dim">이 기기는 성도 보기로 연결되어 있어 명단을 올릴 수 없습니다. 명단은 관리자 기기에서 고칩니다.</p>'}
+  ${st.lastError ? `<p class="panel-note srv-err">마지막 서버 오류: ${esc(st.lastError)}</p>` : ''}`;
+
+  body.innerHTML = html;
+}
+
+function bindServerEvents() {
+  const panel = $('#tab-server');
+  if (!panel) return;
+  panel.addEventListener('click', async (e) => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    if (t.id === 'srv-create') {
+      const code = cleanCode(($('#srv-code') || {}).value || '');
+      const name = (($('#srv-name') || {}).value || '').trim();
+      const entry = (($('#srv-entry') || {}).value || '').trim();
+      if (!validCode(code)) { ctx.toast('교회코드는 영문 소문자·숫자 4~20자로 정해 주세요.'); return; }
+      t.disabled = true;
+      const res = await createChurch({ code, name, entry });
+      t.disabled = false;
+      if (!res.ok) { ctx.toast(res.error || '교회 서버를 만들지 못했습니다.'); return; }
+      subscribeRoster();
+      ctx.toast('교회 서버를 만들었습니다. 성도에게 보내는 주소를 알려 주세요.');
+      renderServer();
+      renderShareCard();
+      return;
+    }
+    if (t.id === 'srv-push') {
+      t.disabled = true;
+      const ok = await pushRoster();
+      t.disabled = false;
+      ctx.toast(ok ? '지금 명단을 서버에 올렸습니다.' : '올리지 못했습니다. 인터넷 연결과 관리자 기기인지 확인해 주세요.');
+      renderServer();
+      return;
+    }
+    if (t.id === 'srv-refresh') {
+      await refreshMeta();
+      ctx.toast('서버 상태를 다시 읽었습니다.');
+      renderServer();
+      return;
+    }
+    if (t.id === 'srv-link-copy') {
+      const link = serverLink(getChurchCode());
+      try { await navigator.clipboard.writeText(link); ctx.toast('주소를 복사했습니다.'); }
+      catch (error) { ctx.toast(link); }
+      return;
+    }
+    if (t.id === 'srv-leave') {
+      const yes = await ctx.ask('서버 연결 해제', '이 기기를 교회 서버에서 뗍니다. 다시 보려면 입장 번호를 넣어야 합니다.', '해제');
+      if (!yes) return;
+      const ok = await leaveDevice();
+      if (ok) { ctx.toast('이 기기를 서버에서 뗐습니다. 잠시 뒤 표지로 돌아갑니다.'); setTimeout(() => location.reload(), 900); }
+      else ctx.toast('해제하지 못했습니다.');
+    }
+  });
+
 }
 
 /* ══════════ ① 인물 관리 ══════════ */
@@ -905,6 +1221,9 @@ function renderOrgSettings() {
   $('#church-asof').value = state.church.asOf || '';
   $('#church-address').value = state.church.address || '';
   $('#church-privacy').value = state.church.privacy || '';
+
+  /* 교인에게 나눠주기 — 주소·입장 번호·QR (비동기로 채운다) */
+  renderShareCard();
 }
 
 /* ══════════ ④ 예배 편집 ══════════ */
@@ -1371,9 +1690,15 @@ function bindAdminEvents() {
     if (code.trim() !== code2.trim()) { ctx.toast('입장 번호 두 개가 다릅니다.'); return; }
     try {
       await changeEntryCode(code);
+      let serverNote = '';
+      if (cloudStatus().role === 'admin' && cloudStatus().joined) {
+        const okServer = await updateEntryHashForCode(code);
+        serverNote = okServer ? ' 서버의 입장 번호도 함께 바꿨습니다.' : ' 다만 서버의 입장 번호는 바꾸지 못했습니다(인터넷 확인).';
+      }
       $('#entry-pw').value = '';
       $('#entry-pw2').value = '';
-      ctx.toast('입장 번호를 바꿨습니다. 교인에게 새 번호를 알려 주세요.');
+      ctx.toast('입장 번호를 바꿨습니다. 교인에게 새 번호를 알려 주세요.' + serverNote);
+      renderShareCard();
     } catch (error) { ctx.toast(error.message); }
   });
 
@@ -1463,10 +1788,70 @@ function bindAdminEvents() {
       });
   });
   $('#install-help').addEventListener('click', () => ctx.openInstall());
+
+  /* 교인에게 나눠주기 — 주소·입장 번호 복사, 카카오톡·문자로 보내기, QR 이미지 */
+  const shareCopyBtn = $('#share-copy');
+  if (shareCopyBtn) shareCopyBtn.addEventListener('click', async () => {
+    const info = await currentShareInfo();
+    if (await copyToClipboard(info.message)) {
+      ctx.toast('주소와 입장 번호를 복사했습니다. 카카오톡·문자에 붙여 넣으세요.');
+    } else {
+      ctx.toast('복사하지 못했습니다. 주소를 길게 눌러 직접 복사해 주세요.');
+    }
+  });
+
+  const shareSendBtn = $('#share-send');
+  if (shareSendBtn) shareSendBtn.addEventListener('click', async () => {
+    const info = await currentShareInfo();
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: '교회 인명부', text: info.message });
+        return;
+      } catch (error) {
+        if (error && error.name === 'AbortError') return;   // 사공 창을 그냥 닫음
+      }
+    }
+    if (await copyToClipboard(info.message)) {
+      ctx.toast('이 기기에서는 바로 보내기를 지원하지 않아 주소와 입장 번호를 복사했습니다. 카카오톡·문자에 붙여 넣으세요.');
+    } else {
+      ctx.toast('보내지 못했습니다. 주소를 길게 눌러 직접 복사해 주세요.');
+    }
+  });
+
+  const qrSaveBtn = $('#share-qr-save');
+  if (qrSaveBtn) qrSaveBtn.addEventListener('click', async () => {
+    const info = await currentShareInfo();
+    const blob = await canvasToPngBlob(shareCanvasFor(info));
+    if (!blob) { ctx.toast('QR 이미지를 만들지 못했습니다.'); return; }
+    download(blob, `교회인명부-QR-${todayISO()}.png`, 'image/png');
+    ctx.toast('QR 이미지를 저장했습니다. 카카오톡·문자에 사진으로 보내세요.');
+  });
+
+  const qrShareBtn = $('#share-qr-share');
+  if (qrShareBtn) qrShareBtn.addEventListener('click', async () => {
+    const info = await currentShareInfo();
+    const blob = await canvasToPngBlob(shareCanvasFor(info));
+    if (!blob) { ctx.toast('QR 이미지를 만들지 못했습니다.'); return; }
+    const filename = `교회인명부-QR-${todayISO()}.png`;
+    const file = new File([blob], filename, { type: 'image/png' });
+    if (typeof navigator.share === 'function' && typeof navigator.canShare === 'function'
+        && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: '교회 인명부 QR', text: info.message });
+        return;
+      } catch (error) {
+        if (error && error.name === 'AbortError') return;
+      }
+    }
+    download(blob, filename, 'image/png');
+    ctx.toast('이 기기에서는 QR 이미지 보내기를 지원하지 않아 이미지로 저장했습니다. 사진으로 보내 주세요.');
+  });
 }
 
 export function initAdmin(context) {
   ctx = context;
   bindAdminEvents();
+  bindServerEvents();
   renderTemplateCols();
+  onCloudStatus(() => { if (currentTab === 'server') renderServer(); });
 }
