@@ -268,6 +268,7 @@ textarea{min-height:160px;width:100%;resize:vertical}
 .bus{display:inline-block;background:var(--b);color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:0 8px;margin-right:6px}
 .map{aspect-ratio:auto;min-height:280px;padding:24px}
 @media(max-width:700px){.gr{grid-template-columns:1fr!important}}
+.ok.err{background:color-mix(in srgb,#b3261e 12%,transparent);color:#b3261e}
 </style>
 </head>
 <body>
@@ -416,18 +417,20 @@ textarea{min-height:160px;width:100%;resize:vertical}
  <div class="wrap">
   <a class="logo" id="fLogo" href="#home"><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#2f8a5a"/><circle cx="15" cy="15" r="5" fill="#fff"/><circle cx="29" cy="15" r="5" fill="#ffc93c"/><path d="M7 34c2-8 6-12 8-12s6 4 7 7c1-3 5-7 7-7s6 4 8 12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><span>하나인장애인주간보호센터<small>Hanain Day Care Center</small></span></a>
   <div>
-   <ul><li><a href="#policy-privacy">개인정보처리방침</a></li><li><a href="#policy-noemail">이메일무단수집거부</a></li><li><a href="#about-map">오시는 길</a></li></ul>
+   <ul><li><a href="#policy-privacy">개인정보처리방침</a></li><li><a href="#policy-noemail">이메일무단수집거부</a></li><li><a href="#about-map">오시는 길</a></li><li><a href="admin.html">관리자</a></li></ul>
    <address id="fAddr">주소: 서울시 광진구 능동로59길 14, 1층 &nbsp;|&nbsp; 대표전화: 070-7727-2858 &nbsp;|&nbsp; 팩스: 02-498-0123<br>이메일: hanain2010@hanmail.net &nbsp;|&nbsp; 운영시간: 평일 08:00~17:00</address>
    <p style="margin:14px 0 0" id="fCorp">© 하나인장애인주간보호센터. All rights reserved.</p>
   </div>
  </div>
 </footer>
 
+<script src="cloud-config.js"></script>
+<script src="cloud.js"></script>
 <script src="_vendor/html2canvas.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
-/* ===== 회원 (데모 · 브라우저 저장소만 사용, 실제 인증 서버 없음) ===== */
+/* ===== 회원 (로그인·회원 전용 게시판은 데모 / 가입 신청은 서버로 접수) ===== */
 /* 이 사본은 원본 사이트의 회원 화면(로그인·회원가입·회원 전용 게시판·회원 관리)을
    로컬에서 그대로 보여 주기 위한 '데모'입니다. Supabase 등 실제 인증 서버에 연결하지 않으며,
    로그인 상태·가입 신청은 이 브라우저의 localStorage 에만 저장됩니다.
@@ -551,9 +554,9 @@ const R={
   return `<div class="map"><div><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 32s10-9 10-17a10 10 0 0 0-20 0c0 8 10 17 10 17z"/><circle cx="18" cy="15" r="3.5"/></svg><br>${esc(f.address)}<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"><a class="sbtn" style="display:inline-flex;align-items:center" href="https://map.kakao.com/?q=${q}">카카오맵에서 보기</a><a class="sbtn line" style="display:inline-flex;align-items:center" href="https://map.naver.com/p/search/${q}">네이버지도에서 보기</a></div></div></div>
   <h3>찾아오시는 길</h3><dl class="dl">${[['주소',esc(f.address)],['전화',esc(f.phone)],['팩스',esc(f.fax)],['이메일',esc(f.email)],['지하철',il(d.subway)],['버스',L(d.buses).map(b=>`<span class="bus" style="--b:${bc[b.type]||'#6d6873'}">${esc(b.type)}</span> ${esc(b.numbers)}`).join('<br>')],['주차',il(d.parking)]].filter(r=>r[1]).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`},
  qna:()=>`<p>센터 이용, 후원, 자원봉사 등 궁금한 점을 남겨 주세요. 담당자가 확인 후 연락드립니다.</p><div id="qslot"></div>`,
- support:()=>{const d=I('support');return `<p class="lead">${il(d.lead)}</p>${L(d.types).length?`<h3 style="margin-top:0">후원종류</h3><div class="grid">${L(d.types).map(t=>`<div class="box"><b>${il(t.title)}</b><p>${il(t.text)}</p></div>`).join('')}</div>`:''}${d.account?`<h3>후원 계좌</h3><div class="acct"><div><small>${esc(d.bank)}</small><strong id="acno">${esc(d.account)}</strong><small>예금주 ${esc(d.holder)}</small></div><button class="sbtn" id="acCopy" type="button">계좌번호 복사</button></div>`:''}${d.benefit?`<h3>후원혜택</h3><div class="box"><div style="color:var(--ink);font-size:16px">${md(d.benefit)}</div></div>`:''}${d.contact?`<h3>후원 문의</h3>${md(d.contact)}`:''}${d.note?`<p class="note">${il(d.note)}</p>`:''}`},
+ support:()=>{const d=I('support');return `<p class="lead">${il(d.lead)}</p>${L(d.types).length?`<h3 style="margin-top:0">후원종류</h3><div class="grid">${L(d.types).map(t=>`<div class="box"><b>${il(t.title)}</b><p>${il(t.text)}</p></div>`).join('')}</div>`:''}${d.account?`<h3>후원 계좌</h3><div class="acct"><div><small>${esc(d.bank)}</small><strong id="acno">${esc(d.account)}</strong><small>예금주 ${esc(d.holder)}</small></div><button class="sbtn" id="acCopy" type="button">계좌번호 복사</button></div>`:''}${d.benefit?`<h3>후원혜택</h3><div class="box"><div style="color:var(--ink);font-size:16px">${md(d.benefit)}</div></div>`:''}${d.contact?`<h3>후원 문의</h3>${md(d.contact)}`:''}${d.note?`<p class="note">${il(d.note)}</p>`:''}${applyBox('후원 신청')}`},
  volunteer:()=>{const d=I('volunteer');return `${SN('volunteer')}${md(d.intro)}${L(d.activities).length?`<div class="grid">${L(d.activities).map(t=>`<div class="box"><b>${il(t.title)}</b><p>${il(t.text)}</p></div>`).join('')}</div>`:''}
-  ${L(d.steps).length?`<h3>신청 절차</h3><ol class="steps">${L(d.steps).map(x=>`<li>${esc(x.name)}${x.sub?`<span>${esc(x.sub)}</span>`:''}</li>`).join('')}</ol>`:''}${d.note?`<p style="margin-top:20px">${il(d.note)}</p>`:''}`},
+  ${L(d.steps).length?`<h3>신청 절차</h3><ol class="steps">${L(d.steps).map(x=>`<li>${esc(x.name)}${x.sub?`<span>${esc(x.sub)}</span>`:''}</li>`).join('')}</ol>`:''}${d.note?`<p style="margin-top:20px">${il(d.note)}</p>`:''}${applyBox('자원봉사 신청')}`},
  gallery:f=>{if(locked('gallery'))return lockBox();const list=galS(f),all=galS();return `${D.gallery?.note?`<p class="sample">${esc(D.gallery.note)}</p>`:''}${sampleNote('gallery','사진은 예시 자리입니다. 관리자 화면에서 사진을 올리면 날짜순으로 자동 정렬되고, 폴더 대표 사진도 가장 최근 사진으로 바뀝니다.')}
   <div class="folders"><a href="#comm-gallery" class="fd${f?'':' on'}" style="--c:var(--gc)"><span class="fi">${thumb(all.find(g=>g.image),null,'')}</span><b>전체</b><small>${all.length}장${all[0]?' · 최근 '+esc(fmt(all[0].date)):''}</small></a>${Object.keys(catN).map(k=>{const g=galS(k);return `<a href="#gallery-${k}" class="fd${f===k?' on':''}" style="--c:${catC[k]}"><span class="fi">${thumb(g.find(x=>x.image),catC[k],'')}</span><b>${catN[k]}</b><small>${g.length}장${g[0]?' · 최근 '+esc(fmt(g[0].date)):''}</small></a>`}).join('')}</div>
   <h3>${f?catN[f]:'최근 올라온 사진'}</h3>${list.length?`<div class="grid">${(f?list:list.slice(0,12)).map(photo).join('')}</div>${f?'':'<p class="note">최근 사진 12장을 보여 줍니다. 분야별 전체 사진은 위 폴더에서 볼 수 있습니다.</p>'}`:'<p>아직 올라온 사진이 없습니다.</p>'}`},
@@ -582,10 +585,10 @@ const IDF='autocapitalize="none" autocorrect="off" spellcheck="false" pattern="[
 R.login=()=>!SB.url?NR:me()?`<div class="msg">이미 로그인되어 있습니다.</div>${ibtn('#member-mypage','내 정보 보기')}`:
  `<form class="frm mform" id="mf"><p>센터의 승인을 받은 회원은 ${mN()}을 볼 수 있습니다.</p><p class="sample"><b>데모 화면</b> — 실제 인증 서버에 연결하지 않는 시연용 사본입니다. 아이디 <b>demo</b> · 비밀번호 <b>1234</b> 로 로그인해 보세요. (센터 직원 화면: <b>staff</b> · <b>1234</b>)</p><div id="mmsg"></div>${fld('mi','아이디','text','required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"')}${fld('mp1','비밀번호','password','required autocomplete="current-password"')}<div class="row2"><button class="sbtn">로그인</button><a href="#member-join">회원가입</a><a href="#member-reset">비밀번호를 잊었어요</a></div></form>`;
 R.join=()=>!SB.url?NR:me()?`<div class="msg">이미 가입되어 있습니다.</div>${ibtn('#member-mypage','내 정보 보기')}`:
- `<form class="frm mform" id="mf"><p>가입 신청을 하시면 센터에서 확인 후 승인해 드립니다. 승인 후 ${mN()}을 볼 수 있습니다.</p><p class="sample"><b>데모 화면</b> — 가입 신청은 이 브라우저에만 저장되며 실제로 전송되지 않습니다.</p><div id="mmsg"></div>
- ${fld('mn','이름','text','required autocomplete="name"')}${fld('mr','이용인과의 관계','text','required placeholder="예: 이용인 홍길동의 어머니"')}${fld('mt','연락처','tel','required autocomplete="tel" placeholder="010-0000-0000"')}
- ${fld('mi','아이디 (영문 소문자·숫자 4~20자)','text','required autocomplete="username" '+IDF+' placeholder="예: hong1234"')}${fld('mp1','비밀번호 (8자 이상)','password','required minlength="8" autocomplete="new-password"')}${fld('mp2','비밀번호 확인','password','required minlength="8" autocomplete="new-password"')}
- <div class="agree"><b>개인정보 수집·이용 안내</b><ul><li>수집 항목: (필수) 이름, 이용인과의 관계, 연락처, 아이디, 비밀번호(암호화하여 저장)</li><li>이용 목적: 회원 확인 및 가입 승인, 회원 전용 게시판 제공, 회원 관리</li><li>보유 기간: 회원 탈퇴 또는 가입 승인 거절 시까지, 이후 지체 없이 파기</li><li>동의를 거부할 수 있으며, 거부 시 회원가입을 할 수 없습니다.</li></ul><a href="#policy-privacy">개인정보처리방침 전문 보기</a></div>
+ `<form class="frm mform" id="mf"><p>가입 신청을 하시면 센터에서 확인한 뒤 연락드립니다. 승인 후 회원 전용 게시판을 볼 수 있습니다.</p><div id="mmsg"></div>
+ ${fld('mn','이름','text','required autocomplete="name"')}${fld('mr','이용인과의 관계 (선택)','text','placeholder="예: 이용인 보호자"')}${fld('mt','연락처','tel','required autocomplete="tel" placeholder="010-0000-0000"')}
+ <label for="mm">한 줄 메모 (선택)<textarea id="mm" rows="3"></textarea></label>
+ <div class="agree"><b>개인정보 수집·이용 안내</b><ul><li>수집 항목: 이름, 연락처, 관계, 메모</li><li>이용 목적: 회원 확인 및 가입 안내, 회원 관리</li><li>보유 기간: 회원 탈퇴 또는 가입 거절 시까지, 이후 지체 없이 파기</li><li>동의를 거부할 수 있으며, 거부 시 회원가입을 할 수 없습니다.</li></ul><a href="#policy-privacy">개인정보처리방침 전문 보기</a></div>
  <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="ma" type="checkbox" required style="min-height:auto;width:20px;height:20px"> 개인정보 수집 및 이용에 동의합니다.</label><div class="row2"><button class="sbtn">가입 신청</button><a href="#member-login">이미 회원이신가요? 로그인</a></div></form>`;
 R.mypage=()=>{if(!SB.url)return NR;const m=me();if(!m)return lockBox();return `<div id="mmsg"></div><p class="sample"><b>데모 화면</b> — 회원 정보는 이 브라우저에만 저장됩니다.</p><dl class="dl"><dt>아이디</dt><dd>${esc(uid(m.email))}</dd><dt>상태</dt><dd>${m.staff?'<span class="badge ok">센터 직원</span>':m.approved?'<span class="badge ok">승인됨</span> '+mN()+'을 볼 수 있습니다.':'<span class="badge wait">승인 대기 중</span> 센터에서 확인 후 승인해 드립니다.'}</dd></dl>
  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">${m.approved?ibtn('#comm-gallery','활동갤러리 보기'):'<button class="sbtn" type="button" id="mchk">승인 여부 다시 확인</button>'}${m.staff?ibtn('#member-staff','회원 관리'):''}<button class="sbtn line" type="button" id="mout">로그아웃</button></div>
@@ -612,9 +615,9 @@ const staffList=async()=>{const box=$('mlist');if(!box)return;let rows;try{rows=
    say(a==='on'?'승인했습니다.':a==='off'?'승인을 취소했습니다. 그 회원은 늦어도 1시간 안에 회원 전용 내용을 볼 수 없게 됩니다.':'삭제했습니다.');staffList()}catch(x){say(esc(kerr(x)),1);b.disabled=false}}};
 const bindMember=id=>{const f=$('mf');
  if(id==='login'&&f)f.onsubmit=busy(f,async()=>{saveSes(await sbf('/auth/v1/token?grant_type=password',{method:'POST',anon:1,body:{email:toEm($('mi').value),password:$('mp1').value}}));go(me()?.staff?'#member-staff':me()?.approved?'#comm-gallery':'#member-mypage')});
- if(id==='join'&&f)f.onsubmit=busy(f,async()=>{const v=$('mi').value.trim().toLowerCase();if(!idOk(v))return say('아이디는 영문 소문자나 숫자로 시작하는 4~20자로 정해 주세요. (영문 소문자, 숫자, _ . - 사용 가능)',1);if($('mp1').value!==$('mp2').value)return say('비밀번호 확인이 맞지 않습니다.',1);
-  const r=await sbf('/auth/v1/signup',{method:'POST',anon:1,body:{email:v+IDD,password:$('mp1').value,data:{name:$('mn').value.trim(),relation:$('mr').value.trim(),phone:$('mt').value.trim()}}});
-  if(r&&r.access_token){saveSes(r);go('#member-mypage')}else say('가입을 마치지 못했습니다. 센터로 연락해 주세요.',1)});
+ if(id==='join'&&f)f.onsubmit=busy(f,async()=>{const nm=$('mn').value.trim();if(!nm||!$('mt').value.trim())return say('이름과 연락처를 적어 주세요.',1);
+  await HNCloud.memberRegister({name:nm,tel:$('mt').value.trim(),relation:$('mr').value.trim(),memo:$('mm').value.trim()});
+  f.innerHTML=`<div class="msg" role="status">${esc(nm)}님, 가입 신청이 접수되었습니다. 센터에서 확인 후 연락드립니다.</div>`+ibtn('#home','홈으로')});
  if(id==='reset'&&f)f.onsubmit=busy(f,async()=>{const lid=$('mi').value.trim().toLowerCase(),r=await sbf('/rest/v1/rpc/self_temp_password',{method:'POST',anon:1,body:{login:lid,name:$('mn').value,phone:$('mt').value}})||{};
   if(r.result==='ok'&&r.pw){f.innerHTML=`<div class="msg" role="status">임시 비밀번호: <b style="font-size:22px;letter-spacing:2px">${esc(r.pw)}</b><br>이 비밀번호로 로그인한 뒤 「내 정보」에서 원하는 비밀번호로 바꿔 주세요.</div>`+ibtn('#member-login','로그인하기');return}
   say(r.result==='locked'?'여러 번 틀려서 30분 동안 잠겼습니다. 잠시 후 다시 시도하거나 센터로 연락해 주세요.':r.result==='staff'?'센터 직원 계정은 이 방법으로 바꿀 수 없습니다. 아래 안내에 따라 연락해 주세요.':'아이디·이름·연락처가 가입 정보와 맞지 않습니다. 다시 확인해 주세요. (5번 틀리면 30분 동안 잠깁니다)',1)});
@@ -701,32 +704,55 @@ const render=()=>{
  if(BOARDS.includes(id))bindBoard(id,n);
  if(MO[id])bindMonthly(id);
  if(s.k==='member')bindMember(id);
+ if(id==='volunteer')bindApply('자원봉사 신청'); if(id==='support')bindApply('후원 신청');
 };
 const bindBoard=(id,n)=>{
  if(locked(id))return;
  const rows=items(id);
  $('bs').onsubmit=e=>{e.preventDefault();const q=$('bq').value.trim();[...$('brows').rows].forEach(r=>r.hidden=q&&!(rows[r.dataset.i]?.title||'').includes(q))};
  const open=tr=>{if(!tr||!rows[tr.dataset.i])return;const r=rows[tr.dataset.i];
-  $('ctb').innerHTML=`<div class="post"><h3>${esc(r.title)}</h3><div class="meta">${esc(n)} · 작성일 ${esc(fmt(r.date))}</div>${r.image?`<img class="pimg1" src="${esc(r.image)}" alt="">`:''}${r.body?body(r.body):'<p>내용이 없습니다.</p>'}${r.file?`<p><a class="sbtn line" style="display:inline-flex;align-items:center" href="${esc(r.file)}">📎 첨부파일 내려받기</a></p>`:''}<p style="margin-top:28px"><button class="sbtn line" id="back">← 목록으로</button></p></div>`;
-  $('back').onclick=()=>{$('ctb').innerHTML=R[id]();bindBoard(id,n)};scrollTo(0,0)};
+  $('ctb').innerHTML=`<div class="post"><h3>${esc(r.title)}</h3><div class="meta">${esc(n)} · 작성일 ${esc(fmt(r.date))}</div>${r.image?`<img class="pimg1" src="${esc(r.image)}" alt="">`:''}${r.body?body(r.body):'<p>내용이 없습니다.</p>'}${r.file?`<p><a class="sbtn line" style="display:inline-flex;align-items:center" href="${esc(r.file)}">📎 첨부파일 내려받기</a></p>`:''}<p style="margin-top:28px"><button class="sbtn line" id="back">← 목록으로</button>${r.id?' <button class="sbtn line" type="button" id="pedit">✏️ 수정</button> <button class="sbtn line" type="button" id="pdel">🗑 삭제</button>':''}</p></div>`;
+  const back=()=>{$('ctb').innerHTML=R[id]();bindBoard(id,n)};
+  $('back').onclick=back;
+  if($('pedit'))$('pedit').onclick=()=>{const pw=prompt('글을 쓸 때 정한 비밀번호를 넣어 주세요.');if(!pw)return;editPost(id,n,r,pw,back)};
+  if($('pdel'))$('pdel').onclick=async()=>{const pw=prompt('글을 쓸 때 정한 비밀번호를 넣어 주세요.');if(!pw)return;if(!confirm('이 글을 지울까요? 되돌릴 수 없습니다.'))return;try{await HNCloud.boardPostDelete({board:id,id:r.id,password:pw});await HNCloud.applyTo(D);back()}catch(err){alert(HNCloud.errText(err))}};
+  scrollTo(0,0)};
  $('brows').onclick=e=>open(e.target.closest('tr'));
  $('brows').onkeydown=e=>{if(e.key==='Enter')open(e.target.closest('tr'))};
  if($('bw'))$('bw').onclick=()=>writeForm(id,n);
 };
-/* 데모 글쓰기: 로그인한 회원이 글을 쓰면 이 브라우저(localStorage)에만 저장된다 */
+/* 글쓰기 · 고치기 — 서버(앱스크립트)에 저장. 글 비밀번호(4자 이상)로 나중에 고치고 지울 수 있다. */
+const f_btn=e=>e.submitter||(e.currentTarget&&e.currentTarget.querySelector('button[type=submit]'))||{disabled:false,textContent:''};
 const writeForm=(id,n)=>{
- $('ctb').innerHTML=`<div class="post"><h3>${esc(n)} 글쓰기 <small style="font-weight:400;color:var(--mute)">데모</small></h3><div class="meta">작성한 글은 이 브라우저에만 저장되며 실제 서버로 전송되지 않습니다.</div>
- <form class="frm mform" id="bfm"><label for="btitle">제목<input id="btitle" type="text" required></label><label for="bbody">내용<textarea id="bbody" required></textarea></label><div class="row2"><button class="sbtn" type="submit">등록</button><button class="sbtn line" type="button" id="bcancel">취소</button></div></form></div>`;
+ $('ctb').innerHTML=`<div class="post"><h3>${esc(n)} 글쓰기</h3><div class="meta">작성한 글은 서버에 저장됩니다. 글 비밀번호를 알면 나중에 이 글을 고치거나 지울 수 있습니다.</div>
+ <form class="frm mform" id="bfm"><label for="btitle">제목<input id="btitle" type="text" required maxlength="120"></label><label for="bwriter">작성자<input id="bwriter" type="text" maxlength="40" placeholder="${esc(me()?.name||'회원')}"></label><label for="bpw">글 비밀번호 (4자 이상)<input id="bpw" type="password" minlength="4" required autocomplete="off"></label><label for="bbody">내용<textarea id="bbody" required></textarea></label><div class="row2"><button class="sbtn" type="submit">등록</button><button class="sbtn line" type="button" id="bcancel">취소</button></div></form></div>`;
  const back=()=>{$('ctb').innerHTML=R[id]();bindBoard(id,n)};
  $('bcancel').onclick=back;
- $('bfm').onsubmit=e=>{e.preventDefault();const t=$('btitle').value.trim(),b=$('bbody').value.trim();if(!t||!b)return;addPost(id,{title:t,body:b,date:new Date().toISOString().slice(0,10).replace(/-/g,'.'),local:true});back()};
+ $('bfm').onsubmit=async e=>{e.preventDefault();const t=$('btitle').value.trim(),b=$('bbody').value.trim(),pw=$('bpw').value;if(!t||!b)return;if(pw.trim().length<4){alert('글 비밀번호를 4자 이상으로 정해 주세요.');return;}
+  const btn=f_btn(e);btn.disabled=true;btn.textContent='등록 중…';
+  try{await HNCloud.boardPostAdd({board:id,title:t,writer:$('bwriter').value.trim(),body:b,password:pw});await HNCloud.applyTo(D);back();}
+  catch(err){alert(HNCloud.errText(err));btn.disabled=false;btn.textContent='등록';}};
+};
+const editPost=(id,n,r,pw,back)=>{
+ $('ctb').innerHTML=`<div class="post"><h3>${esc(n)} 글 고치기</h3><div class="meta">글 비밀번호가 맞아야 저장됩니다.</div>
+ <form class="frm mform" id="efm"><label for="etitle">제목<input id="etitle" type="text" required maxlength="120" value="${esc(r.title||'')}"></label><label for="ebody">내용<textarea id="ebody" required>${esc(r.body||'')}</textarea></label><div class="row2"><button class="sbtn" type="submit">저장</button><button class="sbtn line" type="button" id="ecancel">취소</button></div></form></div>`;
+ $('ecancel').onclick=back;
+ $('efm').onsubmit=async e=>{e.preventDefault();const btn=f_btn(e);btn.disabled=true;btn.textContent='저장 중…';
+  try{await HNCloud.boardPostEdit({board:id,id:r.id,password:pw,title:$('etitle').value.trim(),body:$('ebody').value.trim()});await HNCloud.applyTo(D);back();}
+  catch(err){alert(HNCloud.errText(err));btn.disabled=false;btn.textContent='저장';}};
 };
 
+/* 신청 접수 폼 (서버 저장) — 자원봉사 · 후원 신청 등 */
+const applyBox=(kind)=>`<div class="box" style="margin-top:28px"><h3 style="margin-top:0">${esc(kind)}</h3><form class="frm mform" id="afm"><div id="amsg"></div><div class="two"><label for="aname">이름<input id="aname" type="text" required autocomplete="name"></label><label for="atel">연락처<input id="atel" type="tel" required autocomplete="tel" placeholder="010-0000-0000"></label></div><label for="aemail">이메일 (선택)<input id="aemail" type="email" autocomplete="email"></label><label for="abody">신청 내용<textarea id="abody" required></textarea></label><div class="row2"><button class="sbtn" type="submit">신청 보내기</button></div></form></div>`;
+const bindApply=(kind)=>{const f=$('afm');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const box=$('amsg'),btn=f.querySelector('button[type=submit]');btn.disabled=true;box.textContent='';try{const nm=$('aname').value.trim();await HNCloud.applySubmit({kind:kind,name:nm,tel:$('atel').value.trim(),email:$('aemail').value.trim(),message:$('abody').value.trim()});f.innerHTML=`<div class="msg" role="status">${esc(nm)}님, 「${esc(kind)}」이 접수되었습니다. 담당자가 확인 후 연락드립니다.</div>`;}catch(err){box.innerHTML=`<div class="msg err" role="alert">${esc(HNCloud.errText(err))}</div>`;btn.disabled=false;}};};
+
 /* ===== 문의하기 폼 ===== */
-qf.onsubmit=async e=>{e.preventDefault();const done=$('qdone'),btn=qf.querySelector('button');btn.disabled=true;
- try{const list=JSON.parse(localStorage.getItem('hanain-demo-qna')||'[]');list.push(Object.fromEntries(new FormData(qf)));localStorage.setItem('hanain-demo-qna',JSON.stringify(list));
-  done.textContent=`${$('qname').value}님, 문의가 접수되었습니다. 담당자가 확인 후 연락드리겠습니다. (데모: 이 브라우저에만 저장됩니다)`;qf.reset()}
- catch{done.textContent='지금은 문의를 보낼 수 없습니다. 전화(070-7727-2858)나 이메일(hanain2010@hanmail.net)로 연락 부탁드립니다.'}
+/* 문의하기: 서버(앱스크립트)에 접수 — 저장되지 않으면 저장되지 않았다고 표시한다 */
+qf.onsubmit=async e=>{e.preventDefault();const done=$('qdone'),btn=qf.querySelector('button');btn.disabled=true;done.hidden=true;
+ try{ if(!window.HNCloud||navigator.onLine===false) throw new Error('offline');
+  await HNCloud.submitQna({name:$('qname').value,tel:$('qtel').value,type:$('qtype').value,title:$('qtitle').value,message:$('qbody').value});
+  done.className='ok';done.textContent=`${$('qname').value}님, 문의가 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.`;qf.reset();
+ }catch(err){ done.className='ok err'; done.textContent='문의를 접수하지 못했습니다 — 서버에 저장되지 않았습니다. 인터넷 연결을 확인한 뒤 다시 시도하시거나 전화(070-7727-2858)나 이메일(hanain2010@hanmail.net)로 연락 부탁드립니다.'; }
  done.hidden=false;btn.disabled=false};
 
 /* ===== 메인 슬라이드 ===== */
@@ -933,7 +959,7 @@ const applyInfo=()=>{const f=D.info;if(!f||!f.name)return;
  $('fCorp').innerHTML=`${f.corp?'운영법인: '+esc(f.corp)+'<br>':''}© ${esc(f.name)}. All rights reserved.`};
 addEventListener('hashchange',render);
 authReady.then(()=>fetch('data/access.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)).then(a=>{D.access=a;const ok=SB.url&&(me()?.approved||me()?.staff);return Promise.all([...MEM.map(k=>(!mOnly(k)||ok?fetch('members/'+k+'.json',{cache:'no-cache',credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null)).then(j=>D[k]=j||(mOnly(k)?{items:[],locked:true}:{items:[]}))),...['posters','home','biz','info','greeting','purpose','org','facility','guide','map','support','volunteer','popups'].map(k=>fetch('data/'+k+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>D[k]=j||{items:[]}))])})
- .then(()=>{applyInfo();mLinkUp();heroInit();$('pTrack').innerHTML=posterHTML();show('공지사항');render();popInit()});
+ .then(()=>HNCloud.applyTo(D)).then(()=>{applyInfo();mLinkUp();heroInit();$('pTrack').innerHTML=posterHTML();show('공지사항');render();popInit()});
 }
 </script>
 </body>

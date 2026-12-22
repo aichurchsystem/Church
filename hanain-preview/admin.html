@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>관리자</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4faf6;--card:#fff;--ink:#22302a;--mute:#5f7268;--line:#dfeae2;--main:#2f8a5a;--deep:#1d5a3c;--acc:#ffc93c;--err:#b3261e;--okb:#2f8a5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand{color:#fff;text-decoration:none;font-weight:800;font-size:18px}
+.brand small{display:block;font-weight:400;font-size:12px;opacity:.8}
+.chip{margin-left:auto;font-size:13px;background:#ffffff26;border-radius:99px;padding:4px 12px;white-space:nowrap}
+header.top .btn.ghost{border-color:#ffffff55;color:#fff}
+h2{font-size:20px;margin:0 0 4px}
+.muted{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+label{display:grid;gap:5px;font-weight:700;font-size:14px}
+input[type=text],input[type=password],input[type=tel],select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%;font-weight:400}
+textarea{min-height:110px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--main);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.xs{min-height:36px;padding:0 12px;font-size:14px}
+.btn.danger{background:var(--err)}
+.btn:disabled{opacity:.55;cursor:default}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;display:grid;gap:10px;background:var(--card)}
+.itemhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.itemhead b{flex:1;min-width:120px;font-size:15px}
+.chk{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
+.chk input{width:20px;height:20px;min-height:auto}
+.thumb{max-width:240px;max-height:170px;border-radius:10px;border:1px solid var(--line);object-fit:cover;display:block}
+.imgrow{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+nav#tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;-webkit-overflow-scrolling:touch}
+nav#tabs button{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+nav#tabs button.on{background:var(--main);border-color:var(--main);color:#fff}
+.status{border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px;font-weight:700}
+.status.ok{background:color-mix(in srgb,var(--main) 14%,transparent);color:var(--deep)}
+.status.err{background:color-mix(in srgb,var(--err) 12%,transparent);color:var(--err)}
+.status.busy{background:color-mix(in srgb,var(--acc) 26%,transparent);color:var(--ink)}
+.status[hidden]{display:none}
+#toast{position:fixed;left:12px;right:12px;bottom:14px;z-index:60;max-width:720px;margin:0 auto;border-radius:12px;padding:12px 16px;font-weight:700;box-shadow:0 10px 30px #0003;background:var(--deep);color:#fff}
+#toast[hidden]{display:none}
+#toast.err{background:var(--err)}
+#toast.ok{background:var(--main)}
+#toast.busy{background:#6b5a17}
+.list{list-style:none;padding:0;margin:0}
+.list li{border-bottom:1px solid var(--line);padding:12px 0;display:grid;gap:4px}
+.list li:last-child{border-bottom:0}
+.qmeta{font-size:13px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;background:color-mix(in srgb,var(--main) 14%,transparent);color:var(--deep)}
+.tag.done{background:color-mix(in srgb,var(--mute) 20%,transparent);color:var(--mute)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.note{color:var(--mute);font-size:13px;margin:18px 0 40px}
+.login .card{max-width:460px;margin:28px auto}
+.login h1{font-size:22px;margin:0 0 6px}
+.badge{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;background:var(--acc);color:#2a2730;font-weight:700;margin-left:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="index.html">← <span id="siteName">홈페이지</span><small>관리자 · 서버 저장</small></a>
+  <span class="chip" id="roleChip" hidden></span>
+  <button class="btn ghost xs" id="logoutBtn" type="button" hidden>나가기</button>
+ </div>
+</header>
+<main class="wrap">
+ <section id="login" class="login" hidden>
+  <div class="card">
+   <h1>관리자로 들어가기</h1>
+   <p class="muted">관리자 아이디는 <b>Church</b> 하나입니다. 비밀번호만 넣습니다. 사이트 관리자 비밀번호(처음 <b>0000</b>) 또는 마스터키로 들어갑니다.</p>
+   <form id="loginForm" autocomplete="off">
+    <label for="pw">비밀번호<input id="pw" type="password" required autocomplete="current-password" placeholder="관리자 비밀번호"></label>
+    <div class="actions"><button class="btn" id="loginBtn" type="submit">들어가기</button><a class="btn ghost" href="index.html">홈페이지로</a></div>
+   </form>
+   <p class="muted" id="loginMsg" role="status"></p>
+  </div>
+ </section>
+
+ <section id="admin" hidden>
+  <nav id="tabs" aria-label="관리 항목"></nav>
+  <div id="status" class="status" hidden></div>
+  <div id="panel"></div>
+  <p class="note" id="footNote"></p>
+ </section>
+
+ <section id="fatal" hidden>
+  <div class="card"><h2>서버 설정을 불러오지 못했습니다</h2><p class="muted" id="fatalMsg"></p></div>
+ </section>
+</main>
+<div id="toast" role="status" hidden></div>
+
+<script src="cloud-config.js"></script>
+<script src="cloud.js"></script>
+<script>
+{
+'use strict';
+const CFG=window.HN_CLOUD||{}, C=window.HNCloud;
+const $=i=>document.getElementById(i);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=v=>JSON.parse(JSON.stringify(v));
+const pad=n=>String(n).padStart(2,'0');
+const dateStr=(d=new Date())=>`${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}`;
+const timeStr=(d=new Date())=>`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+
+/* 테마 — cloud-config.js 의 theme */
+(function(){const t=CFG.theme||{};for(const k in t)document.documentElement.style.setProperty('--'+k,t[k]);document.title='관리자 — '+(CFG.siteName||'');$('siteName').textContent=CFG.siteName||'홈페이지';})();
+
+/* ── 상태 ── */
+const S={role:'',site:null,siteExists:false,content:{},photos:{},fields:{},qna:[],members:[],applies:[],
+  tab:'popup',popups:null,popupDirty:false,popupSavedAt:'',
+  boardKey:'',boards:{},bEditIdx:null,boardDirty:false,boardSavedAt:'',
+  info:null,infoDirty:false,infoSavedAt:'',
+  galleryNew:null,photoNote:''};
+let toastTimer=0;
+function toast(msg,kind){const el=$('toast');el.textContent=msg;el.className=kind||'';el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.hidden=true},kind==='err'?9000:4500);}
+function status(msg,kind){const el=$('status');if(!msg){el.hidden=true;return;}el.className='status '+(kind||'ok');el.textContent=msg;el.hidden=false;}
+const serverHas=key=>Object.prototype.hasOwnProperty.call(S.content,key);
+const resolveImg=v=>{const s=String(v||'');return s.slice(0,6)==='cloud:'?(S.photos[s.slice(6)]||''):s;};
+
+/* ── 사진 고르기·줄이기 ── */
+function pickImage(file,maxW=1000,q=0.82){
+  return new Promise((res,rej)=>{
+    if(!file)return rej(new Error('사진 파일을 고르지 않았습니다.'));
+    if(!/^image\//.test(file.type))return rej(new Error('사진 파일(jpg·png 등)을 골라 주세요.'));
+    const fr=new FileReader();
+    fr.onload=()=>{const im=new Image();im.onload=()=>{
+      let w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)return rej(new Error('사진을 읽지 못했습니다.'));
+      if(w>maxW){h=Math.round(h*maxW/w);w=maxW;}
+      const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+      x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+      let out=c.toDataURL('image/jpeg',q);
+      if(out.length>820000)out=c.toDataURL('image/jpeg',0.62);
+      if(out.length>860000)return rej(new Error('사진이 너무 큽니다(가로 1000px 이하 사진을 써 주세요).'));
+      res(out);};im.onerror=()=>rej(new Error('사진을 읽지 못했습니다.'));im.src=fr.result;};
+    fr.onerror=()=>rej(new Error('파일을 읽지 못했습니다.'));fr.readAsDataURL(file);
+  });
+}
+async function uploadPhoto(file,maxW){
+  toast('사진을 서버에 올리는 중…','busy');
+  const dataUrl=await pickImage(file,maxW);
+  const pid='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  await C.savePhoto(pid,dataUrl,file.name);
+  S.photos[pid]=dataUrl;
+  return pid;
+}
+
+/* ── 처음 붙기 ── */
+async function boot(){
+  if(!C.hasSdk()){$('fatal').hidden=false;$('fatalMsg').textContent='서버 주소(cloud-config.js 의 apiUrl)가 아직 비어 있습니다. 붙이는-순서.md 대로 웹앱 주소를 넣어 주세요.';return;}
+  if(navigator.onLine===false){$('login').hidden=false;$('loginMsg').textContent='오프라인 상태입니다. 서버에 연결된 뒤 다시 열어 주세요.';return;}
+  const role=await C.myRole();
+  if(!role){showLogin();return;}
+  S.role=role;
+  await loadAll();
+  showAdmin();
+}
+function showLogin(){$('login').hidden=false;$('admin').hidden=true;$('roleChip').hidden=true;$('logoutBtn').hidden=true;setTimeout(()=>$('pw').focus(),50);}
+
+async function loadAll(){
+  const statics={};
+  await Promise.all(CFG.dataKeys.map(k=>fetch('data/'+k+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{if(j)statics[k]=j;})));
+  await Promise.all((CFG.boards||[]).map(b=>fetch('members/'+b.k+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{if(j)statics[b.k]=j;})));
+  S.fields=statics;
+  const [content,photos,site,qna,members,applies]=await Promise.all([C.loadContent(),C.loadPhotos(),C.getSite().catch(()=>({_exists:false})),C.listQna().catch(()=>[]),C.listMembers().catch(()=>[]),C.listApply().catch(()=>[])]);
+  S.content=content||{};S.photos=photos||{};S.qna=qna||[];S.members=members||[];S.applies=applies||[];
+  S.site=site||{_exists:false};S.siteExists=!!(site&&site._exists);
+  S.popups=clone(S.content['data-popups']||statics['popups']||{items:[]});if(!Array.isArray(S.popups.items))S.popups.items=[];
+  S.info=clone(S.content['data-info']||statics['info']||{});if(typeof S.info!=='object'||!S.info)S.info={};
+  S.boardKey=S.boardKey||((CFG.boards&&CFG.boards[0]&&CFG.boards[0].k)||'');
+  S.boards={};
+}
+
+function boardModel(k){
+  if(!S.boards[k]){const m=clone(S.content['board-'+k]||S.fields[k]||{items:[]});if(!Array.isArray(m.items))m.items=[];S.boards[k]=m;}
+  return S.boards[k];
+}
+
+const TABS=[['popup','팝업'],['board','게시글'],['qna','문의'],['member','회원'],['apply','신청'],['info','기본 정보'],['photo','사진'],['setting','설정']];
+function showAdmin(){
+  $('login').hidden=true;$('admin').hidden=false;$('logoutBtn').hidden=false;
+  const chip=$('roleChip');chip.hidden=false;chip.textContent=S.role==='master'?'마스터키 관리자':'사이트 관리자';
+  $('tabs').innerHTML=TABS.map(([k,n])=>`<button type="button" data-tab="${k}" class="${S.tab===k?'on':''}">${n}</button>`).join('');
+  paint();
+  if(S.tab==='qna')refreshQna();
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;S.tab=b.dataset.tab;showAdmin();});
+function paint(){
+  [...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));
+  status('');
+  if(S.tab==='popup')renderPopup();
+  else if(S.tab==='board')renderBoard();
+  else if(S.tab==='qna')renderQna();
+  else if(S.tab==='member')renderMember();
+  else if(S.tab==='apply')renderApply();
+  else if(S.tab==='info')renderInfo();
+  else if(S.tab==='photo')renderPhoto();
+  else renderSetting();
+}
+
+/* ── 팝업 ── */
+function renderPopup(){
+  const P=S.popups;
+  const has=serverHas('data-popups');
+  $('panel').innerHTML=`<div class="card">
+   <div class="row"><div><h2>팝업 알림</h2><span class="muted">${has?'서버에 저장된 내용을 보여 드립니다.':'아직 서버 저장본이 없어 파일(data/popups.json) 내용을 불러왔습니다.'}</span></div>${dirtyTag(S.popupDirty,S.popupSavedAt)}</div>
+   ${P.items.map((it,i)=>popupCard(it,i)).join('')||'<p class="muted">팝업이 없습니다.</p>'}
+   <div class="actions"><button class="btn ghost" type="button" id="addPop">＋ 팝업 추가</button><button class="btn" type="button" id="savePop">서버에 저장</button>${has?'<button class="btn ghost" type="button" id="resetPop">서버 값 지우고 기본 파일로</button>':''}</div>
+   <p class="muted" style="margin:10px 0 0">켜짐 표시가 있고 오늘 날짜가 시작~끝 안에 들면 방문자 화면에 뜹니다. 사진은 「사진 바꾸기」를 누르면 바로 서버에 담기고, 아래 「서버에 저장」을 눌러야 팝업에 적용됩니다.</p>
+  </div>`;
+  const add=$('addPop');if(add)add.onclick=()=>{P.items.unshift({on:true,title:'',image:'',body:'',start:dateStr(),end:''});S.popupDirty=true;renderPopup();};
+  const sv=$('savePop');if(sv)sv.onclick=e=>savePopups(e.currentTarget);
+  const rs=$('resetPop');if(rs)rs.onclick=async()=>{
+    if(!confirm('서버에 저장된 팝업 값을 지우고 기본 파일(data/popups.json) 내용으로 되돌릴까요?'))return;
+    try{await C.deleteContent('data-popups');delete S.content['data-popups'];S.popups=clone(S.fields['popups']||{items:[]});if(!Array.isArray(S.popups.items))S.popups.items=[];S.popupDirty=false;toast('서버 값을 지웠습니다 — 기본 파일 내용으로 돌아갔습니다.','ok');renderPopup();}
+    catch(err){toast('⚠ 지우지 못했습니다 — '+C.errText(err),'err');}
+  };
+  $('panel').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const i=+b.dataset.del;P.items.splice(i,1);S.popupDirty=true;renderPopup();});
+  $('panel').querySelectorAll('[data-imgclear]').forEach(b=>b.onclick=()=>{const i=+b.dataset.imgclear;P.items[i].image='';S.popupDirty=true;renderPopup();});
+  $('panel').querySelectorAll('[data-p]').forEach(el=>{el.addEventListener('input',()=>{const i=+el.dataset.i,f=el.dataset.p;P.items[i][f]=el.type==='checkbox'?el.checked:el.value;S.popupDirty=true;paintDirty();});});
+  $('panel').querySelectorAll('input[type=file][data-img=popup]').forEach(el=>el.addEventListener('change',async()=>{
+    const f=el.files&&el.files[0];if(!f)return;const i=+el.dataset.i;
+    try{const pid=await uploadPhoto(f,900);P.items[i].image='cloud:'+pid;S.popupDirty=true;toast('사진을 서버에 올렸습니다. 「서버에 저장」을 눌러 팝업에 적용해 주세요.','ok');renderPopup();}
+    catch(err){toast('⚠ 사진을 올리지 못했습니다 — '+C.errText(err),'err');}
+  }));
+}
+function dirtyTag(dirty,savedAt){return dirty?'<span class="tag" style="background:color-mix(in srgb,var(--acc) 55%,transparent);color:#2a2730">● 저장하지 않은 변경</span>':(savedAt?`<span class="tag">✔ 서버에 저장됨 · ${esc(savedAt)}</span>`:'');}
+function paintDirty(){const box=$('panel').querySelector('.tag-dirty');if(box)box.outerHTML=dirtyTag(true,'');}
+function popupCard(it,i){
+  const img=resolveImg(it.image);
+  return `<div class="item">
+   <div class="itemhead"><label class="chk"><input type="checkbox" data-p="on" data-i="${i}" ${it.on!==false?'checked':''}> 켜기</label><b>${esc(it.title||'(제목 없음)')}</b><button class="btn xs ghost" type="button" data-del="${i}">삭제</button></div>
+   <div class="grid2">
+    <label>제목<input type="text" data-p="title" data-i="${i}" value="${esc(it.title||'')}"></label>
+    <label>링크(선택)<input type="text" data-p="link" data-i="${i}" value="${esc(it.link||'')}" placeholder="https://… 또는 #주소"></label>
+    <label>시작일<input type="text" data-p="start" data-i="${i}" value="${esc(it.start||'')}" placeholder="2026.12.18"></label>
+    <label>끝일<input type="text" data-p="end" data-i="${i}" value="${esc(it.end||'')}" placeholder="2027.01.03"></label>
+   </div>
+   <label>본문<textarea data-p="body" data-i="${i}">${esc(it.body||'')}</textarea></label>
+   <div class="imgrow">${img?`<img class="thumb" src="${esc(img)}" alt="팝업 사진">`:'<span class="muted">사진 없음</span>'}
+    <label class="btn ghost xs" style="display:inline-flex">사진 바꾸기/올리기<input type="file" accept="image/*" data-img="popup" data-i="${i}" hidden></label>
+    ${it.image?'<button class="btn xs ghost" type="button" data-imgclear="'+i+'">사진 빼기</button>':''}</div>
+  </div>`;
+}
+async function savePopups(btn){
+  btn.disabled=true;const t0=btn.textContent;btn.textContent='저장 중…';status('서버에 저장하는 중…','busy');
+  try{await C.saveContent('data-popups',S.popups);S.content['data-popups']=clone(S.popups);S.popupDirty=false;S.popupSavedAt=timeStr();status('✔ 팝업을 서버에 저장했습니다. 이제 다른 기기·방문자 화면에도 보입니다. ('+S.popupSavedAt+')','ok');toast('✔ 서버에 저장했습니다','ok');}
+  catch(err){status('⚠ 서버에 저장하지 못했습니다 — '+C.errText(err),'err');toast('⚠ 서버에 저장하지 못했습니다','err');}
+  finally{btn.disabled=false;btn.textContent=t0;renderPopup();if(!$('status').hidden&&/저장하지 못했/.test($('status').textContent))status($('status').textContent,'err');}
+}
+
+/* ── 게시글 ── */
+function renderBoard(){
+  const k=S.boardKey;const m=boardModel(k);const board=(CFG.boards||[]).find(b=>b.k===k)||{k,label:k};
+  const has=serverHas('board-'+k);
+  $('panel').innerHTML=`<div class="card">
+   <div class="row"><div><h2>게시글</h2><span class="muted">${has?'서버에 저장된 내용을 보여 드립니다.':'아직 서버 저장본이 없어 파일(members/'+esc(k)+'.json) 내용을 불러왔습니다.'}</span></div>${dirtyTag(S.boardDirty,S.boardSavedAt)}</div>
+   <div class="grid2" style="margin-top:10px"><label>게시판<select id="boardSel">${(CFG.boards||[]).map(b=>`<option value="${b.k}" ${b.k===k?'selected':''}>${esc(b.label)}</option>`).join('')}</select></label></div>
+   <div class="actions"><button class="btn ghost" type="button" id="newPost">＋ 새 글</button><button class="btn" type="button" id="saveBoard">서버에 저장</button>${has?'<button class="btn ghost" type="button" id="resetBoard">서버 값 지우고 기본 파일로</button>':''}</div>
+   <div id="bList">${m.items.map((it,i)=>bEditIdxIs(i)?boardForm(it,i):boardRow(it,i,k)).join('')||'<p class="muted">글이 없습니다.</p>'}</div>
+  </div>`;
+  $('boardSel').onchange=e=>{S.boardKey=e.target.value;S.bEditIdx=null;S.boardDirty=false;S.boardSavedAt='';renderBoard();};
+  $('newPost').onclick=()=>{const it={title:'',date:dateStr(),writer:'관리자',body:''};if(k==='gallery')it.category=Object.keys(CFG.galleryCats||{})[0]||'';if(k==='videos')it.youtube='';m.items.unshift(it);S.bEditIdx=0;S.boardDirty=true;renderBoard();};
+  $('saveBoard').onclick=saveBoard;
+  const rb=$('resetBoard');if(rb)rb.onclick=async()=>{
+    if(!confirm('서버에 저장된 「'+board.label+'」 값을 지우고 기본 파일 내용으로 되돌릴까요?'))return;
+    try{await C.deleteContent('board-'+k);delete S.content['board-'+k];delete S.boards[k];S.bEditIdx=null;S.boardDirty=false;toast('서버 값을 지웠습니다 — 기본 파일 내용으로 돌아갔습니다.','ok');renderBoard();}
+    catch(err){toast('⚠ 지우지 못했습니다 — '+C.errText(err),'err');}
+  };
+  bindBoardPanel(k,m);
+}
+function bEditIdxIs(i){return S.bEditIdx===i;}
+function boardRow(it,i,k){
+  const fileN=(it.file?(Array.isArray(it.file)?it.file.length:1):0);
+  return `<div class="item"><div class="itemhead"><b>${esc(it.title||'(제목 없음)')}</b><span class="muted">${esc(it.date||'')}${it.writer?' · '+esc(it.writer):''}${k==='gallery'&&it.category?' · '+esc((CFG.galleryCats||{})[it.category]||it.category):''}${it.donors?' · 후원금 표':''}${fileN?' · 첨부 '+fileN:''}</span>
+   <button class="btn xs ghost" type="button" data-bedit="${i}">편집</button><button class="btn xs ghost" type="button" data-bdel="${i}">삭제</button></div></div>`;
+}
+function boardForm(it,i,k){
+  const img=resolveImg(it.image);const cats=CFG.galleryCats||{};
+  return `<div class="item" data-form="${i}">
+   <div class="grid2"><label>제목<input type="text" data-bf="title" data-i="${i}" value="${esc(it.title||'')}" required></label>
+    <label>날짜<input type="text" data-bf="date" data-i="${i}" value="${esc(it.date||'')}" placeholder="2026.12.22"></label>
+    <label>작성자<input type="text" data-bf="writer" data-i="${i}" value="${esc(it.writer||'')}" placeholder="관리자"></label>
+    ${k==='gallery'?`<label>분류<select data-bf="category" data-i="${i}">${Object.keys(cats).map(c=>`<option value="${esc(c)}" ${c===it.category?'selected':''}>${esc(cats[c])}</option>`).join('')}</select></label>`:''}
+    ${k==='videos'?`<label>유튜브 주소<input type="text" data-bf="youtube" data-i="${i}" value="${esc(it.youtube||'')}" placeholder="https://youtu.be/…"></label>`:''}
+   </div>
+   <label>본문<textarea data-bf="body" data-i="${i}">${esc(it.body||'')}</textarea></label>
+   <div class="imgrow">${img?`<img class="thumb" src="${esc(img)}" alt="대표 사진">`:'<span class="muted">사진 없음</span>'}
+    <label class="btn ghost xs" style="display:inline-flex">사진 올리기<input type="file" accept="image/*" data-img="board" data-i="${i}" hidden></label>
+    ${it.image?'<button class="btn xs ghost" type="button" data-bimgclear="'+i+'">사진 빼기</button>':''}
+    <button class="btn xs" type="button" data-bapply="${i}">편집 닫기</button></div>
+   ${it.file?'<p class="muted" style="margin:0">붙어 있는 첨부파일 '+((Array.isArray(it.file)?it.file.length:1))+'개는 그대로 둡니다.</p>':''}
+  </div>`;
+}
+function bindBoardPanel(k,m){
+  const p=$('panel');
+  p.querySelectorAll('[data-bedit]').forEach(b=>b.onclick=()=>{S.bEditIdx=+b.dataset.bedit;renderBoard();});
+  p.querySelectorAll('[data-bdel]').forEach(b=>b.onclick=()=>{const i=+b.dataset.bdel;if(!confirm('「'+(m.items[i].title||'이 글')+'」을 목록에서 지울까요? (아래 「서버에 저장」을 눌러야 서버에 반영됩니다)'))return;m.items.splice(i,1);S.boardDirty=true;if(S.bEditIdx===i)S.bEditIdx=null;renderBoard();});
+  p.querySelectorAll('[data-bapply]').forEach(b=>b.onclick=()=>{const i=+b.dataset.bapply;if(!String(m.items[i].title||'').trim()){toast('제목을 적어 주세요.','err');return;}S.bEditIdx=null;renderBoard();});
+  p.querySelectorAll('[data-bf]').forEach(el=>el.addEventListener('input',()=>{const i=+el.dataset.i,f=el.dataset.bf;m.items[i][f]=el.value;S.boardDirty=true;}));
+  p.querySelectorAll('[data-bimgclear]').forEach(b=>b.onclick=()=>{const i=+b.dataset.bimgclear;m.items[i].image='';S.boardDirty=true;renderBoard();});
+  p.querySelectorAll('input[type=file][data-img=board]').forEach(el=>el.addEventListener('change',async()=>{
+    const f=el.files&&el.files[0];if(!f)return;const i=+el.dataset.i;
+    try{const pid=await uploadPhoto(f,1000);m.items[i].image='cloud:'+pid;S.boardDirty=true;toast('사진을 서버에 올렸습니다. 「서버에 저장」을 눌러 글에 적용해 주세요.','ok');renderBoard();}
+    catch(err){toast('⚠ 사진을 올리지 못했습니다 — '+C.errText(err),'err');}
+  }));
+}
+async function saveBoard(e){
+  const btn=e.currentTarget||e;const k=S.boardKey;const m=boardModel(k);const label=((CFG.boards||[]).find(b=>b.k===k)||{}).label||k;
+  const bad=m.items.findIndex(it=>!String(it.title||'').trim());
+  if(bad>=0){toast('제목이 비어 있는 글이 있습니다 — 제목을 적거나 그 글을 지워 주세요.','err');return;}
+  btn.disabled=true;btn.textContent='저장 중…';status('서버에 저장하는 중…','busy');
+  try{await C.saveContent('board-'+k,m);S.content['board-'+k]=clone(m);S.boardDirty=false;S.boardSavedAt=timeStr();S.bEditIdx=null;status('✔ 「'+label+'」 '+m.items.length+'건을 서버에 저장했습니다. ('+S.boardSavedAt+')','ok');toast('✔ 서버에 저장했습니다','ok');}
+  catch(err){status('⚠ 서버에 저장하지 못했습니다 — '+C.errText(err),'err');toast('⚠ 서버에 저장하지 못했습니다','err');}
+  finally{btn.disabled=false;btn.textContent='서버에 저장';const keep=$('status').hidden?'':$('status').textContent;const kd=$('status').className;renderBoard();if(keep){status(keep,kd.includes('err')?'err':'ok');}}
+}
+
+/* ── 문의 ── */
+function renderQna(){
+  const list=S.qna||[];
+  $('panel').innerHTML=`<div class="card">
+   <div class="row"><div><h2>문의 접수</h2><span class="muted">홈페이지 「문의하기」로 들어온 문의입니다. 관리자만 볼 수 있습니다.</span></div><div class="row"><button class="btn ghost xs" type="button" id="qCsv">CSV 내려받기</button><button class="btn ghost xs" type="button" id="qRefresh">새로고침</button></div></div>
+   ${list.length?`<ul class="list">${list.map(q=>`<li>
+     <div class="qmeta"><span class="tag ${q.done?'done':''}">${q.done?'처리 완료':'새 문의'}</span><span>${esc(q.type||'')}</span><span>${q.createdAt?new Date(Number(q.createdAt)).toLocaleString('ko-KR'):''}</span></div>
+     <b>${esc(q.title||'(제목 없음)')}</b>
+     <div>${esc(q.message||'').replace(/\n/g,'<br>')}</div>
+     <div class="qmeta"><span>${esc(q.name||'')}</span><span>${esc(q.tel||'')}</span></div>
+     <div class="row"><button class="btn xs ghost" type="button" data-qdone="${esc(q._id)}" data-cur="${q.done?1:0}">${q.done?'완료 되돌리기':'완료 표시'}</button><button class="btn xs ghost" type="button" data-qdel="${esc(q._id)}">삭제</button></div>
+    </li>`).join('')}</ul>`:'<p class="muted">아직 들어온 문의가 없습니다.</p>'}
+  </div>`;
+  $('qRefresh').onclick=refreshQna;
+  $('qCsv').onclick=()=>downloadCsv('qna');
+  $('panel').querySelectorAll('[data-qdone]').forEach(b=>b.onclick=async()=>{const id=b.dataset.qdone;const next=b.dataset.cur!=='1';b.disabled=true;try{await C.updateQna(id,{done:next});const q=S.qna.find(x=>x._id===id);if(q)q.done=next;renderQna();toast(next?'완료로 표시했습니다.':'완료 표시를 되돌렸습니다.','ok');}catch(err){toast('⚠ 저장하지 못했습니다 — '+C.errText(err),'err');b.disabled=false;}});
+  $('panel').querySelectorAll('[data-qdel]').forEach(b=>b.onclick=async()=>{if(!confirm('이 문의를 지울까요? 되돌릴 수 없습니다.'))return;try{await C.deleteQna(b.dataset.qdel);S.qna=S.qna.filter(x=>x._id!==b.dataset.qdel);renderQna();toast('지웠습니다.','ok');}catch(err){toast('⚠ 지우지 못했습니다 — '+C.errText(err),'err');}});
+}
+async function refreshQna(){try{status('문의를 불러오는 중…','busy');S.qna=await C.listQna();status('');if(S.tab==='qna')renderQna();}catch(err){status('⚠ 문의를 불러오지 못했습니다 — '+C.errText(err),'err');}}
+
+/* ── 회원 등록 목록 ── */
+const MST={pending:'승인 대기',approved:'승인',rejected:'거절'};
+function renderMember(){
+  const list=S.members||[];
+  $('panel').innerHTML=`<div class="card">
+   <div class="row"><div><h2>회원 등록</h2><span class="muted">홈페이지 「회원가입」으로 들어온 이름·연락처입니다. 관리자만 볼 수 있습니다.</span></div><button class="btn ghost xs" type="button" id="mCsv">CSV 내려받기</button></div>
+   ${list.length?`<ul class="list">${list.map(m=>`<li>
+     <div class="qmeta"><span class="tag ${m.status==='pending'?'':'done'}">${esc(MST[m.status]||m.status)}</span><span>${m.createdAt?new Date(Number(m.createdAt)).toLocaleString('ko-KR'):''}</span></div>
+     <b>${esc(m.name||'')}</b>
+     <div class="qmeta"><span>${esc(m.tel||'')}</span>${m.relation?`<span>${esc(m.relation)}</span>`:''}</div>
+     ${m.memo?`<div>${esc(m.memo)}</div>`:''}
+     <div class="row"><button class="btn xs ghost" type="button" data-ma="approved" data-id="${esc(m._id)}">승인</button><button class="btn xs ghost" type="button" data-ma="rejected" data-id="${esc(m._id)}">거절</button><button class="btn xs ghost" type="button" data-ma="pending" data-id="${esc(m._id)}">대기로</button><button class="btn xs ghost" type="button" data-mdel="${esc(m._id)}">삭제</button></div>
+    </li>`).join('')}</ul>`:'<p class="muted">아직 등록된 회원이 없습니다.</p>'}
+  </div>`;
+  $('mCsv').onclick=()=>downloadCsv('members');
+  $('panel').querySelectorAll('[data-ma]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const id=b.dataset.id,st=b.dataset.ma;await C.updateMember(id,{status:st});const m=S.members.find(x=>x._id===id);if(m)m.status=st;renderMember();toast('회원 상태를 바꿨습니다.','ok');}catch(err){toast('⚠ 저장하지 못했습니다 — '+C.errText(err),'err');b.disabled=false;}});
+  $('panel').querySelectorAll('[data-mdel]').forEach(b=>b.onclick=async()=>{if(!confirm('이 회원을 지울까요? 되돌릴 수 없습니다.'))return;try{await C.deleteMember(b.dataset.mdel);S.members=S.members.filter(x=>x._id!==b.dataset.mdel);renderMember();toast('지웠습니다.','ok');}catch(err){toast('⚠ 지우지 못했습니다 — '+C.errText(err),'err');}});
+}
+
+/* ── 신청 접수 목록 ── */
+const AST={new:'새 신청',done:'처리 완료',hold:'보류'};
+function renderApply(){
+  const list=S.applies||[];
+  $('panel').innerHTML=`<div class="card">
+   <div class="row"><div><h2>신청 접수</h2><span class="muted">홈페이지의 자원봉사·후원·이용·조합원 가입 신청입니다. 관리자만 볼 수 있습니다.</span></div><button class="btn ghost xs" type="button" id="aCsv">CSV 내려받기</button></div>
+   ${list.length?`<ul class="list">${list.map(a=>`<li>
+     <div class="qmeta"><span class="tag ${a.status==='new'?'':'done'}">${esc(AST[a.status]||a.status)}</span><span>${esc(a.kind||'')}</span><span>${a.createdAt?new Date(Number(a.createdAt)).toLocaleString('ko-KR'):''}</span></div>
+     <b>${esc(a.name||'')}</b>
+     <div class="qmeta"><span>${esc(a.tel||'')}</span>${a.email?`<span>${esc(a.email)}</span>`:''}</div>
+     <div>${esc(a.message||'').replace(/\n/g,'<br>')}</div>
+     <div class="row"><button class="btn xs ghost" type="button" data-aa="done" data-id="${esc(a._id)}">처리 완료</button><button class="btn xs ghost" type="button" data-aa="hold" data-id="${esc(a._id)}">보류</button><button class="btn xs ghost" type="button" data-aa="new" data-id="${esc(a._id)}">새 신청으로</button><button class="btn xs ghost" type="button" data-adel="${esc(a._id)}">삭제</button></div>
+    </li>`).join('')}</ul>`:'<p class="muted">아직 들어온 신청이 없습니다.</p>'}
+  </div>`;
+  $('aCsv').onclick=()=>downloadCsv('apply');
+  $('panel').querySelectorAll('[data-aa]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const id=b.dataset.id,st=b.dataset.aa;await C.updateApply(id,{status:st});const a=S.applies.find(x=>x._id===id);if(a)a.status=st;renderApply();toast('신청 상태를 바꿨습니다.','ok');}catch(err){toast('⚠ 저장하지 못했습니다 — '+C.errText(err),'err');b.disabled=false;}});
+  $('panel').querySelectorAll('[data-adel]').forEach(b=>b.onclick=async()=>{if(!confirm('이 신청을 지울까요? 되돌릴 수 없습니다.'))return;try{await C.deleteApply(b.dataset.adel);S.applies=S.applies.filter(x=>x._id!==b.dataset.adel);renderApply();toast('지웠습니다.','ok');}catch(err){toast('⚠ 지우지 못했습니다 — '+C.errText(err),'err');}});
+}
+
+/* ── CSV 내려받기 (서버가 만든 글을 파일로) ── */
+async function downloadCsv(kind){
+  try{
+    toast('CSV를 만드는 중…','busy');
+    const r=await C.csv(kind);
+    const blob=new Blob([r.csv],{type:'text/csv;charset=utf-8'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=r.filename||(kind+'.csv');document.body.appendChild(a);a.click();
+    setTimeout(()=>{try{URL.revokeObjectURL(a.href)}catch(e){}a.remove()},1500);
+    toast('✔ CSV를 내려받았습니다.','ok');
+  }catch(err){toast('⚠ CSV를 만들지 못했습니다 — '+C.errText(err),'err');}
+}
+
+/* ── 기본 정보 ── */
+function renderInfo(){
+  const f=S.info;const img=resolveImg(f.logo);
+  $('panel').innerHTML=`<div class="card">
+   <div class="row"><div><h2>기본 정보</h2><span class="muted">${serverHas('data-info')?'서버에 저장된 내용을 보여 드립니다.':'아직 서버 저장본이 없어 파일(data/info.json) 내용을 불러왔습니다.'}</span></div>${dirtyTag(S.infoDirty,S.infoSavedAt)}</div>
+   <div class="grid2" style="margin-top:10px">
+    <label>기관(사이트) 이름<input type="text" data-if="name" value="${esc(f.name||'')}"></label>
+    <label>한 줄 문구<input type="text" data-if="slogan" value="${esc(f.slogan||'')}"></label>
+    <label>주소<input type="text" data-if="address" value="${esc(f.address||'')}"></label>
+    <label>대표전화<input type="text" data-if="phone" value="${esc(f.phone||'')}"></label>
+    <label>팩스<input type="text" data-if="fax" value="${esc(f.fax||'')}"></label>
+    <label>이메일<input type="text" data-if="email" value="${esc(f.email||'')}"></label>
+    <label>운영시간<input type="text" data-if="hours" value="${esc(f.hours||'')}"></label>
+    <label>운영법인<input type="text" data-if="corp" value="${esc(f.corp||'')}" placeholder="없으면 비워 두세요"></label>
+   </div>
+   <div class="imgrow" style="margin-top:12px">${img?`<img class="thumb" src="${esc(img)}" alt="로고" style="background:#fff;object-fit:contain">`:'<span class="muted">로고 없음</span>'}
+    <label class="btn ghost xs" style="display:inline-flex">로고 바꾸기<input type="file" accept="image/*" data-img="logo" hidden></label>
+    <label class="chk"><input type="checkbox" id="logoText" ${f.logoText!==false?'checked':''}> 로고 옆에 이름 글자 보이기</label>
+   </div>
+   <div class="actions"><button class="btn" type="button" id="saveInfo">서버에 저장</button>${serverHas('data-info')?'<button class="btn ghost" type="button" id="resetInfo">서버 값 지우고 기본 파일로</button>':''}</div>
+  </div>`;
+  $('panel').querySelectorAll('[data-if]').forEach(el=>el.addEventListener('input',()=>{S.info[el.dataset.if]=el.value;S.infoDirty=true;}));
+  $('logoText').onchange=e=>{S.info.logoText=e.target.checked;S.infoDirty=true;};
+  $('panel').querySelector('input[type=file][data-img=logo]').addEventListener('change',async e=>{
+    const f2=e.target.files&&e.target.files[0];if(!f2)return;
+    try{const pid=await uploadPhoto(f2,600);S.info.logo='cloud:'+pid;S.infoDirty=true;toast('로고를 서버에 올렸습니다. 「서버에 저장」을 눌러 적용해 주세요.','ok');renderInfo();}
+    catch(err){toast('⚠ 사진을 올리지 못했습니다 — '+C.errText(err),'err');}
+  });
+  $('saveInfo').onclick=async e=>{
+    const btn=e.currentTarget;btn.disabled=true;btn.textContent='저장 중…';status('서버에 저장하는 중…','busy');
+    try{await C.saveContent('data-info',S.info);S.content['data-info']=clone(S.info);S.infoDirty=false;S.infoSavedAt=timeStr();status('✔ 기본 정보를 서버에 저장했습니다. ('+S.infoSavedAt+')','ok');toast('✔ 서버에 저장했습니다','ok');}
+    catch(err){status('⚠ 서버에 저장하지 못했습니다 — '+C.errText(err),'err');toast('⚠ 서버에 저장하지 못했습니다','err');}
+    finally{btn.disabled=false;btn.textContent='서버에 저장';const keep=$('status').hidden?'':$('status').textContent;const kd=$('status').className;renderInfo();if(keep)status(keep,kd.includes('err')?'err':'ok');}
+  };
+  const ri=$('resetInfo');if(ri)ri.onclick=async()=>{if(!confirm('서버에 저장된 기본 정보를 지우고 기본 파일 내용으로 되돌릴까요?'))return;try{await C.deleteContent('data-info');delete S.content['data-info'];S.info=clone(S.fields['info']||{});S.infoDirty=false;toast('서버 값을 지웠습니다.','ok');renderInfo();}catch(err){toast('⚠ 지우지 못했습니다 — '+C.errText(err),'err');}};
+}
+
+/* ── 사진 ── */
+function renderPhoto(){
+  const cats=CFG.galleryCats||{};const g=boardModel('gallery');
+  const nw=S.galleryNew||(S.galleryNew={title:'',date:dateStr(),category:Object.keys(cats)[0]||'',file:null});
+  const pids=Object.keys(S.photos);
+  $('panel').innerHTML=`<div class="card">
+   <h2>사진</h2><span class="muted">사진을 올리면 서버에 담기고, 갤러리(사진 게시판)에 붙일 수 있습니다.</span>
+   <div class="item" style="margin-top:12px">
+    <b>갤러리에 사진 추가</b>
+    <div class="grid2">
+     <label>제목<input type="text" id="gpTitle" value="${esc(nw.title)}" placeholder="사진 제목"></label>
+     <label>분류<select id="gpCat">${Object.keys(cats).map(c=>`<option value="${esc(c)}" ${c===nw.category?'selected':''}>${esc(cats[c])}</option>`).join('')}</select></label>
+     <label>날짜<input type="text" id="gpDate" value="${esc(nw.date)}"></label>
+     <label class="btn ghost" style="display:inline-flex;align-self:end">사진 고르기<input type="file" accept="image/*" id="gpFile" hidden></label>
+    </div>
+    <span class="muted" id="gpName">${nw.file?esc(nw.file.name):'고른 사진 없음'}</span>
+    <div class="actions"><button class="btn" type="button" id="gpAdd">사진 올려 갤러리에 추가</button></div>
+   </div>
+   <h3 style="margin:18px 0 6px;font-size:17px">서버에 담긴 사진 ${pids.length}장</h3>
+   ${pids.length?`<ul class="list">${pids.map(pid=>`<li><div class="row"><img class="thumb" style="max-width:120px;max-height:84px" src="${esc(S.photos[pid])}" alt=""><span class="muted">${esc(pid)}</span><button class="btn xs ghost" type="button" data-pdel="${esc(pid)}">삭제</button></div></li>`).join('')}</ul>`:'<p class="muted">아직 서버에 담긴 사진이 없습니다.</p>'}
+   <p class="muted" style="margin:10px 0 0">갤러리에는 지금 ${g.items.length}장이 있습니다. 사진을 지우면 그 사진을 쓰는 글·팝업의 그림이 빈칸이 됩니다.</p>
+  </div>`;
+  $('gpTitle').oninput=e=>{nw.title=e.target.value;};
+  $('gpCat').onchange=e=>{nw.category=e.target.value;};
+  $('gpDate').oninput=e=>{nw.date=e.target.value;};
+  $('gpFile').onchange=e=>{nw.file=(e.target.files&&e.target.files[0])||null;$('gpName').textContent=nw.file?nw.file.name:'고른 사진 없음';};
+  $('gpAdd').onclick=async e=>{
+    if(!nw.file){toast('사진을 먼저 골라 주세요.','err');return;}
+    const title=(nw.title||'').trim();if(!title){toast('사진 제목을 적어 주세요.','err');return;}
+    const btn=e.currentTarget;btn.disabled=true;btn.textContent='올리는 중…';
+    try{
+      const pid=await uploadPhoto(nw.file,1200);
+      const item={title:title,date:(nw.date||dateStr()),category:nw.category||'',image:'cloud:'+pid};
+      g.items.unshift(item);
+      await C.saveContent('board-gallery',g);
+      S.content['board-gallery']=clone(g);S.boards['gallery']=g;
+      S.galleryNew={title:'',date:dateStr(),category:nw.category||'',file:null};
+      toast('✔ 사진을 서버에 올리고 갤러리에 추가했습니다.','ok');
+      renderPhoto();
+    }catch(err){toast('⚠ 올리지 못했습니다 — '+C.errText(err),'err');btn.disabled=false;btn.textContent='사진 올려 갤러리에 추가';}
+  };
+  $('panel').querySelectorAll('[data-pdel]').forEach(b=>b.onclick=async()=>{
+    if(!confirm('이 사진을 서버에서 지울까요? 이 사진을 쓰는 글·팝업의 그림이 빈칸이 됩니다.'))return;
+    try{await C.deletePhoto(b.dataset.pdel);delete S.photos[b.dataset.pdel];toast('사진을 지웠습니다.','ok');renderPhoto();}
+    catch(err){toast('⚠ 지우지 못했습니다 — '+C.errText(err),'err');}
+  });
+}
+
+/* ── 설정 ── */
+function renderSetting(){
+  const st=S.site||{};const sup=CFG.support||{};
+  $('panel').innerHTML=`<div class="card">
+    <h2>기관(사이트) 설정</h2>
+    <p class="muted">기관 코드: <b>${esc(CFG.site)}</b> · 내 권한: <b>${S.role==='master'?'마스터키 관리자':'사이트 관리자'}</b></p>
+    ${S.siteExists?`<p>서버에 등록된 기관 이름: <b>${esc(st.name||'')}</b></p>`:`<div class="status busy">아직 이 기관(${esc(CFG.site)})의 기관 문서가 서버에 없습니다. 마스터키로 들어온 지금, 아래에서 등록해 주세요.</div>`}
+   </div>
+   ${S.siteExists?'':`<div class="card">
+    <h2>기관 문서 만들기</h2>
+    <p class="muted">이 홈페이지를 이 서버에 등록합니다. 관리자 비밀번호를 정하지 않고 등록하면 기본값 <b>0000</b>이 됩니다.</p>
+    <div class="grid2" style="margin-top:8px">
+     <label>기관 이름<input type="text" id="siteNameIn" value="${esc(CFG.siteName||'')}"></label>
+     <label>관리자 비밀번호(처음 값)<input type="password" id="sitePwIn" value="0000" autocomplete="new-password"></label>
+    </div>
+    <div class="actions"><button class="btn" type="button" id="createSiteBtn">이 사이트를 서버에 등록</button></div>
+   </div>`}
+   ${S.siteExists?`<div class="card">
+    <h2>관리자 비밀번호 바꾸기</h2>
+    <p class="muted">사이트 관리자가 자기 비밀번호로 바꿀 수 있습니다. 바꾸면 처음 값 <b>0000</b> 은 막히고, 마스터키는 언제나 그대로 열립니다.</p>
+    <div class="grid2" style="margin-top:8px">
+     <label>새 비밀번호<input type="password" id="newPw" autocomplete="new-password"></label>
+     <label>새 비밀번호 한 번 더<input type="password" id="newPw2" autocomplete="new-password"></label>
+    </div>
+    <div class="actions"><button class="btn" type="button" id="chPwBtn">관리자 비밀번호 바꾸기</button></div>
+   </div>`:`''`}
+   <div class="card">
+    <h2>안내</h2>
+    <p class="muted">· 문의: ${esc(sup.name||'')} ${sup.email?'· '+esc(sup.email):''}<br>· 저장된 자료는 구글 시트(앱스크립트)의 <b>${esc(CFG.site)}</b> 줄에만 있습니다. 다른 기관 사이트의 자료는 보이지 않습니다.<br>· 관리자 계정은 아이디 <b>Church</b> 하나이고 처음 비밀번호는 <b>0000</b> 입니다. 바꾸면 0000 은 막히고 마스터키만 남습니다. 마스터키는 이 화면에서 바꾸지 않습니다.<br>· 「서버에 저장됨」은 서버가 확인을 돌려준 것만 표시합니다. 인터넷이 끊긴 채 저장하면 <b>저장하지 못했습니다</b>라고 표시되고, 그 내용은 서버에 남지 않습니다.</p>
+   </div>`;
+  const cs=$('createSiteBtn');if(cs)cs.onclick=async e=>{
+    const name=($('siteNameIn').value||'').trim();const pw=($('sitePwIn').value||'').trim()||'0000';
+    if(!name){toast('기관 이름을 적어 주세요.','err');return;}
+    const btn=e.currentTarget;btn.disabled=true;btn.textContent='등록 중…';
+    try{await C.createSite(name,pw);toast('✔ 기관 문서를 만들었습니다.','ok');await loadAll();S.tab='setting';showAdmin();}
+    catch(err){toast('⚠ 등록하지 못했습니다 — '+C.errText(err),'err');btn.disabled=false;btn.textContent='이 사이트를 서버에 등록';}
+  };
+  const cp=$('chPwBtn');if(cp)cp.onclick=async e=>{
+    const a=($('newPw').value||'').trim(),b=($('newPw2').value||'').trim();
+    if(a.length<4){toast('새 비밀번호는 4자리 이상으로 정해 주세요.','err');return;}
+    if(a!==b){toast('두 칸에 같은 비밀번호를 넣어 주세요.','err');return;}
+    const btn=e.currentTarget;btn.disabled=true;btn.textContent='바꾸는 중…';
+    try{await C.changeAdminPassword(a);S.site.adminHash='(changed)';toast('✔ 관리자 비밀번호를 바꿨습니다. 마스터키는 그대로 열립니다.','ok');$('newPw').value='';$('newPw2').value='';btn.textContent='관리자 비밀번호 바꾸기';btn.disabled=false;}
+    catch(err){toast('⚠ 바꾸지 못했습니다 — '+C.errText(err),'err');btn.disabled=false;btn.textContent='관리자 비밀번호 바꾸기';}
+  };
+}
+
+/* ── 로그인 ── */
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();const btn=$('loginBtn'),msg=$('loginMsg');const pw=$('pw').value;
+  if(!pw){msg.textContent='비밀번호를 넣어 주세요.';return;}
+  btn.disabled=true;btn.textContent='확인 중…';msg.textContent='';
+  try{
+    const r=await C.login(pw);
+    if(!r.ok){msg.textContent=r.error||'비밀번호가 맞지 않습니다.';btn.disabled=false;btn.textContent='들어가기';return;}
+    S.role=r.role;$('pw').value='';
+    await loadAll();showAdmin();
+    toast(r.role==='master'?'마스터키로 들어왔습니다 — 어느 기관 사이트든 열 수 있습니다.':'관리자로 들어왔습니다.','ok');
+  }catch(err){msg.textContent=C.errText(err);btn.disabled=false;btn.textContent='들어가기';}
+});
+$('logoutBtn').onclick=async()=>{if(!confirm('나가면 이 기기에서는 다시 비밀번호를 넣어야 들어옵니다. 나갈까요?'))return;await C.logout();S.role='';showLogin();};
+
+boot();
+}
+</script>
+</body>
+</html>
