@@ -43,6 +43,7 @@
   var key = read(KEY_STORE) || '';
   var CODES = [];
   var JUST_ISSUED = [];
+  var ISSUED_TITLE = '';
   var state = { q: '', st: 'all' };
 
   /* ── 모바일 메뉴 ── */
@@ -293,11 +294,14 @@
     var box = $('#issued');
     var lead = $('#issuedLead');
     var codesBox = $('#issuedCodes');
+    ISSUED_TITLE = res.title || '';
     if (lead) {
-      lead.innerHTML = '<b>' + esc(res.title || '') + '</b> 코드 ' + JUST_ISSUED.length + '개를 만들었습니다. 한 사람에 하나씩, 문자로 보내 주세요.';
+      lead.innerHTML = '<b>' + esc(res.title || '') + '</b> 코드 ' + JUST_ISSUED.length + '개를 만들었습니다. 한 사람에 하나씩, <b>코드를 누르면</b> 보낼 안내 문구까지 복사됩니다.';
     }
     if (codesBox) {
-      codesBox.innerHTML = JUST_ISSUED.map(function (c) { return '<code>' + esc(c.code) + '</code>'; }).join('');
+      codesBox.innerHTML = JUST_ISSUED.map(function (c) {
+        return '<button type="button" class="code-chip" data-code="' + esc(c.code) + '">' + esc(c.code) + '</button>';
+      }).join('');
     }
     if (box) {
       box.classList.add('is-on');
@@ -342,6 +346,15 @@
     });
   });
 
+  /* ── 코드 칩을 누르면 그 코드로 보낼 안내 문구까지 복사 ── */
+  function guideText(code) {
+    return '목사님, 무료 나눔 코드입니다: ' + code + (ISSUED_TITLE ? ' (' + ISSUED_TITLE + ')' : '') + '\n' +
+      '① 스토어 무료 나눔 맨 아래 칸에 이 코드를 넣습니다.\n' +
+      '② 목사 이름·교단·교회 주소·전화번호를 적습니다.\n' +
+      '③ 「AI 목회 도구」 유튜브 구독·좋아요를 누른 뒤 자료를 엽니다.\n' +
+      '코드는 한 번만 쓸 수 있고, 받은 날 하루 안에 쓰셔야 합니다.';
+  }
+
   /* ── 복사·내려받기 ── */
   function copyText(text, done) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -367,23 +380,6 @@
       say('코드 ' + JUST_ISSUED.length + '개를 복사했습니다');
       copyAll.textContent = '복사했습니다';
       setTimeout(function () { copyAll.textContent = '목록 복사'; }, 2200);
-    });
-  });
-
-  var msgAll = $('#msgAll');
-  if (msgAll) msgAll.addEventListener('click', function () {
-    if (!JUST_ISSUED.length) return;
-    var title = ($('#issuedLead') || {}).textContent || '';
-    var first = JUST_ISSUED[0].code;
-    var text = '목사님, 무료 나눔 코드입니다: ' + first + '\n' +
-      '① 스토어 무료 나눔 맨 아래 칸에 이 코드를 넣습니다.\n' +
-      '② 목사 이름·교단·교회 주소·전화번호를 적습니다.\n' +
-      '③ 「AI 목회 도구」 유튜브 구독·좋아요를 누른 뒤 자료를 엽니다.\n' +
-      '코드는 한 번만 쓸 수 있습니다.';
-    copyText(text, function () {
-      say('안내 문구를 복사했습니다 (코드는 맨 위 ' + first + ')');
-      msgAll.textContent = '복사했습니다';
-      setTimeout(function () { msgAll.textContent = '안내 문구까지 복사'; }, 2200);
     });
   });
 

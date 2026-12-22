@@ -49,8 +49,10 @@
 .issued .lead { font-size: 13.5px; line-height: 1.6; color: rgba(246, 238, 220, .88); margin: 0 0 8px; }
 .issued .lead b { color: #F6E3B4; font-weight: 800; }
 .issued .codes { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 11px; }
-.issued .codes code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 800; letter-spacing: .06em; color: #F8E7BC;
-  background: rgba(255, 255, 255, .07); border: 1px solid rgba(201, 169, 109, .4); border-radius: 8px; padding: 6px 9px; user-select: all; }
+.issued .codes code, .issued .codes .code-chip { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 800; letter-spacing: .06em; color: #F8E7BC;
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(201, 169, 109, .4); border-radius: 8px; padding: 6px 9px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.issued .codes .code-chip:hover { background: rgba(201, 169, 109, .18); }
+.issued .codes .code-chip.is-copied { background: #C9A96D; color: #1B2A4A; border-color: #C9A96D; cursor: default; }
 .issued .acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .issued .btn { min-height: 42px; }
 .issued .btn-line { background: rgba(255, 255, 255, .06); border: 1px solid rgba(201, 169, 109, .5); color: #F2E4C4 !important; }
@@ -171,7 +173,7 @@ table.ct { width: 100%; border-collapse: collapse; font-size: 13px; }
 
       <div class="adm-note">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.6v.2M12 11v6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-        <span><b>코드를 받은 분만 무료 자료를 가져갑니다.</b> 코드를 만들어 문자·카톡으로 보내시면, 받은 분이 스토어 무료 나눔 맨 아래 칸에 그 코드와 <b>목사 이름·교단·교회 주소·전화번호</b>를 적고 자료를 엽니다. 코드 하나는 <b>한 번만</b> 쓰이고, 쓰인 즉시 아래 목록에 남습니다.</span>
+        <span><b>코드를 받은 분만 무료 자료를 가져갑니다.</b> 코드를 만들어 문자·카톡으로 보내시면, 받은 분이 스토어 무료 나눔 맨 아래 칸에 그 코드와 <b>목사 이름·교단·교회 주소·전화번호</b>를 적고 자료를 엽니다. 코드 하나는 <b>한 번만</b> 쓰이고, <b>받은 날 하루</b> 안에 쓰셔야 합니다. 쓰인 즉시 아래 목록에 남습니다.</span>
       </div>
 
       <div class="adm-head">
@@ -238,7 +240,6 @@ table.ct { width: 100%; border-collapse: collapse; font-size: 13px; }
           <div class="acts">
             <button type="button" class="btn btn-gold btn-sm" id="copyAll">목록 복사</button>
             <button type="button" class="btn btn-line btn-sm" id="csvNew">CSV 내려받기</button>
-            <button type="button" class="btn btn-line btn-sm" id="msgAll">안내 문구까지 복사</button>
           </div>
           <p class="fine">한 번 발급한 코드는 지우지 않고 목록에 남습니다. 잘못 나간 코드는 아래 목록의 [사용취소]로 되살리거나, 그냥 쓰지 않으시면 됩니다.</p>
         </div>
