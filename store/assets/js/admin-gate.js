@@ -78,6 +78,7 @@
       '<div class="ag-panel" data-ag-panel hidden>' +
         '<a class="ag-big" href="admin-coupons.html"><span><b>할인 코드 발급</b><span>미자립·개척 교회 쿠폰 만들기</span></span><i>→</i></a>' +
         '<a class="ag-big" href="admin-orders.html"><span><b>주문 · 입금 확인</b><span>라이선스 발급 · 방 주소 · 카톡 안내</span></span><i>→</i></a>' +
+        '<a class="ag-big" href="admin-physical.html"><span><b>실물 주문 · 배송</b><span>가족용 배너 주문서 · 배송지 · 송장</span></span><i>→</i></a>' +
         '<p class="ag-keyline">서버 키 <b data-ag-keystate>—</b>' +
           '<button type="button" data-ag-keyreset>키 다시 넣기</button></p>' +
         '<div class="ag-keyform" data-ag-keyform hidden>' +

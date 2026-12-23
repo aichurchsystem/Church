@@ -1353,3 +1353,33 @@ html { scroll-behavior: smooth; }
 .free-tools .free-pause { position: static; }
 .pl-total b .pl-total-was { display: block; margin: 0 0 1px; font-family: inherit; font-size: 12px; font-weight: 600; text-decoration: line-through; color: var(--t-muted); letter-spacing: 0; }
 .pl-total b .pl-total-now { display: block; font-size: 22px; line-height: 1.25; }
+
+/* ═══════════════════════════════════════════════════════════
+   2026-12-24 — 실물 상품(2027 가족용 BTL 배너) 주문서
+   · 디지털 상품 구매 창에는 나오지 않는다 (data-physical="1" 일 때만)
+   ═══════════════════════════════════════════════════════════ */
+.pl-ship { display: grid; gap: 9px; margin: 2px 0 12px; }
+.pl-ship-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pl-fld--wide { grid-column: 1 / -1; }
+.pl-ship .req { color: #E7A98F; font-weight: 800; }
+.pl-ship .pl-fld small { font-weight: 600; color: var(--t-muted); }
+.pl-ship .pl-fld > span { font-size: 11.5px; }
+.pl-qty { display: flex; align-items: stretch; }
+.pl-qty button { width: 40px; height: 40px; padding: 0; border: 1px solid var(--t-input-border); background: #0F0D09; color: var(--t-input-text); font: inherit; font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer; }
+.pl-qty button:first-child { border-radius: 9px 0 0 9px; }
+.pl-qty button:last-child { border-radius: 0 9px 9px 0; }
+.pl-qty button:hover { border-color: var(--t-accent); }
+.pl-qty input { width: 54px !important; text-align: center; border-radius: 0 !important; border-left: 0 !important; border-right: 0 !important; -moz-appearance: textfield; appearance: textfield; }
+.pl-qty input::-webkit-outer-spin-button, .pl-qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.pl-ship-opts { display: grid; gap: 7px; }
+.pl-opts { display: grid; gap: 8px; }
+.pl-opts .pl-deliv-card { padding: 10px 12px; gap: 10px; align-items: flex-start; }
+.pl-opts .pl-deliv-card .tx b em { font-style: normal; font-size: 10.5px; font-weight: 800; color: var(--t-accent-text); border: 1px solid currentColor; border-radius: 999px; padding: 1px 6px; margin-left: 4px; vertical-align: 2px; white-space: nowrap; }
+.pl-agree { display: flex; align-items: flex-start; gap: 9px; font-size: 12px; line-height: 1.55; color: var(--t-card-body); cursor: pointer; }
+.pl-agree input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--t-accent); flex: 0 0 auto; }
+.pl-agree b { color: var(--t-card-title); }
+.pl-agree.is-bad { color: #F0B9A6; }
+.pl-agree.is-bad span { text-decoration: underline; }
+@media (max-width: 380px) {
+  .pl-ship-grid { grid-template-columns: 1fr; }
+}

@@ -7,6 +7,18 @@
 (function () {
   'use strict';
 
+  /* 2026-12-24 — 상품 직통 주소: ?item=btl-banner-2027 → 가족용 BTL 배너 상세로 */
+  (function () {
+    try {
+      var m = /[?&]item=([^&#]+)/.exec(location.search || '');
+      if (!m) return;
+      var v = decodeURIComponent(m[1]).toLowerCase();
+      if (v === 'btl-banner-2027' || v === 'btl-banner' || v === 'btlbanner' || v === 'btl' || v === 'banner') {
+        location.replace('btlbanner.html' + (location.hash || ''));
+      }
+    } catch (e) {}
+  })();
+
   /* ── 헤더 압축 ── */
   var head = document.querySelector('.site-head');
   var page = document.body;
@@ -86,7 +98,7 @@
     });
     wrap.classList.toggle('has-text', !!q.value);
     empty.classList.toggle('is-on', shown === 0);
-    count.innerHTML = shown + '가지' + (cat === 'all' && !t ? ' · <b>모두 설치형 웹앱</b>' : '');
+    count.innerHTML = shown + '가지' + (cat === 'all' && !t ? ' · <b>설치형 웹앱과 실물 배너</b>' : '');
   }
   chips.forEach(function (c) {
     c.addEventListener('click', function () {

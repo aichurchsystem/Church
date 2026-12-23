@@ -52,7 +52,11 @@
       self: Number(el.getAttribute('data-self')) || 0,
       both: Number(el.getAttribute('data-both')) || 0,
       hosting: el.getAttribute('data-hosting') === '1' || el.getAttribute('data-hosting') === 'true',
-      deliveryDefault: el.getAttribute('data-delivery-default') || ''
+      deliveryDefault: el.getAttribute('data-delivery-default') || '',
+      /* 2026-12-24 — 실물 상품(책·배너): 배송지 주문서를 받고 [실물주문] 시트로 보냅니다 */
+      physical: el.getAttribute('data-physical') === '1',
+      eyelet: Number(el.getAttribute('data-opt-eyelet')) || 0,
+      stand: Number(el.getAttribute('data-opt-stand')) || 0
     };
   }
 
@@ -65,6 +69,9 @@
   var SUBTITLE = attrs.subtitle || '';
   var PRICE = { base: attrs.base || 0, ai: attrs.ai || 0, self: attrs.self || 0, both: attrs.both || 0 };
   var HOSTING = !!attrs.hosting;
+  var PHYSICAL = !!attrs.physical;
+  var EYELET_PRICE = Number(attrs.eyelet) || 0;   /* 4면 타공(아일렛) 추가금 — 2026-12-24 무료(0) */
+  var STAND_PRICE = Number(attrs.stand) || 0;     /* 실내용 X배너 거치대 추가금 — 15,000원 */
   var PRESBY = /노회\s*인명부/.test(NAME);
   var DELIVERY_DEFAULT = (attrs.deliveryDefault || (PRESBY ? 'file' : 'server')) === 'file' ? 'file' : 'server';
   var FILE_NOTE_PRESBY = '파일형은 홈 화면 앱 설치까지는 안 되고 브라우저로 열어 씁니다.';
@@ -81,6 +88,41 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
+
+  /* ── 실물 상품 주문서 (2026-12-24) — 디지털 상품에는 나오지 않습니다 ── */
+  var SHIP_HTML = PHYSICAL ? (
+    '<div class="pl-ship" id="shipBox">' +
+      '<p class="pl-sec-k">① 주문서 — 받으실 곳</p>' +
+      '<p class="pl-deliv-lead">실물 상품입니다. 입금이 확인되면 아래 주소로 보내 드립니다. <b>배송비 포함(무료배송)</b>.</p>' +
+      '<div class="pl-ship-grid">' +
+        '<label class="pl-fld"><span>수령인 이름 <b class="req">*</b></span><input type="text" id="shName" maxlength="40" autocomplete="name" placeholder="홍길동"></label>' +
+        '<label class="pl-fld"><span>연락처(휴대폰) <b class="req">*</b></span><input type="tel" inputmode="tel" id="shPhone" maxlength="20" autocomplete="tel" placeholder="010-0000-0000"></label>' +
+        '<label class="pl-fld pl-fld--zip"><span>우편번호 <b class="req">*</b></span><input type="text" inputmode="numeric" id="shZip" maxlength="10" autocomplete="postal-code" placeholder="00000"></label>' +
+        '<label class="pl-fld pl-fld--wide"><span>기본주소 <b class="req">*</b></span><input type="text" id="shAddr1" maxlength="200" autocomplete="address-line1" placeholder="○○시 ○○구 ○○로 12"></label>' +
+        '<label class="pl-fld pl-fld--wide"><span>상세주소 <b class="req">*</b></span><input type="text" id="shAddr2" maxlength="100" autocomplete="address-line2" placeholder="○○빌딩 2층"></label>' +
+      '</div>' +
+      '<div class="pl-ship-grid">' +
+        '<label class="pl-fld pl-fld--qty"><span>수량</span>' +
+          '<span class="pl-qty"><button type="button" id="shMinus" aria-label="수량 줄이기">−</button><input type="number" inputmode="numeric" id="shQty" min="1" max="20" step="1" value="1" aria-label="수량"><button type="button" id="shPlus" aria-label="수량 늘리기">+</button></span>' +
+        '</label>' +
+        '<label class="pl-fld pl-fld--wide"><span>요청 메모 <small>(선택)</small></span><input type="text" id="shMemo" maxlength="500" placeholder="예: 공동구매, 배송 요청"></label>' +
+      '</div>' +
+      '<div class="pl-ship-opts">' +
+        '<p class="pl-sec-k">옵션 — 마감</p>' +
+        '<div class="pl-opts" role="radiogroup" aria-label="마감 옵션">' +
+          '<label class="pl-deliv-card"><input type="radio" name="shFinish" value="none" checked><span class="tx"><b>무타공 <em>기본 · 출력물 단품</em></b><span>타공 없이 출력 — 추가금 없음</span></span></label>' +
+          '<label class="pl-deliv-card"><input type="radio" name="shFinish" value="eyelet"><span class="tx"><b>4면 타공(아일렛) <em>무료</em></b><span>네 귀퉁이 타공 — 끈이나 거치대에 걸 수 있습니다</span></span></label>' +
+        '</div>' +
+        '<p class="pl-sec-k">옵션 — 거치대</p>' +
+        '<div class="pl-opts" role="radiogroup" aria-label="거치대 옵션">' +
+          '<label class="pl-deliv-card"><input type="radio" name="shStand" value="none" checked><span class="tx"><b>선택 안 함</b><span>벽에 붙여 쓰실 때</span></span></label>' +
+          '<label class="pl-deliv-card"><input type="radio" name="shStand" value="ask"><span class="tx"><b>실내용 X배너 거치대 추가 <em>+' + won(STAND_PRICE) + '</em></b><span>4면 타공(무료) 자동 적용 — 배너와 거치대는 업체 직배송으로 각각 도착할 수 있습니다</span></span></label>' +
+        '</div>' +
+        '<p class="pl-deliv-note" id="shOptNote" hidden></p>' +
+      '</div>' +
+      '<label class="pl-agree" id="shAgreeWrap"><input type="checkbox" id="shAgree"><span>주문·배송을 위해 <b>이름 · 연락처 · 주소</b>를 수집·이용하는 데 동의합니다. (배송 외에는 쓰지 않습니다.)</span></label>' +
+    '</div>'
+  ) : '';
 
   /* ── 구매 창 마크업 (한 곳) ──
      처음 보이는 것: 결제 금액 · 결제 방법 · [구매하기]. 이름·연락처 칸 없음. */
@@ -100,7 +142,7 @@
           '</button>' +
         '</div>' +
 
-        '<div class="pl-preview-note"><b>안내</b><span>결제가 끝나면 앱이 열리고 설치 창이 뜹니다.</span></div>' +
+        '<div class="pl-preview-note"><b>안내</b><span>' + (PHYSICAL ? '실물 상품 주문서입니다. 입금이 확인되면 적어 주신 주소로 보내 드립니다. (배송비 포함 · 무료배송)' : '결제가 끝나면 앱이 열리고 설치 창이 뜹니다.') + '</span></div>' +
 
         '<form class="pl-buy" id="buyForm" novalidate autocomplete="off">' +
           /* 지난번에 접수해 둔 주문 — 화면은 늘 처음 상태로 열고, 지난 주문은 여기서 이어 간다 */
@@ -191,6 +233,7 @@
             '</div>' +
           '</div>' +
 
+          SHIP_HTML +
           '<div class="pl-total"><span>결제 금액</span><b id="total1"></b></div>' +
           '<p class="pl-total-note" id="totalNote"></p>' +
 
@@ -221,7 +264,7 @@
             '<button class="btn btn-line" type="button" id="rechooseBtn">구매 유형 다시 고르기</button>' +
           '</div>' +
           '<p class="pl-buy-msg" id="buyMsg" role="alert" hidden></p>' +
-          '<p class="pl-sheet-foot">이름·연락처·교회명은 받지 않습니다. 결제가 끝나면 앱이 바로 열립니다. 발급 전 취소 시 전액 환불 · 발급 후 7일 미사용 시 환불(약관 제9조) · 문의 <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a></p>' +
+          '<p class="pl-sheet-foot">' + (PHYSICAL ? '이름·연락처·주소는 배송에만 씁니다. 입금 확인 후 순서대로 발송합니다. 발급 전 취소 시 전액 환불(약관 제9조) · 문의 <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a>' : '이름·연락처·교회명은 받지 않습니다. 결제가 끝나면 앱이 바로 열립니다. 발급 전 취소 시 전액 환불 · 발급 후 7일 미사용 시 환불(약관 제9조) · 문의 <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a>') + '</p>' +
 
           /* 맨 아래 — 무료 자료는 무료 나눔 한 곳에서만 받습니다 (2026-12-23 유료방·무료 나눔 분리) */
           '<div class="pl-free" id="freeBox">' +
@@ -310,6 +353,10 @@
   var hostingBox = document.getElementById('hostingBox');
   var deliveryRadios = [].slice.call(sheet.querySelectorAll('input[name="delivery"]'));
   var termRadios = [].slice.call(sheet.querySelectorAll('input[name="hostingTerm"]'));
+  /* 실물 주문서 입력칸 */
+  var shQty = document.getElementById('shQty');
+  var shFinishRadios = [].slice.call(sheet.querySelectorAll('input[name="shFinish"]'));
+  var shStandRadios = [].slice.call(sheet.querySelectorAll('input[name="shStand"]'));
 
   /* 할인 확인 칸 */
   var discToggle = document.getElementById('discToggle');
@@ -442,7 +489,52 @@
     return null;
   }
 
+  /* ── 실물 상품: 수량 · 옵션(마감/거치대)에 따라 합계를 다시 계산 ── */
+  function physQty() {
+    var n = Math.floor(Number(shQty && shQty.value) || 1);
+    if (!(n >= 1)) n = 1;
+    if (n > 20) n = 20;
+    return n;
+  }
+  function physStand() {
+    var r = sheet.querySelector('input[name="shStand"]:checked');
+    return (r && r.value === 'ask') ? 'ask' : 'none';
+  }
+  function physFinish() {
+    var r = sheet.querySelector('input[name="shFinish"]:checked');
+    return (r && r.value === 'eyelet') ? 'eyelet' : 'none';
+  }
+  function physUnit() {
+    var f = physFinish(), st = physStand();
+    return PRICE.base + (f === 'eyelet' ? EYELET_PRICE : 0) + (st === 'ask' ? STAND_PRICE : 0);
+  }
+
   function update() {
+    if (PHYSICAL) {
+      /* 거치대를 고르면 4면 타공(무료)으로 제작해 발송 — 마감을 자동으로 4면 타공으로 맞춘다 */
+      if (physStand() === 'ask') {
+        var ey = sheet.querySelector('input[name="shFinish"][value="eyelet"]');
+        if (ey && !ey.checked) ey.checked = true;
+      }
+      var q = physQty();
+      var amt = physUnit() * q;
+      if (totalEl) totalEl.textContent = won(amt);
+      if (totalNote) {
+        var parts = ['수량 ' + q + '개 × ' + won(physUnit())];
+        if (physStand() === 'ask') parts.push('실내용 X배너 거치대 +' + won(STAND_PRICE) + ' · 4면 타공 무료');
+        else if (physFinish() === 'eyelet') parts.push('4면 타공(아일렛) 무료');
+        else parts.push('무타공(출력물 단품)');
+        parts.push('배송비 포함(무료배송)');
+        totalNote.textContent = parts.join(' · ');
+      }
+      var noteEl = document.getElementById('shOptNote');
+      if (noteEl) {
+        if (physStand() === 'ask') { noteEl.hidden = false; noteEl.textContent = '거치대 옵션을 고르시면 4면 타공(무료)으로 제작합니다.'; }
+        else if (physFinish() === 'eyelet') { noteEl.hidden = false; noteEl.textContent = '4면 타공(아일렛) — 무료(추가금 없음).'; }
+        else { noteEl.hidden = true; noteEl.textContent = ''; }
+      }
+      return;
+    }
     var c = compute();
     var pend = pendingDiscount();
     if (totalEl) {
@@ -500,6 +592,16 @@
   var rechooseBtn = document.getElementById('rechooseBtn');
 
   function paintType() {
+    if (PHYSICAL) {
+      if (choiceStep) choiceStep.hidden = true;
+      if (payStep) payStep.hidden = false;
+      if (discBoxEl) { discBoxEl.hidden = true; discBoxEl.style.display = 'none'; }
+      var tchip = document.getElementById('typeChip');
+      if (tchip) tchip.style.display = 'none';
+      if (rechooseBtn) rechooseBtn.style.display = 'none';
+      update();
+      return;
+    }
     var t = '';
     for (var i = 0; i < typeRadios.length; i++) if (typeRadios[i].checked) t = typeRadios[i].value;
     if (choiceStep) choiceStep.hidden = !!t;
@@ -667,6 +769,28 @@
     paintDelivery();
   }
 
+  /* ── 실물 주문서: 수량 ± · 옵션 바꾸면 합계를 바로 다시 그린다 ── */
+  if (PHYSICAL) {
+    if (shQty) {
+      shQty.addEventListener('input', update);
+      shQty.addEventListener('change', function () { var q = physQty(); if (shQty) shQty.value = String(q); update(); });
+    }
+    var shMinus = document.getElementById('shMinus');
+    var shPlus = document.getElementById('shPlus');
+    if (shMinus) shMinus.addEventListener('click', function () { if (shQty) shQty.value = String(Math.max(1, physQty() - 1)); update(); });
+    if (shPlus) shPlus.addEventListener('click', function () { if (shQty) shQty.value = String(Math.min(20, physQty() + 1)); update(); });
+    shFinishRadios.forEach(function (r) { r.addEventListener('change', update); });
+    shStandRadios.forEach(function (r) {
+      r.addEventListener('change', function () {
+        if (r.checked && r.value === 'ask') {
+          var ey = sheet.querySelector('input[name="shFinish"][value="eyelet"]');
+          if (ey) ey.checked = true;
+        }
+        update();
+      });
+    });
+  }
+
   /* ── 결제 방법 — 고른 것에 따라 표시만 바꾼다(안내는 구매하기 뒤) ── */
   payRadios.forEach(function (r) {
     r.addEventListener('change', function () {
@@ -683,11 +807,93 @@
     buyMsg.hidden = !text;
   }
 
+  /* ── 실물 상품 주문서 제출 (2026-12-24) — 디지털 라이선스 발급과 섞이지 않는다 ── */
+  function shVal(id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+  function shBad(id, on) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var f = el.closest ? el.closest('.pl-fld, .pl-agree') : null;
+    if (f) f.classList.toggle('is-bad', !!on);
+  }
+  function submitPhysical() {
+    var nm = shVal('shName'), phone = shVal('shPhone'), zip = shVal('shZip').replace(/\s/g, '');
+    var a1 = shVal('shAddr1'), a2 = shVal('shAddr2'), memo = shVal('shMemo');
+    var qty = physQty();
+    if (shQty) shQty.value = String(qty);
+    var digits = phone.replace(/[^0-9]/g, '');
+    var agreeEl = document.getElementById('shAgree');
+    var agWrap = document.getElementById('shAgreeWrap');
+    var agreed = !!(agreeEl && agreeEl.checked);
+    ['shName', 'shPhone', 'shZip', 'shAddr1', 'shAddr2'].forEach(function (id) { shBad(id, false); });
+    if (agWrap) agWrap.classList.remove('is-bad');
+
+    var badId = '', msg = '';
+    if (nm.length < 2) { badId = 'shName'; msg = '받으실 분 이름을 적어 주세요.'; }
+    else if (digits.length < 9 || digits.length > 11) { badId = 'shPhone'; msg = '연락처(휴대폰)를 확인해 주세요.'; }
+    else if (!/^[0-9]{3,10}$/.test(zip)) { badId = 'shZip'; msg = '우편번호를 적어 주세요.'; }
+    else if (a1.length < 2) { badId = 'shAddr1'; msg = '기본주소를 적어 주세요.'; }
+    else if (a2.length < 1) { badId = 'shAddr2'; msg = '상세주소를 적어 주세요.'; }
+    else if (!agreed) { badId = 'shAgree'; msg = '개인정보 수집·이용에 동의해 주세요.'; }
+    if (msg) {
+      if (badId && badId !== 'shAgree') shBad(badId, true);
+      if (badId === 'shAgree' && agWrap) agWrap.classList.add('is-bad');
+      sayBuy(msg);
+      var be = document.getElementById(badId);
+      if (be && be.focus) { try { be.focus(); } catch (err) {} }
+      return;
+    }
+    var paySel = sheet.querySelector('input[name="pay"]:checked');
+    var payVal = paySel ? paySel.value : 'bank';
+    if (payVal === 'card') { sayBuy('나이스페이 카드 결제는 가맹 심사가 끝난 뒤에 열립니다. 지금은 무통장 입금이나 QR 결제로 진행해 주세요.'); return; }
+    if (!ENDPOINT) { sayBuy('지금은 주문 연결이 닿지 않습니다. 잠시 뒤 다시 해 주세요.'); return; }
+
+    var payload = {
+      action: 'physicalOrder', product: NAME, qty: qty,
+      recipient: nm, phone: phone, postcode: zip,
+      address: a1, addressDetail: a2,
+      option: physFinish(), stand: physStand(), request: memo,
+      pay: payVal, agree: true
+    };
+    var unit = physUnit();
+    busy = true;
+    if (buySubmit) { buySubmit.disabled = true; buySubmit.textContent = '주문하는 중…'; }
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      busy = false;
+      if (buySubmit) { buySubmit.disabled = false; buySubmit.textContent = '구매하기'; }
+      if (res && res.ok) {
+        CURRENT.no = res.no || '';
+        CURRENT.amount = (typeof res.amount === 'number' && res.amount > 0) ? res.amount : unit * qty;
+        CURRENT.pay = payVal;
+        CURRENT.opened = false; CURRENT.qrText = ''; CURRENT.token = ''; CURRENT.fileName = '';
+        CURRENT.qty = qty;
+        CURRENT.productLabel = NAME + ' × ' + qty + '개';
+        CURRENT.shipSummary = nm + ' · ' + phone + ' · (' + zip + ') ' + a1 + ' ' + a2;
+        writeSaved({
+          no: CURRENT.no, product: NAME, key: KEY, zip: '', amount: CURRENT.amount,
+          pay: payVal, at: Date.now(), delivery: 'shipping', hostingTerm: '',
+          physical: true, qty: qty, summary: CURRENT.shipSummary
+        });
+        showPay({ pay: payVal, deliveryLabel: '', productLabel: CURRENT.productLabel, summary: CURRENT.shipSummary });
+      } else {
+        sayBuy((res && res.message) ? res.message : '지금은 주문을 받지 못했습니다. 잠시 뒤 다시 해 주세요.');
+      }
+    }).catch(function () {
+      busy = false;
+      if (buySubmit) { buySubmit.disabled = false; buySubmit.textContent = '구매하기'; }
+      sayBuy('주문 연결이 잠시 끊겼습니다. 다시 한 번 눌러 주세요.');
+    });
+  }
+
   /* ── ② 구매하기 → 주문 접수 → 고른 결제 방법의 안내(2단계) ── */
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (busy) return;
     sayBuy('');
+    if (PHYSICAL) { submitPhysical(); return; }
     var pendD = pendingDiscount();
     if (pendD) {
       sayBuy(pendD.label + '을 고르셨는데 아직 ' + pendD.need + '을 마치지 않았습니다. 아직 입금하지 마세요. 아래에서 ' + pendD.need + '을 마치시거나, 할인 없이 사시려면 「구매 유형 다시 고르기」로 정가를 골라 주세요.');
@@ -769,7 +975,7 @@
     if (doneStage) doneStage.hidden = true;
     if (payStage) payStage.hidden = false;
     setText('rcNo', CURRENT.no || '확인 중');
-    setText('rcProduct', NAME + (ctx && ctx.deliveryLabel ? ' · ' + ctx.deliveryLabel : ''));
+    setText('rcProduct', (ctx && ctx.productLabel) ? ctx.productLabel : NAME + (ctx && ctx.deliveryLabel ? ' · ' + ctx.deliveryLabel : ''));
     setText('rcAmount', won(CURRENT.amount));
     setText('rcPay', CURRENT.pay === 'qr' ? 'QR 결제 (카카오뱅크 계좌이체)' : '무통장 입금');
     var bankBlock = document.getElementById('bankBlock');
@@ -782,7 +988,7 @@
       var bn = document.getElementById('bankNote');
       if (bn) bn.innerHTML = '위 계좌로 <b>' + esc(won(CURRENT.amount)) + '</b>을 입금하시고, 입금하셨으면 <b>입금 확인</b>을 눌러 주세요.';
     }
-    setText('rcNote', '');
+    setText('rcNote', (ctx && ctx.summary) ? ('받으실 곳: ' + ctx.summary + ' · 배송비 포함(무료배송)') : '');
     if (getBtn) { getBtn.disabled = false; getBtn.textContent = '입금 확인'; }
     if (getMsg) { getMsg.className = 'pl-get-msg'; getMsg.textContent = '위 금액을 입금하신 뒤 「입금 확인」을 눌러 주세요.'; }
     if (panel) panel.scrollTop = 0;
@@ -839,7 +1045,12 @@
     CURRENT.pay = pv.pay === 'qr' ? 'qr' : 'bank';
     CURRENT.opened = false;
     CURRENT.qrText = '';
-    showPay(ctxTexts(CURRENT.pay, pv.delivery || currentDelivery(), pv.hostingTerm || ''));
+    var pctx = ctxTexts(CURRENT.pay, pv.delivery || currentDelivery(), pv.hostingTerm || '');
+    if (PHYSICAL && pv.qty) {
+      pctx.productLabel = NAME + ' × ' + pv.qty + '개';
+      pctx.summary = pv.summary || '';
+    }
+    showPay(pctx);
   });
 
   var newOrderBtn = document.getElementById('newOrderBtn');
@@ -878,6 +1089,7 @@
       var goNow = document.getElementById('goNow');
       if (goNow) {
         goNow.hidden = false;
+        goNow.style.display = '';
         goNow.href = url;
         goNow.textContent = '지금 열기';
       }
@@ -891,16 +1103,17 @@
       };
       goTimer = setTimeout(tick, 1000);
     } else {
-      if (lead) lead.innerHTML = '아래 링크로 파일을 받아 쓰실 수 있습니다.';
+      if (lead) lead.innerHTML = opts.lead || '아래 링크로 파일을 받아 쓰실 수 있습니다.';
       var g2 = document.getElementById('goNow');
-      if (g2) g2.hidden = true;
+      if (g2) { g2.hidden = true; g2.style.display = 'none'; }
     }
     /* 2026-12-23 — 유료 파일은 공개 경로에 없다. 입금 확인 때 받은 1회용 토큰으로만 내려받는다. */
     var zipLink = document.getElementById('goZip');
     var zipMsg = document.getElementById('zipMsg');
     if (zipMsg) { zipMsg.textContent = ''; zipMsg.className = 'pl-get-msg'; }
     if (zipLink) {
-      if (opts.zip) {                                  /* 무료 나눔 자료 등 공개 파일 (있으면) */
+      if (opts.noZip) { zipLink.hidden = true; }       /* 실물 주문 — 받을 파일이 없습니다 */
+      else if (opts.zip) {                             /* 무료 나눔 자료 등 공개 파일 (있으면) */
         zipLink.hidden = false;
         zipLink.href = opts.zip;
         zipLink.setAttribute('download', (opts.zipName || String(opts.zip).split('/').pop() || ''));
@@ -925,9 +1138,17 @@
     if (panel) panel.scrollTop = 0;
   }
 
+  function physicalDoneOpts() {
+    return {
+      title: '입금이 확인되었습니다',
+      lead: '입금이 확인되었습니다. <b>발송 준비</b>를 시작합니다.<br>보내 드릴 곳: ' + esc(CURRENT.shipSummary || '주문서에 적어 주신 주소') + '<br>발송이 끝나면 송장번호를 문자로 알려 드립니다.',
+      noZip: true
+    };
+  }
+
   if (getBtn) getBtn.addEventListener('click', function () {
     if (!CURRENT.no) return;
-    if (CURRENT.opened) { showDone(); return; }
+    if (CURRENT.opened) { showDone(PHYSICAL ? physicalDoneOpts() : undefined); return; }
     if (!ENDPOINT) {
       if (getMsg) { getMsg.className = 'pl-get-msg is-bad'; getMsg.textContent = '지금은 주문을 확인하지 못했습니다. 잠시 뒤 다시 눌러 주세요.'; }
       return;
@@ -937,9 +1158,21 @@
     fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'downloadOpen', no: CURRENT.no })
+      body: JSON.stringify({ action: PHYSICAL ? 'physicalOpen' : 'downloadOpen', no: CURRENT.no })
     }).then(function (r) { return r.json(); }).then(function (res) {
       getBtn.disabled = false;
+      if (PHYSICAL) {
+        if (res && res.ok && res.open) {
+          CURRENT.opened = true;
+          showDone(physicalDoneOpts());
+          return;
+        }
+        if (getMsg) {
+          getMsg.className = 'pl-get-msg is-bad';
+          getMsg.textContent = (res && res.message) || '아직 입금 확인 전입니다. 입금을 확인한 뒤 다시 눌러 주세요.';
+        }
+        return;
+      }
       if (res && res.ok && res.open && (!res.key || res.key === KEY)) {
         CURRENT.opened = true;
         CURRENT.token = res.token || '';

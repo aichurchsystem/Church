@@ -5,7 +5,7 @@
    · 관리자 화면(admin-*.html)은 절대 캐시하지 않습니다 — 항상 네트워크에서 새로 받습니다.
    · 내용을 바꾸면 아래 VERSION 을 올리면 옛 캐시가 지워집니다.
    ──────────────────────────────────────────────────────────────── */
-var VERSION = 'store-v1.0.34';
+var VERSION = 'store-v1.0.35';
 
 var SHELL = [
   './',
@@ -18,6 +18,12 @@ var SHELL = [
   'assets/css/store-landscape.css',
   'assets/css/pay-qr.css',
   'assets/js/store-home.js',
+  'btlbanner.html',
+  'assets/img/btl-banner-full.jpg',
+  'assets/img/btl-banner-top.jpg',
+  'assets/img/btl-banner-body.jpg',
+  'assets/img/apps/07-btlbanner.jpg',
+  'assets/js/physical-admin.js',
   'assets/js/mosaic-ad.js',
   'assets/js/app-detail.js',
   'assets/js/vendor/qrcode.js',
