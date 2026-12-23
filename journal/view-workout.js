@@ -864,7 +864,32 @@ $('ex').addEventListener('input',()=>{
   setFormSets([{kg:'',reps:''}]);updateFormMode();
   part=homeDisplayPart();markChips();renderReco();
   showTab('home');
+  mergeServerWorkout();
   return true;
+}
+
+/* ── 에스더가 서버에 넣어 둔 운동 기록(wo-data/날짜.json)을 합친다 ──
+   같은 id 는 한 번만 담는다. 서버에 파일이 없거나 인터넷이 없으면 조용히 넘어간다. */
+function mergeServerWorkout(){
+  try{
+    const pad=n=>String(n).padStart(2,'0');
+    const d=new Date();d.setDate(d.getDate()-1);
+    const days=[todayStr(),d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())];
+    Promise.all(days.map(k=>fetch('wo-data/'+k+'.json?t='+Date.now(),{cache:'no-store'})
+      .then(r=>r.ok?r.json():null).catch(()=>null)))
+    .then(arr=>{
+      let changed=false;
+      arr.forEach(list=>{(Array.isArray(list)?list:[]).forEach(r=>{
+        if(!r||!r.ex||!r.date||!Array.isArray(r.setList)||!r.setList.length)return;
+        if(data.some(x=>x.id===r.id))return;
+        data.push(r);changed=true;
+      })});
+      if(!changed)return;
+      save();
+      try{render();refreshExList();renderReco()}catch(e){}
+      try{const k=document.querySelector('#wlog .tabs button.on');if(!k||k.id==='tabHome')renderHome()}catch(e){}
+    }).catch(()=>{});
+  }catch(e){}
 }
 window.renderWorkout=function(){
   var el=document.getElementById('sc-workout');
