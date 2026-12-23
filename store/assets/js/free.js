@@ -134,7 +134,7 @@
   function placeholders(n) {
     var out = '';
     for (var i = 0; i < n; i++) {
-      out += card({ title: i === 0 ? '새 자료' : '무료 자료', desc: '준비 중 — 곧 올라갑니다.', placeholder: true });
+      out += card({ title: '무료 자료', desc: '목록을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.', placeholder: true });
     }
     return out;
   }

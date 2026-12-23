@@ -1,7 +1,7 @@
 /* 목회도구 스토어 — 관리자: 무료 나눔 코드 (2026-12-14)
    ────────────────────────────────────────────────────────────────
    · 발급·목록·사용취소는 모두 Apps Script 웹앱이 판정합니다. 화면에는 코드가 담기지 않습니다.
-   · 관리자 비밀번호(Church0515)와 서버 키(32자리)는 미자립 할인 코드 화면과 같은 자리에
+   · 관리자 비밀번호(마스터키)와 서버 키(32자리)는 미자립 할인 코드 화면과 같은 자리에
      이 기기(localStorage)에만 남깁니다 — 한 번 넣으면 두 화면이 함께 씁니다.
    · 신청 정보(목사 이름·교단·교회 주소·전화번호)는 목록에서 보고 CSV로 내려받습니다.
    ──────────────────────────────────────────────────────────────── */
@@ -40,7 +40,7 @@
   function read(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
 
   var endpoint = (window.MJ_STORE && window.MJ_STORE.verifyEndpoint) || read(API_STORE) || '';
-  var key = read(KEY_STORE) || '';
+  var key = (window.MJAdmin ? window.MJAdmin.key() : '') || read(KEY_STORE) || '';
   var CODES = [];
   var JUST_ISSUED = [];
   var ISSUED_TITLE = '';
@@ -71,7 +71,7 @@
   /* ── 서버 ── */
   function api(payload) {
     if (!endpoint) return Promise.reject({ code: 'no_endpoint', message: '웹앱 주소가 아직 연결되지 않았습니다.' });
-    payload.key = key;
+    payload.key = key || (window.MJAdmin ? window.MJAdmin.key() : '');
     return fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -118,9 +118,7 @@
     if (list) list.hidden = false;
   }
 
-  var ADMIN_PW = 'Church0515';   /* 마스터키 — 대소문자·공백 무시(2026-12-22) */
-  var INITIAL_PW = '0000';      /* 2026-12-22 초기 비밀번호 */
-  function pwOk(v) { var t = String(v == null ? '' : v).trim(); return t.toLowerCase() === ADMIN_PW.toLowerCase() || t === INITIAL_PW; }
+  /* 2026-12-23 — 비밀번호는 서버가 확인합니다(adminLogin). 32자리 서버 키는 이제 선택입니다. */
   function saveKey() {
     var input = $('#keyInput');
     var pw = input ? input.value.trim() : '';
@@ -129,34 +127,39 @@
       if (errBox) { errBox.textContent = msg; errBox.classList.add('is-on'); }
       if (focus) focus.focus();
     }
-    if (!pwOk(pw)) { fail('비밀번호가 맞지 않습니다.', input); return; }
+    if (!pw) { fail('비밀번호를 넣어 주세요.', input); return; }
 
-    if (!endpoint) {
+    var ep = endpoint;
+    if (!ep) {
       var apiInput = $('#apiInput');
       var addr = apiInput ? apiInput.value.trim() : '';
       if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(addr)) {
         fail('웹앱 주소(/exec)를 확인해 주세요.', apiInput);
         return;
       }
-      endpoint = addr;
-      store(API_STORE, endpoint);
+      ep = addr;
     }
 
-    var skEl = $('#serverKeyInput');
-    var typed = skEl ? skEl.value.trim() : '';
-    var k = typed || key || read(KEY_STORE);
-    if (!k || k.length < 8) {
-      var row = $('#serverKeyRow');
-      if (row) row.hidden = false;
-      fail('서버 키를 한 번 넣어 주세요. (기기에만 남습니다)', skEl);
-      return;
-    }
-    key = k;
-    store(KEY_STORE, key);
-    var row2 = $('#serverKeyRow');
-    if (row2) row2.hidden = true;
-    loadList(true);
+    if (!window.MJAdmin) { fail('관리자 입구를 불러오지 못했습니다. 페이지를 새로 열어 주세요.', input); return; }
+    var saveBtn = $('#keySave');
+    if (saveBtn) saveBtn.disabled = true;
+    window.MJAdmin.login(pw, ep).then(function () {
+      if (saveBtn) saveBtn.disabled = false;
+      endpoint = ep;
+      store(API_STORE, endpoint);
+      var skEl = $('#serverKeyInput');
+      var typed = skEl ? skEl.value.trim() : '';
+      if (typed) { key = typed; store(KEY_STORE, key); }
+      else { key = window.MJAdmin.key() || key || read(KEY_STORE); }
+      var row2 = $('#serverKeyRow');
+      if (row2) row2.hidden = true;
+      loadList(true);
+    }).catch(function (res) {
+      if (saveBtn) saveBtn.disabled = false;
+      fail((res && res.message) || '비밀번호가 맞지 않습니다.', input);
+    });
   }
+
 
   var keySave = $('#keySave');
   if (keySave) keySave.addEventListener('click', saveKey);
@@ -167,6 +170,7 @@
     e.preventDefault();
     key = '';
     store(KEY_STORE, null);
+    if (window.MJAdmin) window.MJAdmin.clear();
     CODES = [];
     openGate(false);
     say('관리자 키를 지웠습니다');

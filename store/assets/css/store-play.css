@@ -1317,3 +1317,39 @@ html { scroll-behavior: smooth; }
 @media (max-width: 330px) {
   .pl-delivery .pl-deliv-grid { grid-template-columns: 1fr; }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   2026-12-23 — 유료방·무료 나눔 분리 / 구매 창 보완 / 상세 고정 바
+   ═══════════════════════════════════════════════════════════ */
+.pl-type-chip { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 9px 12px; border-radius: 11px; background: var(--t-card-bg); border: 1px solid var(--t-hair); font-size: 12.5px; color: var(--t-card-body); }
+.pl-type-chip .k { font-weight: 800; color: var(--t-accent-link); white-space: nowrap; }
+.pl-type-chip b { flex: 1; min-width: 0; font-weight: 700; color: var(--t-card-title); }
+.pl-type-chip .cp { flex: 0 0 auto; border: 1px solid var(--t-hair-strong); background: transparent; color: var(--t-card-body); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+.pl-total-was { font-family: inherit; font-size: 13px; font-weight: 600; color: var(--t-muted); text-decoration: line-through; letter-spacing: 0; margin-right: 5px; }
+.pl-receipt .pl-rc-no { display: flex; align-items: center; gap: 8px; }
+.pl-receipt .cp { border: 1px solid var(--t-hair-strong); background: transparent; color: var(--t-card-body); border-radius: 7px; padding: 3px 8px; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+.pl-receipt .cp:hover { border-color: var(--t-accent); }
+.btn.is-hold { opacity: .5; filter: saturate(.55); }
+
+/* 모바일 상세 — 상단 고정 바를 숨겨 아래 고정 바 하나만 남긴다 (2026-12-23) */
+@media (max-width: 760px) {
+  .pl-appbar { display: none !important; }
+  .pl-choice-grid .pl-deliv-card { padding: 9px 11px; gap: 9px; align-items: center; }
+  .pl-choice-grid .pl-deliv-card .tx span { font-size: 11.5px; line-height: 1.4; }
+}
+
+/* 무료 나눔 한 줄 흐름 — 터치에서도 멈춤 버튼 · 멈추면 손으로 넘기기 (2026-12-23) */
+.free-pause { position: absolute; right: 4px; top: -38px; z-index: 2; min-height: 34px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--t-hair-strong); background: var(--t-card-bg); color: var(--t-card-body); font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+.free-flow.is-paused .free-grid { animation-play-state: paused; }
+.free-flow.is-paused { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.free-flow.is-paused .free-card { scroll-snap-align: start; }
+@media (hover: none) {
+  .free-flow.is-flowing { scroll-snap-type: x proximity; }
+}
+/* 무료 카드 보조 링크 — 손가락으로 누르기 좋게 44px (2026-12-23) */
+.free-sub { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 4px; }
+.free-card .free-act .btn { min-height: 44px; }
+.free-tools { display: flex; justify-content: flex-end; margin-top: 6px; }
+.free-tools .free-pause { position: static; }
+.pl-total b .pl-total-was { display: block; margin: 0 0 1px; font-family: inherit; font-size: 12px; font-weight: 600; text-decoration: line-through; color: var(--t-muted); letter-spacing: 0; }
+.pl-total b .pl-total-now { display: block; font-size: 22px; line-height: 1.25; }

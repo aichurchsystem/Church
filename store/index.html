@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="assets/css/store.css">
 <link rel="stylesheet" href="assets/css/store-gold.css">
 <link rel="stylesheet" href="assets/css/books.css?v=20261219a">
-<link rel="stylesheet" href="assets/css/store-play.css?v=20261222a">
+<link rel="stylesheet" href="assets/css/store-play.css?v=20261223a">
 <link rel="stylesheet" href="assets/css/store-landscape.css?v=20261218b">
 <link rel="stylesheet" href="assets/css/pay-qr.css?v=20261221a">
 <script>document.documentElement.classList.add('js-reveal');</script>
@@ -51,6 +51,190 @@
 </header>
 
 <main id="main">
+<section class="pl-top"><div class="shell">
+  <h1 class="pl-title"><span class="pl-dot" aria-hidden="true"></span>여섯 가지 목회 도구 <small>교회 현장에서 쓰는 프로그램을 앱처럼</small></h1>
+
+  <div class="pl-search" id="searchWrap">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.6" stroke="currentColor" stroke-width="1.9"/><path d="M15.8 15.8 20 20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <label for="q" style="position:absolute;left:-9999px">프로그램 찾기</label>
+    <input id="q" type="search" autocomplete="off" placeholder="프로그램 찾기 · 예: 추첨, 인명부, 골든벨">
+    <button class="pl-clear" id="qClear" type="button" aria-label="지우기">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="pl-chips" id="chips" role="group" aria-label="분류">
+    <button class="pl-chip is-on" type="button" data-cat="all">전체</button>
+    <button class="pl-chip" type="button" data-cat="bible">성경·교육</button>
+    <button class="pl-chip" type="button" data-cat="event">행사·예배</button>
+    <button class="pl-chip" type="button" data-cat="sermon">설교·묵상</button>
+    <button class="pl-chip" type="button" data-cat="admin">교회 관리</button>
+    <button class="pl-chip" type="button" data-cat="media">영상·전광판</button>
+  </div>
+</div></section>
+
+<section class="pl-grid-section" id="programs"><div class="shell">
+  <div class="pl-sec-head">
+    <h2>프로그램</h2>
+    <span class="pl-count" id="count">여섯 가지 · <b>모두 설치형 웹앱</b></span>
+  </div>
+
+  <div class="pl-grid" id="grid">
+    <article class="pl-card pl-card--buy rv" data-cat="event" data-key="경품 추첨기 추첨 행사 룰렛 16:9 당첨 노회">
+      <a class="pl-card-main" href="roulette.html">
+        <img class="pl-icon" src="assets/img/apps/01-roulette.svg" alt="" width="112" height="112">
+        <span class="pl-card-body">
+          <span class="pl-no">01</span>
+          <span class="pl-name">경품 추첨기</span>
+          <span class="pl-desc">행사 화면에 16:9 경품 추첨</span>
+          <span class="pl-card-foot">
+            <span class="pl-price">10만 원<small>구독자 5만 · 미자립 8만</small></span>
+            <span class="pl-tag pl-tag--demo">행사·예배</span>
+          </span>
+        </span>
+      </a>
+      <div class="pl-card-acts">
+        <button class="pl-quickbuy js-quickbuy" type="button" data-name="경품 추첨기" data-key="roulette" data-zip="경품-추첨기.zip" data-icon="assets/img/apps/01-roulette.svg" data-subtitle="행사 1라이선스 · 오프라인 파일 포함" data-base="100000" data-ai="50000" data-self="80000" data-both="30000">바로 구매</button>
+      </div>
+    </article>
+    <article class="pl-card pl-card--buy rv" data-cat="sermon" data-key="설교 노트 설교 준비 본문 원고 성구 사전 개역한글">
+      <a class="pl-card-main" href="snote.html">
+        <img class="pl-icon" src="assets/img/apps/02-snote.svg" alt="" width="112" height="112">
+        <span class="pl-card-body">
+          <span class="pl-no">02</span>
+          <span class="pl-name">설교 노트</span>
+          <span class="pl-desc">본문에서 원고까지 설교 한 편</span>
+          <span class="pl-card-foot">
+            <span class="pl-price">10만 원<small>구독자 5만 · 미자립 8만</small></span>
+            <span class="pl-tag">설교·묵상</span>
+          </span>
+        </span>
+      </a>
+      <div class="pl-card-acts">
+        <button class="pl-quickbuy js-quickbuy" type="button" data-name="설교 노트" data-key="snote" data-zip="설교-노트.zip" data-icon="assets/img/apps/02-snote.svg" data-subtitle="1교회 1라이선스 · 본문·개요·원고" data-base="100000" data-ai="50000" data-self="80000" data-both="30000">바로 구매</button>
+      </div>
+    </article>
+    <article class="pl-card pl-card--buy rv" data-cat="bible" data-key="성경 골든벨 퀴즈 교육 교회 화면 휴대폰 문제은행">
+      <a class="pl-card-main" href="goldenbell.html">
+        <img class="pl-icon" src="assets/img/apps/03-goldenbell.svg" alt="" width="112" height="112">
+        <span class="pl-card-body">
+          <span class="pl-no">03</span>
+          <span class="pl-name">성경 골든벨</span>
+          <span class="pl-desc">교회 화면에 문제, 휴대폰으로 답</span>
+          <span class="pl-card-foot">
+            <span class="pl-price">25만 원<small>구독자 20만 · 미자립 15만</small></span>
+            <span class="pl-tag">성경·교육</span>
+          </span>
+        </span>
+      </a>
+      <div class="pl-card-acts">
+        <button class="pl-quickbuy js-quickbuy" type="button" data-name="성경 골든벨" data-key="goldenbell" data-zip="성경-골든벨.zip" data-icon="assets/img/apps/03-goldenbell.svg" data-subtitle="1교회 1개 · 참가자 수 제한 없음" data-base="250000" data-ai="200000" data-self="150000" data-both="100000" data-hosting="1">바로 구매</button>
+      </div>
+    </article>
+    <article class="pl-card pl-card--buy rv" data-cat="bible" data-key="성경 1년 1독 통독 365 읽기 묵상 통독표">
+      <a class="pl-card-main" href="bible2027.html">
+        <img class="pl-icon" src="assets/img/apps/04-bible2027.svg" alt="" width="112" height="112">
+        <span class="pl-card-body">
+          <span class="pl-no">04</span>
+          <span class="pl-name">성경 1년 1독</span>
+          <span class="pl-desc">365일, 1,189장 함께 읽기</span>
+          <span class="pl-card-foot">
+            <span class="pl-price">30만 원<small>구독자 25만 · 미자립 20만</small></span>
+            <span class="pl-tag">성경·교육</span>
+          </span>
+        </span>
+      </a>
+      <div class="pl-card-acts">
+        <button class="pl-quickbuy js-quickbuy" type="button" data-name="성경 1년 1독" data-key="bible2027" data-zip="성경-1년-1독.zip" data-icon="assets/img/apps/04-bible2027.svg" data-subtitle="1교회 1라이선스 · 교인 수 제한 없음" data-base="300000" data-ai="250000" data-self="200000" data-both="150000" data-hosting="1">바로 구매</button>
+      </div>
+    </article>
+    <article class="pl-card pl-card--buy rv" data-cat="admin" data-key="교회 인명부 명단 엑셀 주소 관리자 교인">
+      <a class="pl-card-main" href="directory.html">
+        <img class="pl-icon" src="assets/img/apps/05-directory.svg" alt="" width="112" height="112">
+        <span class="pl-card-body">
+          <span class="pl-no">05</span>
+          <span class="pl-name">교회 인명부</span>
+          <span class="pl-desc">교회 주소 하나, 엑셀 명단 하나</span>
+          <span class="pl-card-foot">
+            <span class="pl-price">40만 원<small>구독자 30만 · 미자립 30만</small></span>
+            <span class="pl-tag">교회 관리</span>
+          </span>
+        </span>
+      </a>
+      <div class="pl-card-acts">
+        <button class="pl-quickbuy js-quickbuy" type="button" data-name="교회 인명부" data-key="directory" data-zip="교회-인명부.zip" data-icon="assets/img/apps/05-directory.svg" data-subtitle="1교회 1라이선스 · 1년 호스팅 포함" data-base="400000" data-ai="300000" data-self="300000" data-both="200000" data-hosting="1">바로 구매</button>
+      </div>
+    </article>
+    <article class="pl-card pl-card--buy rv" data-cat="media" data-key="모자이크 플레이어 전광판 사진 영상 스크린 USB">
+      <a class="pl-card-main" href="mosaic.html">
+        <img class="pl-icon" src="assets/img/apps/06-mosaic.svg" alt="" width="112" height="112">
+        <span class="pl-card-body">
+          <span class="pl-no">06</span>
+          <span class="pl-name">모자이크 플레이어</span>
+          <span class="pl-desc">전광판에 사진 모자이크 재생</span>
+          <span class="pl-card-foot">
+            <span class="pl-price">20만 원<small>구독자 10만 · 미자립 5만</small></span>
+            <span class="pl-tag">영상·전광판</span>
+          </span>
+        </span>
+      </a>
+      <div class="pl-card-acts">
+        <button class="pl-quickbuy js-quickbuy" type="button" data-name="모자이크 플레이어" data-key="mosaic" data-zip="모자이크-플레이어.zip" data-icon="assets/img/apps/06-mosaic.svg" data-subtitle="전광판 PC 1대 · 단일 HTML 파일 포함" data-base="200000" data-ai="100000" data-self="50000" data-both="30000">바로 구매</button>
+      </div>
+    </article>
+  </div>
+
+  <p class="pl-empty" id="empty">찾으시는 프로그램이 없습니다. 분류를 ‘전체’로 바꾸거나 다른 낱말로 찾아보세요.</p>
+
+  <div class="pl-strip rv">
+    <span class="k">이어서 준비 중</span>
+    <p><b>교육자 회의</b> · <b>Church Market</b> — 가격과 출시 일정은 정해지는 대로 이 자리에 올립니다.</p>
+    <a class="btn btn-line btn-sm" href="apply.html">먼저 문의하기</a>
+  </div>
+</div></section>
+
+<section class="pl-grid-section" id="lectures"><div class="shell">
+  <div class="pl-sec-head">
+    <h2>강의 접수</h2>
+    <span class="pl-count">조직신학 강의 · 신청은 강의 페이지에서 받습니다</span>
+  </div>
+
+  <div class="pl-grid" id="lectureGrid">
+    <a class="pl-card rv" href="lecture.html" data-cat="sermon" data-key="조직신학 강의 신학생 신대원 목회자 강좌 제11차">
+      <img class="pl-icon" src="assets/img/apps/07-lecture.png" alt="제11차 조직신학 강의" width="112" height="112">
+      <span class="pl-card-body">
+        <span class="pl-no">07</span>
+        <span class="pl-name">조직신학 강의</span>
+        <span class="pl-desc">신대원생·목회자, 다섯 차례 조직신학</span>
+        <span class="pl-card-foot">
+          <span class="pl-price">10만 원<small>회비</small></span>
+          <span class="pl-tag">강의·교육</span>
+        </span>
+      </span>
+    </a>
+  </div>
+</div></section>
+
+<section class="shelf" id="books" aria-labelledby="booksTitle"><div class="shell">
+  <div class="shelf-head">
+    <div>
+      <p class="eyebrow">서재 · 박재용 목사의 책</p>
+      <h2 class="shelf-title" id="booksTitle">설교 준비하던 책상에서, 이 서가로</h2>
+      <p class="shelf-lead">교회 현장에서 쓰고 가르치며 쓴 책 일곱 권입니다. 표지를 누르면 책 소개와 차례가 열립니다.</p>
+    </div>
+    <span class="shelf-count"><b id="bookCount">7</b><span style="margin-left:1px">권</span></span>
+  </div>
+  <div class="shelf-stage">
+    <div class="shelf-books" id="bookShelf" role="list" aria-label="박재용 목사 저서"></div>
+    <noscript><p class="shelf-lead">책 소개는 화면 스크립트로 열립니다. 책 문의는 <a href="mailto:pjy53283683@gmail.com" style="text-decoration:underline;color:#E8CE9B">pjy53283683@gmail.com</a>으로 보내 주세요.</p></noscript>
+  </div>
+  <div class="shelf-foot">
+    <p class="shelf-hint">화면을 누르거나 마우스를 올리면 멈춥니다 <b aria-hidden="true">→</b></p>
+    <div class="shelf-dots" id="shelfDots" aria-hidden="true"></div>
+  </div>
+</div></section>
+
+<!-- 2026-12-23 첫 화면 순서: H1·상품 카드 먼저 → 강의 → 서재 → 모자이크 광고 → 무료 나눔 -->
 <!-- 모자이크 플레이어 광고 배너 (2026-12-18) — 무료 나눔 위 -->
 <section class="mosaic-ad" id="mosaicAd" aria-labelledby="mosaicAdTitle"><div class="shell">
   <div class="ma-card">
@@ -72,10 +256,9 @@
   <div class="free-head">
     <div>
       <p class="eyebrow">무료 나눔</p>
-      <h2 class="free-title" id="freeTitle">무료 나눔</h2>
+      <h2 class="free-title" id="freeTitle">무료로 나눠 드리는 교회 자료</h2>
       <p class="free-lead" data-free-intro>목사님이 교회들을 위해 무료로 나눕니다. 코드를 받으신 자료는 아래 칸에서 여실 수 있습니다.</p>
     </div>
-    <span class="free-badge">코드로 여는 무료 나눔</span>
   </div>
   <div class="free-note" role="note" aria-label="무료 나눔 안내">
     <div class="free-note-body">
@@ -84,6 +267,7 @@
     </div>
     <a class="btn btn-gold btn-sm free-note-btn" href="https://www.youtube.com/@aichurchsystem?sub_confirmation=1" target="_blank" rel="noopener">유튜브 채널 열고 구독하기</a>
   </div>
+  <div class="free-tools"><button class="free-pause" id="freePause" type="button" aria-pressed="false">일시정지</button></div>
   <div class="free-flow" id="freeFlow">
     <div class="free-grid" id="freeGrid">
       <noscript><p class="free-lead">자료 목록은 화면 스크립트로 열립니다.</p></noscript>
@@ -144,201 +328,11 @@
 </div></section>
 
 
-<section class="pl-top"><div class="shell">
-  <h1 class="pl-title"><span class="pl-dot" aria-hidden="true"></span>여섯 가지 목회 도구 <small>교회 현장에서 쓰는 프로그램을 앱처럼</small></h1>
-
-  <div class="pl-search" id="searchWrap">
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.6" stroke="currentColor" stroke-width="1.9"/><path d="M15.8 15.8 20 20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-    <label for="q" style="position:absolute;left:-9999px">프로그램 찾기</label>
-    <input id="q" type="search" autocomplete="off" placeholder="프로그램 찾기 · 예: 추첨, 인명부, 골든벨">
-    <button class="pl-clear" id="qClear" type="button" aria-label="지우기">
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-
-  <div class="pl-chips" id="chips" role="group" aria-label="분류">
-    <button class="pl-chip is-on" type="button" data-cat="all">전체</button>
-    <button class="pl-chip" type="button" data-cat="bible">성경·교육</button>
-    <button class="pl-chip" type="button" data-cat="event">행사·예배</button>
-    <button class="pl-chip" type="button" data-cat="sermon">설교·묵상</button>
-    <button class="pl-chip" type="button" data-cat="admin">교회 관리</button>
-    <button class="pl-chip" type="button" data-cat="media">영상·전광판</button>
-  </div>
-</div></section>
-
-<section class="pl-grid-section" id="programs"><div class="shell">
-  <div class="pl-sec-head">
-    <h2>프로그램</h2>
-    <span class="pl-count" id="count">여섯 가지 · <b>모두 설치형 웹앱</b></span>
-  </div>
-
-  <div class="pl-grid" id="grid">
-    <article class="pl-card pl-card--buy rv" data-cat="event" data-key="경품 추첨기 추첨 행사 룰렛 16:9 당첨 노회">
-      <a class="pl-card-main" href="roulette.html">
-        <img class="pl-icon" src="assets/img/apps/01-roulette.svg" alt="" width="112" height="112">
-        <span class="pl-card-body">
-          <span class="pl-no">01</span>
-          <span class="pl-name">경품 추첨기</span>
-          <span class="pl-desc">행사 화면에 16:9 경품 추첨</span>
-          <span class="pl-stars"><span class="set" aria-hidden="true">★★★★★</span><small>평점 준비 중</small></span>
-          <span class="pl-card-foot">
-            <span class="pl-price">10만 원<small>구독자 5만</small></span>
-            <span class="pl-tag pl-tag--demo">행사·예배</span>
-          </span>
-        </span>
-      </a>
-      <div class="pl-card-acts">
-        <button class="pl-quickbuy js-quickbuy" type="button" data-name="경품 추첨기" data-key="roulette" data-zip="경품-추첨기.zip" data-icon="assets/img/apps/01-roulette.svg" data-subtitle="행사 1라이선스 · 오프라인 파일 포함" data-base="100000" data-ai="50000" data-self="80000" data-both="30000">바로 구매</button>
-      </div>
-    </article>
-    <article class="pl-card pl-card--buy rv" data-cat="sermon" data-key="설교 노트 설교 준비 본문 원고 성구 사전 개역한글">
-      <a class="pl-card-main" href="snote.html">
-        <img class="pl-icon" src="assets/img/apps/02-snote.svg" alt="" width="112" height="112">
-        <span class="pl-card-body">
-          <span class="pl-no">02</span>
-          <span class="pl-name">설교 노트</span>
-          <span class="pl-desc">본문에서 원고까지 설교 한 편</span>
-          <span class="pl-stars"><span class="set" aria-hidden="true">★★★★★</span><small>평점 준비 중</small></span>
-          <span class="pl-card-foot">
-            <span class="pl-price">10만 원<small>구독자 5만</small></span>
-            <span class="pl-tag">설교·묵상</span>
-          </span>
-        </span>
-      </a>
-      <div class="pl-card-acts">
-        <button class="pl-quickbuy js-quickbuy" type="button" data-name="설교 노트" data-key="snote" data-zip="설교-노트.zip" data-icon="assets/img/apps/02-snote.svg" data-subtitle="1교회 1라이선스 · 본문·개요·원고" data-base="100000" data-ai="50000" data-self="80000" data-both="30000">바로 구매</button>
-      </div>
-    </article>
-    <article class="pl-card pl-card--buy rv" data-cat="bible" data-key="성경 골든벨 퀴즈 교육 교회 화면 휴대폰 문제은행">
-      <a class="pl-card-main" href="goldenbell.html">
-        <img class="pl-icon" src="assets/img/apps/03-goldenbell.svg" alt="" width="112" height="112">
-        <span class="pl-card-body">
-          <span class="pl-no">03</span>
-          <span class="pl-name">성경 골든벨</span>
-          <span class="pl-desc">교회 화면에 문제, 휴대폰으로 답</span>
-          <span class="pl-stars"><span class="set" aria-hidden="true">★★★★★</span><small>평점 준비 중</small></span>
-          <span class="pl-card-foot">
-            <span class="pl-price">25만 원<small>구독자 20만</small></span>
-            <span class="pl-tag">성경·교육</span>
-          </span>
-        </span>
-      </a>
-      <div class="pl-card-acts">
-        <button class="pl-quickbuy js-quickbuy" type="button" data-name="성경 골든벨" data-key="goldenbell" data-zip="성경-골든벨.zip" data-icon="assets/img/apps/03-goldenbell.svg" data-subtitle="1교회 1개 · 참가자 수 제한 없음" data-base="250000" data-ai="200000" data-self="150000" data-both="100000" data-hosting="1">바로 구매</button>
-      </div>
-    </article>
-    <article class="pl-card pl-card--buy rv" data-cat="bible" data-key="성경 1년 1독 통독 365 읽기 묵상 통독표">
-      <a class="pl-card-main" href="bible2027.html">
-        <img class="pl-icon" src="assets/img/apps/04-bible2027.svg" alt="" width="112" height="112">
-        <span class="pl-card-body">
-          <span class="pl-no">04</span>
-          <span class="pl-name">성경 1년 1독</span>
-          <span class="pl-desc">365일, 1,189장 함께 읽기</span>
-          <span class="pl-stars"><span class="set" aria-hidden="true">★★★★★</span><small>평점 준비 중</small></span>
-          <span class="pl-card-foot">
-            <span class="pl-price">30만 원<small>구독자 25만</small></span>
-            <span class="pl-tag">성경·교육</span>
-          </span>
-        </span>
-      </a>
-      <div class="pl-card-acts">
-        <button class="pl-quickbuy js-quickbuy" type="button" data-name="성경 1년 1독" data-key="bible2027" data-zip="성경-1년-1독.zip" data-icon="assets/img/apps/04-bible2027.svg" data-subtitle="1교회 1라이선스 · 교인 수 제한 없음" data-base="300000" data-ai="250000" data-self="200000" data-both="150000" data-hosting="1">바로 구매</button>
-      </div>
-    </article>
-    <article class="pl-card pl-card--buy rv" data-cat="admin" data-key="교회 인명부 명단 엑셀 주소 관리자 교인">
-      <a class="pl-card-main" href="directory.html">
-        <img class="pl-icon" src="assets/img/apps/05-directory.svg" alt="" width="112" height="112">
-        <span class="pl-card-body">
-          <span class="pl-no">05</span>
-          <span class="pl-name">교회 인명부</span>
-          <span class="pl-desc">교회 주소 하나, 엑셀 명단 하나</span>
-          <span class="pl-stars"><span class="set" aria-hidden="true">★★★★★</span><small>평점 준비 중</small></span>
-          <span class="pl-card-foot">
-            <span class="pl-price">40만 원<small>구독자 30만</small></span>
-            <span class="pl-tag">교회 관리</span>
-          </span>
-        </span>
-      </a>
-      <div class="pl-card-acts">
-        <button class="pl-quickbuy js-quickbuy" type="button" data-name="교회 인명부" data-key="directory" data-zip="교회-인명부.zip" data-icon="assets/img/apps/05-directory.svg" data-subtitle="1교회 1라이선스 · 1년 호스팅 포함" data-base="400000" data-ai="300000" data-self="300000" data-both="200000" data-hosting="1">바로 구매</button>
-      </div>
-    </article>
-    <article class="pl-card pl-card--buy rv" data-cat="media" data-key="모자이크 플레이어 전광판 사진 영상 스크린 USB">
-      <a class="pl-card-main" href="mosaic.html">
-        <img class="pl-icon" src="assets/img/apps/06-mosaic.svg" alt="" width="112" height="112">
-        <span class="pl-card-body">
-          <span class="pl-no">06</span>
-          <span class="pl-name">모자이크 플레이어</span>
-          <span class="pl-desc">전광판에 사진 모자이크 재생</span>
-          <span class="pl-stars"><span class="set" aria-hidden="true">★★★★★</span><small>평점 준비 중</small></span>
-          <span class="pl-card-foot">
-            <span class="pl-price">20만 원<small>구독자 10만</small></span>
-            <span class="pl-tag">영상·전광판</span>
-          </span>
-        </span>
-      </a>
-      <div class="pl-card-acts">
-        <button class="pl-quickbuy js-quickbuy" type="button" data-name="모자이크 플레이어" data-key="mosaic" data-zip="모자이크-플레이어.zip" data-icon="assets/img/apps/06-mosaic.svg" data-subtitle="전광판 PC 1대 · 단일 HTML 파일 포함" data-base="200000" data-ai="100000" data-self="50000" data-both="30000">바로 구매</button>
-      </div>
-    </article>
-  </div>
-
-  <p class="pl-empty" id="empty">찾으시는 프로그램이 없습니다. 분류를 ‘전체’로 바꾸거나 다른 낱말로 찾아보세요.</p>
-
-  <div class="pl-strip rv">
-    <span class="k">이어서 준비 중</span>
-    <p><b>교육자 회의</b> · <b>Church Market</b> — 가격과 출시 일정은 정해지는 대로 이 자리에 올립니다.</p>
-    <a class="btn btn-line btn-sm" href="apply.html">먼저 문의하기</a>
-  </div>
-</div></section>
-
-<section class="pl-grid-section" id="lectures"><div class="shell">
-  <div class="pl-sec-head">
-    <h2>강의 접수</h2>
-    <span class="pl-count">조직신학 강의 · 신청은 강의 페이지에서 받습니다</span>
-  </div>
-
-  <div class="pl-grid" id="lectureGrid">
-    <a class="pl-card rv" href="lecture.html" data-cat="sermon" data-key="조직신학 강의 신학생 신대원 목회자 강좌 제11차">
-      <img class="pl-icon" src="assets/img/apps/07-lecture.png" alt="제11차 조직신학 강의" width="112" height="112">
-      <span class="pl-card-body">
-        <span class="pl-no">07</span>
-        <span class="pl-name">조직신학 강의</span>
-        <span class="pl-desc">신대원생·목회자, 다섯 차례 조직신학</span>
-        <span class="pl-stars"><span class="set" aria-hidden="true">★★★★★</span><small>평점 준비 중</small></span>
-        <span class="pl-card-foot">
-          <span class="pl-price">10만 원<small>회비</small></span>
-          <span class="pl-tag">강의·교육</span>
-        </span>
-      </span>
-    </a>
-  </div>
-</div></section>
-
-<section class="shelf" id="books" aria-labelledby="booksTitle"><div class="shell">
-  <div class="shelf-head">
-    <div>
-      <p class="eyebrow">서재 · 박재용 목사의 책</p>
-      <h2 class="shelf-title" id="booksTitle">설교 준비하던 책상에서, 이 서가로</h2>
-      <p class="shelf-lead">교회 현장에서 쓰고 가르치며 쓴 책 일곱 권입니다. 표지를 누르면 책 소개와 차례가 열립니다.</p>
-    </div>
-    <span class="shelf-count"><b id="bookCount">7</b><span style="margin-left:1px">권</span></span>
-  </div>
-  <div class="shelf-stage">
-    <div class="shelf-books" id="bookShelf" role="list" aria-label="박재용 목사 저서"></div>
-    <noscript><p class="shelf-lead">책 소개는 화면 스크립트로 열립니다. 책 문의는 <a href="mailto:pjy53283683@gmail.com" style="text-decoration:underline;color:#E8CE9B">pjy53283683@gmail.com</a>으로 보내 주세요.</p></noscript>
-  </div>
-  <div class="shelf-foot">
-    <p class="shelf-hint">화면을 누르거나 마우스를 올리면 멈춥니다 <b aria-hidden="true">→</b></p>
-    <div class="shelf-dots" id="shelfDots" aria-hidden="true"></div>
-  </div>
-</div></section>
-
 <section class="pl-flow-section"><div class="shell">
   <div class="pl-sec-head"><h2>사는 방법</h2><span class="pl-count">결제부터 설치까지 세 단계</span></div>
   <div class="pl-flow">
     <div class="pl-flow-item rv"><p class="n">STEP 01</p><h3>카드를 눌러 소개 보기</h3><p>스크린샷과 가격 사다리를 보고 우리 교회에 맞는지 먼저 확인합니다.</p></div>
-    <div class="pl-flow-item rv"><p class="n">STEP 02</p><h3>설치 · 결제</h3><p>아래에서 올라오는 창에서 가격을 고르고 주문서를 보냅니다. 지금은 무통장 입금입니다.</p></div>
+    <div class="pl-flow-item rv"><p class="n">STEP 02</p><h3>설치 · 결제</h3><p>카드의 「바로 구매」를 누르면 올라오는 창에서 구매 유형과 결제 방법(무통장 입금 · QR 결제)을 고르고 그 자리에서 주문합니다.</p></div>
     <div class="pl-flow-item rv"><p class="n">STEP 03</p><h3>전용 주소로 바로 열기</h3><p>입금이 확인되면 교회 전용 주소와 관리자 계정을 만들어 드립니다.</p></div>
   </div>
 </div></section>
@@ -353,9 +347,9 @@
             </div>
     <div class="faq">
               <details><summary>골든벨은 참가자가 무엇으로 답하나요?</summary><p>성도는 자기 휴대폰으로 방 코드나 QR을 열어 답합니다. 교회 화면에는 문제·보기·남은 시간·순위가 16:9로 뜨고, 따로 앱을 설치하지 않습니다.</p></details>
-              <details><summary>결제는 어떻게 하나요?</summary><p>무통장 입금입니다. 신청서를 받은 뒤 금액과 입금 계좌를 문자로 안내드리고, 입금이 확인되면 주소와 계정을 만들어 드립니다.</p></details>
+              <details><summary>결제는 어떻게 하나요?</summary><p>카드의 「바로 구매」에서 정가·구독자·미자립 할인 가운데 고른 뒤, 무통장 입금이나 QR 결제로 바로 진행합니다. 계좌와 금액은 주문하는 그 화면에 바로 나오고, 입금이 확인되면 앱이 열립니다.</p></details>
               <details><summary>교회별 도메인도 주시나요?</summary><p>교회별 도메인은 판매하지 않습니다. 대표 주소 아래 교회 경로로 드립니다. 예: 목회도구.kr/c/gvch2601 (예시)</p></details>
-              <details><summary>지금 바로 살 수 있나요?</summary><p>교회 인명부는 시범 발급 중입니다. 문의를 주시면 순서대로 확인해 답을 드립니다.</p></details>
+              <details><summary>지금 바로 살 수 있나요?</summary><p>네. 카드의 「바로 구매」로 바로 주문하실 수 있습니다. 무료 데모를 먼저 열어 보시고 결정하셔도 됩니다.</p></details>
             </div>
   </div>
 </div></section>
@@ -376,7 +370,7 @@
 <section class="pl-endcta"><div class="shell"><div class="cta">
   <div>
     <h3>우리 교회에 맞는지 먼저 확인해 보세요</h3>
-    <p>12명 가상 인물로 만든 데모를 먼저 열어 보시고, 교회 이름과 담당자만 적어 보내 주시면 됩니다. 금액과 계좌는 확인 후 문자로 안내드립니다.</p>
+    <p>12명 가상 인물로 만든 무료 데모를 먼저 열어 보시고, 카드의 「바로 구매」로 바로 주문하실 수 있습니다. 금액과 입금 계좌는 주문 창에 바로 나옵니다.</p>
   </div>
   <div class="cta-actions">
     <a class="btn btn-gold" href="apply.html">구매 문의</a>
@@ -398,7 +392,7 @@
         <b>상호</b> 목회지원센터 엔학고레 · <b>대표</b> 박재용<br>
         <b>사업자등록·통신판매업 신고</b> <b>842-05-03541</b> · <b>제2026-서울강동-1973호</b><br>
         <b>주소</b> 서울특별시 강동구 아리수로93가길 25, 106동 405호(강일동, 강일리버파크) · <b>전화</b> 010-5328-3683<br>
-        <b>입금 계좌</b> 신청 후 문자로 안내
+        <b>입금 계좌</b> 카카오뱅크 3333-39-2548341 · 예금주 박재용(목회지원센터 엔학고레)
       </div>
     </div>
     <div>
@@ -412,7 +406,8 @@
       <h4>이용 안내</h4>
       <div class="foot-links">
         <a href="apply.html">구매 문의</a>
-        <a href="order.html">주문서 작성</a>
+        <a href="index.html#programs">바로 구매</a>
+        <a href="download/index.html">유료 상품 받기(유료방)</a>
         <a href="terms.html">이용약관</a>
         <a href="privacy.html">개인정보 처리방침</a>
         <a href="index.html#free">무료 나눔</a>
@@ -440,8 +435,9 @@
 <script src="assets/books/books-data.js?v=20261215"></script>
 <script src="assets/js/books.js?v=20261207a"></script>
 <script src="assets/js/config.js"></script>
-<script src="assets/js/free.js?v=20261219a"></script>
-<script src="assets/js/admin-gate.js?v=20261218a"></script>
+<script src="assets/js/free.js?v=20261223a"></script>
+<script src="assets/js/admin-auth.js?v=20261223a"></script>
+<script src="assets/js/admin-gate.js?v=20261223a"></script>
 <script src="assets/js/store-home.js?v=20261216a"></script>
 <script src="assets/js/pwa.js?v=20261207a"></script>
 <script src="assets/js/mosaic-ad.js?v=20261219e"></script>
@@ -449,7 +445,7 @@
 <script src="assets/js/vendor/qrcode.js?v=20261221a"></script>
 <script src="assets/js/pay-qr.js?v=20261221a"></script>
 <script src="assets/js/pay-nicepay.js?v=20261221a"></script>
-<script src="assets/js/buy-sheet.js?v=20261222b"></script>
+<script src="assets/js/buy-sheet.js?v=20261223a"></script>
 <script>
 /* 무료 나눔 — 한 줄로 흐르게 (2026-12-17 목사님 지시)
    · free.js 가 그린 카드를 그대로 이어 붙여 끊김 없이 흐르게 한다
@@ -481,6 +477,13 @@
   }
   new MutationObserver(wrap).observe(grid, { childList: true });
   wrap();
+  /* 2026-12-23 — 터치에서도 멈출 수 있게 일시정지 단추. 멈추면 손으로 넘길 수 있다 */
+  var pauseBtn = document.getElementById('freePause');
+  if (pauseBtn) pauseBtn.addEventListener('click', function(){
+    var on = flow.classList.toggle('is-paused');
+    pauseBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    pauseBtn.textContent = on ? '다시 흐르기' : '일시정지';
+  });
   /* 카드를 누르면 바로 받기 */
   flow.addEventListener('click', function(ev){
     if (ev.target.closest('a,button')) return;

@@ -5,10 +5,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#12100C">
-<title>다운로드 — 목회 스토어</title>
-<meta name="description" content="목회 스토어에서 구매하신 프로그램을 라이선스 코드로 열어 zip 파일 하나로 바로 내려받는 곳입니다. 설치안내.txt와 기본 계정 규칙을 함께 담았습니다.">
-<meta property="og:title" content="다운로드 — 목회 스토어">
-<meta property="og:description" content="결제하고 누르면 바로 내려받습니다. 받으신 라이선스 코드를 넣으면 그 프로그램의 zip 파일이 열립니다.">
+<title>유료 상품 받기 — 목회 스토어</title>
+<meta name="description" content="입금이 확인된 주문만 유료 상품 파일을 내려받는 곳입니다. 주문번호를 넣으면 입금 확인 뒤 파일 받기가 열립니다.">
+<meta property="og:title" content="유료 상품 받기 — 목회 스토어">
+<meta property="og:description" content="입금 확인 후 열립니다.">
 <meta property="og:type" content="website">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
@@ -18,342 +18,106 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/store.css">
 <link rel="stylesheet" href="../assets/css/store-gold.css">
-<link rel="stylesheet" href="../assets/css/store-play.css?v=20261219a">
-<link rel="stylesheet" href="download.css?v=20261216c">
+<link rel="stylesheet" href="../assets/css/store-play.css?v=20261223a">
+<link rel="stylesheet" href="download.css?v=20261223a">
+<style>
+  .paid-gate{max-width:640px;margin:0 auto}
+  .paid-card{margin-top:18px;padding:22px 22px 20px;border-radius:18px;border:1px solid rgba(201,169,109,.32);background:linear-gradient(165deg,#1E1810,#14110C 60%,#0D0B07)}
+  .paid-lock{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:#F1DFBB}
+  .paid-lock svg{width:24px;height:24px;flex:0 0 auto;color:#D8BB84}
+  .paid-lead{margin-top:8px;font-size:13.5px;line-height:1.7;color:var(--t-muted)}
+  .paid-form{margin-top:16px;display:grid;gap:8px}
+  .paid-form label{font-size:12.5px;font-weight:700;color:#EADCC0}
+  .paid-row{display:flex;gap:8px}
+  .paid-row input{flex:1 1 auto;min-width:0;min-height:48px;padding:0 13px;border-radius:10px;border:1px solid rgba(201,169,109,.38);background:#0F0D09;color:#FBF5E6;font:inherit;font-size:15px}
+  .paid-row input:focus{outline:none;border-color:var(--t-accent);box-shadow:0 0 0 3px rgba(201,169,109,.18)}
+  .paid-row .btn{flex:0 0 auto;min-height:48px;padding:0 18px}
+  .paid-msg{margin-top:10px;font-size:13px;line-height:1.6;color:var(--t-muted);min-height:20px}
+  .paid-msg.is-bad{color:#F0B49F}
+  .paid-msg.is-ok{color:#9BD9B4;font-weight:700}
+  .paid-result[hidden]{display:none}
+  .paid-result{margin-top:16px;padding:16px;border-radius:14px;border:1px solid rgba(201,169,109,.45);background:rgba(201,169,109,.08)}
+  .paid-result .r{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:13px;color:var(--t-muted);border-bottom:1px solid rgba(201,169,109,.16)}
+  .paid-result .r b{color:#F6E7C2}
+  .paid-result .acts{margin-top:14px;display:grid;gap:8px}
+  .paid-result .acts .btn{width:100%;justify-content:center}
+  .paid-help{margin-top:24px;font-size:12.5px;line-height:1.7;color:var(--t-muted)}
+  .paid-help a{color:var(--t-accent-link);text-decoration:underline}
+  .paid-help b{color:#EADCC0}
+  @media (max-width:520px){.paid-row{flex-direction:column}.paid-card{padding:18px 15px 16px}}
+</style>
 </head>
 <body class="pl-page dl-page">
 <a class="pl-skip" href="#main">본문으로</a>
 
 <header class="site-head"><div class="shell">
   <a class="brand" href="../index.html">
-    <span class="seal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M6.4 9.4h11.2" stroke="#1B2E44" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="9.2" stroke="#1B2E44" stroke-width="1.1" opacity=".45"/></svg></span>
+    <span class="seal"><img src="../assets/img/store-symbol.png?v=20261222b" alt="" width="38" height="38"></span>
     <span><span class="brand-name brand-name-lg">목회 도구 <em class="brand-store">스토어</em></span></span>
   </a>
   <nav class="nav" id="nav">
-    <a href="../roulette.html">경품 추첨기</a><a href="../snote.html">설교 노트</a><a href="../goldenbell.html">골든벨</a><a href="../bible2027.html">성경 1년 1독</a><a href="../directory.html">교회 인명부</a><a href="../mosaic.html">모자이크</a><a href="index.html" class="is-on" aria-current="page">다운로드</a><a href="../pricing.html">요금</a>
+    <a href="../roulette.html">경품 추첨기</a><a href="../snote.html">설교 노트</a><a href="../goldenbell.html">골든벨</a><a href="../bible2027.html">성경 1년 1독</a><a href="../directory.html">교회 인명부</a><a href="../mosaic.html">모자이크</a><a href="index.html" class="is-on" aria-current="page">유료방</a><a href="../pricing.html">요금</a>
   </nav>
-  <div class="head-cta"><a class="btn btn-gold btn-sm" href="../apply.html">구매 문의</a></div>
+  <div class="head-cta"><a class="btn btn-gold btn-sm" href="../index.html#programs">상품 보기</a></div>
   <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
   </button>
 </div>
 <div class="mobile-nav" id="mobileNav">
-  <a href="../roulette.html">경품 추첨기</a><a href="../snote.html">설교 노트</a><a href="../goldenbell.html">골든벨</a><a href="../bible2027.html">성경 1년 1독</a><a href="../directory.html">교회 인명부</a><a href="../mosaic.html">모자이크</a><a href="index.html" class="is-on">다운로드</a><a href="../pricing.html">요금</a><a class="btn btn-gold" href="../apply.html">구매 문의</a>
+  <a href="../roulette.html">경품 추첨기</a><a href="../snote.html">설교 노트</a><a href="../goldenbell.html">골든벨</a><a href="../bible2027.html">성경 1년 1독</a><a href="../directory.html">교회 인명부</a><a href="../mosaic.html">모자이크</a><a href="index.html" class="is-on">유료방</a><a href="../pricing.html">요금</a><a class="btn btn-gold" href="../index.html#programs">상품 보기</a>
 </div>
 </header>
 
 <main id="main">
-
 <section class="dl-hero"><div class="shell">
-  <div class="dl-hero-grid">
-    <div class="dl-hero-copy">
-      <p class="crumb"><a href="../index.html">목회 스토어</a> <span aria-hidden="true">·</span> 다운로드</p>
-      <p class="eyebrow">내려받기 · 라이선스 코드로 열기</p>
-      <h1>결제하고 누르면,<br><span class="gold">바로 내려받습니다</span></h1>
-      <p class="dl-lead">목회 스토어에서 구매하신 프로그램을 <b>zip 파일 한 개</b>로 받으시는 곳입니다. 입금 확인 뒤 문자·메일로 보내 드린 <b>라이선스 코드</b>를 넣으면 그 프로그램의 내려받기 단추가 열립니다. 압축을 풀어 교회 서버·깃허브 페이지에 올리거나, 휴대폰 홈 화면에 앱처럼 설치하시면 됩니다.</p>
-      <ol class="dl-steps" aria-label="다운로드 세 단계">
-        <li><span class="n">STEP 01</span><b>코드 확인</b><p>문자·메일로 받은 GV- 코드 입력</p></li>
-        <li><span class="n">STEP 02</span><b>zip 내려받기</b><p>압축을 풀고 설치안내.txt 확인</p></li>
-        <li><span class="n">STEP 03</span><b>열기</b><p>index.html 열기 또는 웹 호스팅에 올리기</p></li>
-      </ol>
-    </div>
+  <div class="paid-gate">
+    <p class="crumb"><a href="../index.html">목회 스토어</a> <span aria-hidden="true">·</span> 유료 상품 받기</p>
+    <p class="eyebrow">유료방 · 입금 확인 후 열림</p>
+    <h1>유료 상품 받기</h1>
+    <p class="dl-lead">유료 상품은 <b>입금이 확인된 주문</b>만 내려받을 수 있습니다. 주문하실 때 받은 <b>주문번호</b>(예: GV-20261223-001)를 넣어 주세요.</p>
 
-    <aside class="dl-code" id="code" aria-labelledby="codeTitle">
-      <div class="dl-code-head">
-        <span class="dl-code-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4.6" y="10.4" width="14.8" height="10.2" rx="2.8" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 10.4V7.9a3.8 3.8 0 0 1 7.6 0v2.5M12 14.6v2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-        <div>
-          <p class="dl-k">코드 · 주문번호</p>
-          <h2 id="codeTitle">라이선스 코드나 주문번호를 넣어 주세요</h2>
-        </div>
-      </div>
-      <p class="dl-code-p">라이선스 코드 하나로 <b>그 프로그램 하나</b>를 내려받습니다. 코드 대신 <b>주문번호</b>(GV-20261218-001)를 넣어도 됩니다 — 입금이 확인된 주문이면 받기가 열립니다.</p>
-      <form class="dl-form" id="codeForm" novalidate>
-        <label for="licenseCode">라이선스 코드 또는 주문번호</label>
-        <div class="dl-row">
-          <span class="dl-input-wrap">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8.2" cy="12" r="3.7" stroke="currentColor" stroke-width="1.7"/><path d="M11.9 12h8.2M16.4 12v3.2M19.2 12v2.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            <input class="dl-input" id="licenseCode" name="code" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="GV-DIR-XXXX 또는 주문번호" aria-describedby="codeMsg">
-          </span>
-          <button class="btn btn-gold dl-check" type="submit">코드 확인</button>
+    <div class="paid-card" aria-labelledby="gateTitle">
+      <p class="paid-lock" id="gateTitle">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M8.4 10.5V8a3.6 3.6 0 0 1 7.2 0v2.5M12 14.2v2.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        입금 확인 후 열립니다
+      </p>
+      <p class="paid-lead">입금이 확인되지 않은 주문은 아직 파일을 받을 수 없습니다. 입금하신 뒤에는 이 화면에서 <b>입금 확인</b>을 눌러 주세요.</p>
+
+      <form class="paid-form" id="orderForm" novalidate>
+        <label for="orderNo">주문번호</label>
+        <div class="paid-row">
+          <input id="orderNo" name="no" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="GV-20261223-001" aria-describedby="payMsg">
+          <button class="btn btn-gold" type="submit" id="orderBtn">입금 확인</button>
         </div>
       </form>
-      <p class="dl-msg" id="codeMsg" role="status" aria-live="polite"></p>
-      <div class="dl-have" id="codeHave" hidden>
-        <p class="dl-have-k">이 기기에서 열린 프로그램</p>
-        <ul class="dl-have-list" id="codeHaveList"></ul>
+      <p class="paid-msg" id="payMsg" role="status" aria-live="polite"></p>
+
+      <div class="paid-result" id="paidResult" hidden>
+        <div class="r"><span>주문번호</span><b id="prNo"></b></div>
+        <div class="r"><span>상품</span><b id="prProduct"></b></div>
+        <div class="r"><span>상태</span><b id="prState"></b></div>
+        <div class="acts">
+          <button class="btn btn-gold" type="button" id="getFileBtn">파일로 받기</button>
+          <button class="btn btn-line" type="button" id="againBtn">다른 주문번호로</button>
+        </div>
+        <p class="paid-msg" id="fileMsg" role="status" aria-live="polite"></p>
       </div>
-      <div class="dl-code-foot">
-        <p>코드가 없으신가요? <a href="../index.html">상품 보러 가기</a> · <a href="../apply.html">구매 문의</a></p>
-        <p class="dl-fine">상품 페이지에서 주문하시면 그 창에서 입금 계좌를 안내합니다. 입금이 확인되면 주문번호만으로도 받기가 열립니다. <a href="pay.html">카드 결제(나이스페이)</a>는 가맹 심사가 끝난 뒤에 열립니다.</p>
-      </div>
-    </aside>
+    </div>
+
+    <p class="paid-help">
+      <b>도움이 필요하시면</b> 주문번호와 함께 <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a> · 010-5328-3683 으로 연락 주세요.
+      입금 확인 뒤에는 프로그램을 받는 동안만 열리는 <b>한 번짜리 받기</b>로 파일을 내려드립니다. 받기 시간이 지났거나 이미 받으셨다면 주문번호를 다시 넣어 주세요.<br>
+      <b>무료 자료</b>를 받으시려면 <a href="../index.html#free">무료 나눔</a>으로 가시면 됩니다.
+    </p>
   </div>
 </div></section>
-
-<section class="dl-list" id="files"><div class="shell">
-  <div class="dl-sec-head">
-    <div>
-      <p class="eyebrow">PROGRAM FILES</p>
-      <h2>프로그램 내려받기</h2>
-    </div>
-    <span class="dl-count" id="dlCount">일곱 개 · <b>받은 프로그램 0 / 7</b></span>
-  </div>
-
-  <div class="dl-grid" id="dlGrid">
-
-    <article class="dl-card" id="roulette" data-key="roulette" data-name="경품 추첨기" data-zip="경품-추첨기.zip">
-      <div class="dl-card-top">
-        <img class="dl-ico" src="assets/01-roulette.svg" alt="" width="216" height="216">
-        <div class="dl-top-meta">
-          <span class="dl-no">01</span>
-          <span class="dl-state">코드 필요</span>
-        </div>
-      </div>
-      <h3 class="dl-name">경품 추첨기</h3>
-      <p class="dl-desc">행사 화면에 띄우는 16:9 추첨 · 오프라인 파일 포함</p>
-      <dl class="dl-meta">
-        <div><dt>버전</dt><dd>v19</dd></div>
-        <div><dt>용량</dt><dd>0.58 MB</dd></div>
-        <div><dt>구성</dt><dd>12개 파일</dd></div>
-      </dl>
-      <p class="dl-file"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5A2 2 0 0 1 6 5.5h3.6l2 2.2H18a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>경품-추첨기.zip · 설치안내.txt 포함</span></p>
-      <a class="dl-btn dl-btn--lock" data-href="files/경품-추첨기.zip" download="경품-추첨기.zip" aria-disabled="true" tabindex="-1">
-        <svg class="ic-lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M8.4 10.5V8a3.6 3.6 0 0 1 7.2 0v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <svg class="ic-dl" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11M7.5 11.2 12 15.7l4.5-4.5M4.5 19.5h15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span data-label>라이선스 코드를 넣으면 열립니다</span>
-      </a>
-      <p class="dl-hint">받으신 코드를 넣으면 이 카드의 내려받기 단추가 열립니다.</p>
-    </article>
-
-    <article class="dl-card" id="snote" data-key="snote" data-name="설교 노트" data-zip="설교-노트.zip">
-      <div class="dl-card-top">
-        <img class="dl-ico" src="assets/02-snote.svg" alt="" width="216" height="216">
-        <div class="dl-top-meta">
-          <span class="dl-no">02</span>
-          <span class="dl-state">코드 필요</span>
-        </div>
-      </div>
-      <h3 class="dl-name">설교 노트</h3>
-      <p class="dl-desc">본문·개요·원고, 설교 한 편을 한 화면에서</p>
-      <dl class="dl-meta">
-        <div><dt>버전</dt><dd>v2026.12.19</dd></div>
-        <div><dt>용량</dt><dd>1.39 MB</dd></div>
-        <div><dt>구성</dt><dd>22개 파일</dd></div>
-      </dl>
-      <p class="dl-file"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5A2 2 0 0 1 6 5.5h3.6l2 2.2H18a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>설교-노트.zip · 설치안내.txt 포함</span></p>
-      <a class="dl-btn dl-btn--lock" data-href="files/설교-노트.zip" download="설교-노트.zip" aria-disabled="true" tabindex="-1">
-        <svg class="ic-lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M8.4 10.5V8a3.6 3.6 0 0 1 7.2 0v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <svg class="ic-dl" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11M7.5 11.2 12 15.7l4.5-4.5M4.5 19.5h15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span data-label>라이선스 코드를 넣으면 열립니다</span>
-      </a>
-      <p class="dl-hint">받으신 코드를 넣으면 이 카드의 내려받기 단추가 열립니다.</p>
-    </article>
-
-    <article class="dl-card" id="goldenbell" data-key="goldenbell" data-name="성경 골든벨" data-zip="성경-골든벨.zip">
-      <div class="dl-card-top">
-        <img class="dl-ico" src="assets/03-goldenbell.svg" alt="" width="216" height="216">
-        <div class="dl-top-meta">
-          <span class="dl-no">03</span>
-          <span class="dl-state">코드 필요</span>
-        </div>
-      </div>
-      <h3 class="dl-name">성경 골든벨</h3>
-      <p class="dl-desc">16:9 교회 화면에 문제, 휴대폰으로 답</p>
-      <dl class="dl-meta">
-        <div><dt>버전</dt><dd>2026.12.19</dd></div>
-        <div><dt>용량</dt><dd>4.29 MB</dd></div>
-        <div><dt>구성</dt><dd>35개 파일</dd></div>
-      </dl>
-      <p class="dl-file"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5A2 2 0 0 1 6 5.5h3.6l2 2.2H18a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>성경-골든벨.zip · 설치안내.txt 포함</span></p>
-      <a class="dl-btn dl-btn--lock" data-href="files/성경-골든벨.zip" download="성경-골든벨.zip" aria-disabled="true" tabindex="-1">
-        <svg class="ic-lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M8.4 10.5V8a3.6 3.6 0 0 1 7.2 0v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <svg class="ic-dl" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11M7.5 11.2 12 15.7l4.5-4.5M4.5 19.5h15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span data-label>라이선스 코드를 넣으면 열립니다</span>
-      </a>
-      <p class="dl-hint">받으신 코드를 넣으면 이 카드의 내려받기 단추가 열립니다.</p>
-    </article>
-
-    <article class="dl-card" id="bible2027" data-key="bible2027" data-name="성경 1년 1독" data-zip="성경-1년-1독.zip">
-      <div class="dl-card-top">
-        <img class="dl-ico" src="assets/04-bible2027.svg" alt="" width="216" height="216">
-        <div class="dl-top-meta">
-          <span class="dl-no">04</span>
-          <span class="dl-state">코드 필요</span>
-        </div>
-      </div>
-      <h3 class="dl-name">성경 1년 1독</h3>
-      <p class="dl-desc">66권 365일 · 1,189장을 교회가 함께 읽기</p>
-      <dl class="dl-meta">
-        <div><dt>버전</dt><dd>v1.5.0</dd></div>
-        <div><dt>용량</dt><dd>4.41 MB</dd></div>
-        <div><dt>구성</dt><dd>30개 파일</dd></div>
-      </dl>
-      <p class="dl-file"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5A2 2 0 0 1 6 5.5h3.6l2 2.2H18a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>성경-1년-1독.zip · 설치안내.txt 포함</span></p>
-      <a class="dl-btn dl-btn--lock" data-href="files/성경-1년-1독.zip" download="성경-1년-1독.zip" aria-disabled="true" tabindex="-1">
-        <svg class="ic-lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M8.4 10.5V8a3.6 3.6 0 0 1 7.2 0v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <svg class="ic-dl" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11M7.5 11.2 12 15.7l4.5-4.5M4.5 19.5h15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span data-label>라이선스 코드를 넣으면 열립니다</span>
-      </a>
-      <p class="dl-hint">받으신 코드를 넣으면 이 카드의 내려받기 단추가 열립니다.</p>
-    </article>
-
-    <article class="dl-card" id="directory" data-key="directory" data-name="교회 인명부" data-zip="교회-인명부.zip">
-      <div class="dl-card-top">
-        <img class="dl-ico" src="assets/05-directory.svg" alt="" width="216" height="216">
-        <div class="dl-top-meta">
-          <span class="dl-no">05</span>
-          <span class="dl-state">코드 필요</span>
-        </div>
-      </div>
-      <h3 class="dl-name">교회 인명부</h3>
-      <p class="dl-desc">교회 주소 하나, 엑셀 명단 하나 · 성도·관리자 화면</p>
-      <dl class="dl-meta">
-        <div><dt>버전</dt><dd>v28</dd></div>
-        <div><dt>용량</dt><dd>2.64 MB</dd></div>
-        <div><dt>구성</dt><dd>16개 파일</dd></div>
-      </dl>
-      <p class="dl-file"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5A2 2 0 0 1 6 5.5h3.6l2 2.2H18a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>교회-인명부.zip · 설치안내.txt 포함</span></p>
-      <a class="dl-btn dl-btn--lock" data-href="files/교회-인명부.zip" download="교회-인명부.zip" aria-disabled="true" tabindex="-1">
-        <svg class="ic-lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M8.4 10.5V8a3.6 3.6 0 0 1 7.2 0v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <svg class="ic-dl" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11M7.5 11.2 12 15.7l4.5-4.5M4.5 19.5h15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span data-label>라이선스 코드를 넣으면 열립니다</span>
-      </a>
-      <p class="dl-hint">받으신 코드를 넣으면 이 카드의 내려받기 단추가 열립니다.</p>
-    </article>
-
-    <article class="dl-card" id="mosaic" data-key="mosaic" data-name="모자이크 플레이어" data-zip="모자이크-플레이어.zip">
-      <div class="dl-card-top">
-        <img class="dl-ico" src="assets/06-mosaic.svg" alt="" width="216" height="216">
-        <div class="dl-top-meta">
-          <span class="dl-no">06</span>
-          <span class="dl-state">코드 필요</span>
-        </div>
-      </div>
-      <h3 class="dl-name">모자이크 플레이어</h3>
-      <p class="dl-desc">전광판에 사진 모자이크 무한 재생 · USB 파일 저장</p>
-      <dl class="dl-meta">
-        <div><dt>버전</dt><dd>2026.12.19</dd></div>
-        <div><dt>용량</dt><dd>0.65 MB</dd></div>
-        <div><dt>구성</dt><dd>28개 파일</dd></div>
-      </dl>
-      <p class="dl-file"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5A2 2 0 0 1 6 5.5h3.6l2 2.2H18a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>모자이크-플레이어.zip · 설치안내.txt 포함</span></p>
-      <a class="dl-btn dl-btn--lock" data-href="files/모자이크-플레이어.zip" download="모자이크-플레이어.zip" aria-disabled="true" tabindex="-1">
-        <svg class="ic-lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M8.4 10.5V8a3.6 3.6 0 0 1 7.2 0v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <svg class="ic-dl" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11M7.5 11.2 12 15.7l4.5-4.5M4.5 19.5h15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span data-label>라이선스 코드를 넣으면 열립니다</span>
-      </a>
-      <p class="dl-hint">받으신 코드를 넣으면 이 카드의 내려받기 단추가 열립니다.</p>
-    </article>
-
-    <article class="dl-card" id="presbytery" data-key="presbytery" data-name="노회 인명부" data-zip="노회-인명부.zip">
-      <div class="dl-card-top">
-        <img class="dl-ico" src="assets/07-presbytery.svg" alt="" width="216" height="216">
-        <div class="dl-top-meta">
-          <span class="dl-no">07</span>
-          <span class="dl-state">코드 필요</span>
-        </div>
-      </div>
-      <h3 class="dl-name">노회 인명부</h3>
-      <p class="dl-desc">노회 인명·교회 검색 · 시찰·직분으로 찾기</p>
-      <dl class="dl-meta">
-        <div><dt>버전</dt><dd>v7</dd></div>
-        <div><dt>용량</dt><dd>3.82 MB</dd></div>
-        <div><dt>구성</dt><dd>30개 파일</dd></div>
-      </dl>
-      <p class="dl-file"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5A2 2 0 0 1 6 5.5h3.6l2 2.2H18a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>노회-인명부.zip · 설치안내.txt 포함</span></p>
-      <a class="dl-btn dl-btn--lock" data-href="files/노회-인명부.zip" download="노회-인명부.zip" aria-disabled="true" tabindex="-1">
-        <svg class="ic-lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M8.4 10.5V8a3.6 3.6 0 0 1 7.2 0v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <svg class="ic-dl" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11M7.5 11.2 12 15.7l4.5-4.5M4.5 19.5h15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span data-label>라이선스 코드를 넣으면 열립니다</span>
-      </a>
-      <p class="dl-hint">받으신 코드를 넣으면 이 카드의 내려받기 단추가 열립니다.</p>
-    </article>
-
-    <aside class="dl-help" aria-label="도움말">
-      <div>
-        <p class="eyebrow">도움</p>
-        <h3>찾으시는 프로그램이 없거나, 코드를 잃어버리셨나요?</h3>
-        <p>받은 코드를 잃어버리셨거나 다른 프로그램을 알아보시려면 편하게 문의해 주세요. 지금은 주문서를 받아 입금을 확인한 뒤 라이선스 코드를 보내 드립니다.</p>
-      </div>
-      <div class="dl-help-acts">
-        <a class="btn btn-gold btn-sm" href="../apply.html">구매 문의</a>
-        <a class="btn btn-line btn-sm" href="../index.html">상품 보러 가기</a>
-        <a class="btn btn-line btn-sm" href="pay.html">카드 결제(나이스페이 · 준비 중)</a>
-      </div>
-    </aside>
-
-  </div>
-  <p class="dl-footnote">zip 안에는 앱 파일과 함께 <b>설치안내.txt</b>가 들어 있습니다. 앱마다 첫 계정·쓰는 방법이 조금씩 다르니 먼저 읽어 주세요. 잠긴 카드는 받으신 코드를 넣어야 열립니다.</p>
-</div></section>
-
-<section class="dl-guide" id="howto"><div class="shell">
-  <div class="dl-sec-head">
-    <div>
-      <p class="eyebrow">INSTALL GUIDE</p>
-      <h2>받으신 뒤, 이렇게 씁니다</h2>
-    </div>
-    <span class="dl-count">세 단계 · zip 하나면 충분합니다</span>
-  </div>
-  <div class="dl-guide-grid">
-    <article class="dl-guide-item">
-      <p class="n">STEP 01</p>
-      <h3>zip 압축을 풉니다</h3>
-      <p>내려받은 zip 파일을 바탕화면이나 폴더에 풉니다. 풀린 폴더 맨 위에 <code>index.html</code>과 <code>설치안내.txt</code>가 있습니다. 압축 파일 안에서 바로 열지 말고 먼저 풀어 주세요.</p>
-    </article>
-    <article class="dl-guide-item">
-      <p class="n">STEP 02</p>
-      <h3>설치안내.txt를 먼저 봅니다</h3>
-      <p>앱마다 첫 계정과 바꿀 것이 적혀 있습니다. <code>index.html</code>을 크롬·엣지에서 열면 바로 시작할 수 있고, 성도들이 휴대폰으로 쓰려면 이 폴더를 웹 호스팅(깃허브 페이지 등)에 그대로 올립니다.</p>
-    </article>
-    <article class="dl-guide-item">
-      <p class="n">STEP 03</p>
-      <h3>첫 계정을 꼭 바꿉니다</h3>
-      <p>첫 로그인 뒤 관리자 계정과 입장 번호를 우리 교회 것으로 바꾸고, 교회 이름·로고·교인 명단을 채웁니다. 휴대폰은 주소를 연 뒤 ‘홈 화면에 추가’를 누르면 앱처럼 열립니다.</p>
-    </article>
-  </div>
-
-  <div class="dl-account">
-    <div>
-      <p class="eyebrow">기본 계정 규칙</p>
-      <h3>판매·납품본 기본 계정은 이렇게 약속했습니다</h3>
-      <p>목회 스토어의 판매·납품본 공통 규칙은 <b>관리자 Church / 1004 · 회원 1004</b>입니다. 다만 앱마다 첫 화면에 들어 있는 기본값이 조금씩 다를 수 있습니다. zip 안의 <b>설치안내.txt</b>에 그 앱의 첫 계정을 적어 두었으니 그 값으로 들어간 뒤 <b>첫 로그인에서 바로 바꾸어</b> 주세요.</p>
-    </div>
-    <div class="dl-keys" aria-label="판매·납품본 기본 계정">
-      <div class="dl-key"><span>관리자 아이디</span><b>Church</b></div>
-      <div class="dl-key"><span>관리자 비밀번호</span><b>1004</b></div>
-      <div class="dl-key"><span>회원 · 입장 번호</span><b>1004</b></div>
-    </div>
-  </div>
-</div></section>
-
-<section class="dl-faq"><div class="shell">
-  <div class="dl-sec-head">
-    <div>
-      <p class="eyebrow">FAQ</p>
-      <h2>받기 전에 확인하실 것</h2>
-    </div>
-  </div>
-  <div class="dl-faq-grid">
-    <div class="faq">
-      <details open><summary>라이선스 코드가 맞지 않는다고 나옵니다</summary><p>코드는 영문 대문자·숫자와 하이픈(-)으로 되어 있습니다. 받으신 문자·메일의 코드를 그대로 넣어 주세요. 소문자나 하이픈을 빼고 넣어도 알아보지만, 철자가 다르면 열리지 않습니다. 그래도 안 되면 <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a>으로 받은 코드와 교회 이름을 보내 주세요.</p></details>
-      <details><summary>코드 하나로 모든 프로그램을 받을 수 있나요?</summary><p>아닙니다. 코드 하나는 그 코드에 해당하는 프로그램 하나만 엽니다. 프로그램마다 코드가 따로 발급됩니다.</p></details>
-      <details><summary>압축을 풀었는데 눌러도 열리지 않습니다</summary><p>zip 파일 안에서 바로 열지 말고, 먼저 ‘압축 풀기’로 폴더에 푼 다음 폴더 안의 <code>index.html</code>을 크롬·엣지에서 열어 주세요. 교회 인명부처럼 파일을 나눠 쓰던 앱은 한 파일로 묶어 두어 바로 열립니다.</p></details>
-    </div>
-    <div class="faq">
-      <details><summary>성도들이 휴대폰으로 쓰게 하려면요?</summary><p>압축을 푼 폴더를 웹 호스팅(깃허브 페이지 등)에 그대로 올리고 그 주소를 알려 주시면 됩니다. 성도는 휴대폰 브라우저에서 주소를 연 뒤 ‘홈 화면에 추가’를 누르면 앱처럼 씁니다.</p></details>
-      <details><summary>카드 결제도 되나요?</summary><p>지금은 무통장 입금을 확인한 뒤 라이선스 코드를 보내 드립니다. 카드 결제(나이스페이)는 가맹 심사가 끝나면 열립니다. 그때는 결제가 끝나는 즉시 <b>한 번만 쓸 수 있는 내려받기 주소</b>가 열립니다. 결제 화면은 <a href="pay.html">결제 페이지(준비 중)</a>에서 미리 볼 수 있습니다.</p></details>
-      <details><summary>받은 파일을 잃어버리면 다시 받을 수 있나요?</summary><p>네. 같은 기기·브라우저에서 이 페이지를 다시 열면 넣으셨던 코드가 기억되어 있어 바로 내려받을 수 있습니다. 다른 기기에서는 받으신 코드를 다시 넣어 주세요.</p></details>
-    </div>
-  </div>
-</div></section>
-
 </main>
 
 <footer class="site-foot"><div class="shell">
   <div class="foot-grid">
     <div class="foot-brand">
       <a class="brand" href="../index.html">
-        <span class="seal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M6.4 9.4h11.2" stroke="#1B2E44" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="9.2" stroke="#1B2E44" stroke-width="1.1" opacity=".45"/></svg></span>
+        <span class="seal"><img src="../assets/img/store-symbol.png?v=20261222b" alt="" width="38" height="38" loading="lazy"></span>
         <span><span class="brand-name">목회 스토어</span></span>
       </a>
       <p>박재용 목사가 교회 현장에서 쓰려고 만들고, 함께 쓰고 있는 목회 프로그램입니다. 경품 추첨기 · 설교 노트 · 성경 골든벨 · 성경 1년 1독 · 교회 인명부 · 모자이크 플레이어 · 노회 인명부.</p>
@@ -361,25 +125,17 @@
         <b>상호</b> 목회지원센터 엔학고레 · <b>대표</b> 박재용<br>
         <b>사업자등록·통신판매업 신고</b> <b>842-05-03541</b> · <b>제2026-서울강동-1973호</b><br>
         <b>주소</b> 서울특별시 강동구 아리수로93가길 25, 106동 405호(강일동, 강일리버파크) · <b>전화</b> 010-5328-3683<br>
-        <b>입금 계좌</b> 신청 후 문자로 안내
-      </div>
-    </div>
-    <div>
-      <h4>프로그램</h4>
-      <div class="foot-links">
-        <a href="../roulette.html">경품 추첨기</a><a href="../snote.html">설교 노트</a><a href="../goldenbell.html">성경 골든벨</a><a href="../bible2027.html">성경 1년 1독</a><a href="../directory.html">교회 인명부</a><a href="../mosaic.html">모자이크 플레이어</a>
-        <a href="../pricing.html">요금 안내</a>
+        <b>입금 계좌</b> 카카오뱅크 3333-39-2548341 · 예금주 박재용(목회지원센터 엔학고레)
       </div>
     </div>
     <div>
       <h4>이용 안내</h4>
       <div class="foot-links">
-        <a href="../apply.html">구매 문의</a>
-        <a href="index.html">다운로드</a>
-        <a href="pay.html">결제(준비 중 · 나이스페이)</a>
+        <a href="../index.html#programs">상품 보기</a>
+        <a href="../index.html#free">무료 나눔</a>
+        <a href="../pricing.html">요금 안내</a>
         <a href="../terms.html">이용약관</a>
         <a href="../privacy.html">개인정보 처리방침</a>
-        <a href="../index.html#free">무료 나눔</a>
       </div>
     </div>
     <div class="foot-contact">
@@ -388,9 +144,7 @@
         <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a>
         <a href="../apply.html">문의 폼으로 보내기</a>
       </div>
-      <p style="margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--t-foot-faint)">
-        문의는 폼으로 받습니다. 접수 순서대로 담당(에스더)이 확인해 답을 드립니다.
-      </p>
+      <p style="margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--t-foot-faint)">접수 순서대로 담당(에스더)이 확인해 답을 드립니다.</p>
     </div>
   </div>
   <div class="foot-bar">
@@ -401,7 +155,6 @@
 
 <script src="../assets/js/store.js"></script>
 <script src="../assets/js/config.js"></script>
-<script src="codes.js?v=20261216a"></script>
-<script src="download.js?v=20261218a"></script>
+<script src="paid.js?v=20261223a"></script>
 </body>
 </html>

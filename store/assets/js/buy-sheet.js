@@ -38,13 +38,7 @@
     roulette:   'https://aichurchsystem.github.io/Church/roulette/',
     snote:      'https://aichurchsystem.github.io/Church/snote/'
   };
-  /* 무료 코드 응답이 주소를 안 주면 자료 이름으로 찾는다 */
-  var FREE_URL = {
-    '노회 인명부 (배포용)': 'https://aichurchsystem.github.io/dongno-demo/'
-  };
   var REDIRECT_SEC = 3;                      /* 완료 화면에서 앱으로 넘어가기까지 */
-  var CHANNEL = 'https://www.youtube.com/@aichurchsystem?sub_confirmation=1';
-  var SUBS_KEY = 'mokoe.free.subscribed.v1';
 
   function readAttrs(el) {
     return {
@@ -117,7 +111,7 @@
 
           /* ① 첫 화면 — 정가 / AI 구독자 할인 / 미자립·개척 교회 할인 셋 중 하나를 고른다 */
           '<div class="pl-choice" id="choiceStep">' +
-            '<p class="pl-sec-k">어떻게 구매하시겠어요?</p>' +
+            '<p class="pl-sec-k">① 구매 유형 — 어떻게 구매하시겠어요?</p>' +
             '<div class="pl-deliv-grid pl-choice-grid" role="radiogroup" aria-label="구매 유형">' +
               '<label class="pl-deliv-card pl-choice-card">' +
                 '<input type="radio" name="buyType" value="base">' +
@@ -136,6 +130,11 @@
 
           /* ② 고른 뒤 — 할인 확인(해당되면) · 이용 방식 · 결제 금액 · 결제 방법(무통장 / QR) */
           '<div id="payStep" hidden>' +
+          /* 고른 구매 유형 요약 — ② 결제 방법 위에 ① 을 한 줄로 보여 준다 (2026-12-23) */
+          '<div class="pl-type-chip" id="typeChip">' +
+            '<span class="k">① 구매 유형</span><b id="typeChipTxt"></b>' +
+            '<button type="button" class="cp" id="typeChipChange">변경</button>' +
+          '</div>' +
           /* 호스팅이 붙는 상품만 — 이용 방식(서버형/파일형)은 작은 칸 두 개, 호스팅 기간은 접어 둔다 */
           '<div class="pl-delivery" id="deliveryBox" hidden>' +
             '<p class="pl-sec-k">이용 방식</p>' +
@@ -222,16 +221,13 @@
             '<button class="btn btn-line" type="button" id="rechooseBtn">구매 유형 다시 고르기</button>' +
           '</div>' +
           '<p class="pl-buy-msg" id="buyMsg" role="alert" hidden></p>' +
-          '<p class="pl-sheet-foot">이름·연락처·교회명은 받지 않습니다. 결제가 끝나면 앱이 바로 열립니다.</p>' +
+          '<p class="pl-sheet-foot">이름·연락처·교회명은 받지 않습니다. 결제가 끝나면 앱이 바로 열립니다. 발급 전 취소 시 전액 환불 · 발급 후 7일 미사용 시 환불(약관 제9조) · 문의 <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a></p>' +
 
-          /* 맨 아래 ② 무료 나눔 코드 — 코드 한 칸, 정보 입력 없음 */
+          /* 맨 아래 — 무료 자료는 무료 나눔 한 곳에서만 받습니다 (2026-12-23 유료방·무료 나눔 분리) */
           '<div class="pl-free" id="freeBox">' +
-            '<p class="pl-sec-k">무료 나눔 코드가 있으신가요?</p>' +
-            '<div class="pl-inline">' +
-              '<input type="text" id="bsFreeCode" placeholder="GV-XXXX-XXXX" maxlength="24" autocapitalize="characters" spellcheck="false" aria-describedby="bsFreeMsg">' +
-              '<button class="btn btn-line btn-sm" type="button" id="bsFreeBtn">코드 확인</button>' +
-            '</div>' +
-            '<p class="pl-check-msg" id="bsFreeMsg" role="status" aria-live="polite"></p>' +
+            '<p class="pl-sec-k">무료 자료를 받으시나요?</p>' +
+            '<p class="pl-more-note">무료로 나눠 드리는 자료와 무료 나눔 코드는 스토어의 「무료 나눔」에서 받으실 수 있습니다.</p>' +
+            '<a class="btn btn-line btn-sm" href="index.html#free" style="justify-self:start">무료 나눔으로 가기 →</a>' +
           '</div>' +
           '</div>' +
         '</form>' +
@@ -239,7 +235,7 @@
         /* 2단계 — 고른 결제 방법의 안내만 보인다 */
         '<div class="pl-result" id="payStage" hidden>' +
           '<div class="pl-receipt">' +
-            '<div class="r"><span>주문번호</span><b id="rcNo"></b></div>' +
+            '<div class="r"><span>주문번호</span><span class="pl-rc-no"><b id="rcNo"></b><button class="cp" type="button" id="copyNo" aria-label="주문번호 복사">복사</button></span></div>' +
             '<div class="r"><span>상품</span><b id="rcProduct"></b></div>' +
             '<div class="r"><span>결제 금액</span><b id="rcAmount"></b></div>' +
             '<div class="r"><span>결제 방법</span><b id="rcPay"></b></div>' +
@@ -274,6 +270,7 @@
             '<button class="btn btn-line" type="button" data-close>닫기</button>' +
           '</div>' +
           '<p class="pl-get-msg" id="getMsg" role="status" aria-live="polite"></p>' +
+          '<p class="pl-sheet-foot">입금 확인이 늦거나 문의가 있으면 <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a> · 010-5328-3683 으로 연락 주세요. 주문번호를 알려 주시면 빨리 찾을 수 있습니다.</p>' +
           '<button class="pl-neworder" type="button" id="newOrderBtn">다른 결제 방법으로</button>' +
         '</div>' +
 
@@ -287,7 +284,8 @@
           '<div class="pl-sheet-actions">' +
             '<a class="btn btn-gold" id="goNow" href="#">지금 열기</a>' +
           '</div>' +
-          '<p class="pl-done-foot"><a id="goZip" href="#" download hidden>파일로 받기(오프라인·PC 설치용)</a></p>' +
+          '<p class="pl-done-foot"><a id="goZip" href="#" hidden>파일로 받기(오프라인·PC 설치용)</a></p>' +
+          '<p class="pl-get-msg" id="zipMsg" role="status" aria-live="polite"></p>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -323,11 +321,6 @@
   var discCodeBtn = document.getElementById('discCodeBtn');
   var discCodeMsg = document.getElementById('discCodeMsg');
 
-  /* 무료 나눔 코드 칸 */
-  var freeCode = document.getElementById('bsFreeCode');
-  var freeBtn = document.getElementById('bsFreeBtn');
-  var freeMsg = document.getElementById('bsFreeMsg');
-
   var lastFocus = null;
   var closeTimer = null;
   var busy = false;
@@ -336,7 +329,7 @@
   /* 할인 상태 — 확인된 것만 할인을 뺀다. 확인하지 않으면 정가. */
   var disc = { ai: false, yt: '', self: false, code: '', church: '' };
   /* 지금 보여 주는 주문 */
-  var CURRENT = { no: '', amount: 0, pay: 'bank', opened: false, qrText: '' };
+  var CURRENT = { no: '', amount: 0, pay: 'bank', opened: false, qrText: '', token: '', fileName: '' };
 
   /* ── 나이스페이(카드) 자리 — assets/js/pay-nicepay.js. 준비 전에는 늘 false → 「준비 중」 ── */
   var cardPayItem = document.getElementById('cardPayItem');
@@ -436,16 +429,52 @@
     return { amt: amt, ai: ai, self: self };
   }
 
+  /* 고른 구매 유형 (라디오) */
+  function selectedType() {
+    for (var i = 0; i < typeRadios.length; i++) if (typeRadios[i].checked) return typeRadios[i].value;
+    return '';
+  }
+  /* 할인 유형을 골랐는데 아직 확인 전이면 — 표시만 할인가, 결제는 막는다 (2026-12-23) */
+  function pendingDiscount() {
+    var t = selectedType();
+    if (t === 'ai' && !disc.ai) return { type: 'ai', label: 'AI 구독자 할인', amt: PRICE.ai, need: '유튜브 아이디 확인' };
+    if (t === 'self' && !disc.self) return { type: 'self', label: '미자립·개척 교회 할인', amt: PRICE.self, need: '할인 코드 확인' };
+    return null;
+  }
+
   function update() {
     var c = compute();
-    if (totalEl) totalEl.textContent = won(c.amt);
+    var pend = pendingDiscount();
+    if (totalEl) {
+      if (pend) totalEl.innerHTML = '<span class="pl-total-was">정가 ' + won(PRICE.base) + '</span><span class="pl-total-now">할인 확인 후 ' + won(pend.amt) + '</span>';
+      else totalEl.textContent = won(c.amt);
+    }
     if (totalNote) {
       var note = '';
-      if (c.ai && c.self) note = 'AI 목회 도구 구독자 할인과 미자립·개척 교회 할인을 함께 적용했습니다. 정가 ' + won(PRICE.base) + '.';
+      if (pend) {
+        note = pend.label + '을 고르셨습니다. ' + pend.need + '을 마치면 ' + won(pend.amt) + '으로 내려갑니다. 확인 전에는 결제하지 마세요(아직 입금하지 마세요).';
+      } else if (c.ai && c.self) note = 'AI 목회 도구 구독자 할인과 미자립·개척 교회 할인을 함께 적용했습니다. 정가 ' + won(PRICE.base) + '.';
       else if (c.ai) note = 'AI 목회 도구 구독자 할인 −' + won(PRICE.base - PRICE.ai) + ' 적용. 정가 ' + won(PRICE.base) + '.';
       else if (c.self) note = '미자립·개척 교회 할인 −' + won(PRICE.base - PRICE.self) + ' 적용' + (disc.church ? ' · ' + disc.church : '') + '. 정가 ' + won(PRICE.base) + '.';
       totalNote.textContent = note;
     }
+    /* 확인 전에는 구매하기를 잠근다 — 눌러도 주문이 만들어지지 않는다 */
+    if (buySubmit) {
+      buySubmit.classList.toggle('is-hold', !!pend);
+      buySubmit.setAttribute('aria-disabled', pend ? 'true' : 'false');
+    }
+    paintTypeChip(pend);
+  }
+
+  /* ① 구매 유형 요약 칩 (② 결제 방법 위) */
+  function paintTypeChip(pend) {
+    var t = selectedType();
+    var el = document.getElementById('typeChipTxt');
+    if (!el) return;
+    if (t === 'base') el.textContent = '정가 구매 · ' + won(PRICE.base);
+    else if (t === 'ai') el.textContent = 'AI 구독자 할인 · ' + (disc.ai ? won(PRICE.ai) : '확인 후 ' + won(PRICE.ai));
+    else if (t === 'self') el.textContent = '미자립·개척 교회 할인 · ' + (disc.self ? won(PRICE.self) : '확인 후 ' + won(PRICE.self));
+    else el.textContent = '';
   }
 
   /* ── 할인 받기 (접힘 → 눌렀을 때만 열린다) ── */
@@ -482,6 +511,7 @@
     if (discLead) discLead.textContent = t === 'ai'
       ? 'AI 목회 도구를 구독 중인 유튜브 아이디를 적고 「아이디 확인」을 눌러 주세요. 확인되면 아래 결제 금액이 할인가로 바뀝니다.'
       : '미자립·개척 교회 할인 코드를 적고 「코드 확인」을 눌러 주세요. 확인되면 아래 결제 금액이 할인가로 바뀝니다.';
+    paintTypeChip();
   }
 
   function resetChoice() {
@@ -506,6 +536,12 @@
   });
 
   if (rechooseBtn) rechooseBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (payStage && !payStage.hidden) return;
+    resetChoice();
+  });
+  var typeChipChange = document.getElementById('typeChipChange');
+  if (typeChipChange) typeChipChange.addEventListener('click', function (e) {
     e.preventDefault();
     if (payStage && !payStage.hidden) return;
     resetChoice();
@@ -652,6 +688,11 @@
     e.preventDefault();
     if (busy) return;
     sayBuy('');
+    var pendD = pendingDiscount();
+    if (pendD) {
+      sayBuy(pendD.label + '을 고르셨는데 아직 ' + pendD.need + '을 마치지 않았습니다. 아직 입금하지 마세요. 아래에서 ' + pendD.need + '을 마치시거나, 할인 없이 사시려면 「구매 유형 다시 고르기」로 정가를 골라 주세요.');
+      return;
+    }
     var paySel = sheet.querySelector('input[name="pay"]:checked');
     var payVal = paySel ? paySel.value : 'bank';
     if (payVal === 'card') {
@@ -691,6 +732,8 @@
         CURRENT.pay = payVal;
         CURRENT.opened = false;
         CURRENT.qrText = '';
+        CURRENT.token = '';
+        CURRENT.fileName = '';
         writeSaved({
           no: CURRENT.no, product: NAME, key: KEY, zip: ZIP, amount: CURRENT.amount,
           pay: payVal, at: Date.now(), delivery: delivery, hostingTerm: hostingTerm
@@ -776,7 +819,7 @@
   function restoreSaved() {
     var saved = readSaved();
     if (!saved || !saved.no || saved.product !== NAME) return false;
-    if (!saved.at || (Date.now() - saved.at) > 24 * 60 * 60 * 1000) return false;
+    if (!saved.at || (Date.now() - saved.at) > 30 * 24 * 60 * 60 * 1000) return false;   /* 2026-12-23 — 24시간 → 30일 */
     var amount = Number(saved.amount) || 0;
     if (!amount) return false;
     pendingSaved = saved;
@@ -805,7 +848,7 @@
     pendingSaved = null;
     var pbar = document.getElementById('bsPending');
     if (pbar) { pbar.hidden = true; pbar.style.display = 'none'; }
-    CURRENT = { no: '', amount: 0, pay: 'bank', opened: false, qrText: '' };
+    CURRENT = { no: '', amount: 0, pay: 'bank', opened: false, qrText: '', token: '', fileName: '' };
     if (payStage) payStage.hidden = true;
     if (doneStage) doneStage.hidden = true;
     if (form) form.hidden = false;
@@ -852,13 +895,28 @@
       var g2 = document.getElementById('goNow');
       if (g2) g2.hidden = true;
     }
+    /* 2026-12-23 — 유료 파일은 공개 경로에 없다. 입금 확인 때 받은 1회용 토큰으로만 내려받는다. */
     var zipLink = document.getElementById('goZip');
+    var zipMsg = document.getElementById('zipMsg');
+    if (zipMsg) { zipMsg.textContent = ''; zipMsg.className = 'pl-get-msg'; }
     if (zipLink) {
-      var z = (opts.zip != null) ? opts.zip : (ZIP ? 'download/files/' + ZIP : '');
-      if (z) {
+      if (opts.zip) {                                  /* 무료 나눔 자료 등 공개 파일 (있으면) */
         zipLink.hidden = false;
-        zipLink.href = z;
-        zipLink.setAttribute('download', (opts.zipName || ZIP || ''));
+        zipLink.href = opts.zip;
+        zipLink.setAttribute('download', (opts.zipName || String(opts.zip).split('/').pop() || ''));
+        zipLink.dataset.mode = 'href';
+      } else if (CURRENT.token) {
+        zipLink.hidden = false;
+        zipLink.href = '#';
+        zipLink.removeAttribute('download');
+        zipLink.dataset.mode = 'token';
+        zipLink.textContent = '파일로 받기(오프라인·PC 설치용)';
+      } else if (CURRENT.no) {
+        zipLink.hidden = false;
+        zipLink.href = 'download/?order=' + encodeURIComponent(CURRENT.no);
+        zipLink.removeAttribute('download');
+        zipLink.dataset.mode = 'href';
+        zipLink.textContent = '유료방에서 파일 받기(주문번호)';
       } else {
         zipLink.hidden = true;
       }
@@ -884,6 +942,8 @@
       getBtn.disabled = false;
       if (res && res.ok && res.open && (!res.key || res.key === KEY)) {
         CURRENT.opened = true;
+        CURRENT.token = res.token || '';
+        CURRENT.fileName = res.fileName || '';
         showDone();
         return;
       }
@@ -897,85 +957,62 @@
     });
   });
 
-  /* ── ⑤ 무료 나눔 코드 — 코드 한 칸. 맞으면 곧바로 완료 화면으로 간다 ── */
-  function subscribed() { try { return localStorage.getItem(SUBS_KEY) === '1'; } catch (e) { return false; } }
-
-  function freeSay(text, kind) {
-    if (!freeMsg) return;
-    freeMsg.textContent = text || '';
-    freeMsg.classList.remove('is-ok', 'is-none');
-    if (kind === 'ok') freeMsg.classList.add('is-ok');
-    if (kind === 'none') freeMsg.classList.add('is-none');
+  /* ── ⑤ 유료 파일 받기 — 입금 확인 때 받은 1회용 토큰으로만 (2026-12-23) ── */
+  function base64ToBlob(b64, mime) {
+    var bin = atob(b64);
+    var len = bin.length;
+    var bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: mime || 'application/zip' });
+  }
+  function saveZipBlob(res) {
+    var blob = base64ToBlob(res.base64, res.mime || 'application/zip');
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = res.fileName || CURRENT.fileName || '목회스토어-상품.zip';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
   }
 
-  /* 무료 나눔 조건(유튜브 구독·좋아요) — 아직 확인 전이면 이 창에서 한 번 묻는다 */
-  function freeGate(onPass) {
-    if (subscribed()) { onPass(); return; }
-    var wrap = document.createElement('div');
-    wrap.id = 'sheetGate';
-    wrap.setAttribute('role', 'dialog');
-    wrap.setAttribute('aria-modal', 'true');
-    wrap.setAttribute('aria-label', '무료 나눔 조건');
-    wrap.style.cssText = 'position:fixed;inset:0;z-index:410;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,7,4,.62);backdrop-filter:blur(3px)';
-    wrap.innerHTML =
-      '<div style="width:100%;max-width:430px;background:#16130D;border:1px solid rgba(201,169,109,.45);border-radius:18px;padding:24px 22px;box-shadow:0 40px 90px -40px #000">' +
-        '<p style="font-size:11.5px;letter-spacing:.18em;color:#C9A96D;margin:0 0 8px">무료 나눔 조건</p>' +
-        '<h3 style="font-family:var(--serif,serif);font-size:20px;color:#FBF5E6;margin:0 0 10px">AI 목회 도구 채널 구독</h3>' +
-        '<p style="font-size:13.5px;line-height:1.7;color:rgba(239,231,214,.78);margin:0 0 6px">무료 자료는 <b style="color:#F1DFBB">AI 목회 도구</b> 유튜브 채널을 구독하신 목회자·교회에 나눕니다.</p>' +
-        '<p style="font-size:13.5px;line-height:1.7;color:rgba(239,231,214,.78);margin:0 0 18px">아래 단추로 채널을 여시고 <b style="color:#F1DFBB">구독</b>과 <b style="color:#F1DFBB">좋아요</b>를 누르신 뒤, <b style="color:#F1DFBB">구독·좋아요 했습니다</b>를 눌러 주세요.</p>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">' +
-          '<button type="button" data-gclose style="padding:11px 16px;border-radius:10px;border:1px solid rgba(239,231,214,.22);background:transparent;color:rgba(239,231,214,.75);font-size:13px;cursor:pointer">닫기</button>' +
-          '<a href="' + CHANNEL + '" target="_blank" rel="noopener" style="padding:11px 16px;border-radius:10px;border:1px solid rgba(201,169,109,.6);background:transparent;color:#E8D3A6;font-size:13px;text-decoration:none">채널 열기</a>' +
-          '<button type="button" data-gpass style="padding:11px 18px;border-radius:10px;border:0;background:linear-gradient(180deg,#E3C88C,#C9A96D);color:#241C0C;font-size:13.5px;font-weight:700;cursor:pointer">구독·좋아요 했습니다</button>' +
-        '</div>' +
-      '</div>';
-    function close() { wrap.remove(); }
-    wrap.addEventListener('click', function (ev) { if (ev.target === wrap || ev.target.closest('[data-gclose]')) close(); });
-    wrap.querySelector('[data-gpass]').addEventListener('click', function () {
-      try { localStorage.setItem(SUBS_KEY, '1'); } catch (e) {}
-      close(); onPass();
-    });
-    document.body.appendChild(wrap);
-  }
-
-  function checkFree() {
-    var code = (freeCode && freeCode.value || '').trim().toUpperCase();
-    if (!code) { freeSay('코드를 넣어 주세요.', 'none'); try { freeCode.focus(); } catch (e) {} return; }
-    if (!ENDPOINT) { freeSay('지금은 코드 확인이 열려 있지 않습니다. 받으신 코드를 pjy53283683@gmail.com 으로 보내 주시면 확인해 드립니다.', 'none'); return; }
-    freeBtn.disabled = true; freeBtn.textContent = '확인 중…';
-    freeSay('코드를 확인하고 있습니다…', '');
+  var goZip = document.getElementById('goZip');
+  if (goZip) goZip.addEventListener('click', function (e) {
+    var mode = goZip.dataset.mode || '';
+    if (mode !== 'token') return;                     /* href 모드(무료·유료방 이동)는 그대로 간다 */
+    e.preventDefault();
+    if (!CURRENT.token) return;
+    var zipMsg = document.getElementById('zipMsg');
+    if (zipMsg) { zipMsg.className = 'pl-get-msg'; zipMsg.textContent = '파일을 받고 있습니다… 잠시만 기다려 주세요.'; }
+    if (goZip.dataset.busy === '1') return;
+    goZip.dataset.busy = '1';
     fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'freeRedeem', code: code })
+      body: JSON.stringify({ action: 'downloadFile', token: CURRENT.token })
     }).then(function (r) { return r.json(); }).then(function (res) {
-      freeBtn.disabled = false; freeBtn.textContent = '코드 확인';
-      if (res && res.valid) {
-        var title = res.title || '무료 자료';
-        var href = res.href || FREE_URL[title] || '';
-        freeSay('코드가 확인되었습니다 · ' + title, 'ok');
-        freeGate(function () {
-          showDone({
-            title: '코드가 확인되었습니다',
-            name: title,
-            url: href,
-            zip: res.file || '',
-            zipName: res.file ? String(res.file).split('/').pop() : ''
-          });
-        });
+      goZip.dataset.busy = '';
+      if (res && res.ok && res.base64) {
+        saveZipBlob(res);
+        CURRENT.token = '';                            /* 1회용 — 이미 쓴 토큰 */
+        goZip.textContent = '파일로 받았습니다 ✓ (다시 받으시려면 주문번호로 입금 확인)';
+        if (zipMsg) { zipMsg.className = 'pl-get-msg is-ok'; zipMsg.textContent = res.fileName + ' 을(를) 내려받았습니다.'; }
       } else {
-        freeSay((res && res.message) || '코드를 확인하지 못했습니다. 코드를 다시 확인해 주세요.', 'none');
+        goZip.textContent = '유료방에서 다시 받기(주문번호)';
+        goZip.dataset.mode = 'href';
+        goZip.href = 'download/?order=' + encodeURIComponent(CURRENT.no || '');
+        if (zipMsg) { zipMsg.className = 'pl-get-msg is-bad'; zipMsg.textContent = (res && res.message) || '파일을 받지 못했습니다. 유료방에서 주문번호를 다시 넣어 주세요.'; }
       }
     }).catch(function () {
-      freeBtn.disabled = false; freeBtn.textContent = '코드 확인';
-      freeSay('지금은 확인하지 못했습니다. 잠시 뒤 다시 눌러 주세요.', 'none');
+      goZip.dataset.busy = '';
+      if (zipMsg) { zipMsg.className = 'pl-get-msg is-bad'; zipMsg.textContent = '지금은 파일을 받지 못했습니다. 잠시 뒤 유료방에서 주문번호를 다시 넣어 주세요.'; }
     });
-  }
-  if (freeBtn) freeBtn.addEventListener('click', checkFree);
-  if (freeCode) {
-    freeCode.addEventListener('input', function () { freeSay('', ''); });
-    freeCode.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); checkFree(); } });
-  }
+  });
+
+  /* 주문번호 복사 (2단계 안내 화면) */
+  var copyNoBtn = document.getElementById('copyNo');
+  if (copyNoBtn) copyNoBtn.addEventListener('click', function () { copyText(CURRENT.no || '', copyNoBtn); });
 
   /* ── 계좌 복사 (이 창 안에서만) ── */
   sheet.addEventListener('click', function (e) {

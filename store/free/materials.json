@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-23",
   "intro": "목사님이 교회들을 위해 무료로 나눕니다. 코드를 받으신 자료는 아래 칸에서 여실 수 있습니다.",
   "items": [
     {
@@ -68,24 +68,6 @@
       "size": "설치 없음",
       "date": "2026-12-04",
       "cta": "열어 보기",
-      "requireSubscribe": true
-    },
-    {
-      "id": "cardnews-template",
-      "title": "카드뉴스 템플릿",
-      "desc": "준비 중 — 곧 올라갑니다.",
-      "placeholder": true,
-      "format": "—",
-      "size": "—",
-      "requireSubscribe": true
-    },
-    {
-      "id": "sermon-sheet",
-      "title": "설교 노트 양식",
-      "desc": "준비 중 — 곧 올라갑니다.",
-      "placeholder": true,
-      "format": "—",
-      "size": "—",
       "requireSubscribe": true
     }
   ]

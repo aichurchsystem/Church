@@ -3,15 +3,14 @@
    머리글의 십자가(엠블럼)를 1.5초 안에 세 번 누르면 관리자 패널이 열립니다.
    공개 메뉴에는 관리자 링크를 두지 않습니다. 화면에 안내 문구도 쓰지 않습니다.
 
-   · 비밀번호는 하나 — Church (2026-12-07 목사님 확정)
-   · 서버 키(Apps Script 관리자 키 32자리)는 공개 코드에 넣지 않습니다.
-     처음 한 번 목사님이 직접 넣으면 그 기기(localStorage mj_adm_key)에만 남습니다.
+   · 관리자 비밀번호는 하나(마스터키, 2026-12-07 확정 · 2026-12-22 대소문자 무시).
+     2026-12-23 부터는 공개 JS 에 비밀번호를 두지 않고, 서버(adminLogin)가 확인해
+     12시간짜리 세션 토큰을 줍니다(localStorage mj_adm_session).
+   · 32자리 서버 키(Apps Script 관리자 키)는 이제 선택입니다. 이 기기에 있으면 함께 씁니다.
    ──────────────────────────────────────────────────────────────── */
 (function () {
   'use strict';
 
-  var PW = 'Church0515';   /* 2026-12-07 확정 — 마스터키: 대소문자·공백 무시(2026-12-22) */
-  var INITIAL_PW = '0000'; /* 2026-12-22 초기 비밀번호 */
   var KEY_STORE = 'mj_adm_key';
   var TAP_MS = 1500;
 
@@ -100,9 +99,10 @@
 
   function paintKey() {
     var k = readKey();
-    keyState.textContent = k ? '이 기기에 기억됨' : '아직 없음 — 한 번 넣어 주세요';
-    keyForm.hidden = !!k;
-    if (!k) keyInput.value = '';
+    var ses = (window.MJAdmin && window.MJAdmin.session) ? window.MJAdmin.session() : '';
+    keyState.textContent = k ? '이 기기에 기억됨' : (ses ? '관리자 세션으로 열림 (12시간)' : '아직 없음');
+    keyForm.hidden = !!(k || ses);
+    if (!k && !ses) keyInput.value = '';
   }
 
   function openGate() {
@@ -127,19 +127,28 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var entered = pw.value.trim();
-    if (entered.toLowerCase() === PW.toLowerCase() || entered === INITIAL_PW) {
+    function bad() {
+      err.hidden = false;
+      card.classList.add('is-shake');
+      clearTimeout(shakeTimer);
+      clearTimeout(errTimer);
+      shakeTimer = setTimeout(function () { card.classList.remove('is-shake'); }, 520);
+      errTimer = setTimeout(function () { err.hidden = true; }, 3000);
+    }
+    if (!entered) { bad(); return; }
+    if (!window.MJAdmin) { bad(); return; }
+    var submitBtn = form.querySelector('.ag-submit');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '확인 중…'; }
+    window.MJAdmin.login(entered).then(function () {
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '열기'; }
       form.hidden = true;
       panel.hidden = false;
       paintKey();
       if (!readKey()) setTimeout(function () { try { keyInput.focus(); } catch (e) {} }, 60);
-      return;
-    }
-    err.hidden = false;
-    card.classList.add('is-shake');
-    clearTimeout(shakeTimer);
-    clearTimeout(errTimer);
-    shakeTimer = setTimeout(function () { card.classList.remove('is-shake'); }, 520);
-    errTimer = setTimeout(function () { err.hidden = true; }, 3000);
+    }).catch(function () {
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '열기'; }
+      bad();
+    });
   });
 
   back.addEventListener('click', function (e) {

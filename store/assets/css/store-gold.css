@@ -112,7 +112,7 @@ body {
 /* ── 헤더 ───────────────────────────────────────────────── */
 .site-head { background: var(--t-head-bg); border-bottom: 1px solid var(--t-head-border); }
 .brand { color: var(--t-head-text); }
-.brand .seal { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5), 0 4px 12px -6px rgba(0, 0, 0, .55); }
+.brand .seal { box-shadow: 0 4px 12px -6px rgba(0, 0, 0, .55); }
 .brand-sub { color: var(--t-head-sub); }
 .nav a { color: var(--t-head-link); }
 .nav a:hover { color: var(--t-head-text); background: var(--t-head-hover); }

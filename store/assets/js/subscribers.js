@@ -8,9 +8,6 @@
 
   var KEY_STORE = 'mj_adm_key';
   var API_STORE = 'mj_api';
-  var ADMIN_PW = 'Church0515';   /* 마스터키 — 대소문자·공백 무시(2026-12-22) */
-  var INITIAL_PW = '0000';      /* 2026-12-22 초기 비밀번호 */
-  function pwOk(v) { var t = String(v == null ? '' : v).trim(); return t.toLowerCase() === ADMIN_PW.toLowerCase() || t === INITIAL_PW; }
 
   var $ = function (s) { return document.querySelector(s); };
   function esc(s) {
@@ -22,7 +19,7 @@
   function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
 
   var endpoint = (window.MJ_STORE && window.MJ_STORE.verifyEndpoint) || read(API_STORE) || '';
-  var key = read(KEY_STORE) || '';
+  var key = (window.MJAdmin ? window.MJAdmin.key() : '') || read(KEY_STORE) || '';
   var ROWS = [];
   var q = '';
 
@@ -37,7 +34,7 @@
 
   function api(payload) {
     if (!endpoint) return Promise.reject({ code: 'no_endpoint', message: '웹앱 주소가 아직 연결되지 않았습니다.' });
-    payload.key = key;
+    payload.key = key || (window.MJAdmin ? window.MJAdmin.key() : '');
     return fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -60,18 +57,25 @@
     if (listCard) listCard.hidden = true;
   }
 
+  /* 2026-12-23 — 비밀번호는 서버가 확인합니다(adminLogin). 32자리 서버 키는 이제 선택입니다. */
   var gateBtn = $('#gateBtn');
   if (gateBtn) gateBtn.addEventListener('click', function () {
     var pw = ($('#pwInput') || {}).value || '';
     var typed = (($('#keyInput') || {}).value || '').trim();
-    if (!pwOk(pw)) { say('비밀번호가 맞지 않습니다.'); return; }
-    var k = typed || key;
-    if (!k) { say('서버 키를 넣어 주세요.'); return; }
-    key = k;
-    store(KEY_STORE, key);
-    if ($('#keyInput')) $('#keyInput').value = '';
-    if ($('#pwInput')) $('#pwInput').value = '';
-    openPanel();
+    if (!pw.trim()) { say('비밀번호를 넣어 주세요.'); return; }
+    if (!window.MJAdmin) { say('관리자 입구를 불러오지 못했습니다. 페이지를 새로 열어 주세요.'); return; }
+    gateBtn.disabled = true;
+    window.MJAdmin.login(pw, endpoint).then(function () {
+      gateBtn.disabled = false;
+      if (typed) { key = typed; store(KEY_STORE, key); }
+      else { key = window.MJAdmin.key() || key; }
+      if ($('#keyInput')) $('#keyInput').value = '';
+      if ($('#pwInput')) $('#pwInput').value = '';
+      openPanel();
+    }).catch(function (res) {
+      gateBtn.disabled = false;
+      say((res && res.message) || '비밀번호가 맞지 않습니다.');
+    });
   });
   ['pwInput', 'keyInput'].forEach(function (id) {
     var el = $('#' + id);
