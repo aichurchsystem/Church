@@ -23,7 +23,7 @@ from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STORE = os.path.abspath(os.path.join(HERE, '..'))
-EXEC = 'https://script.google.com/macros/s/AKfycbwwDuv6FR03uWF9qBEfRSUnidnydrZHoNF0lobUxXw4JIfObZLTBjwfjWq08um0nApBQ/exec'
+EXEC = 'https://script.google.com/macros/s/AKfycbwwDuv6FR03aUWF9qBEfRSUnidnydrZHoNF0lobUxXw4JIfObZLTBjwfjWq08um0nApBQ/exec'
 LIVE_BASE = 'https://aichurchsystem.github.io/Church/store/'
 PAID_ZIPS = ['경품-추첨기.zip', '교회-인명부.zip', '노회-인명부.zip', '모자이크-플레이어.zip', '설교-노트.zip', '성경-1년-1독.zip', '성경-골든벨.zip']
 
@@ -142,11 +142,29 @@ def check_static(args):
     ok('sw.js VERSION 있음', bool(re.search(r"VERSION\s*=\s*'store-v", sw)))
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def live_post(payload, timeout=150):
+    """Apps Script 웹앱 POST — 302 Location 을 GET 으로 다시 불러 결과를 받습니다."""
     data = json.dumps(payload, ensure_ascii=False).encode('utf-8')
     r = urllib.request.Request(EXEC, data=data, headers={'Content-Type': 'text/plain;charset=utf-8'})
-    with urllib.request.urlopen(r, timeout=timeout) as resp:
-        return json.loads(resp.read().decode('utf-8'))
+    try:
+        urllib.request.build_opener(_NoRedirect).open(r, timeout=timeout)
+        return {}
+    except urllib.error.HTTPError as e:
+        loc = e.headers.get('Location')
+    if not loc:
+        return {}
+    for _ in range(3):
+        try:
+            with urllib.request.urlopen(loc, timeout=timeout) as resp:
+                return json.loads(resp.read().decode('utf-8'))
+        except Exception:
+            continue
+    return {}
 
 
 def http_code(url):
