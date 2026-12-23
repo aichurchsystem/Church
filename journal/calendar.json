@@ -2,12 +2,12 @@
 "app": "박재용 목사 목회 일지",
 "source": "google-calendar",
 "calendar": "pjy53283683@gmail.com",
-"generated": "2026-12-23T08:04:19+09:00",
+"generated": "2026-12-24T08:04:27+09:00",
 "range": {
-"from": "2026-11-08",
-"to": "2027-09-19"
+"from": "2026-11-09",
+"to": "2027-09-20"
 },
-"count": 995,
+"count": 997,
 "events": [
 {
 "uid": "i5le3mvcad74482ggjvgtcs78o",
@@ -9956,6 +9956,26 @@
 "summary": "운동(피트니스)",
 "location": "",
 "desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270918T203000Z",
+"start": "2027-09-19T05:30:00",
+"end": "2027-09-19T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270918T220000Z",
+"start": "2027-09-19T07:00:00",
+"end": "2027-09-19T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
 "allDay": false,
 "color": ""
 }
