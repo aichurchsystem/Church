@@ -71,9 +71,9 @@
       s.async = true;
       s.onload = function () {
         if (window.AUTHNICE) resolve();
-        else reject(new Error('나이스페이 결제창 스크립트가 준비되지 않았습니다.'));
+        else reject(new Error('결제창 스크립트가 준비되지 않았습니다.'));
       };
-      s.onerror = function () { reject(new Error('나이스페이 결제창 스크립트를 불러오지 못했습니다.')); };
+      s.onerror = function () { reject(new Error('결제창 스크립트를 불러오지 못했습니다.')); };
       document.head.appendChild(s);
     });
     return sdkLoading;
@@ -84,7 +84,7 @@
     if (!isReady()) {
       return Promise.resolve({
         ok: false, code: 'not_ready',
-        message: '나이스페이 신용카드·QR 결제는 가맹 심사가 끝난 뒤에 열립니다. 지금은 계좌이체(무통장)로 진행해 주세요.'
+        message: '카드·카카오페이 결제는 아직 연동 준비 중입니다. 지금은 계좌이체(무통장)로 진행해 주세요.'
       });
     }
     order = order || {};

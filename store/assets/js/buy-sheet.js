@@ -254,7 +254,7 @@
             '<label class="pl-pay-item is-dim is-off" aria-disabled="true" id="cardPayItem">' +
               '<input type="radio" name="pay" value="card" disabled>' +
               '<span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.8" y="5.5" width="18.4" height="13" rx="2.6" stroke="currentColor" stroke-width="1.7"/><path d="M2.8 10h18.4M6.5 14.6h3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>' +
-              '<span class="tx"><b>카드 결제</b><span id="cardPayNote">나이스페이 가맹 심사 뒤 열립니다</span></span>' +
+              '<span class="tx"><b>카드 결제</b><span id="cardPayNote">카드·카카오페이 결제는 연동 준비 중입니다</span></span>' +
               '<span class="st st--soon" id="cardPaySt">준비 중</span>' +
             '</label>' +
           '</div>' +
@@ -313,7 +313,7 @@
             '<button class="btn btn-line" type="button" data-close>닫기</button>' +
           '</div>' +
           '<p class="pl-get-msg" id="getMsg" role="status" aria-live="polite"></p>' +
-          '<p class="pl-sheet-foot">입금 확인이 늦거나 문의가 있으면 <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a> · 010-5328-3683 으로 연락 주세요. 주문번호를 알려 주시면 빨리 찾을 수 있습니다.</p>' +
+          '<p class="pl-sheet-foot">입금 확인이 늦거나 문의가 있으면 <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a> · 02-429-1318 로 연락 주세요. 주문번호를 알려 주시면 빨리 찾을 수 있습니다.</p>' +
           '<button class="pl-neworder" type="button" id="newOrderBtn">다른 결제 방법으로</button>' +
         '</div>' +
 
@@ -391,7 +391,7 @@
     cardPayItem.classList.toggle('is-off', !ready);
     cardPayItem.classList.toggle('is-dim', !ready);
     cardPayItem.setAttribute('aria-disabled', ready ? 'false' : 'true');
-    if (cardPayNote) cardPayNote.textContent = ready ? '나이스페이 결제창으로 카드·QR 결제' : '나이스페이 가맹 심사 뒤 열립니다';
+    if (cardPayNote) cardPayNote.textContent = ready ? '카드·카카오페이 결제창으로 결제' : '카드·카카오페이 결제는 연동 준비 중입니다';
     if (cardPaySt) {
       cardPaySt.textContent = ready ? '열림' : '준비 중';
       cardPaySt.className = 'st ' + (ready ? 'st--ok' : 'st--soon');
@@ -844,7 +844,7 @@
     }
     var paySel = sheet.querySelector('input[name="pay"]:checked');
     var payVal = paySel ? paySel.value : 'bank';
-    if (payVal === 'card') { sayBuy('나이스페이 카드 결제는 가맹 심사가 끝난 뒤에 열립니다. 지금은 무통장 입금이나 QR 결제로 진행해 주세요.'); return; }
+    if (payVal === 'card') { sayBuy('카드·카카오페이 결제는 아직 준비 중입니다. 지금은 무통장 입금이나 QR 결제로 진행해 주세요.'); return; }
     if (!ENDPOINT) { sayBuy('지금은 주문 연결이 닿지 않습니다. 잠시 뒤 다시 해 주세요.'); return; }
 
     var payload = {
@@ -902,7 +902,7 @@
     var paySel = sheet.querySelector('input[name="pay"]:checked');
     var payVal = paySel ? paySel.value : 'bank';
     if (payVal === 'card') {
-      sayBuy('나이스페이 카드 결제는 가맹 심사가 끝난 뒤에 열립니다. 지금은 무통장 입금이나 QR 결제로 진행해 주세요.');
+      sayBuy('카드·카카오페이 결제는 아직 준비 중입니다. 지금은 무통장 입금이나 QR 결제로 진행해 주세요.');
       return;
     }
     if (!ENDPOINT) { sayBuy('지금은 주문 연결이 닿지 않습니다. 잠시 뒤 다시 해 주세요.'); return; }

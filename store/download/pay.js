@@ -85,8 +85,8 @@
     var rows = [
       ['mode', '결제 모드', MODE === 'off' ? '닫힘(off)' : MODE === 'mock' ? '모의(mock)' : MODE],
       ['apiBase', '승인 서버 주소', API || '비어 있음'],
-      ['returnUrl', '나이스페이가 돌려보낼 곳', String(cfg.returnUrl || '').trim() || '비어 있음'],
-      ['clientId', '나이스페이 클라이언트 키', String(cfg.clientId || '').trim() || '서버가 내려줌']
+      ['returnUrl', '결제 결과를 돌려받을 곳', String(cfg.returnUrl || '').trim() || '비어 있음'],
+      ['clientId', '결제 연동 클라이언트 키', String(cfg.clientId || '').trim() || '서버가 내려줌']
     ];
     statusEl.innerHTML = rows.map(function (r) {
       var ok = r[2] !== '비어 있음';
@@ -118,12 +118,12 @@
       payment_failed: '카드 결제가 되지 않았습니다. 다른 카드로 다시 시도해 주세요.',
       bad_signature: '결제 응답의 위변조 검증에 실패해 결제를 살리지 않았습니다. 승인되지 않았습니다.',
       missing_signature: '결제 응답에 서명이 없어 승인하지 않았습니다.',
-      not_configured: '나이스페이 키가 아직 서버에 없습니다(가맹 승인 뒤에 켜집니다).',
+      not_configured: '결제 연동 키가 아직 서버에 없습니다(결제 연동이 끝난 뒤에 켜집니다).',
       token_not_configured: '내려받기 토큰 키가 서버에 없습니다.',
       order_not_found: '주문을 찾지 못했습니다. 처음부터 다시 시도해 주세요.',
       order_closed: '이미 취소·환불된 주문입니다.',
-      approve_failed: '나이스페이 승인에 실패했습니다. 잠시 뒤 다시 시도해 주세요.',
-      approve_unreachable: '나이스페이 승인 서버에 연결하지 못했습니다.',
+      approve_failed: '결제 승인에 실패했습니다. 잠시 뒤 다시 시도해 주세요.',
+      approve_unreachable: '결제 승인 서버에 연결하지 못했습니다.',
       product_not_found: '판매하지 않는 상품입니다.',
       product_disabled: '지금은 판매하지 않는 상품입니다.'
     };
@@ -192,7 +192,7 @@
         productName: nameOfProduct(qs.get('product')),
         amount: Number(qs.get('amount') || 0),
         expiresInSec: Number(qs.get('expires') || 600)
-      }, '결제 영수증은 카드사·나이스페이 기준으로 발급됩니다.');
+      }, '결제 영수증은 카드사·결제대행사 기준으로 발급됩니다.');
       setBadge('결제 완료', 'ok');
     } else {
       showFail({ reason: qs.get('reason'), resultMsg: qs.get('message'), orderId: qs.get('orderId') });
@@ -229,9 +229,9 @@
       s.async = true;
       s.onload = function () {
         if (window.AUTHNICE) resolve();
-        else reject(new Error('나이스페이 결제창 스크립트가 준비되지 않았습니다.'));
+        else reject(new Error('결제창 스크립트가 준비되지 않았습니다.'));
       };
-      s.onerror = function () { reject(new Error('나이스페이 결제창 스크립트를 불러오지 못했습니다.')); };
+      s.onerror = function () { reject(new Error('결제창 스크립트를 불러오지 못했습니다.')); };
       document.head.appendChild(s);
     });
     return sdkLoading;
@@ -259,7 +259,7 @@
       var d = r.data || {};
       if (!d.ok) {
         state.busy = false;
-        payBtn.textContent = '나이스페이 결제창 열기';
+        payBtn.textContent = '결제창 열기';
         gate();
         say(esc(reasonText(d)), 'bad');
         return;
@@ -270,7 +270,7 @@
 
       if (d.mock) {
         state.busy = false;
-        payBtn.textContent = '나이스페이 결제창 열기';
+        payBtn.textContent = '결제창 열기';
         gate();
         if (mockBox) mockBox.hidden = false;
         setBadge('모의 결제', '');
@@ -281,12 +281,12 @@
       var v1 = d.nicepay && d.nicepay.v1;
       if (!v1) {
         state.busy = false;
-        payBtn.textContent = '나이스페이 결제창 열기';
+        payBtn.textContent = '결제창 열기';
         gate();
         var legacy = d.nicepay && d.nicepay.legacy;
         say(legacy
-          ? '나이스페이 키가 <b>예전 결제창 방식(MerchantKey)</b>으로 발급되었습니다. 이 방식은 결제창 전송 form 을 따로 붙여야 해서 아직 열지 않았습니다 (pg-config.js 주석 참고).'
-          : '나이스페이 클라이언트 키가 서버에 아직 없습니다. 가맹 승인 뒤 <code>NICEPAY_CLIENT_ID</code> 를 넣으면 결제창이 열립니다.', 'bad');
+          ? '결제 연동 키가 <b>예전 방식(MerchantKey)</b>으로 발급되었습니다. 이 방식은 결제창 전송 form 을 따로 붙여야 해서 아직 열지 않았습니다 (pg-config.js 주석 참고).'
+          : '결제 연동 키가 서버에 아직 없습니다. 결제 연동이 끝나면 결제창이 열립니다.', 'bad');
         return;
       }
 
@@ -308,7 +308,7 @@
         /* 나이스페이 JS SDK v1 — 실패는 fnError 로 옵니다 */
         params.fnError = function (res) {
           state.busy = false;
-          payBtn.textContent = '나이스페이 결제창 열기';
+          payBtn.textContent = '결제창 열기';
           gate();
           say('결제창을 열지 못했습니다: ' + esc((res && (res.msg || res.errorMsg)) || '알 수 없는 오류') +
             (res && res.errorMsg ? ' <span style="opacity:.75">(' + esc(res.errorMsg) + ')</span>' : ''), 'bad');
@@ -317,17 +317,17 @@
         window.AUTHNICE.requestPay(params);
         /* 결제창이 열리면 단추를 원래대로 돌려 둡니다 (창을 닫으면 이 화면으로 돌아옵니다) */
         state.busy = false;
-        payBtn.textContent = '나이스페이 결제창 열기';
+        payBtn.textContent = '결제창 열기';
         gate();
       }).catch(function (err) {
         state.busy = false;
-        payBtn.textContent = '나이스페이 결제창 열기';
+        payBtn.textContent = '결제창 열기';
         gate();
         say(esc(err && err.message ? err.message : '결제창을 열지 못했습니다.'), 'bad');
       });
     }).catch(function () {
       state.busy = false;
-      payBtn.textContent = '나이스페이 결제창 열기';
+      payBtn.textContent = '결제창 열기';
       gate();
       say('승인 서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 'bad');
     });
@@ -376,7 +376,7 @@
       state.ready = false;
       gate();
       setBadge('연결 준비 중', '');
-      say('지금은 카드 결제가 닫혀 있습니다 (나이스페이 가맹 심사 중). 그동안은 <a href="../order.html" style="color:var(--t-accent-link)">주문서</a>로 무통장 입금하시면 확인 뒤 라이선스 코드를 보내 드립니다.', '');
+      say('지금은 카드 결제가 준비 중입니다. 그동안은 <a href="../order.html" style="color:var(--t-accent-link)">주문서</a>로 무통장 입금하시면 확인 뒤 라이선스 코드를 보내 드립니다.', '');
       return;
     }
 
@@ -388,10 +388,10 @@
         say('승인 서버가 <b>모의 모드</b>입니다 — 흐름만 확인할 수 있고 실제 결제는 되지 않습니다.', '');
       } else if (h && h.configured && h.configured.clientId && h.configured.returnUrl) {
         setBadge('결제창 열 수 있음', 'ok');
-        say('나이스페이 결제창을 열 준비가 되었습니다. 약관에 동의하고 결제 단추를 눌러 주세요.', '');
+        say('결제창을 열 준비가 되었습니다. 약관에 동의하고 결제 단추를 눌러 주세요.', '');
       } else {
         setBadge('키 대기 중', '');
-        say('승인 서버는 연결되었지만 나이스페이 키가 아직 없습니다. 가맹 승인 뒤 서버에 키를 넣으면 결제창이 열립니다.', '');
+        say('승인 서버는 연결되었지만 결제 연동 키가 아직 없습니다. 결제 연동이 끝나면 결제창이 열립니다.', '');
       }
       state.ready = true;
       gate();
