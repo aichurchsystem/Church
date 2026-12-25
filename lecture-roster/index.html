@@ -1076,11 +1076,28 @@
     state = buildState(records, cached, error);
   }
 
+  function showLock(lead) {
+    document.getElementById('app').hidden = true;
+    document.getElementById('lock').hidden = false;
+    document.getElementById('keyForm').hidden = true;
+    document.getElementById('pwForm').hidden = false;
+    document.getElementById('pwErr').hidden = true;
+    document.getElementById('lockLead').textContent = lead || '관리자 비밀번호를 넣어 주세요.';
+    unlocked = false;
+    setTimeout(function () { try { document.getElementById('pwInput').focus(); } catch (e) {} }, 60);
+  }
+
   function load() {
     return fetchRows().then(function (raw) {
       applyRows(raw, false, '');
       return state;
     }).catch(function (err) {
+      /* 관리자 세션이 끝났다 — 저장해 둔 열쇠를 지우고 잠금 화면으로 돌아간다 */
+      if (err && err.code === 'auth' && readKey()) {
+        lsDel(KEY_STORE);
+        showLock('관리자 비밀번호를 넣어 주세요.');
+        return state;
+      }
       var cached = readCache();
       var msg = String((err && err.message) || err).slice(0, 120);
       if (cached && cached.length) {
@@ -1805,6 +1822,38 @@
     }
   }
 
+  /* 마스터키(또는 초기값 0000) — 서버 관리자 입구(adminLogin)로 세션을 받아 바로 연다(2026-12-26).
+     세션을 못 받으면 옛 방식대로 서버 키를 묻는다. */
+  function openWithMaster(typed) {
+    var btn = document.querySelector('#pwForm button[type="submit"]');
+    var pwInput = document.getElementById('pwInput');
+    var err = document.getElementById('pwErr');
+    if (btn) { btn.disabled = true; btn.textContent = '확인 중…'; }
+    function backToKeyForm() {
+      if (btn) { btn.disabled = false; btn.textContent = '열기'; }
+      pwInput.value = '';
+      err.hidden = true;
+      document.getElementById('pwForm').hidden = true;
+      document.getElementById('keyForm').hidden = false;
+      document.getElementById('lockLead').textContent = '서버 키를 넣으면 이 기기에 저장하고 명부를 엽니다.';
+      setTimeout(function () { try { document.getElementById('keyInput').focus(); } catch (e) {} }, 60);
+    }
+    api({ action: 'adminLogin', pw: typed }).then(function (d) {
+      if (!d || d.ok !== true || !d.session) throw new Error('needkey');
+      return fetchRows(d.session).then(function (raw) { return { session: d.session, rows: raw }; });
+    }).then(function (out) {
+      if (btn) { btn.disabled = false; btn.textContent = '열기'; }
+      saveKey(out.session);
+      pwInput.value = '';
+      applyRows(out.rows, false, '');
+      sel = 0;
+      showApp();
+      draw();
+    }).catch(function () {
+      backToKeyForm();
+    });
+  }
+
   document.getElementById('pwForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var pw = document.getElementById('pwInput');
@@ -1812,12 +1861,7 @@
     // 마스터키(PW)는 대소문자 무시, 초기 비밀번호 0000도 받는다(2026-12-22).
     var typed = pw.value.trim();
     if (typed.toLowerCase() === PW.toLowerCase() || typed === '0000') {
-      pw.value = '';
-      err.hidden = true;
-      document.getElementById('pwForm').hidden = true;
-      document.getElementById('keyForm').hidden = false;
-      document.getElementById('lockLead').textContent = '서버 키를 넣으면 이 기기에 저장하고 명부를 엽니다.';
-      setTimeout(function () { try { document.getElementById('keyInput').focus(); } catch (e) {} }, 60);
+      openWithMaster(typed);
       return;
     }
     err.textContent = '비밀번호가 맞지 않습니다.';

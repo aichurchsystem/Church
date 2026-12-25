@@ -3,7 +3,7 @@
      인터넷이 없어도 잠금 화면과 장부가 그대로 열린다.
    · 장부 원본은 브라우저 저장소(localStorage)에 있으므로 여기서는 파일만 다룬다.
    · 파일을 새로 올리면 아래 V 를 올려 캐시를 갈아끼운다. */
-const V = "v2";
+const V = "v3";
 const CORE = "ssh-core-" + V;
 const CORE_FILES = [
   "./",

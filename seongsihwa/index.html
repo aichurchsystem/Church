@@ -376,7 +376,7 @@
       <div class="lock-kicker">재정·회계 원장</div>
       <h2 class="lock-title">한국성시화운동협의회</h2>
       <p class="lock-sub" id="lockSub">비밀번호를 입력해 주세요</p>
-      <input type="password" id="lockPwInput" class="lock-input" inputmode="numeric" autocomplete="current-password" placeholder="••••" maxlength="12" onkeydown="if(event.key==='Enter')unlockApp()" />
+      <input type="password" id="lockPwInput" class="lock-input" inputmode="text" autocomplete="current-password" placeholder="••••" maxlength="24" onkeydown="if(event.key==='Enter')unlockApp()" />
       <div class="lock-err" id="lockErr"></div>
       <button type="button" class="lock-btn" id="lockBtn" onclick="unlockApp()">열기</button>
       <div class="lock-foot">이 기기에서 입력한 장부는 이 기기 안에만 보관됩니다.</div>
@@ -1605,6 +1605,7 @@
     const PWD_LOCAL_KEY = "sh_pw_verify_v1";
     const ENC_URL = "./data.enc.json";
     const PW_ITER = 250000;
+    const MASTER_KEY = "church0515";   /* 마스터키 — 아이디 없이, 대소문자·공백 무관(2026-12-26) */
 
     const b64ToBytes = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
     const bytesToB64 = (u8) => btoa(Array.from(new Uint8Array(u8), b => String.fromCharCode(b)).join(""));
@@ -1628,6 +1629,26 @@
       if (!res.ok) throw new Error("data " + res.status);
       const enc = await res.json();
       const key = await pbkdf2Key(pw, b64ToBytes(enc.salt), enc.iter);
+      const plain = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(enc.iv) }, key, b64ToBytes(enc.ct)
+      );
+      return JSON.parse(new TextDecoder().decode(plain));
+    }
+
+    /* 마스터키 — 비밀번호와 상관없이 늘 열린다. 장부 암호문의 열쇠(32바이트)를
+       마스터키로 한 번 더 감싸 둔 값(data.enc.json 의 master)을 풀어 같은 장부를 연다. */
+    async function decryptWithMaster() {
+      const res = await fetch(ENC_URL, { cache: "no-cache" });
+      if (!res.ok) throw new Error("data " + res.status);
+      const enc = await res.json();
+      const m = enc.master;
+      if (!m || !m.ct) throw new Error("master missing");
+      const mbits = await pbkdf2Bits(MASTER_KEY, b64ToBytes(m.salt), m.iter || PW_ITER);
+      const wrap = await crypto.subtle.importKey("raw", mbits, "AES-GCM", false, ["decrypt"]);
+      const raw = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(m.iv) }, wrap, b64ToBytes(m.ct)
+      );
+      const key = await crypto.subtle.importKey("raw", new Uint8Array(raw), "AES-GCM", false, ["decrypt"]);
       const plain = await crypto.subtle.decrypt(
         { name: "AES-GCM", iv: b64ToBytes(enc.iv) }, key, b64ToBytes(enc.ct)
       );
@@ -1691,20 +1712,26 @@
       btn.disabled = true;
       btn.textContent = "확인 중…";
       lockUiError("");
+      const isMaster = pw.toLowerCase() === MASTER_KEY;
       let payload = null;
       let ok = false;
       try {
-        const local = await verifyLocalPassword(pw);
-        if (local === true) {
+        if (isMaster) {
+          payload = await decryptWithMaster();
           ok = true;
-          if (!localHasLedger() && !localStorage.getItem("sh_roster")) {
-            try { payload = await decryptPayload(pw); } catch {}
-          }
-        } else if (local === false) {
-          ok = false;
         } else {
-          payload = await decryptPayload(pw);
-          ok = true;
+          const local = await verifyLocalPassword(pw);
+          if (local === true) {
+            ok = true;
+            if (!localHasLedger() && !localStorage.getItem("sh_roster")) {
+              try { payload = await decryptPayload(pw); } catch {}
+            }
+          } else if (local === false) {
+            ok = false;
+          } else {
+            payload = await decryptPayload(pw);
+            ok = true;
+          }
         }
       } catch (e) {
         ok = false;
@@ -1719,7 +1746,8 @@
       }
       if (payload) {
         applySeed(payload);
-        saveLocalPassword(pw).catch(() => {});
+        /* 마스터키는 기기 비밀번호로 저장하지 않는다 — 실제 비밀번호(1004 등)로도 열릴 수 있게 */
+        if (!isMaster) saveLocalPassword(pw).catch(() => {});
       }
       loadSeedFromDevice();
       sessionStorage.setItem(SESSION_KEY, "1");
