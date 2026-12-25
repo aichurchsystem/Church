@@ -1785,10 +1785,13 @@
       if (n1.length < 4 || n1.length > 12) { showToast("새 비밀번호는 4~12자리로 정해 주세요"); return; }
       if (n1 !== n2) { showToast("새 비밀번호 확인이 일치하지 않습니다"); return; }
       try {
-        const local = await verifyLocalPassword(cur);
-        if (local === false) { showToast("현재 비밀번호가 올바르지 않습니다"); return; }
-        if (local === null) {
-          await decryptPayload(cur);
+        /* 마스터키는 현재 비밀번호로도 통한다(2026-12-26) */
+        if (cur.toLowerCase() !== MASTER_KEY) {
+          const local = await verifyLocalPassword(cur);
+          if (local === false) { showToast("현재 비밀번호가 올바르지 않습니다"); return; }
+          if (local === null) {
+            await decryptPayload(cur);
+          }
         }
         await saveLocalPassword(n1);
         document.getElementById("setCurPw").value = "";
