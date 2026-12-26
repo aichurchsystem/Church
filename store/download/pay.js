@@ -24,6 +24,12 @@
   var API = String(cfg.apiBase || '').replace(/\/+$/, '');
   var MODE = String(cfg.mode || 'off').toLowerCase();
 
+  /* 포트원 V2 (assets/js/pay-portone.js) — 지금은 테스트 모드로 결제창을 엽니다 */
+  var PO = window.MJPortOne || null;
+  function poReady() { return !!(PO && PO.isReady && PO.isReady()); }
+  function poTest() { return !!(PO && PO.isTest && PO.isTest()); }
+  var PO_PENDING_KEY = 'mj.portone.pending';
+
   function el(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -65,7 +71,8 @@
   }
   function gate() {
     if (!payBtn) return;
-    var ok = state.ready && !state.busy && !!(agree && agree.checked) && !!current();
+    /* 약관 동의는 단추를 누를 때 확인합니다 — 단추는 결제 준비가 되면 늘 열어 둡니다 */
+    var ok = state.ready && !state.busy && !!current();
     payBtn.disabled = !ok;
   }
   function say(html, kind) {
@@ -82,12 +89,22 @@
   /* ── 설정 상태 목록 ──────────────────────────────────────── */
   function renderStatus() {
     if (!statusEl) return;
-    var rows = [
-      ['mode', '결제 모드', MODE === 'off' ? '닫힘(off)' : MODE === 'mock' ? '모의(mock)' : MODE],
-      ['apiBase', '승인 서버 주소', API || '비어 있음'],
-      ['returnUrl', '결제 결과를 돌려받을 곳', String(cfg.returnUrl || '').trim() || '비어 있음'],
-      ['clientId', '결제 연동 클라이언트 키', String(cfg.clientId || '').trim() || '서버가 내려줌']
-    ];
+    var rows;
+    if (poReady()) {
+      rows = [
+        ['mode', '결제 모드', poTest() ? '테스트 모드(포트원 테스트 채널)' : '실연동'],
+        ['pg', '결제대행사', 'KG이니시스 · 포트원 V2'],
+        ['storeId', '상점 아이디(Store ID)', String(PO.cfg.storeId || '')],
+        ['channelKey', '결제 채널 키', String(PO.cfg.channelKey || '')]
+      ];
+    } else {
+      rows = [
+        ['mode', '결제 모드', MODE === 'off' ? '닫힘(off)' : MODE === 'mock' ? '모의(mock)' : MODE],
+        ['apiBase', '승인 서버 주소', API || '비어 있음'],
+        ['returnUrl', '결제 결과를 돌려받을 곳', String(cfg.returnUrl || '').trim() || '비어 있음'],
+        ['clientId', '결제 연동 클라이언트 키', String(cfg.clientId || '').trim() || '서버가 내려줌']
+      ];
+    }
     statusEl.innerHTML = rows.map(function (r) {
       var ok = r[2] !== '비어 있음';
       return '<li class="' + (ok ? 'is-ok' : '') + '"><code>' + esc(r[0]) + '</code> ' + esc(r[1]) +
@@ -217,6 +234,97 @@
     return '';
   }
 
+  /* ── 포트원 V2 결제창 (테스트 모드) ─────────────────────── */
+  function showPortOnePaid(pending, paymentId) {
+    try { sessionStorage.removeItem(PO_PENDING_KEY); } catch (e) {}
+    if (notice) notice.hidden = true;
+    setBadge(poTest() ? '테스트 결제 완료' : '결제 완료', 'ok');
+    var pd = pending || {};
+    showResult(
+      '<p class="dl-notice is-ok">' + (poTest() ? '테스트 결제가 승인되었습니다.' : '결제가 완료되었습니다.') + '</p>' +
+      '<p class="s" style="margin-top:8px">' +
+        (pd.productName ? esc(pd.productName) + ' · ' : '') +
+        (pd.amount ? won(pd.amount) : '') +
+        (paymentId ? ' · 결제번호 ' + esc(paymentId) : '') +
+      '</p>' +
+      (poTest()
+        ? '<p class="s" style="margin-top:8px">이 결제는 결제대행사(KG이니시스·포트원) 입점 심사를 위한 <b>테스트 모드</b> 결제입니다. 실제 금액은 청구되지 않고(테스트 결제는 자동 취소), 라이선스와 내려받기 파일은 아직 발급되지 않습니다.</p>' +
+          '<p class="s" style="margin-top:6px">정식 구매는 무통장 입금으로 하시거나, 가맹 승인 뒤에 열리는 카드 결제를 이용해 주세요.</p>'
+        : '<p class="s" style="margin-top:6px">결제 확인 뒤 라이선스·내려받기 안내를 드립니다.</p>') +
+      '<div class="dl-pay-actions" style="margin-top:12px">' +
+        '<a class="btn btn-line" href="../order.html">무통장 입금 주문서</a>' +
+        '<a class="btn btn-line" href="index.html">다운로드 페이지로</a>' +
+      '</div>'
+    );
+  }
+
+  function showPortOneFail(message, paymentId) {
+    if (notice) notice.hidden = true;
+    setBadge('결제 취소·실패', 'bad');
+    showResult(
+      '<p class="dl-notice is-bad">' + esc(message || '결제가 취소·실패했습니다.') + '</p>' +
+      (paymentId ? '<p class="s" style="margin-top:8px">결제번호 ' + esc(paymentId) + ' · 결제되지 않았습니다.</p>' : '') +
+      '<p class="s" style="margin-top:8px">다시 시도하시거나, 무통장 입금(<a href="../order.html" style="color:var(--t-accent-link)">주문서</a>)으로 진행하셔도 됩니다.</p>'
+    );
+  }
+
+  /* 모바일에서 결제창이 이 페이지로 되돌아오면 주소에 paymentId·code 가 붙습니다 */
+  function handlePortOneReturn() {
+    var qs;
+    try { qs = new URLSearchParams(location.search); } catch (e) { return false; }
+    var paymentId = qs.get('paymentId');
+    if (!paymentId || qs.get('result')) return false;
+
+    var pend = null;
+    try { pend = JSON.parse(sessionStorage.getItem(PO_PENDING_KEY) || 'null'); } catch (e) {}
+    if (pend && pend.paymentId && pend.paymentId !== paymentId) pend = null;
+    if (pend && pend.productId && sel) {
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === pend.productId) { sel.selectedIndex = i; break; }
+      }
+      syncAmount();
+    }
+
+    var code = qs.get('code');
+    if (code) showPortOneFail(qs.get('message') || qs.get('pgMessage') || '결제가 취소·실패했습니다.', paymentId);
+    else showPortOnePaid(pend, paymentId);
+
+    try { history.replaceState(null, '', location.pathname + '#result'); } catch (e) {}
+    return true;
+  }
+
+  /* 결제 단추 → 포트원 V2 결제창 */
+  function startPortOne(p) {
+    state.busy = true;
+    payBtn.textContent = '결제창을 여는 중…';
+    gate();
+
+    var pid = PO.makePaymentId(p.key);
+    var pending = { paymentId: pid, productId: p.key, productName: p.name, amount: p.amount, at: Date.now() };
+    try { sessionStorage.setItem(PO_PENDING_KEY, JSON.stringify(pending)); } catch (e) {}
+
+    PO.request({
+      paymentId: pid,
+      productName: p.name,
+      totalAmount: p.amount,
+      customer: {
+        fullName: buyerName ? buyerName.value.trim() : '',
+        phoneNumber: buyerTel ? buyerTel.value.trim() : '',
+        email: buyerEmail ? buyerEmail.value.trim() : ''
+      },
+      redirectUrl: location.href.split('#')[0].split('?')[0]
+    }).then(function (res) {
+      state.busy = false;
+      payBtn.textContent = '결제창 열기';
+      gate();
+      if (res && res.ok) {
+        showPortOnePaid(pending, res.paymentId || pid);
+      } else {
+        showPortOneFail((res && res.message) || '결제창을 열지 못했습니다.', (res && res.paymentId) || pid);
+      }
+    });
+  }
+
   /* ── 나이스페이 결제창 JS SDK ────────────────────────────── */
   var sdkLoading = null;
   function loadNicepay() {
@@ -242,6 +350,9 @@
     var p = current();
     if (!p || state.busy) return;
     if (agree && !agree.checked) { say('이용약관과 개인정보 처리방침에 동의해 주세요.', 'bad'); return; }
+
+    /* 포트원 테스트 채널이 설정돼 있으면 포트원 V2 결제창으로 갑니다 */
+    if (poReady()) { startPortOne(p); return; }
 
     state.busy = true;
     payBtn.textContent = '주문을 만드는 중…';
@@ -362,6 +473,16 @@
   }
 
   function init() {
+    /* ?product=<상품키> 로 들어오면 그 상품을 골라 둡니다 (상품 페이지 「카드 결제」에서 넘어옴) */
+    try {
+      var pre = new URLSearchParams(location.search).get('product') || '';
+      if (pre && sel) {
+        for (var pi = 0; pi < sel.options.length; pi++) {
+          if (sel.options[pi].value === pre && !sel.options[pi].disabled) { sel.selectedIndex = pi; break; }
+        }
+      }
+    } catch (e) {}
+
     renderStatus();
     syncAmount();
     if (agree) agree.addEventListener('change', gate);
@@ -370,7 +491,19 @@
     if (el('mockOk')) el('mockOk').addEventListener('click', function () { mockSettle('success'); });
     if (el('mockNo')) el('mockNo').addEventListener('click', function () { mockSettle('fail'); });
 
+    /* 포트원 결제창이 돌아온 경우 (모바일 리다이렉트) */
+    if (handlePortOneReturn()) { state.ready = poReady(); gate(); return; }
     if (handleReturn()) { state.ready = false; gate(); return; }
+
+    if (poReady()) {
+      state.ready = true;
+      gate();
+      setBadge(poTest() ? '테스트 모드' : '결제창 열기 가능', poTest() ? '' : 'ok');
+      say(poTest()
+        ? '지금은 <b>테스트 모드</b>입니다 — 결제대행사(KG이니시스) 입점 심사용 시험 결제창이 열리며, <b>실제 금액은 청구되지 않습니다</b>(테스트 결제는 자동 취소). 이용약관에 동의하고 「결제창 열기」를 눌러 주세요.'
+        : '결제창을 열 준비가 되었습니다. 이용약관에 동의하고 「결제창 열기」를 눌러 주세요.', poTest() ? '' : 'ok');
+      return;
+    }
 
     if (MODE === 'off' || !API) {
       state.ready = false;

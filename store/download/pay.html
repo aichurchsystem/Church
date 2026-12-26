@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#12100C">
 <title>카드 결제 — 목회 스토어</title>
-<meta name="description" content="목회 스토어 카드·카카오페이 결제. 결제창에서 결제하고 그 자리에서 바로 내려받습니다. 지금은 결제 연동 준비 중이라 무통장 입금으로 이용하실 수 있습니다.">
+<meta name="description" content="목회 스토어 카드·간편결제 결제. 포트원 V2 결제창으로 KG이니시스 카드 결제를 엽니다. 지금은 PG 입점 심사용 테스트 모드로 운영하며 실제 금액은 청구되지 않습니다.">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -39,9 +39,9 @@
 <main id="main">
 <section class="dl-pay"><div class="shell">
   <p class="crumb"><a href="../index.html">목회 스토어</a> <span aria-hidden="true">·</span> <a href="index.html">다운로드</a> <span aria-hidden="true">·</span> 결제</p>
-  <p class="eyebrow" style="margin-top:16px">PAYMENT · 카드·카카오페이</p>
+  <p class="eyebrow" style="margin-top:16px">PAYMENT · 카드·간편결제 (테스트 모드)</p>
   <h1>카드로 결제하고<br><span class="gold">바로 내려받습니다</span></h1>
-  <p class="lead">카드·카카오페이 결제창에서 결제하시면, 승인을 확인한 뒤 <b>한 번만 쓸 수 있는 내려받기 주소</b>가 이 자리에 열립니다(10분). 지금은 결제 연동 준비 중이라 결제 단추가 닫혀 있고, 그동안은 무통장 입금으로 라이선스 코드를 받아 내려받으실 수 있습니다.</p>
+  <p class="lead">카드 결제창에서 결제하시면, 승인을 확인한 뒤 내려받기 안내가 이 자리에 열립니다. 지금은 결제대행사(PG사) 입점 심사를 위해 <b>테스트 모드</b>로 열려 있어 <b>실제 금액은 청구되지 않습니다</b>(테스트 결제는 자동 취소). 정식 결제는 가맹 승인 뒤에 열고, 그동안은 무통장 입금으로 라이선스 코드를 받아 내려받으실 수 있습니다.</p>
 
   <div class="dl-pay-grid">
     <section class="dl-panel" aria-labelledby="orderTitle">
@@ -81,11 +81,11 @@
     </section>
 
     <section class="dl-panel" aria-labelledby="npTitle">
-      <h2 id="npTitle">카드·카카오페이 결제창</h2>
-      <p class="s">결제 연동이 끝나면 이 자리에서 카드·카카오페이 결제창이 열립니다. 카드·간편결제(카카오페이)를 결제대행사(포트원)를 통해 처리합니다.</p>
+      <h2 id="npTitle">카드·간편결제 결제창</h2>
+      <p class="s">결제대행사(포트원)의 V2 결제창으로 KG이니시스 카드 결제를 엽니다. 지금은 테스트 채널(공용 MID INIpayTest)이라 <b>실제 대금은 청구되지 않습니다</b>.</p>
 
       <div class="dl-toss" aria-hidden="true">
-        <div class="dl-toss-head"><span>카드·카카오페이 결제창</span><span class="dl-toss-badge" id="npBadge">연결 준비 중</span></div>
+        <div class="dl-toss-head"><span>카드·간편결제 결제창</span><span class="dl-toss-badge" id="npBadge">테스트 모드</span></div>
         <p class="dl-toss-amt" id="npAmount">400,000원</p>
         <div class="dl-toss-lines">
           <div class="dl-toss-ln">카드사 선택</div>
@@ -118,7 +118,7 @@
     <div id="resultBody" style="margin-top:12px"></div>
   </section>
 
-  <p class="dl-footnote" style="margin-top:16px">카드·카카오페이 결제는 결제대행사(포트원·카카오페이)를 통해 처리하며, 사업자 정보는 <a href="../terms.html">이용약관</a>과 화면 아래에 표시합니다. 결제·환불 문의: <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a></p>
+  <p class="dl-footnote" style="margin-top:16px">카드·간편결제는 결제대행사(포트원·KG이니시스)를 통해 처리하며, 사업자 정보는 <a href="../terms.html">이용약관</a>과 화면 아래에 표시합니다. 결제·환불 문의: <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a></p>
 </div></section>
 </main>
 
@@ -174,7 +174,8 @@
 </div></footer>
 
 <script src="../assets/js/store.js"></script>
-<script src="../pg-config.js?v=20261218a"></script>
-<script src="pay.js?v=20261224a"></script>
+<script src="../pg-config.js?v=20261226a"></script>
+<script src="../assets/js/pay-portone.js?v=20261226a"></script>
+<script src="pay.js?v=20261226a"></script>
 </body>
 </html>

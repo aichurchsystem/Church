@@ -32,3 +32,20 @@ window.MJ_PG = window.MJ_PG || {
   /* 결제창에 넘길 상품명 접두어 (나이스페이 goodsName 40바이트 제한 대비 짧게) */
   goodsPrefix: '목회 스토어 '
 };
+
+/* ── 포트원 V2 — 테스트 모드 (2026-12-26) ─────────────────────────────
+   포트원 콘솔 > 결제 연동 > 연동 정보 > 채널 관리에 등록한 테스트 채널입니다.
+     · 환경: 테스트 · 결제대행사: KG이니시스 · 결제모듈: V2 결제창 일반결제
+     · 공용 MID INIpayTest(웹결제 signkey·INIAPI Key 는 포트원 공용 테스트 값)
+     · 채널 이름: KG이니시스 테스트 일반결제
+   storeId · channelKey 는 결제창을 부르는 공개 값입니다.
+   V2 API Secret(비밀 값)은 절대 이 파일·저장소에 넣지 않습니다.
+   · mode 'test'  테스트 채널 결제창 (PG 입점 심사용 — 실제 금액 청구 없음, 테스트 결제는 자동 취소)
+   · 가맹 승인 뒤 실연동 채널이 생기면 storeId · channelKey · mode 만 바꿉니다. */
+window.MJ_PG.portone = {
+  mode: 'test',
+  storeId: 'store-379d58e2-0b36-429e-9978-5a15b87d3117',
+  channelKey: 'channel-key-6461b50d-6462-4eb2-8d25-f6f71eaf7542',
+  channelName: 'KG이니시스 테스트 일반결제',
+  sdk: 'https://cdn.portone.io/v2/browser-sdk.js'
+};

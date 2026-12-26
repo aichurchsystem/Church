@@ -5,7 +5,7 @@
    · 관리자 화면(admin-*.html)은 절대 캐시하지 않습니다 — 항상 네트워크에서 새로 받습니다.
    · 내용을 바꾸면 아래 VERSION 을 올리면 옛 캐시가 지워집니다.
    ──────────────────────────────────────────────────────────────── */
-var VERSION = 'store-v1.0.36';
+var VERSION = 'store-v1.0.37';
 
 var SHELL = [
   './',
@@ -29,6 +29,8 @@ var SHELL = [
   'assets/js/vendor/qrcode.js',
   'assets/js/pay-qr.js',
   'assets/js/pay-nicepay.js',
+  'assets/js/pay-portone.js',
+  'pg-config.js',
   'assets/js/buy-sheet.js',
   'assets/img/apps/01-roulette.svg',
   'assets/img/apps/02-snote.svg',

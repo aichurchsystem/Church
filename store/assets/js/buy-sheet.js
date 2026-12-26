@@ -6,7 +6,8 @@
      ② 「바로 구매」 → 이 창이 열린다. 처음 보이는 것:
           결제 금액 · 결제 방법(무통장 입금 / QR 결제 / 카드 결제) · [구매하기]
         · 이름·교회·교단·연락처·주소·계정 칸은 없다. (경로 전체에서 받지 않는다)
-        · 카드 결제는 나이스페이 가맹 승인 전이라 아직 고를 수 없다(준비 중).
+        · 카드 결제는 포트원 V2 테스트 채널(KG이니시스)로 연다 — 고르면 결제 페이지(download/pay.html)로 넘어가
+          포트원 테스트 결제창을 띄운다. 지금은 테스트 모드라 실제 금액은 청구되지 않는다(자동 취소).
      ③ 구매하기 → 고른 결제 방법의 안내만 보인다.
           무통장 입금 — 계좌번호·금액·주문번호 → 입금 뒤 [입금 확인]
           QR 결제       — 카카오뱅크 계좌이체 QR·금액 → 입금 뒤 [입금 확인]
@@ -378,22 +379,34 @@
   /* 지금 보여 주는 주문 */
   var CURRENT = { no: '', amount: 0, pay: 'bank', opened: false, qrText: '', token: '', fileName: '' };
 
-  /* ── 나이스페이(카드) 자리 — assets/js/pay-nicepay.js. 준비 전에는 늘 false → 「준비 중」 ── */
+  /* ── 카드 결제 자리 — assets/js/pay-nicepay.js · assets/js/pay-portone.js.
+        포트원 V2 테스트 채널(pg-config.js)이 설정돼 있으면 카드를 고를 수 있고,
+        고르면 결제 페이지(download/pay.html)에서 포트원 테스트 결제창을 연다. ── */
   var cardPayItem = document.getElementById('cardPayItem');
   var cardPayRadio = sheet.querySelector('input[name="pay"][value="card"]');
   var cardPayNote = document.getElementById('cardPayNote');
   var cardPaySt = document.getElementById('cardPaySt');
   function niceReady() { return !!(window.MJNice && window.MJNice.isReady && window.MJNice.isReady()); }
+  function portoneReady() { return !!(window.MJPortOne && window.MJPortOne.isReady && window.MJPortOne.isReady()); }
+  function portoneTest() { return !!(window.MJPortOne && window.MJPortOne.isTest && window.MJPortOne.isTest()); }
+  function cardReady() { return niceReady() || portoneReady(); }
+  function goCardPay() {
+    var url = 'download/pay.html';
+    if (KEY) url += '?product=' + encodeURIComponent(KEY);
+    location.href = url;
+  }
   function paintNicepay() {
     if (!cardPayItem || !cardPayRadio) return;
-    var ready = niceReady();
+    var ready = cardReady();
     cardPayRadio.disabled = !ready;
     cardPayItem.classList.toggle('is-off', !ready);
     cardPayItem.classList.toggle('is-dim', !ready);
     cardPayItem.setAttribute('aria-disabled', ready ? 'false' : 'true');
-    if (cardPayNote) cardPayNote.textContent = ready ? '카드·카카오페이 결제창으로 결제' : '카드·카카오페이 결제는 연동 준비 중입니다';
+    if (cardPayNote) cardPayNote.textContent = ready
+      ? (portoneTest() ? '카드 결제창으로 결제 (지금은 테스트 모드 — 실제 청구 없음)' : '카드·카카오페이 결제창으로 결제')
+      : '카드·카카오페이 결제는 연동 준비 중입니다';
     if (cardPaySt) {
-      cardPaySt.textContent = ready ? '열림' : '준비 중';
+      cardPaySt.textContent = ready ? (portoneTest() ? '테스트' : '열림') : '준비 중';
       cardPaySt.className = 'st ' + (ready ? 'st--ok' : 'st--soon');
     }
     if (!ready) cardPayRadio.checked = false;
@@ -816,6 +829,9 @@
     if (f) f.classList.toggle('is-bad', !!on);
   }
   function submitPhysical() {
+    /* 카드 결제 — 배송지 입력을 받기 전에 결제 페이지(포트원 테스트 결제창)로 넘어갑니다 */
+    var paySel0 = sheet.querySelector('input[name="pay"]:checked');
+    if (paySel0 && paySel0.value === 'card') { goCardPay(); return; }
     var nm = shVal('shName'), phone = shVal('shPhone'), zip = shVal('shZip').replace(/\s/g, '');
     var a1 = shVal('shAddr1'), a2 = shVal('shAddr2'), memo = shVal('shMemo');
     var qty = physQty();
@@ -844,7 +860,7 @@
     }
     var paySel = sheet.querySelector('input[name="pay"]:checked');
     var payVal = paySel ? paySel.value : 'bank';
-    if (payVal === 'card') { sayBuy('카드·카카오페이 결제는 아직 준비 중입니다. 지금은 무통장 입금이나 QR 결제로 진행해 주세요.'); return; }
+    if (payVal === 'card') { goCardPay(); return; }
     if (!ENDPOINT) { sayBuy('지금은 주문 연결이 닿지 않습니다. 잠시 뒤 다시 해 주세요.'); return; }
 
     var payload = {
@@ -901,10 +917,7 @@
     }
     var paySel = sheet.querySelector('input[name="pay"]:checked');
     var payVal = paySel ? paySel.value : 'bank';
-    if (payVal === 'card') {
-      sayBuy('카드·카카오페이 결제는 아직 준비 중입니다. 지금은 무통장 입금이나 QR 결제로 진행해 주세요.');
-      return;
-    }
+    if (payVal === 'card') { goCardPay(); return; }
     if (!ENDPOINT) { sayBuy('지금은 주문 연결이 닿지 않습니다. 잠시 뒤 다시 해 주세요.'); return; }
 
     var c = compute();
