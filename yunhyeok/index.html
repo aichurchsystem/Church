@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b2333">
 <title>글로벌비전교회 연혁</title>
-<meta name="description" content="글로벌비전교회 1997~2026 교회 연혁 — 연도별 기록과 사진, 새 기록 남기기. 목회일지 앱과 같은 연혁을 봅니다.">
+<meta name="description" content="글로벌비전교회 1997~2026 교회 연혁 140건 · 학습·세례 명단 · 교역자 부임·사임 — 연도별 기록과 사진, 새 기록 남기기. 목회일지 앱과 같은 기록을 봅니다.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -28,6 +28,10 @@
   --c-edu:#5f45a0;     --bg-edu:#ece6f8;
   --c-event:#2b704a;   --bg-event:#e3f1e7;
   --c-worker:#a05a18;  --bg-worker:#f8ecdc;
+  --c-bap:#1c6f8a;     --bg-bap:#deeef4;
+  --c-buim:#2b704a;    --bg-buim:#e3f1e7;
+  --c-saim:#5c6676;    --bg-saim:#e9ecf1;
+  --c-imjik:#a05a18;   --bg-imjik:#f8ecdc;
   --shadow:0 1px 2px rgba(43,33,15,.06), 0 6px 18px -10px rgba(43,33,15,.28);
   --mono:"JetBrains Mono","Pretendard",system-ui,sans-serif;
 }
@@ -40,6 +44,10 @@
     --c-edu:#b7a2ea;     --bg-edu:#251f3a;
     --c-event:#74cd95;   --bg-event:#14301f;
     --c-worker:#e3a86b;  --bg-worker:#332413;
+    --c-bap:#7cc6df;     --bg-bap:#11303d;
+    --c-buim:#74cd95;    --bg-buim:#14301f;
+    --c-saim:#a7b1c2;    --bg-saim:#232b39;
+    --c-imjik:#e3a86b;   --bg-imjik:#332413;
     --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 24px -12px rgba(0,0,0,.7);
   }
 }
@@ -76,9 +84,23 @@ a{color:inherit}
 .cover-meta{margin:0;font-size:13.5px;color:#c3b79e;letter-spacing:.02em}
 .cover-meta b{color:#e8d4a4;font-family:var(--mono);font-weight:500}
 
+/* ── 갈래 탭 (교회 연혁 · 학습·세례 명단 · 교역자 부임·사임) ── */
+.scope{position:relative;z-index:2;margin:-16px 16px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:4px}
+.scbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;
+  border-radius:10px;font-size:13px;font-weight:600;letter-spacing:-.03em;color:var(--ink2);white-space:nowrap;line-height:1.2}
+.scbtn b{font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--ink3)}
+.scbtn.on{background:linear-gradient(150deg,#26304a,#161d2c);color:#f3dfae;box-shadow:0 8px 16px -10px rgba(20,26,40,.85)}
+.scbtn.on b{color:#c9a34e}
+@media (prefers-color-scheme: dark){
+  .scbtn.on{background:linear-gradient(150deg,rgba(232,176,75,.26),rgba(232,176,75,.10));color:#f7e3b6;border:1px solid rgba(201,163,78,.45)}
+  .scbtn.on b{color:#f7d189}
+}
+
 /* ── 통계 띠 ──────────────────────────── */
-.stats{position:relative;z-index:2;margin:-16px 16px 0;display:grid;grid-template-columns:repeat(4,1fr);
+.stats{position:relative;z-index:2;margin:8px 16px 0;display:grid;grid-template-columns:repeat(4,1fr);
   background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.stats.three{grid-template-columns:repeat(3,1fr)}
 .stat{padding:9px 2px 8px;text-align:center;position:relative}
 .stat+.stat{border-left:1px solid var(--line)}
 .stat b{display:block;font-family:"Hahmlet",serif;font-size:20px;line-height:1.1;font-weight:700}
@@ -90,6 +112,7 @@ a{color:inherit}
 
 /* ── 앨범 줄 + 목회일지 줄 (한 줄에 나란히) ─── */
 .duo{display:flex;gap:7px;margin:10px 16px 0;align-items:stretch}
+.duo[hidden]{display:none}
 .albumline{display:flex;flex:1;min-width:0;align-items:center;justify-content:center;gap:6px;font-size:12.5px;color:var(--ink3);
   padding:7px 8px;border-radius:11px;border:1px solid var(--line);background:var(--card);white-space:nowrap;overflow:hidden}
 .albumline span{overflow:hidden;text-overflow:ellipsis}
@@ -159,6 +182,13 @@ main{padding:4px 16px 104px;min-height:50vh}
   background:var(--paper);border:2px solid currentColor}
 .it.it-mission{color:var(--c-mission)} .it.it-edu{color:var(--c-edu)}
 .it.it-event{color:var(--c-event)} .it.it-worker{color:var(--c-worker)}
+.it.it-bap{color:var(--c-bap)} .it.it-bap .tag{color:var(--c-bap);background:var(--bg-bap)}
+.it.it-buim{color:var(--c-buim)} .it.it-buim .tag{color:var(--c-buim);background:var(--bg-buim)}
+.it.it-saim{color:var(--c-saim)} .it.it-saim .tag{color:var(--c-saim);background:var(--bg-saim)}
+.it.it-imjik{color:var(--c-imjik)} .it.it-imjik .tag{color:var(--c-imjik);background:var(--bg-imjik)}
+.it.rec .it-title{margin-top:8px}
+.it.rec .it-note{display:block;-webkit-line-clamp:unset;overflow:visible;white-space:pre-line}
+.it.rec{cursor:default}
 .it-head{display:flex;align-items:center;gap:7px}
 .it-date{font-family:var(--mono);font-size:13px;color:var(--ink2);letter-spacing:-.01em}
 .tag{font-size:13px;line-height:1;padding:4px 7px 5px;border-radius:6px;font-weight:600;letter-spacing:-.01em}
@@ -195,6 +225,7 @@ main{padding:4px 16px 104px;min-height:50vh}
   background:linear-gradient(to top,var(--paper) 62%,rgba(247,241,228,0));max-width:520px;margin:0 auto;
   display:flex;gap:9px;justify-content:center}
 @media (prefers-color-scheme: dark){.bottom{background:linear-gradient(to top,var(--paper) 62%,rgba(18,21,28,0))}}
+.bottom.off{display:none}
 .btn{height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:7px;
   font-size:15.5px;font-weight:600;letter-spacing:-.01em}
 .btn svg{width:19px;height:19px}
@@ -342,11 +373,17 @@ main{padding:4px 16px 104px;min-height:50vh}
         </svg>
         <span>글로벌비전교회</span>
       </div>
-      <h1>교회 연혁</h1>
+      <h1 id="coverTitle">교회 연혁</h1>
       <div class="rule"></div>
-      <p class="cover-meta"><span id="yearRange">1997 — 2026</span> · 기록 <b id="statTotal">138</b>건</p>
+      <p class="cover-meta"><span id="yearRange">1997 — 2026</span> · <span id="metaLabel">기록</span> <b id="statTotal">140</b>건</p>
     </div>
   </header>
+
+  <nav class="scope" id="scope" role="tablist" aria-label="교회 기록 갈래">
+    <button type="button" class="scbtn on" data-scope="history" role="tab" aria-selected="true"><span>교회 연혁</span><b id="cnt-history">140</b></button>
+    <button type="button" class="scbtn" data-scope="baptism" role="tab" aria-selected="false"><span>학습·세례 명단</span><b id="cnt-baptism">8</b></button>
+    <button type="button" class="scbtn" data-scope="pastors" role="tab" aria-selected="false"><span>교역자 부임·사임</span><b id="cnt-pastors">22</b></button>
+  </nav>
 
   <div class="stats" id="stats">
     <button class="stat" data-c="선교"><b data-n="선교">0</b><span>선교</span></button>
@@ -509,8 +546,9 @@ main{padding:4px 16px 104px;min-height:50vh}
 <input type="file" id="filePick" accept="image/*" multiple hidden>
 <input type="file" id="fileEdit" accept="image/*" multiple hidden>
 
-<script src="seed-church-history.js"></script>
-<script src="../church-history-sync.js"></script>
-<script src="app.js"></script>
+<script src="seed-church-history.js?v=20261227a"></script>
+<script src="seed-church-records.js?v=20261227a"></script>
+<script src="../church-history-sync.js?v=20261227a"></script>
+<script src="app.js?v=20261227a"></script>
 </body>
 </html>

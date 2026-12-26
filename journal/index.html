@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="workout.css?v=20261130e">
 <link rel="stylesheet" href="sermon-notes.css?v=20261211Y">
 <link rel="stylesheet" href="youth-news.css?v=20261204b">
-<link rel="stylesheet" href="church-history.css?v=20261208c">
+<link rel="stylesheet" href="church-history.css?v=20261227a">
 <script>window.APP_VERSION='20261216a';</script>
 <script>
 /* ── 설치 신호를 가장 먼저 받아 둔다 ────────────────────────────────
@@ -129,9 +129,10 @@ window.addEventListener('appinstalled',function(){window.__mjInstalled=true});
 <script src="view-car-diary.js?v=20261130e"></script>
 <script src="view-food.js?v=20261214a"></script>
 <script src="view-report.js?v=20261209x"></script>
-<script src="seed-church-history.js?v=20261208d"></script>
-<script src="../church-history-sync.js?v=20261208c"></script>
-<script src="view-history.js?v=20261214a"></script>
+<script src="seed-church-history.js?v=20261227a"></script>
+<script src="seed-church-records.js?v=20261227a"></script>
+<script src="../church-history-sync.js?v=20261227a"></script>
+<script src="view-history.js?v=20261227a"></script>
 <script src="view-youthnews.js?v=20261204b"></script>
 <script src="view-workout.js?v=20261223b"></script>
 <script src="view-admin.js?v=20261214a"></script>
@@ -146,7 +147,7 @@ window.addEventListener('appinstalled',function(){window.__mjInstalled=true});
     if(reloaded)return;reloaded=true;location.reload();
   });
   try{
-    navigator.serviceWorker.register('sw.js?v=20261214a',{updateViaCache:'none'}).then(function(r){      try{r.update()}catch(e){}
+    navigator.serviceWorker.register('sw.js?v=20261227a',{updateViaCache:'none'}).then(function(r){      try{r.update()}catch(e){}
     }).catch(function(){});
   }catch(e){}
 })();

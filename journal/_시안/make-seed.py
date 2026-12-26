@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
-"""data/church-history.json → seed-church-history.js
-   앱은 인터넷 없이도 열려야 해서 JSON 을 그대로 자바스크립트에 실어 둔다."""
+"""data/church-history.json → seed-church-history.js (옛 도구)
+   앱은 인터넷 없이도 열려야 해서 JSON 을 그대로 자바스크립트에 실어 둔다.
+   2026-12-27부터 기준 원본은 work/gvch-home-bg/about.html —
+   python3 work/Church/tools/sync-about-to-apps.py 를 쓴다(연혁·세례 명단·교역자 목록을 함께 만든다)."""
 import json, os
 
 base = os.path.dirname(os.path.abspath(__file__))

@@ -1,4 +1,6 @@
-/* 2026-12-23 운동 탭 — 에스더가 서버(wo-data/날짜.json)에 넣어 둔 운동 기록을 앱을 열 때 합침: V=20261223a, CACHE=mj-v159
+/* 2026-12-27 교회연혁 탭에 「학습·세례 명단」「교역자 부임·사임」 두 갈래 추가 — 홈페이지 「소개」 06·07 탭을 그대로
+   옮긴 seed-church-records.js·data/church-records.json 을 담고, 연혁 140건을 홈페이지 기준으로 맞춤: V=20261227a, CACHE=mj-v161
+   2026-12-23 운동 탭 — 에스더가 서버(wo-data/날짜.json)에 넣어 둔 운동 기록을 앱을 열 때 합침: V=20261223a, CACHE=mj-v159
    2026-12-13 메인 맨 위 「정기 업로드표」 — 인사 띠 아래·목회다이어리 위에 유튜브·쇼츠가
    언제 몇 편 올라가는지 한 항목 한 줄로(08:4x 목사님 지시 — 두 칸을 버리고 스크롤을 줄임). 옛 작은 「정기 업로드」 판은 이 표로 대체:
    V=20261213h, CACHE=mj-v156
@@ -74,8 +76,8 @@
    2026-11-27 13:2x 차량 정보 링크(?car=) 채우기 추가: V=20261127L, CACHE=mj-v26
    2026-11-26: 네비게이션·앱 셸은 HTTP 캐시를 건너뛰고 늘 새로 받는다.
    (옛 화면이 남거나 304가 섞여 빈 화면이 되던 문제를 막는다) */
-const V='20261223b';
-const CACHE='mj-v160';
+const V='20261227a';
+const CACHE='mj-v161';
 /* 성경 본문(개역한글 4.4MB)은 따로 담는다 — 이 덩어리가 실패해도 앱 화면 캐시는 그대로 남는다 */
 const BIBLE_CACHE='mj-bible-v1';
 const BIBLE_FILES=['./assets/bible/krv.json'];
@@ -91,7 +93,7 @@ const FILES=['./','./index.html','./styles.css?v='+V,'./core.js?v='+V,
   './view-vehicle.js?v='+V,'./view-car-diary.js?v='+V,'./view-food.js?v='+V,'./view-report.js?v='+V,
   './view-youthnews.js?v='+V,'./youth-news.css?v='+V,'./data/청소년-뉴스-활성화-방안.json',
   './data/ai-series.json',
-  './seed-church-history.js?v='+V,'./view-history.js?v='+V,'./church-history.css?v='+V,'./data/church-history.json',
+  './seed-church-history.js?v='+V,'./seed-church-records.js?v='+V,'./view-history.js?v='+V,'./church-history.css?v='+V,'./data/church-history.json','./data/church-records.json',
   './../church-history-sync.js?v='+V,
   './view-workout.js?v='+V,'./workout.css?v='+V,'./mjauto.js?v='+V,
   './view-admin.js?v='+V,'./journal-sync.js?v='+V,

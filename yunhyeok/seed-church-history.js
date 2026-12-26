@@ -1,19 +1,20 @@
 /* 교회연혁 자료 (data/church-history.json 을 그대로 실은 것)
    앱이 인터넷 없이 열려야 해서 JSON 대신 이 파일로 함께 싣는다.
-   목회일지 앱(Church/journal)의 자료와 같은 원본이다.
-   자료를 고칠 때는 data/church-history.json 과 이 파일을 함께 새로 만든다
-   (python3 yunhyeok/_build/make-seed.py). */
-window.SEED_CHURCH_HISTORY_V='20261208a';
+   기준 원본은 글로벌비전교회 홈페이지 「소개 — 교회 연혁」(work/gvch-home-bg/about.html)이고,
+   두 앱(Church/yunhyeok · Church/journal)이 같은 자료를 쓴다.
+   자료를 고칠 때는 홈페이지를 고친 뒤
+   python3 work/Church/tools/sync-about-to-apps.py 로 두 앱의 JSON·시드를 함께 새로 만든다. */
+window.SEED_CHURCH_HISTORY_V='20261227a';
 window.SEED_CHURCH_HISTORY={
  "church": "글로벌비전교회",
- "range": "1997-03-23 ~ 2026-12-08",
+ "range": "1997-03-23 ~ 2026-12-25",
  "categories": [
   "선교",
   "교육",
   "교회행사",
   "교역자"
  ],
- "generatedAt": "2026-12-07",
+ "generatedAt": "2026-12-27",
  "count": 140,
  "items": [
   {
@@ -53,7 +54,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2008. 3.",
    "category": "교회행사",
    "title": "교회 기도처 이전 (서울시 강동구 상일동)",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -62,8 +63,8 @@ window.SEED_CHURCH_HISTORY={
    "sort": "2009-11-09",
    "dateLabel": "2009. 11. 9",
    "category": "교회행사",
-   "title": "세례식 (이수지·홍다현)",
-   "note": "설립 전 기도처 시절의 세례",
+   "title": "세례식",
+   "note": "이수지 학생 · 홍다현 학생 (설립 전 기도처 시절)",
    "source": "홈페이지 연혁"
   },
   {
@@ -93,7 +94,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2010. 10.",
    "category": "교회행사",
    "title": "학습·세례·입교식",
-   "note": "(월까지 확인)",
+   "note": "학습: 권영도 권찰 · 박한민 학생 / 세례: 황차연 자매 · 황초연 자매 / 입교: 김성심 학생 · 정은찬 학생",
    "source": "홈페이지 연혁"
   },
   {
@@ -113,7 +114,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2011. 2.",
    "category": "교회행사",
    "title": "정기 목요찬양집회 시작",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -133,7 +134,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2011. 7. 17~30",
    "category": "선교",
    "title": "중국 단기선교 (바우터우)",
-   "note": "박재용 목사·전자옥 사모 등 11명",
+   "note": "담임목사 등 11명",
    "source": "홈페이지 연혁"
   },
   {
@@ -152,8 +153,8 @@ window.SEED_CHURCH_HISTORY={
    "sort": "2011-11-16",
    "dateLabel": "2011. 11. 16",
    "category": "교회행사",
-   "title": "세례식 (박한민)",
-   "note": "",
+   "title": "세례식",
+   "note": "박한민 형제",
    "source": "홈페이지 연혁"
   },
   {
@@ -173,7 +174,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2012. 4.",
    "category": "교역자",
    "title": "장윤희 전도사 부임",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -213,7 +214,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2012. 10.",
    "category": "교역자",
    "title": "장윤희 전도사 사임",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -233,7 +234,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2013. 2.",
    "category": "교역자",
    "title": "김주표 전도사 부임",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -263,7 +264,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2013. 8.",
    "category": "교역자",
    "title": "김재관 전도사 사임",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -283,7 +284,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2014. 1.",
    "category": "교역자",
    "title": "김주표 전도사 사임",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -293,7 +294,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2014. 3.",
    "category": "교회행사",
    "title": "전교인 야외예배 (부산)",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -323,17 +324,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2014. 10.",
    "category": "교회행사",
    "title": "제1회 체육대회 (누리보듬 선교회)",
-   "note": "(월까지 확인)",
-   "source": "홈페이지 연혁"
-  },
-  {
-   "year": 2014,
-   "date": "2014-11-16",
-   "sort": "2014-11-16",
-   "dateLabel": "2014. 11. 16",
-   "category": "교회행사",
-   "title": "세례식 (박한민)",
-   "note": "홈페이지 연혁에는 2011.11.16 세례식과 같은 이름·같은 날짜로 적혀 있어 중복 표기로 보임",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -353,7 +344,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2014. 12.",
    "category": "교역자",
    "title": "이정미 전도사 사임",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -383,7 +374,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2015. 4. 5",
    "category": "교회행사",
    "title": "세례식 및 입교식",
-   "note": "",
+   "note": "세례: 이예슬 자매 · 이규봉 학생 · 박정훈 학생 / 입교: 김대욱 · 전위리 · 김세은 · 박주영 학생",
    "source": "홈페이지 연혁"
   },
   {
@@ -443,7 +434,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2016. 2. 15~19",
    "category": "선교",
    "title": "필리핀 단기선교 (두마게티)",
-   "note": "박재용 목사·전자옥 사모·박주찬 등 6명",
+   "note": "담임목사 등 6명",
    "source": "홈페이지 연혁"
   },
   {
@@ -453,7 +444,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2016. 3.",
    "category": "교육",
    "title": "웨스트민스터 소요리문답 제2기 교육 개강",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -464,7 +455,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교회행사",
    "title": "설립 6주년 감사 찬양페스티벌",
    "note": "홈페이지 연혁은 5.13으로 적었으나 주보(2016-04-03)가 5월 15일 오후 4시로 안내",
-   "source": "주보 2016-04-03"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2016,
@@ -484,7 +475,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "비전컨퍼런스 (청소년 연합)",
    "note": "여름 사역의 청소년 집회",
-   "source": "주보 2016-06-12"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2016,
@@ -504,7 +495,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "신앙 기초 말씀 훈련 「성경맥잡기」 개설 (매주 토요일)",
    "note": "주보 2016-09-11에 개설 안내. 교육비 무료·교재비 1만원",
-   "source": "주보 2016-09-11"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2016,
@@ -524,7 +515,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교역자",
    "title": "최경애 목사 부임 (유초등부·전도 담당)",
    "note": "새로 오신 교역자로 주보에 안내",
-   "source": "주보 2016-12-18"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2016,
@@ -544,7 +535,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "교육부 교사훈련 교육 실시",
    "note": "교사 의무참여, 예비 교사 신청",
-   "source": "주보 2016-12-25"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2017,
@@ -554,7 +545,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교역자",
    "title": "최경애 목사 사임",
    "note": "2016년 12월 18일 부임(유초등부·전도 담당) 후 사역을 마침",
-   "source": "목사님 확인"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2017,
@@ -563,7 +554,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2017. 3.",
    "category": "교육",
    "title": "웨스트민스터 소요리문답 제3기 교육 개강",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -584,7 +575,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교회행사",
    "title": "설립 7주년 워십 페스티벌",
    "note": "홈페이지 연혁은 5.13, 주보(2017-04-30·05-14)는 5월 14일 설립7주년 감사예배",
-   "source": "주보 2017-05-14"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2017,
@@ -604,7 +595,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "비전컨퍼런스 (가평 승동기도원)",
    "note": "청소년 연합 여름집회",
-   "source": "주보 2017-07-16"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2017,
@@ -622,8 +613,8 @@ window.SEED_CHURCH_HISTORY={
    "sort": "2017-11-19",
    "dateLabel": "2017. 11. 19",
    "category": "교회행사",
-   "title": "세례식 및 입교식 (세례 박재현, 입교 이승우)",
-   "note": "",
+   "title": "세례식 및 입교식",
+   "note": "세례: 박재현 형제 / 입교: 이승우 학생",
    "source": "홈페이지 연혁"
   },
   {
@@ -653,7 +644,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2018. 3.",
    "category": "교육",
    "title": "웨스트민스터 소요리문답 제4기 교육 개강",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -662,9 +653,9 @@ window.SEED_CHURCH_HISTORY={
    "sort": "2018-03-22",
    "dateLabel": "2018. 3. 22",
    "category": "교육",
-   "title": "이슬람 세미나 (유해석 선교사)",
+   "title": "이슬람 세미나",
    "note": "저녁 7~9시, 교회에서 출발",
-   "source": "주보 2018-03-04"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2018,
@@ -724,7 +715,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "바이블컨퍼런스 (청소년)",
    "note": "주보 2019-01-13 「내일부터 시작」. 종료일은 주보에 없음",
-   "source": "주보 2019-01-13"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2019,
@@ -733,7 +724,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2019. 2. 18~23",
    "category": "선교",
    "title": "중국 단기선교 (단동) 「가정교회 목사교육」",
-   "note": "박재용 목사·이태용 목사·김문교 전도사·박재현 형제. 현지 목회자 교육을 겸함",
+   "note": "담임목사 등. 현지 목회자 교육을 겸함",
    "source": "홈페이지 연혁"
   },
   {
@@ -743,7 +734,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2019. 3.",
    "category": "교육",
    "title": "웨스트민스터 소요리문답 제5기 교육 개강",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -753,7 +744,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2019. 5. 18",
    "category": "교회행사",
    "title": "설립 9주년 「담임목사 위임, 장로·권사 임직식」",
-   "note": "위임 박재용 목사 · 장로 백형대 · 권사 진영옥·이해영",
+   "note": "위임 박재용 목사 · 장로·권사 임직",
    "source": "홈페이지 연혁"
   },
   {
@@ -773,7 +764,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2019. 8. 6~13",
    "category": "선교",
    "title": "중국 단기선교 (단동) 의약품 지원",
-   "note": "박재용 목사·전자옥 사모·진영옥 권사",
+   "note": "담임목사 등",
    "source": "홈페이지 연혁"
   },
   {
@@ -823,7 +814,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2020. 3.",
    "category": "교육",
    "title": "웨스트민스터 소요리문답 제6기 교육 개강",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -834,7 +825,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교회행사",
    "title": "코로나19로 주일 오후 「꿈이 있는 예배」 중단",
    "note": "총회·지역사회 의견을 수렴한 결정",
-   "source": "주보 2020-03-22"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2020,
@@ -863,7 +854,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2020. 9.",
    "category": "교회행사",
    "title": "정기 월요찬양집회 시작",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -883,7 +874,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2021. 3.",
    "category": "교회행사",
    "title": "매월 첫 주 전교인 ZOOM 작정새벽예배 시작",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -893,7 +884,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2021. 3.",
    "category": "교육",
    "title": "웨스트민스터 소요리문답 제7기 교육 개강",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -954,7 +945,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "청소년 연합수련회 「바이블컨퍼런스」",
    "note": "주보(2022-01-08)에 「2021년 1월 13일」로 적혀 있으나 2022년 1월로 봄",
-   "source": "주보 2022-01-08"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2022,
@@ -964,7 +955,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "교육부 워크샵",
    "note": "가정주일에 진행한다고 주보(2022-01-08)에 안내",
-   "source": "주보 2022-01-08"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2022,
@@ -973,7 +964,7 @@ window.SEED_CHURCH_HISTORY={
    "dateLabel": "2022. 3.",
    "category": "교육",
    "title": "웨스트민스터 소요리문답 제8기 교육 개강",
-   "note": "(월까지 확인)",
+   "note": "",
    "source": "홈페이지 연혁"
   },
   {
@@ -992,8 +983,8 @@ window.SEED_CHURCH_HISTORY={
    "sort": "2022-04-17",
    "dateLabel": "2022. 4. 17",
    "category": "교회행사",
-   "title": "세례식 (아셈굴·박채원·이다은)",
-   "note": "",
+   "title": "세례식",
+   "note": "아셈굴 자매 · 박채원 학생 · 이다은 학생",
    "source": "홈페이지 연혁"
   },
   {
@@ -1014,7 +1005,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "여름 비전컨퍼런스",
    "note": "주보(2022-07-31·08-07)에 「은혜가운데 마쳤다」만 확인되고 정확한 일자는 없음",
-   "source": "주보 2022-07-31"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2022,
@@ -1062,7 +1053,7 @@ window.SEED_CHURCH_HISTORY={
    "sort": "2022-12-25",
    "dateLabel": "2022. 12. 25",
    "category": "교역자",
-   "title": "황철환 부목사 부임",
+   "title": "황철환 목사 부임",
    "note": "청년부 담당",
    "source": "홈페이지 연혁"
   },
@@ -1074,7 +1065,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "2023 바이블 컨퍼런스 (가평 승동기도원)",
    "note": "청소년 연합 겨울집회",
-   "source": "주보 2023-01-08"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2023,
@@ -1114,7 +1105,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "제39차 전국청소년연합수련회 「비전컨퍼런스」",
    "note": "주제 「코람데오」, 가평 승동기도원",
-   "source": "주보 2023-06-11"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2023,
@@ -1144,7 +1135,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "2024 바이블 컨퍼런스 (가평 승동기도원)",
    "note": "다음 세대를 위한 2박3일 겨울집회",
-   "source": "주보 2024-01-07"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2024,
@@ -1152,8 +1143,8 @@ window.SEED_CHURCH_HISTORY={
    "sort": "2024-03-31",
    "dateLabel": "2024. 3. 31",
    "category": "교회행사",
-   "title": "세례식 (문영순·손주하) 및 유아세례 (채예나)",
-   "note": "",
+   "title": "세례식 및 유아세례",
+   "note": "세례: 문영순 성도 · 손주하 성도 / 유아세례: 채예나",
    "source": "홈페이지 연혁"
   },
   {
@@ -1164,7 +1155,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "필리핀 딸락 Whitestone 신학교 조직신학 강의",
    "note": "한 주간 조직신학을 강의한 교육 선교",
-   "source": "주보 2024-03-31"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2024,
@@ -1204,7 +1195,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "2024 비전컨퍼런스 (가평 승동기도원)",
    "note": "주제 「거듭남」",
-   "source": "주보 2024-06-09"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2024,
@@ -1224,7 +1215,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "2024 영혼사랑전도대회",
    "note": "백석신학대학원 학우 27명이 예배·전도로 참여",
-   "source": "주보 2024-10-13"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2024,
@@ -1234,7 +1225,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "「하나님의 창: The Window of God」 조직신학 교육 시작 (매주 목요일)",
    "note": "신대원생·목회자와 함께 오전 11시~오후 3시, 2025년 3월까지 이어짐",
-   "source": "주보 2024-12-15"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2025,
@@ -1242,7 +1233,7 @@ window.SEED_CHURCH_HISTORY={
    "sort": "2025-01-05",
    "dateLabel": "2025. 1. 5",
    "category": "교역자",
-   "title": "황철환 부목사 사임",
+   "title": "황철환 목사 사임",
    "note": "",
    "source": "홈페이지 연혁"
   },
@@ -1254,7 +1245,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "2025 바이블컨퍼런스",
    "note": "청소년 겨울집회",
-   "source": "주보 2025-01-19"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2025,
@@ -1264,7 +1255,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "백석총회 교육부 실행위원으로 「강도사연수」 참여",
    "note": "3박4일 일정",
-   "source": "주보 2025-03-23"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2025,
@@ -1272,7 +1263,7 @@ window.SEED_CHURCH_HISTORY={
    "sort": "2025-04-13",
    "dateLabel": "2025. 4. 13",
    "category": "교역자",
-   "title": "정해영 부목사 부임",
+   "title": "정해영 목사 부임",
    "note": "",
    "source": "홈페이지 연혁"
   },
@@ -1284,7 +1275,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교회행사",
    "title": "설립 15주년 감사주일",
    "note": "주보(2025-05-11)에 다음 주 설립15주년 감사주일로 안내",
-   "source": "주보 2025-05-11"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2025,
@@ -1294,7 +1285,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "웨스트민스터 소요리문답 교육 새로 시작 (주보 표기 제8기)",
    "note": "주일 오후 3시 30분, 교재비 1만원·수료증 수여",
-   "source": "주보 2025-06-15"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2025,
@@ -1302,9 +1293,9 @@ window.SEED_CHURCH_HISTORY={
    "sort": "2025-07-13",
    "dateLabel": "2025. 7. 13",
    "category": "교역자",
-   "title": "정해영 부목사 사임",
+   "title": "정해영 목사 사임",
    "note": "2025년 4월 13일 부임 후 사역을 마침. 7월 둘째 주일",
-   "source": "목사님 확인"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2025,
@@ -1314,7 +1305,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "전국청소년 비전컨퍼런스 (GV 개최)",
    "note": "주보(2025-07-27)에 「이번 주 개최」로만 적혀 정확한 일자는 확인되지 않음",
-   "source": "주보 2025-07-27"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2025,
@@ -1324,7 +1315,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "교육원 착공예배 (포천)",
    "note": "예배 후 포천에서 착공예배",
-   "source": "주보 2025-09-21"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2025,
@@ -1334,7 +1325,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교회행사",
    "title": "새생명축제",
    "note": "주보(2025-09-14~11-09)에 11월 9일로 안내. 진행 결과는 주보에 없음",
-   "source": "주보 2025-09-14"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2025,
@@ -1344,7 +1335,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교회행사",
    "title": "성탄절 전야제 예배 (선물교환)",
    "note": "저녁 7시. 25일 성탄절 예배는 오전 11시",
-   "source": "주보 2025-12-21"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2026,
@@ -1354,7 +1345,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "웨스트민스터 소요리문답 제9기 교육 시작",
    "note": "주일 오후 3시 30분, 교재비 1만원·수료증 수여. 신앙 기초 말씀 훈련 「성경맥잡기」(토요일 오후 4시)도 함께 안내",
-   "source": "주보 2026-01-04"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2026,
@@ -1364,7 +1355,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "총회 강도사 연수 참여 (3박4일)",
    "note": "",
-   "source": "주보 2026-03-22"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2026,
@@ -1374,7 +1365,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교역자",
    "title": "전미영 강도사·신창목 전도사 부임",
    "note": "주보(2026-06-21)에 「지난주 부임」으로 안내",
-   "source": "주보 2026-06-21"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2026,
@@ -1384,7 +1375,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "전국 청소년 연합수련회 「2026 비전 컨퍼런스」 (승동기도원)",
    "note": "2박3일",
-   "source": "주보 2026-07-19"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2026,
@@ -1394,7 +1385,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "교육원 건축을 위한 예배 (현천식품)",
    "note": "예배 후 현천식품에서 드림",
-   "source": "주보 2026-08-30"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2026,
@@ -1404,7 +1395,7 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "교육원 설립을 위한 예배 (현천식품)",
    "note": "",
-   "source": "주보 2026-09-27"
+   "source": "홈페이지 연혁"
   },
   {
    "year": 2026,
@@ -1414,7 +1405,17 @@ window.SEED_CHURCH_HISTORY={
    "category": "교육",
    "title": "교육원 건립을 위한 예배 (현천)",
    "note": "4주 작정 토요전도대회도 같은 주에 시작",
-   "source": "주보 2026-10-25"
+   "source": "홈페이지 연혁"
+  },
+  {
+   "year": 2026,
+   "date": "2026-12-25",
+   "sort": "2026-12-25",
+   "dateLabel": "2026. 12. 25",
+   "category": "교회행사",
+   "title": "성탄절 유아세례",
+   "note": "이아성 — 부: 이하빈 권찰 · 모: 아셈굴",
+   "source": "홈페이지 연혁"
   }
  ]
 };

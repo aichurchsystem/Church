@@ -5,8 +5,9 @@
    · 새 기록 추가
    · 「피클 연혁 앱에서 열기」 — 피클 미니앱(pickle://mini-app?id=622b8f07-...)으로 넘어가는 길
 
-   자료 두 갈래
-   · 원본 138건 : seed-church-history.js (앱을 새로 깔아도 그대로 남는다)
+   자료 세 갈래 (2026-12-27 추가: 홈페이지 「소개」 06·07 탭을 그대로 옮긴 두 목록)
+   · 원본 140건 : seed-church-history.js (홈페이지 「소개 — 교회 연혁」 그대로 · 앱을 새로 깔아도 남는다)
+   · 학습·세례 명단 8건 · 교역자 부임·사임 22건 : seed-church-records.js (읽기 전용)
    · 새 기록·사진 : 이 기기 브라우저 localStorage 'mj_church_history_v1'
      사진은 긴 변 1200px · JPEG 품질 0.72 로 줄여 data URL 로 담는다. */
 
@@ -15,6 +16,12 @@
 
 var CATS=['선교','교육','교회행사','교역자'];
 var CK={'선교':'mis','교육':'edu','교회행사':'evt','교역자':'per'};
+/* 교회 기록 세 갈래 — 「교회 연혁」 옆에 홈페이지 「소개」 06·07 탭(학습·세례 명단 · 교역자 부임·사임)을 그대로 옮긴 두 목록 */
+var SCOPES={
+  history:{name:'교회 연혁',unit:'기록',tags:null,ph:'연도·내용·이름으로 찾기'},
+  baptism:{name:'학습·세례 명단',unit:'명단',tags:['학습','세례','입교','유아세례'],ph:'연도·이름으로 찾기'},
+  pastors:{name:'교역자 부임·사임',unit:'기록',tags:['부임','사임','임직'],ph:'연도·이름·직분으로 찾기'}
+};
 var LS='mj_church_history_v1';
 var PKID='622b8f07-46fc-4568-bce3-64e3a7045515';
 var PK='pickle://mini-app?id='+PKID;
@@ -38,8 +45,9 @@ var I={
 
 var S=null;          /* 저장된 것 {v, items, photos} */
 var U={q:'',cat:'all',photosOnly:false,open:null,detail:null,sort:false,confirmDel:null,
-       pending:null,editor:null,gal:{ids:[],i:0}};
+       pending:null,editor:null,gal:{ids:[],i:0},scope:'history'};
 var busy=false;
+var urlScopeInit=false;
 
 function $(id){return document.getElementById(id)}
 function esc(s){return (window.App&&App.esc)?App.esc(s):String(s==null?'':s)}
@@ -113,23 +121,61 @@ function find(id){
   for(i=0;i<a.length;i++)if(a[i].id===id)return a[i];
   return null;
 }
+/* ── 학습·세례 명단 · 교역자 부임·사임 (홈페이지에서 옮긴 원본 기록·읽기 전용) ── */
+function recGroup(key){
+  var d=window.SEED_CHURCH_RECORDS;
+  return (d&&d.groups&&d.groups[key])?d.groups[key]:null;
+}
+function scopeTags(){
+  var m=SCOPES[U.scope];
+  return (m&&m.tags)?m.tags.slice():CATS.slice();
+}
+function tagColor(t){
+  if(U.scope==='baptism')return ({'학습':'var(--violet)','세례':'var(--teal)','입교':'var(--green)','유아세례':'var(--orange)'})[t]||'var(--teal)';
+  if(U.scope==='pastors')return ({'부임':'var(--green)','사임':'#a9b7ca','임직':'var(--amber)'})[t]||'var(--amber)';
+  return dotc(CK[t]||'')||'var(--green)';
+}
+function recItems(key){
+  var g=recGroup(key);
+  if(!g||!Array.isArray(g.items))return [];
+  var out=g.items.map(function(x,i){
+    return {id:seedId(x),date:x.date,dateLabel:x.dateLabel||label(x.date),category:x.category,
+      tags:Array.isArray(x.tags)?x.tags:[],title:x.title,note:x.note||'',source:x.source||'',
+      seed:true,rec:true,year:Number(String(x.date).slice(0,4))||0,photos:[],_i:i};
+  });
+  out.sort(function(a,b){return a.date===b.date?(a._i-b._i):(a.date<b.date?-1:1)});
+  return out;
+}
+function scopeItems(){ return U.scope==='history'?items():recItems(U.scope); }
+function scopeMatch(it){
+  if(U.cat==='all')return true;
+  if(U.scope==='history')return it.category===catName(U.cat);
+  return !!(it.tags&&it.tags.indexOf(U.cat)>=0);
+}
+function recKind(it){
+  if(U.scope==='baptism')return 'bap';
+  if(it.category==='부임')return 'buim';
+  if(it.category==='사임')return 'saim';
+  return 'imjik';
+}
 function filtered(){
   var q=U.q.trim().toLowerCase();
-  return items().filter(function(it){
-    if(U.cat!=='all'&&it.category!==catName(U.cat))return false;
-    if(U.photosOnly&&!(it.photos&&it.photos.length))return false;
+  return scopeItems().filter(function(it){
+    if(!scopeMatch(it))return false;
+    if(U.scope==='history'&&U.photosOnly&&!(it.photos&&it.photos.length))return false;
     if(q){
-      var hay=(it.dateLabel+' '+it.year+' '+it.category+' '+it.title+' '+it.note).toLowerCase();
+      var hay=(it.dateLabel+' '+it.year+' '+it.category+' '+(it.tags||[]).join(' ')+' '+it.title+' '+it.note).toLowerCase();
       if(hay.indexOf(q)<0)return false;
     }
     return true;
   });
 }
 function stats(){
-  var all=items(),c={},ph=0,wp=0;
-  CATS.forEach(function(k){c[k]=0});
+  var all=scopeItems(),c={},ph=0,wp=0,tags=scopeTags();
+  tags.forEach(function(k){c[k]=0});
   all.forEach(function(x){
-    c[x.category]=(c[x.category]||0)+1;
+    if(U.scope==='history')c[x.category]=(c[x.category]||0)+1;
+    else (x.tags||[]).forEach(function(t){if(c[t]!==undefined)c[t]++});
     var n=x.photos?x.photos.length:0;
     ph+=n;if(n)wp++;
   });
@@ -141,14 +187,17 @@ function stats(){
 /* ── 화면 상태(앱 안에 남긴다) ─────────────────────────── */
 function uiLoad(){
   var ui=(window.App&&App.D&&App.D.ui)||{};
+  if(ui.chScope&&SCOPES[ui.chScope])U.scope=ui.chScope;
   var c=ui.chCat;
-  U.cat=(c==='all'||CATS.indexOf(catName(c))>=0)?c:'all';
+  if(U.scope==='history')U.cat=(c==='all'||CATS.indexOf(catName(c))>=0)?c:'all';
+  else U.cat=(c==='all'||SCOPES[U.scope].tags.indexOf(c)>=0)?c:'all';
   U.open=Array.isArray(ui.chOpen)?ui.chOpen.map(Number):null;
 }
 function uiSave(){
   try{
     if(!window.App||!App.D)return;
     App.D.ui=App.D.ui||{};
+    App.D.ui.chScope=U.scope;
     App.D.ui.chCat=U.cat;
     App.D.ui.chOpen=U.open?U.open.map(Number):null;
     App.save();
@@ -158,60 +207,93 @@ function uiSave(){
 /* ── 목록 그리기 ───────────────────────────────────────── */
 function chip(id,name){
   var on=U.cat===id;
-  var dot=id==='all'?'':'<i class="d" style="background:'+dotc(id)+'"></i>';
-  return '<button type="button" class="ch-pill'+(on?' on':'')+'" data-ch="cat" data-cat="'+id+'" aria-pressed="'+(on?'true':'false')+'">'+dot+name+'</button>';
+  var dot=id==='all'?'':'<i class="d" style="background:'+(U.scope==='history'?dotc(id):tagColor(name))+'\"></i>';
+  return '<button type="button" class="ch-pill'+(on?' on':'')+'" data-ch="cat" data-cat="'+esc(id)+'" aria-pressed="'+(on?'true':'false')+'">'+dot+esc(name)+'</button>';
 }
 function dotc(id){
   return id==='mis'?'var(--teal)':id==='edu'?'var(--violet)':id==='evt'?'var(--green)':'var(--orange)';
 }
 function shell(){
   var st=stats();
+  var meta=SCOPES[U.scope]||SCOPES.history;
+  var g=(U.scope==='history')?null:recGroup(U.scope);
   var h='<div class="ch-wrap">';
   h+='<section class="ch-hero"><div class="ch-frame">'
     +'<div class="ch-brand">'+I.church+'<span>글로벌비전교회</span></div>'
-    +'<h2 class="ch-title">교회 연혁</h2>'
+    +'<h2 class="ch-title">'+esc(meta.name)+'</h2>'
     +'<div class="ch-rule"></div>'
-    +'<p class="ch-meta"><span>'+st.first+' — '+st.last+'</span> · 기록 <b>'+st.total+'</b>건</p>'
-    +'</div>'
-    +'<div class="ch-acts">'
+    +'<p class="ch-meta"><span>'+st.first+' — '+st.last+'</span> · '+esc(meta.unit)+' <b>'+st.total+'</b>건</p>'
+    +'</div>';
+  if(U.scope==='history'){
+    h+='<div class="ch-acts">'
       +'<button type="button" class="ch-act main" data-ch="new">'+I.plus+'새 기록</button>'
       +'<button type="button" class="ch-act" data-ch="pickphoto">'+I.cam+'사진 붙이기</button>'
     +'</div>'
-    +'<a class="ch-pkrow" href="'+PK+'">'+I.church+'피클 연혁 앱에서 열기'+I.right+'</a>'
-    +'</section>';
+    +'<a class="ch-pkrow" href="'+PK+'">'+I.church+'피클 연혁 앱에서 열기'+I.right+'</a>';
+  }
+  h+='</section>';
 
-  h+='<div class="ch-stats">'
-    +catStat('선교',st.c['선교'])+catStat('교육',st.c['교육'])
-    +catStat('교회행사',st.c['교회행사'])+catStat('교역자',st.c['교역자'])
+  /* 갈래 탭 — 교회 연혁 · 학습·세례 명단 · 교역자 부임·사임 */
+  var counts={history:seed().length,
+    baptism:(recGroup('baptism')&&recGroup('baptism').count)||0,
+    pastors:(recGroup('pastors')&&recGroup('pastors').count)||0};
+  h+='<nav class="ch-scope" role="tablist" aria-label="교회 기록 갈래">'
+    +['history','baptism','pastors'].map(function(k){
+      var on=U.scope===k;
+      return '<button type="button" class="ch-sctab'+(on?' on':'')+'" data-ch="scope" data-scope="'+k+'" role="tab" aria-selected="'+(on?'true':'false')+'">'
+        +'<span>'+esc(SCOPES[k].name)+'</span><b>'+counts[k]+'</b></button>';
+    }).join('')
+    +'</nav>';
+
+  var tags=scopeTags();
+  h+='<div class="ch-stats'+(tags.length===3?' three':'')+'">'
+    +tags.map(function(t){return catStat(t,st.c[t]||0)}).join('')
     +'</div>';
 
-  h+='<button type="button" class="ch-album" id="chAlbum" data-ch="photosonly" aria-pressed="false">'
-    +'<span>사진 붙인 기록 <b id="chWithPhoto">'+st.withPhoto+'</b>건</span><i></i>'
-    +'<span>사진 <b id="chPhotoCount">'+st.photos+'</b>장</span>'+I.photo+'</button>';
+  if(U.scope==='history'){
+    h+='<button type="button" class="ch-album" id="chAlbum" data-ch="photosonly" aria-pressed="false">'
+      +'<span>사진 붙인 기록 <b id="chWithPhoto">'+st.withPhoto+'</b>건</span><i></i>'
+      +'<span>사진 <b id="chPhotoCount">'+st.photos+'</b>장</span>'+I.photo+'</button>';
+  }
 
   h+='<div class="ch-tools">'
-    +'<label class="ch-search">'+I.search+'<input id="chQ" type="search" placeholder="연도·내용·이름으로 찾기" autocomplete="off" value="'+esc(U.q)+'"></label>'
+    +'<label class="ch-search">'+I.search+'<input id="chQ" type="search" placeholder="'+esc(meta.ph)+'" autocomplete="off" value="'+esc(U.q)+'"></label>'
     +'<button type="button" class="ch-fold" id="chFold" data-ch="fold" aria-label="모두 펼치기" title="모두 펼치기">'+I.fold+'</button>'
     +'</div>';
 
   h+='<div class="ch-pills">'
-    +chip('all','전체')+chip('mis','선교')+chip('edu','교육')+chip('evt','교회행사')+chip('per','교역자')
+    +chip('all','전체')
+    +(U.scope==='history'
+      ?chip('mis','선교')+chip('edu','교육')+chip('evt','교회행사')+chip('per','교역자')
+      :tags.map(function(t){return chip(t,t)}).join(''))
     +'</div>';
 
   h+='<div class="ch-years" id="chList"></div>';
 
-  h+='<div class="ch-foot">'
-    +'<b>자료</b> · 교회 홈페이지 「교회 연혁」, 주보 아카이브 2016. 4. ~ 2026. 12.<br>'
-    +'<b>사진·새 기록</b> · 서버(구글 파이어베이스)에 저장됩니다 — 사진은 긴 변 1080px로 줄여 담습니다. 설치판 「교회연혁」 앱과 같은 기록을 보며, 인터넷이 없어도 이 기기에 남아 있어 그대로 열립니다.<br>'
-    +'<b>서버 저장</b> · <span class="ch-sync" data-ch-sync>연결하는 중…</span><br>'
-    +'<b>비어 있는 해</b> · 1998~2004, 2006~2007 (자료에 기록이 없어 비워 두었습니다)'
-    +'</div>';
+  if(U.scope==='history'){
+    h+='<div class="ch-foot">'
+      +'<b>자료</b> · 교회 홈페이지 「소개 — 교회 연혁」, 주보 아카이브 2016. 4. ~ 2026. 12.<br>'
+      +'<b>사진·새 기록</b> · 서버(구글 파이어베이스)에 저장됩니다 — 사진은 긴 변 1080px로 줄여 담습니다. 설치판 「교회연혁」 앱과 같은 기록을 보며, 인터넷이 없어도 이 기기에 남아 있어 그대로 열립니다.<br>'
+      +'<b>서버 저장</b> · <span class="ch-sync" data-ch-sync>연결하는 중…</span><br>'
+      +'<b>비어 있는 해</b> · 1998~2004, 2006~2007 (자료에 기록이 없어 비워 두었습니다)'
+      +'</div>';
+  }else{
+    var no=(U.scope==='baptism')?'06':'07';
+    h+='<div class="ch-foot">'
+      +'<b>자료</b> · 교회 홈페이지 「소개」 '+no+' 「'+esc(meta.name)+'」를 그대로 옮겼습니다. 날짜·분류·이름·비고를 한 글자도 바꾸지 않았습니다.<br>'
+      +(g&&g.subtitle?'<b>갈래</b> · '+esc(g.subtitle)+'<br>':'')
+      +'<b>새 기록·사진</b> · 이 목록은 홈페이지 원본이라 여기서는 고치지 않습니다. 새 기록과 사진은 「교회 연혁」 갈래에서 더합니다.<br>'
+      +'<b>서버 저장</b> · <span class="ch-sync" data-ch-sync>연결하는 중…</span>'
+      +'</div>';
+  }
   h+='</div>';
   return h;
 }
 function catStat(name,n){
-  var on=U.cat===CK[name]?' on':'';
-  return '<button type="button" class="ch-stat'+on+'" data-ch="stat" data-cat="'+name+'" aria-pressed="'+(on?'true':'false')+'" data-key="'+CK[name]+'"><b>'+n+'</b><span>'+name+'</span></button>';
+  var key=(U.scope==='history')?CK[name]:name;
+  var on=U.cat===key?' on':'';
+  var col=(U.scope==='history')?'':' style="color:'+tagColor(name)+'"';
+  return '<button type="button" class="ch-stat'+on+'" data-ch="stat" data-cat="'+esc(name)+'" aria-pressed="'+(on?'true':'false')+'" data-key="'+esc(key)+'"><b'+col+'>'+n+'</b><span>'+esc(name)+'</span></button>';
 }
 
 function renderHistory(){
@@ -222,6 +304,13 @@ function renderHistory(){
     return;
   }
   uiLoad();
+  if(!urlScopeInit){
+    urlScopeInit=true;
+    try{
+      var vq=new URLSearchParams(location.search).get('view');
+      if(vq&&SCOPES[vq]){ U.scope=vq; U.cat='all'; U.photosOnly=false; U.open=null; uiSave(); }
+    }catch(e){}
+  }
   el.innerHTML=shell();
   var q=$('chQ');
   if(q)q.addEventListener('input',function(e){U.q=e.target.value;paintList()});
@@ -275,8 +364,11 @@ function paintList(){
     var its=byYear[y];
     var isOpen=auto||open.indexOf(y)>=0;
     if(!isOpen)allOpen=false;
-    var dots=CATS.filter(function(c){return its.some(function(i){return i.category===c})})
-      .map(function(c){return '<i style="background:'+dotc(CK[c])+'"></i>'}).join('');
+    var dots=(U.scope==='history'
+      ?CATS.filter(function(c){return its.some(function(i){return i.category===c})})
+          .map(function(c){return '<i style="background:'+dotc(CK[c])+'"></i>'})
+      :scopeTags().filter(function(t){return its.some(function(i){return i.tags&&i.tags.indexOf(t)>=0})})
+          .map(function(t){return '<i style="background:'+tagColor(t)+'"></i>'})).join('');
     h+='<section class="ch-yr'+(isOpen?' open':'')+'">'
       +'<button type="button" class="ch-yhead" data-ch="year" data-year="'+y+'" aria-expanded="'+(isOpen?'true':'false')+'">'
         +'<span class="ch-yyear">'+y+'</span>'
@@ -305,6 +397,14 @@ function openSet(years){
 }
 
 function itemHTML(it){
+  if(it.rec){
+    return '<article class="ch-it c-'+recKind(it)+' rec">'
+      +'<div class="ch-ihead"><span class="ch-idate">'+esc(shortDate(it))+'</span>'
+      +'<span class="ch-tag">'+esc(it.category)+'</span></div>'
+      +'<h3 class="ch-ititle">'+esc(it.title)+'</h3>'
+      +(it.note?'<p class="ch-inote">'+esc(it.note)+'</p>':'')
+      +'</article>';
+  }
   var k=CK[it.category]||'evt';
   var n=it.photos?it.photos.length:0;
   var h='<article class="ch-it c-'+k+'" data-ch="open" data-id="'+it.id+'" tabindex="0">'
@@ -763,6 +863,15 @@ function onClick(ev){
     return;
   }
   if(act==='new'){openEditor();return}
+  if(act==='scope'){
+    var sc=t.getAttribute('data-scope');
+    if(!sc||!SCOPES[sc]||sc===U.scope)return;
+    U.scope=sc;U.cat='all';U.q='';U.photosOnly=false;U.open=null;
+    uiSave();
+    renderHistory();
+    window.scrollTo(0,0);
+    return;
+  }
   if(act==='pickphoto'){
     ensureDom();
     var pq=$('chPQ');if(pq)pq.value='';
@@ -783,7 +892,9 @@ function onClick(ev){
     return;
   }
   if(act==='cat'||act==='stat'){
-    var key=(act==='stat')?CK[t.getAttribute('data-cat')]:t.getAttribute('data-cat');
+    var key=(U.scope==='history')
+      ?((act==='stat')?CK[t.getAttribute('data-cat')]:t.getAttribute('data-cat'))
+      :t.getAttribute('data-cat');
     U.cat=(!key||key==='all')?'all':(U.cat===key?'all':key);
     U.open=null;uiSave();
     paintList();

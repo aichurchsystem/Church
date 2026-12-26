@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""data/church-history.json → seed-church-history.js (목회일지 _시안/make-seed.py 와 같은 일)"""
+"""data/church-history.json → seed-church-history.js (옛 도구)
+   2026-12-27부터 기준 원본은 work/gvch-home-bg/about.html —
+   python3 work/Church/tools/sync-about-to-apps.py 를 쓴다(연혁·세례 명단·교역자 목록을 함께 만든다)."""
 import json, os
 base = os.path.dirname(os.path.abspath(__file__))
 src = os.path.join(base, "..", "data", "church-history.json")

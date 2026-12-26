@@ -1,6 +1,9 @@
-/* 글로벌비전교회 연혁 — 폰 설치판(PWA) · 2026-12-08
+/* 글로벌비전교회 연혁 — 폰 설치판(PWA) · 2026-12-08 (2026-12-27 세 갈래)
    목회일지 앱(Church/journal)의 「교회연혁」 탭과 **같은 자료·같은 저장 자리**를 쓴다.
-   · 원본 138건 : seed-church-history.js (= data/church-history.json, 목회일지와 같은 원본)
+   · 세 갈래 : 「교회 연혁」 140건 · 「학습·세례 명단」 8건 · 「교역자 부임·사임」 22건
+   · 원본 140건 : seed-church-history.js (= data/church-history.json, 홈페이지 「소개 — 교회 연혁」 그대로)
+   · 새 두 갈래 : seed-church-records.js (= data/church-records.json, 홈페이지 「소개」 06·07 탭 그대로 · 읽기 전용)
+       기준 원본 work/gvch-home-bg/about.html → python3 work/Church/tools/sync-about-to-apps.py 로 다시 맞춘다.
    · 새 기록·사진 : localStorage 'mj_church_history_v1'
        두 앱이 같은 출처(aichurchsystem.github.io) 아래 있어 이 자리를 함께 본다.
        저장 모양도 목회일지와 같다 → {v, items:[{id,date,dateLabel,category,title,note,source}],
@@ -12,6 +15,12 @@
 
 var CATS=['선교','교육','교회행사','교역자'];
 var CATKEY={'선교':'mission','교육':'edu','교회행사':'event','교역자':'worker'};
+/* 교회 기록 세 갈래 — 「교회 연혁」 옆에 홈페이지 「소개」 06·07 탭을 그대로 옮긴 두 목록 */
+var SCOPES={
+  history:{name:'교회 연혁',unit:'기록',tags:null,ph:'연도·내용·이름으로 찾기'},
+  baptism:{name:'학습·세례 명단',unit:'명단',tags:['학습','세례','입교','유아세례'],ph:'연도·이름으로 찾기'},
+  pastors:{name:'교역자 부임·사임',unit:'기록',tags:['부임','사임','임직'],ph:'연도·이름·직분으로 찾기'}
+};
 var LS='mj_church_history_v1';
 var MINE='yh_mine_v1';        /* 이 앱에서 넣은 기록의 보관본 — 목회일지가 옛 화면을 그대로 저장해 덮어써도 되살린다 */
 var UIKEY='yunhyeok_ui_v1';
@@ -24,7 +33,7 @@ var esc = function(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(
   return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
 
 var STORE=null;
-var ui={q:'',cat:'전체',photosOnly:false,open:new Set(),inited:false,detailId:null,sort:false,confirmDel:null};
+var ui={q:'',cat:'전체',photosOnly:false,open:new Set(),inited:false,detailId:null,sort:false,confirmDel:null,scope:'history'};
 var editor={date:'',cat:'',files:[]};
 var pendingItem=null;
 var gallery={ids:[],i:0};
@@ -143,27 +152,65 @@ function findItem(id){
   for(i=0;i<a.length;i++) if(a[i].id===id) return a[i];
   return null;
 }
+/* ── 학습·세례 명단 · 교역자 부임·사임 (홈페이지에서 옮긴 원본 기록) ── */
+function recGroup(key){
+  var d=window.SEED_CHURCH_RECORDS;
+  return (d&&d.groups&&d.groups[key])?d.groups[key]:null;
+}
+function recItems(key){
+  var g=recGroup(key);
+  if(!g||!Array.isArray(g.items)) return [];
+  var out=g.items.map(function(x,i){
+    return {id:seedId(x),date:x.date,dateLabel:x.dateLabel||label(x.date),category:x.category,
+      tags:Array.isArray(x.tags)?x.tags:[],title:x.title,note:x.note||'',source:x.source||'',
+      seed:true,rec:true,year:Number(String(x.date).slice(0,4))||0,photos:[],_i:i};
+  });
+  out.sort(function(a,b){return a.date===b.date?(a._i-b._i):(a.date<b.date?-1:1)});
+  return out;
+}
+function scopeItems(){ return ui.scope==='history'?items():recItems(ui.scope); }
+function scopeTags(){
+  var m=SCOPES[ui.scope];
+  return (m&&m.tags)?m.tags.slice():CATS.slice();
+}
+function tagColor(t){
+  if(ui.scope==='baptism') return ({'학습':'var(--c-edu)','세례':'var(--c-bap)','입교':'var(--c-event)','유아세례':'var(--c-imjik)'})[t]||'var(--c-bap)';
+  if(ui.scope==='pastors') return ({'부임':'var(--c-buim)','사임':'var(--c-saim)','임직':'var(--c-imjik)'})[t]||'var(--c-imjik)';
+  return ({'선교':'var(--c-mission)','교육':'var(--c-edu)','교회행사':'var(--c-event)','교역자':'var(--c-worker)'})[t]||'var(--c-event)';
+}
+function scopeMatch(it){
+  if(ui.cat==='전체') return true;
+  if(ui.scope==='history') return it.category===ui.cat;
+  return !!(it.tags&&it.tags.indexOf(ui.cat)>=0);
+}
+function recKind(it){
+  if(ui.scope==='baptism') return 'bap';
+  if(it.category==='부임') return 'buim';
+  if(it.category==='사임') return 'saim';
+  return 'imjik';
+}
 function filtered(){
   var q=ui.q.trim().toLowerCase();
-  return items().filter(function(it){
-    if(ui.cat!=='전체'&&it.category!==ui.cat) return false;
-    if(ui.photosOnly&&!(it.photos&&it.photos.length)) return false;
+  return scopeItems().filter(function(it){
+    if(!scopeMatch(it)) return false;
+    if(ui.scope==='history'&&ui.photosOnly&&!(it.photos&&it.photos.length)) return false;
     if(q){
-      var hay=(it.dateLabel+' '+it.year+' '+it.category+' '+it.title+' '+it.note).toLowerCase();
+      var hay=(it.dateLabel+' '+it.year+' '+it.category+' '+(it.tags||[]).join(' ')+' '+it.title+' '+it.note).toLowerCase();
       if(hay.indexOf(q)<0) return false;
     }
     return true;
   });
 }
 function stats(){
-  var all=items(),c={},ph=0,wp=0;
-  CATS.forEach(function(k){c[k]=0});
+  var all=scopeItems(),c={},ph=0,wp=0,tags=scopeTags();
+  tags.forEach(function(k){c[k]=0});
   all.forEach(function(x){
-    c[x.category]=(c[x.category]||0)+1;
+    if(ui.scope==='history') c[x.category]=(c[x.category]||0)+1;
+    else (x.tags||[]).forEach(function(t){ if(c[t]!==undefined) c[t]++; });
     var n=x.photos?x.photos.length:0;
     ph+=n; if(n) wp++;
   });
-  return {total:all.length,cat:c,photos:ph,withPhoto:wp,
+  return {total:all.length,c:c,photos:ph,withPhoto:wp,
     first:all.length?String(all[0].date).slice(0,4):'',
     last:all.length?String(all[all.length-1].date).slice(0,4):''};
 }
@@ -175,13 +222,16 @@ function uiLoad(){
     if(!raw) return;
     var p=JSON.parse(raw);
     if(p&&typeof p==='object'){
-      if(typeof p.cat==='string'&&(p.cat==='전체'||CATS.indexOf(p.cat)>=0)) ui.cat=p.cat;
+      if(typeof p.scope==='string'&&SCOPES[p.scope]) ui.scope=p.scope;
+      var ok=['전체'].concat(CATS);
+      if(SCOPES[ui.scope].tags) ok=ok.concat(SCOPES[ui.scope].tags);
+      if(typeof p.cat==='string'&&ok.indexOf(p.cat)>=0) ui.cat=p.cat;
       if(Array.isArray(p.open)) ui.open=new Set(p.open.map(Number));
     }
   }catch(e){}
 }
 function uiSave(){
-  try{ localStorage.setItem(UIKEY,JSON.stringify({cat:ui.cat,open:[].concat(Array.from(ui.open))})); }catch(e){}
+  try{ localStorage.setItem(UIKEY,JSON.stringify({cat:ui.cat,open:[].concat(Array.from(ui.open)),scope:ui.scope})); }catch(e){}
 }
 
 /* ── 그리기 ───────────────────────────────────────── */
@@ -201,6 +251,14 @@ function thumbHTML(it){
   return h+'</div>';
 }
 function itemHTML(it){
+  if(it.rec){
+    return '<article class="it it-'+recKind(it)+' rec">'
+      + '<div class="it-head"><span class="it-date">'+esc(shortKo(it))+'</span>'
+      + '<span class="tag">'+esc(it.category)+'</span></div>'
+      + '<h3 class="it-title">'+esc(it.title)+'</h3>'
+      + (it.note?'<p class="it-note">'+esc(it.note)+'</p>':'')
+      + '</article>';
+  }
   var k=CATKEY[it.category]||'event';
   var n=it.photos?it.photos.length:0;
   return '<article class="it it-'+k+'" data-id="'+it.id+'" tabindex="0">'
@@ -217,7 +275,7 @@ function paintStats(){
   var st=stats();
   $('#statTotal').textContent=st.total;
   document.querySelectorAll('.stat b[data-n]').forEach(function(b){
-    b.textContent=st.cat[b.dataset.n]||0;
+    b.textContent=st.c[b.dataset.n]||0;
   });
   if(st.first&&st.last) $('#yearRange').textContent=st.first+' — '+st.last;
   $('#withPhoto').textContent=st.withPhoto;
@@ -227,6 +285,74 @@ function paintStats(){
   var al=$('#photoOnly');
   al.classList.toggle('on', ui.photosOnly);
   al.setAttribute('aria-pressed', ui.photosOnly?'true':'false');
+}
+/* ── 갈래 탭·통계 띠·칩·바닥글을 갈래에 맞게 ──────────── */
+function buildStats(){
+  var tags=scopeTags();
+  $('#stats').className='stats'+(tags.length===3?' three':'');
+  $('#stats').innerHTML=tags.map(function(t){
+    return '<button class="stat" data-c="'+esc(t)+'"><b data-n="'+esc(t)+'" style="color:'+tagColor(t)+'">0</b><span>'+esc(t)+'</span></button>';
+  }).join('');
+}
+function buildPills(){
+  var h='<button class="pill" data-cat="전체">전체</button>';
+  scopeTags().forEach(function(t){
+    h+='<button class="pill" data-cat="'+esc(t)+'"><i class="dot" style="background:'+tagColor(t)+'"></i>'+esc(t)+'</button>';
+  });
+  $('#pills').innerHTML=h;
+}
+function footHTML(){
+  var sync='<b>서버 저장</b> · <span class="syncin" data-ch-sync>연결하는 중…</span>';
+  if(ui.scope==='history'){
+    return '<b>자료</b> · 교회 홈페이지 「소개 — 교회 연혁」, 주보 아카이브 2016. 4. ~ 2026. 12.<br>'
+      + '<b>목회일지와 연동</b> · 새 기록과 사진은 목회일지 앱(<a href="https://aichurchsystem.github.io/Church/journal/?tab=history">Church/journal</a>)의 연혁과 같은 <b>서버 자리</b>에 담겨, 두 앱과 다른 기기가 같은 기록을 봅니다.<br>'
+      + '<b>보관</b> · 사진은 긴 변 1080px로 줄여 담고, 서버(구글 파이어베이스)에 올린 뒤 이 기기에도 남깁니다 — 인터넷이 없어도 그대로 열립니다.<br>'
+      + sync;
+  }
+  var g=recGroup(ui.scope);
+  var nm=g?g.title:SCOPES[ui.scope].name;
+  var no=(ui.scope==='baptism')?'06':'07';
+  return '<b>자료</b> · 교회 홈페이지 「소개」 '+no+' 「'+esc(nm)+'」를 그대로 옮겼습니다. 날짜·분류·이름·비고를 한 글자도 바꾸지 않았습니다.<br>'
+    + (g&&g.subtitle?'<b>갈래</b> · '+esc(g.subtitle)+'<br>':'')
+    + '<b>새 기록·사진</b> · 이 목록은 홈페이지 원본이라 여기서는 고치지 않습니다. 새 기록과 사진은 「교회 연혁」 갈래에서 더합니다.<br>'
+    + sync;
+}
+function paintCounts(){
+  var a=$('#cnt-history'), b=$('#cnt-baptism'), c=$('#cnt-pastors');
+  if(a) a.textContent=seed().length;
+  if(b){ var g=recGroup('baptism'); b.textContent=(g&&g.count)||0; }
+  if(c){ var g2=recGroup('pastors'); c.textContent=(g2&&g2.count)||0; }
+}
+function applyScope(){
+  var meta=SCOPES[ui.scope]||SCOPES.history;
+  document.body.setAttribute('data-scope',ui.scope);
+  $('#coverTitle').textContent=meta.name;
+  $('#metaLabel').textContent=meta.unit;
+  document.querySelectorAll('#scope .scbtn').forEach(function(b){
+    var on=b.dataset.scope===ui.scope;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-selected',on?'true':'false');
+  });
+  buildStats(); buildPills();
+  var duo=document.querySelector('.duo'); if(duo) duo.hidden=(ui.scope!=='history');
+  var bot=document.querySelector('.bottom'); if(bot) bot.classList.toggle('off', ui.scope!=='history');
+  var q=$('#q'); if(q) q.placeholder=meta.ph;
+  $('#foot').innerHTML=footHTML();
+  try{ if(window.CHURCH_HISTORY_SYNC) CHURCH_HISTORY_SYNC.paint(); }catch(e){}
+  paintCounts();
+}
+function setScope(s){
+  if(!SCOPES[s]||s===ui.scope) return;
+  ui.scope=s; ui.cat='전체'; ui.q=''; ui.photosOnly=false; ui.open=new Set(); ui.inited=false;
+  ui.detailId=null; ui.sort=false; ui.confirmDel=null;
+  var q=$('#q'); if(q) q.value='';
+  uiSave(); applyScope(); paint();
+  try{
+    var u=new URL(location.href);
+    if(s==='history') u.searchParams.delete('view'); else u.searchParams.set('view',s);
+    history.replaceState(null,'',u.pathname+(u.search?'?'+u.searchParams.toString():'')+u.hash);
+  }catch(e){}
+  window.scrollTo(0,0);
 }
 function paint(){
   var list=filtered();
@@ -249,8 +375,11 @@ function paint(){
     var ys=byYear.get(y);
     var open=autoOpen||ui.open.has(y);
     if(!open) allOpen=false;
-    var dots=CATS.filter(function(c){return ys.some(function(i){return i.category===c})})
-      .map(function(c){return '<i style="background:var(--c-'+CATKEY[c]+')"></i>'}).join('');
+    var dots=ui.scope==='history'
+      ? CATS.filter(function(c){return ys.some(function(i){return i.category===c})})
+          .map(function(c){return '<i style="background:var(--c-'+CATKEY[c]+')"></i>'}).join('')
+      : scopeTags().filter(function(t){return ys.some(function(i){return i.tags&&i.tags.indexOf(t)>=0})})
+          .map(function(t){return '<i style="background:'+tagColor(t)+'"></i>'}).join('');
     h+='<section class="yr'+(open?' open':'')+'" data-year="'+y+'">'
       + '<button class="yrhead" data-act="year" data-year="'+y+'" aria-expanded="'+open+'">'
       + '<span class="yryear">'+y+'</span>'
@@ -643,12 +772,16 @@ document.addEventListener('click',function(ev){
 $('#list').addEventListener('click',function(ev){
   if(ev.target.closest('[data-act="camera"]')) return;
   var art=ev.target.closest('.it');
-  if(art) openDetail(art.dataset.id);
+  if(art&&!art.classList.contains('rec')) openDetail(art.dataset.id);
 });
 $('#list').addEventListener('keydown',function(ev){
-  if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('it')){
+  if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('it')&&!ev.target.classList.contains('rec')){
     ev.preventDefault(); openDetail(ev.target.dataset.id);
   }
+});
+$('#scope').addEventListener('click',function(ev){
+  var b=ev.target.closest('.scbtn'); if(!b) return;
+  setScope(b.dataset.scope);
 });
 
 $('#stats').addEventListener('click',function(ev){
@@ -774,7 +907,12 @@ window.addEventListener('church-history:changed',function(){ reread(); });
 /* ── 시작 ─────────────────────────────────────────── */
 (function boot(){
   uiLoad();
+  try{
+    var v=new URLSearchParams(location.search).get('view');
+    if(v&&SCOPES[v]){ ui.scope=v; ui.cat='전체'; ui.open=new Set(); ui.inited=false; }
+  }catch(e){}
   try{ mirrorSync(); }catch(e){ console.warn('[yh] 보관본',e); }
+  applyScope();
   paint();
   if(!seed().length){
     $('#list').innerHTML='<div class="empty-note">연혁 자료를 불러오지 못했습니다.<br>인터넷이 되는 곳에서 한 번 열어 주세요.</div>';
