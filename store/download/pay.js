@@ -351,8 +351,24 @@
     if (!p || state.busy) return;
     if (agree && !agree.checked) { say('이용약관과 개인정보 처리방침에 동의해 주세요.', 'bad'); return; }
 
-    /* 포트원 테스트 채널이 설정돼 있으면 포트원 V2 결제창으로 갑니다 */
-    if (poReady()) { startPortOne(p); return; }
+    /* 포트원 테스트 채널이 설정돼 있으면 포트원 V2 결제창으로 갑니다.
+       KG이니시스 V2 결제창은 구매자 휴대폰·이메일을 필수로 받으므로 먼저 확인합니다. */
+    if (poReady()) {
+      var telDigits = buyerTel ? buyerTel.value.replace(/[^0-9]/g, '') : '';
+      var em = buyerEmail ? buyerEmail.value.trim() : '';
+      if (!/^0[0-9]{8,10}$/.test(telDigits)) {
+        say('카드 결제는 <b>휴대폰 번호</b>를 적어 주세요. KG이니시스 결제창의 필수 항목입니다.', 'bad');
+        if (buyerTel) { try { buyerTel.focus(); } catch (e) {} }
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+        say('카드 결제는 <b>이메일 주소</b>를 적어 주세요. KG이니시스 결제창의 필수 항목입니다.', 'bad');
+        if (buyerEmail) { try { buyerEmail.focus(); } catch (e) {} }
+        return;
+      }
+      startPortOne(p);
+      return;
+    }
 
     state.busy = true;
     payBtn.textContent = '주문을 만드는 중…';
