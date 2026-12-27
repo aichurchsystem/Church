@@ -41,6 +41,27 @@ function cvYTHTML(){
   +'</div>';
 }
 
+/* 내 앱 바로가기 — 유튜브 채널 네 줄 바로 아래 한 줄 (2026-12-27 목사님 지시)
+   "목회 도구하고 목사 설교, 청소년 사역, 청소년 나라 밑에 한 줄을 넣어서
+     거기서 각 앱을 눌러서 가게끔 하는 건 낫겠다."
+   앱마다 어울리는 점 색은 이 앱의 색표(--green·--amber·--violet·--blue·--teal)를 그대로 쓴다. */
+var CV_APPS=[
+  {n:'대나무 숲',      u:'https://gvmission.org/reeds/',                              c:'#57ce93'},
+  {n:'목회 스토어',    u:'https://aichurchsystem.github.io/Church/store/',               c:'#e8b04b'},
+  {n:'빛을 삼킨 소년', u:'https://gvmission.org/toon',                                 c:'#b79cff'},
+  {n:'성경 일독 챌린지', u:'https://aichurchsystem.github.io/bible2027/?room=btl',       c:'#82a9e6'},
+  {n:'강동노회 인명부', u:'https://aichurchsystem.github.io/dongno/',                    c:'#6fd2d2'}
+];
+function cvAppsHTML(){
+  if(!CV_APPS.length)return '';
+  return '<div class="cv-apps" aria-label="내 앱 바로가기">'
+    + CV_APPS.map(function(a){
+        return '<a href="'+a.u+'" data-action="yt-open" data-href="'+a.u+'" target="_blank" rel="noopener" style="--c:'+a.c+'" title="'+cvEsc(a.n)+' 앱 열기">'
+          +'<i aria-hidden="true"></i><span>'+cvEsc(a.n)+'</span></a>';
+      }).join('')
+  +'</div>';
+}
+
 /* 운영 구조 안내 — 채널 바로 아래 (2026-12-11 목사님 지시)
    "이 목회 일지에 대한 구조에 대한 설명을 좀 넣어줬으면 좋겠어. 웹서버 어디에 붙였는지,
     무료는 얼마까지인지, 녹음은 어떤 모델에 몇 분에 얼마인지" */
@@ -140,6 +161,7 @@ function cvHTML(){
         +'<h1>'+cvEsc(cvT('cover.title'))+'</h1>'
         +'<p>'+cvEsc(cvT('cover.sub'))+'</p>'
         + cvYTHTML()
+        + cvAppsHTML()
       +'</div>'
     +'</div>'
     /* ── 문서 표 + 들어가기 + 로고 ── */
