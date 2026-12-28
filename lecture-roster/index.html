@@ -34,6 +34,7 @@
     --bg:#f2f6f3; --paper:#fcfefd; --paper-2:#e7f0ec; --ink:#13262a; --ink-2:#566a6c; --line:#d6e3de;
     --teal:#0e3032; --teal-2:#17514e; --mint:#5fc7aa; --mint-soft:#dff3ec; --mint-ink:#135c4b;
     --ok:#196f48; --ok-soft:#e2f3ea; --warn:#a85517; --warn-soft:#fcecd9;
+    --late:#3b82f6; --late-soft:#e3edfb; --abs:#e0453a; --abs-soft:#fbe5e2;
     --shadow:0 8px 24px rgba(14,48,50,.07);
   }
   @media (prefers-color-scheme: dark){
@@ -41,6 +42,7 @@
       --bg:#0a1517; --paper:#112023; --paper-2:#172b2e; --ink:#eef6f2; --ink-2:#93aba8; --line:#223b3d;
       --teal:#0a2426; --teal-2:#123b3a; --mint:#8fe3c7; --mint-soft:#143830; --mint-ink:#9fe7cd;
       --ok:#6dd39e; --ok-soft:#143123; --warn:#eb9f5b; --warn-soft:#352212;
+      --late:#4a8bf0; --late-soft:#172a44; --abs:#e85a4f; --abs-soft:#3a1c19;
       --shadow:0 10px 28px rgba(0,0,0,.32);
     }
   }
@@ -380,126 +382,63 @@
     border:1px dashed var(--line); border-radius:16px;
   }
 
-  /* ── 출석부: 한 줄에 [작은 사진][번호·이름·소속][출석][지각][결석] ── */
-  .att-list{padding:10px 12px 0; display:flex; flex-direction:column; gap:6px}
-  .att-row{
-    width:100%; min-height:54px; padding:6px 8px; border-radius:12px;
-    border:1px solid var(--line); background:var(--paper); color:var(--ink);
-    display:flex; align-items:center; gap:7px; box-shadow:var(--shadow);
-    transition:background .15s, border-color .15s;
-  }
-  .att-row .att-av{
-    position:relative;
-    flex:0 0 auto; width:36px; height:36px; border-radius:9px; overflow:hidden;
-    background:var(--mint-soft); color:var(--mint-ink);
-    border:1px solid rgba(95,199,170,.35);
-    display:grid; place-items:center;
-    font-family:Hahmlet,Pretendard,serif; font-size:15px; font-weight:700;
-  }
-  .att-row .att-av img{
-    position:absolute; inset:0; display:block; width:100%; height:100%;
-    object-fit:cover; object-position:center top; background:#fff;
-  }
-  .att-row .att-id{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:0}
-  .att-row .att-nm{
-    display:block; font-size:14.5px; line-height:1.25; font-weight:700; letter-spacing:-.01em;
-    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-  }
-  .att-row .att-no{
-    display:inline-block; margin-right:4px; font-variant-numeric:tabular-nums;
-    font-size:11px; font-weight:700; color:var(--ink-2); letter-spacing:0; vertical-align:1px;
-  }
-  .att-row .att-aff{
-    display:block; font-size:11.5px; line-height:1.3; color:var(--ink-2);
-    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-  }
-  /* 세 상태 버튼: [출석][지각][결석] 한 줄에 — 같은 것을 다시 누르면 해제 */
-  .att-seg{flex:0 0 auto; display:flex; gap:3px}
-  .att-opt{
-    min-width:41px; min-height:40px; padding:0 5px; border-radius:9px; border:1px solid var(--line);
-    background:var(--paper-2); color:var(--ink-2);
-    font-family:inherit; font-size:12.5px; font-weight:700; letter-spacing:-.03em; white-space:nowrap;
-    display:inline-flex; align-items:center; justify-content:center;
-    cursor:pointer; -webkit-tap-highlight-color:transparent;
-    transition:background .12s, border-color .12s, color .12s, transform .08s;
-  }
-  .att-opt:focus-visible{outline:2px solid var(--mint); outline-offset:1px}
-  .att-opt:active{transform:scale(.96)}
-  .att-opt[aria-pressed="true"].s-att{
-    background:linear-gradient(180deg,#bdf4e0,#5ec8aa); border-color:transparent; color:#082a28;
-    box-shadow:0 3px 9px rgba(14,48,50,.22);
-  }
-  .att-opt[aria-pressed="true"].s-late{
-    background:var(--warn); border-color:transparent; color:#fff;
-    box-shadow:0 3px 9px rgba(168,85,23,.24);
-  }
-  .att-opt[aria-pressed="true"].s-abs{
-    background:var(--ink-2); border-color:transparent; color:var(--paper);
-    box-shadow:0 3px 9px rgba(19,38,42,.2);
-  }
-  @media (prefers-color-scheme: dark){
-    .att-opt[aria-pressed="true"].s-late{color:#201208}
-  }
-  .att-row[data-state="출석"]{
-    background:linear-gradient(155deg,var(--teal) 0%,var(--teal-2) 100%);
-    border-color:var(--mint);
-    box-shadow:0 7px 18px rgba(14,48,50,.24);
-  }
-  .att-row[data-state="출석"] .att-no{color:#a1e9cf}
-  .att-row[data-state="출석"] .att-nm{color:#fff}
-  .att-row[data-state="출석"] .att-aff{color:rgba(248,244,236,.78)}
-  .att-row[data-state="출석"] .att-av{
-    background:linear-gradient(180deg,#bdf4e0,#5ec8aa); color:#082a28; border-color:transparent;
-  }
-  .att-row[data-state="출석"] .att-opt[aria-pressed="false"]{background:rgba(255,255,255,.1); border-color:rgba(248,244,236,.3); color:rgba(248,244,236,.86)}
-  .att-row[data-state="지각"]{border-color:var(--warn); background:var(--warn-soft)}
-  .att-row[data-state="지각"] .att-no{color:var(--warn)}
-  .att-row[data-state="지각"] .att-av{background:var(--warn); color:#fff; border-color:transparent}
-  .att-row[data-state="결석"]{background:var(--paper-2)}
-  .att-row[data-state="결석"] .att-no,
-  .att-row[data-state="결석"] .att-nm{color:var(--ink-2)}
-  .att-row[data-state="결석"] .att-av{background:var(--line); color:var(--ink-2); border-color:transparent}
-  @media (prefers-color-scheme: dark){
-    .att-row[data-state="지각"] .att-av{color:#201208}
-  }
-  .att-row.is-tap{animation:attTap .22s ease}
-  @keyframes attTap{0%{transform:scale(1)}45%{transform:scale(.97)}100%{transform:scale(1)}}
-  @media (min-width:720px){
-    .att-list{padding-left:26px; padding-right:26px; gap:8px}
-    .att-row{padding:7px 10px; gap:10px}
-    .att-opt{min-width:52px; font-size:13px}
-  }
-
-  /* ── 출석부 한 화면 (2026-12-28): 1~5회차를 세로로 이어 보여 주고, 회차별로 [저장]·[수정] ── */
+  /* ── 출석부 한 장 시트 (2026-12-28): 이름 옆 1~N회차 동그라미 — 한 번 출석 · 두 번 지각 · 세 번 결석 · 네 번 지우기 ── */
   .att-head{margin:0; font-family:Hahmlet,Pretendard,serif; font-size:21px; line-height:1.3; font-weight:700; color:#fff; letter-spacing:-.01em}
   .att-sub{margin:6px 0 0; font-size:12px; line-height:1.5; font-weight:600; color:rgba(248,244,236,.74)}
+  .att-legend{display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; padding:10px 16px 2px; font-size:11.5px; font-weight:700; color:var(--ink-2)}
+  .att-legend .lg{display:inline-flex; align-items:center; gap:5px}
+  .att-legend .lg i{display:inline-block; width:14px; height:14px; border-radius:50%}
+  .att-legend .lg .i-n{background:var(--paper); border:1.5px dashed #b9c9c3}
+  .att-legend .lg .i-a{background:linear-gradient(180deg,#3fb594,#1f8a6c)}
+  .att-legend .lg .i-l{background:var(--late)}
+  .att-legend .lg .i-x{background:var(--abs)}
+  .att-saveerr{margin:8px 12px 0; padding:8px 11px; border-radius:10px; background:var(--abs-soft); color:var(--abs); border:1px solid rgba(224,69,58,.3); font-size:12px; font-weight:700; line-height:1.5}
+  .att-saveerr div + div{margin-top:3px}
   #attRounds{padding:2px 12px 0}
-  .att-round{margin-top:12px; padding:10px 8px 9px; border-radius:16px; border:1px solid var(--line); background:var(--paper-2)}
-  .att-rhead{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:0 3px 7px}
-  .att-rtitle{font-family:Hahmlet,Pretendard,serif; font-size:16px; font-weight:700; letter-spacing:-.01em; color:var(--ink)}
-  .att-rdate{margin-left:4px; font-family:Pretendard,sans-serif; font-size:12px; font-weight:600; color:var(--ink-2)}
-  .att-rstatus{display:inline-flex; align-items:center; min-height:24px; padding:0 9px; border-radius:999px; font-size:11.5px; font-weight:800; white-space:nowrap; border:1px solid transparent}
-  .att-rstatus.st-saved{background:var(--ok-soft); color:var(--ok); border-color:rgba(25,111,72,.28)}
-  .att-rstatus.st-dirty{background:var(--warn-soft); color:var(--warn); border-color:rgba(168,85,23,.38)}
-  .att-rstatus.st-edit{background:var(--mint-soft); color:var(--mint-ink); border-color:rgba(95,199,170,.42)}
-  .att-rstatus.st-idea{background:var(--paper); color:var(--ink-2); border-color:var(--line)}
-  .att-racts{margin-left:auto; display:flex; gap:6px}
-  .att-rbtn{min-height:38px; padding:0 13px; border-radius:10px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; -webkit-tap-highlight-color:transparent; white-space:nowrap}
-  .att-rbtn.gold{background:linear-gradient(180deg,#bdf4e0,#5ec8aa); border-color:transparent; color:#082a28; box-shadow:0 3px 9px rgba(14,48,50,.18)}
-  .att-rbtn:active{transform:scale(.97)}
-  .att-rbtn:disabled{opacity:.45; cursor:default}
-  .att-rmeta{display:flex; align-items:center; gap:4px; padding:0 4px 7px; font-size:12px; font-weight:700; color:var(--ink-2)}
-  .att-rmeta .c-att{color:var(--ok)}
-  .att-rmeta .c-late{color:var(--warn)}
-  .att-rmeta .c-abs{color:var(--ink-2)}
-  .att-rmeta .c-tot{font-weight:600}
-  .att-rquick{margin-left:auto; display:flex; gap:5px}
-  .att-qbtn{min-height:30px; padding:0 9px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink-2); font-family:inherit; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap}
-  .att-qbtn:disabled{opacity:.45; cursor:default}
-  .att-rerr{margin:0 3px 7px; padding:7px 10px; border-radius:9px; background:var(--warn-soft); color:var(--warn); font-size:12px; font-weight:700; line-height:1.45}
-  .att-round .att-list{padding:0; gap:5px}
-  .att-opt:disabled{opacity:.5; cursor:default}
-  .att-opt:disabled[aria-pressed="true"]{opacity:1}
+  .sh-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:8px; border:1px solid var(--line); border-radius:14px; background:var(--paper); box-shadow:var(--shadow)}
+  .sh-sheet{min-width:calc(112px + var(--n,5) * 44px)}
+  .sh-hd,.sh-row{display:grid; grid-template-columns:112px repeat(5,minmax(0,1fr)); align-items:center}
+  .sh-hd{background:var(--teal); color:#fff; padding:8px 0}
+  .sh-hname{padding:0 10px; font-size:12px; font-weight:800; letter-spacing:.02em}
+  .sh-hcol{text-align:center; line-height:1.2; min-width:0}
+  .sh-hcol b{display:block; font-size:12px; font-weight:800}
+  .sh-hcol small{display:block; font-size:9.5px; font-weight:600; color:rgba(248,244,236,.68); margin-top:2px; letter-spacing:-.02em; white-space:nowrap}
+  .sh-row{border-top:1px solid var(--line); padding:6px 0}
+  .sh-row:nth-child(even){background:rgba(95,199,170,.06)}
+  .sh-nm{display:flex; align-items:center; gap:7px; padding:0 8px 0 10px; min-width:0}
+  .sh-av{flex:0 0 auto; width:32px; height:32px; border-radius:50%; background:var(--mint-soft); color:var(--mint-ink); border:1px solid rgba(95,199,170,.32); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; overflow:hidden}
+  .sh-av img{display:block; width:100%; height:100%; object-fit:cover; object-position:center top; background:#fff}
+  .sh-nmt{font-size:14px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .sh-cell{display:flex; align-items:center; justify-content:center; padding:2px 0}
+  .sh-dot{width:34px; height:34px; padding:0; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:inherit; font-size:12px; font-weight:800; border:1.5px dashed #c3d2cc; background:var(--paper); color:transparent; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .08s, background .12s}
+  .sh-dot:active{transform:scale(.92)}
+  .sh-dot:focus-visible{outline:2px solid var(--mint); outline-offset:2px}
+  .sh-dot.att{background:linear-gradient(180deg,#3fb594,#1f8a6c); border:0; color:#fff; box-shadow:0 2px 6px rgba(25,111,72,.28)}
+  .sh-dot.late{background:var(--late); border:0; color:#fff; box-shadow:0 2px 6px rgba(59,130,246,.28)}
+  .sh-dot.abs{background:var(--abs); border:0; color:#fff; box-shadow:0 2px 6px rgba(224,69,58,.26)}
+  .sh-dot:disabled{opacity:.55; cursor:default}
+  .sh-dot:disabled:active{transform:none}
+  .sh-foot{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:10px 0 0; padding:0 2px}
+  .sh-cnts{display:flex; flex-wrap:wrap; gap:3px 10px; font-size:11.5px; font-weight:700; color:var(--ink-2); min-width:0}
+  .sh-cnt{white-space:nowrap}
+  .sh-cnt b{font-weight:800; color:var(--ink)}
+  .sh-cnt .a{color:var(--ok)}
+  .sh-cnt .l{color:var(--late)}
+  .sh-cnt .x{color:var(--abs)}
+  .sh-cnt .sh-unsaved{display:inline-block; width:7px; height:7px; margin-left:4px; border-radius:50%; background:var(--warn); vertical-align:1px}
+  .sh-save{margin-left:auto; min-height:42px; padding:0 20px; border-radius:12px; border:0; background:linear-gradient(180deg,#bdf4e0,#5ec8aa); color:#082a28; font-family:inherit; font-weight:800; font-size:14px; box-shadow:0 3px 9px rgba(14,48,50,.18); cursor:pointer; -webkit-tap-highlight-color:transparent}
+  .sh-save:active{transform:scale(.98)}
+  .sh-save:disabled{background:var(--paper-2); color:var(--ink-2); border:1px solid var(--line); box-shadow:none; opacity:.8; cursor:default; transform:none}
+  @media (prefers-color-scheme: dark){
+    .sh-dot{border-color:#3a5658}
+    .att-legend .lg .i-n{border-color:#3a5658}
+    .sh-av img{background:#e9efec}
+  }
+  @media (min-width:720px){
+    .att-legend, #attRounds{padding-left:26px; padding-right:26px}
+    .att-saveerr{margin-left:26px; margin-right:26px}
+    .sh-dot{width:38px; height:38px; font-size:13px}
+  }
 
   /* ── 잠금 화면 (처음 한 번) ─────────────────────── */
   .lock{
@@ -621,7 +560,7 @@
     <div id="heroAttend" hidden>
       <div class="att-summary">
         <h2 class="att-head" id="attTitle">출석부</h2>
-        <p class="att-sub" id="attSub">회차별로 [출석][지각][결석]을 체크한 뒤 [저장]을 누르면 모든 기기에 보입니다.</p>
+        <p class="att-sub" id="attSub">동그라미를 한 번 누르면 출석(초록) · 두 번 지각(파랑) · 세 번 결석(빨강) · 네 번 지우기 · [저장]을 누르면 모든 기기에 보입니다.</p>
       </div>
     </div>
 
@@ -665,6 +604,13 @@
 
   <div id="viewAttend" hidden>
     <div class="tabs" id="attLecTabs" role="tablist" hidden></div>
+    <div class="att-legend" aria-label="출석 표시 범례">
+      <span class="lg"><i class="i-n"></i>안 누름</span>
+      <span class="lg"><i class="i-a"></i>출석</span>
+      <span class="lg"><i class="i-l"></i>지각</span>
+      <span class="lg"><i class="i-x"></i>결석</span>
+    </div>
+    <div class="att-saveerr" id="attSaveErr" role="alert" hidden></div>
     <div id="attRounds"></div>
   </div>
 </div>
@@ -1594,18 +1540,18 @@
     toastTimer = setTimeout(function () { el.hidden = true; }, 2400);
   }
 
-  /* ── 출석부 (서버 저장 + 회차별 편집/저장, 2026-12-28) ──
+  /* ── 출석부 (서버 저장 + 한 장 시트, 2026-12-28) ──
+     · 한 장 시트: 이름 옆 1~N회차(ROUNDS) 동그라미. 한 번 누르면 출석 · 두 번 지각 · 세 번 결석 · 네 번 지우기.
      · 기기 임시값(localStorage): att|<강의>|<회차>회차|<접수번호> = "출석"|"지각"|"결석"
-       — 12-21에 눌러 둔 옛 키도 그대로 읽는다.
-     · 서버 기준값: lectureAttGet 으로 받은 회차별 출석. 서버에 저장값이 있는 회차는
-       읽기 전용(「수정」을 눌러야 편집), 없으면 처음부터 편집 가능 + 「저장」.
-     · 「저장」(lectureAttSave) 성공 시 서버값이 갱신되고 다시 읽기 전용으로 돌아간다. */
+       — 12-21에 눌러 둔 옛 키("1" = 출석)도 그대로 읽는다.
+     · 서버 기준값: lectureAttGet 으로 받은 회차별 출석. 시트에서 바꾼 값은 이 기기에 먼저 저장되고,
+       [저장](lectureAttSave)을 누르면 서버에 없는 변경(안 저장된 회차)이 있는 회차만 회차별로 차례로 올린다. */
   var ATT_STATES = ['출석', '지각', '결석'];
   var ATT_SRV_KEY = 'lecture_att_server_v1';
+  var ATT_SUB_TIP = '동그라미를 한 번 누르면 출석(초록) · 두 번 지각(파랑) · 세 번 결석(빨강) · 네 번 지우기 · [저장]을 누르면 모든 기기에 보입니다.';
   var attSrv = { loaded: false, loading: false, error: '', lectures: {} };
-  var attEdit = {};      /* key: 강의|회차 → true (수정 중) */
-  var attErr = {};       /* key: 강의|회차 → 저장 실패 문구 */
-  var attBusy = {};      /* key: 강의|회차 → 저장 중 */
+  var attErr = {};        /* key: 강의|회차 → 저장 실패 문구 */
+  var attSaving = false;  /* [저장] 진행 중 */
 
   function attKey(title, roundNo, no) { return 'att|' + title + '|' + roundNo + '회차|' + no; }
   function attState(title, roundNo, no) {
@@ -1616,6 +1562,10 @@
   function setAtt(title, roundNo, no, state) {
     if (state) lsSet(attKey(title, roundNo, no), state);
     else lsDel(attKey(title, roundNo, no));
+  }
+  function nextAttState(cur) {
+    var i = ATT_STATES.indexOf(cur);
+    return i < 0 ? ATT_STATES[0] : (i >= ATT_STATES.length - 1 ? '' : ATT_STATES[i + 1]);
   }
   function roundHasDate(title) { return !!title && title.indexOf(DATES_FOR) > -1; }
   function roundDate(n) {
@@ -1653,9 +1603,8 @@
     var draft = draftMap(title, roundNo, rows);
     var base = srv ? (srv.rows || {}) : {};
     var dirty = !sameMap(draft, base);
-    var editing = !saved || !!attEdit[key];
-    return { key: key, title: title, srv: srv, saved: saved, draft: draft, base: base, dirty: dirty, editing: editing,
-             busy: !!attBusy[key], err: attErr[key] || '',
+    return { key: key, title: title, srv: srv, saved: saved, draft: draft, base: base, dirty: dirty,
+             err: attErr[key] || '',
              waiting: attSrv.loading && !attSrv.loaded && !attSrv.error };
   }
   function attCounts(map, rows) {
@@ -1670,7 +1619,7 @@
     if (!rows.length) return false;
     for (var i = 0; i < ROUNDS.length; i++) {
       var info = roundInfo(lec, rows, ROUNDS[i].n);
-      if (info.editing && info.dirty && !info.waiting) return true;
+      if (info.dirty && !info.waiting) return true;
     }
     return false;
   }
@@ -1689,7 +1638,7 @@
   }
 
   /* 서버에서 출석 전체 불러오기.
-     · 서버값이 있는 회차: 수정 중이거나 기기에 저장 안 된 변경이 있으면 그대로 두고, 아니면 서버값으로 맞춘다.
+     · 서버값이 있는 회차: 기기에 저장 안 된 변경이 있으면 그대로 두고, 아니면 서버값으로 맞춘다.
      · 서버에 없는 회차: 기기에 있던 옛 임시값(12-21 등)을 그대로 둔다 → "저장 안 됨"으로 표시, 자동 저장 안 함. */
   function loadAtt(silent) {
     if (attSrv.loading) return;
@@ -1710,14 +1659,13 @@
         if (!snap[lecT][rd]) snap[lecT][rd] = { rows: {}, at: String(r.at || '') };
         if (r.state && ATT_STATES.indexOf(r.state) > -1) snap[lecT][rd].rows[String(r.no)] = r.state;
       });
-      /* 덮어쓰면 안 되는 회차(수정 중·저장 안 됨)를 먼저 표시 */
+      /* 덮어쓰면 안 되는 회차(기기에 저장 안 된 변경이 있는 회차)를 먼저 표시 */
       var keepKeys = {};
       state.lectures.forEach(function (lec) {
         var title = lec.title || '강의 명부';
         var rows = lec.rows || [];
         ROUNDS.forEach(function (rd) {
           var k = attRKey(title, rd.n);
-          if (attEdit[k]) { keepKeys[k] = true; return; }
           var old = srvRound(title, rd.n);
           var draft = draftMap(title, rd.n, rows);
           if (!sameMap(draft, old ? (old.rows || {}) : {})) keepKeys[k] = true;
@@ -1753,30 +1701,21 @@
     });
   }
 
-  /* 회차 저장 → 성공하면 서버값 갱신·읽기 전용으로, 실패하면 임시값 그대로 두고 재시도 가능 */
-  function saveRound(title, roundNo, rows) {
+  /* 한 회차 저장 → 성공하면 서버값 갱신·기기값 정리, 실패하면 사유를 돌려준다 */
+  function saveOneRound(title, roundNo, rows) {
     var key = attRKey(title, roundNo);
-    if (attBusy[key]) return;
     var map = draftMap(title, roundNo, rows);
     var items = [];
     rows.forEach(function (r) { var st = map[String(r.no)]; if (st) items.push({ no: r.no, name: r.name || '', state: st }); });
     if (!items.length) {
-      attErr[key] = '출석 표시가 없습니다. 한 명 이상 [출석]·[지각]·[결석]을 눌러 주세요.';
-      drawAtt();
-      return;
+      return Promise.reject(new Error('출석 표시가 없습니다. 한 명 이상 출석·지각·결석을 눌러 주세요.'));
     }
-    attBusy[key] = true;
-    attErr[key] = '';
-    drawAtt();
-    api({ action: 'lectureAttSave', lecture: title, round: roundNo, items: items }).then(function (d) {
+    return api({ action: 'lectureAttSave', lecture: title, round: roundNo, items: items }).then(function (d) {
       if (!d || !d.ok) {
         var err = new Error((d && d.message) || '저장하지 못했습니다.');
         err.code = (d && d.code) || '';
         throw err;
       }
-      delete attBusy[key];
-      delete attEdit[key];
-      attErr[key] = '';
       if (!attSrv.lectures[title]) attSrv.lectures[title] = {};
       var snapRows = {};
       items.forEach(function (it) { snapRows[String(it.no)] = it.state; });
@@ -1785,217 +1724,52 @@
       attSrv.error = '';
       saveAttCache();
       writeDraft(title, roundNo, rows, snapRows);
-      drawAtt();
-      var c = attCounts(snapRows, rows);
-      showToast(roundNo + '회차 출석을 저장했습니다. (출석 ' + c['출석'] + ' · 지각 ' + c['지각'] + ' · 결석 ' + c['결석'] + ')');
-    }).catch(function (err) {
-      delete attBusy[key];
-      attErr[key] = (err && err.code === 'auth')
-        ? '관리자 세션이 끝나 저장하지 못했습니다. 앱을 새로 열어 다시 들어와 주세요.'
-        : ((err && err.message) || '저장하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.');
-      drawAtt();
-      showToast(roundNo + '회차 출석을 저장하지 못했습니다.');
+      attErr[key] = '';
+      return attCounts(snapRows, rows);
     });
   }
 
-  function buildRound(lec, rows, rd) {
-    var info = roundInfo(lec, rows, rd.n);
-    var title = info.title;
-    var counts = attCounts(info.draft, rows);
-    var marked = counts['출석'] + counts['지각'] + counts['결석'];
-    var pct = rows.length ? Math.round((counts['출석'] / rows.length) * 100) : 0;
-    var editing = info.editing && !info.waiting;
-
-    var sec = document.createElement('section');
-    sec.className = 'att-round';
-    sec.setAttribute('data-round', String(rd.n));
-    sec.setAttribute('data-mode', info.editing ? 'edit' : 'view');
-    sec.setAttribute('data-dirty', info.dirty ? '1' : '0');
-    sec.setAttribute('data-saved', info.saved ? '1' : '0');
-    sec.setAttribute('aria-label', rd.n + '회차 출석');
-
-    var head = document.createElement('div');
-    head.className = 'att-rhead';
-
-    var tt = document.createElement('b');
-    tt.className = 'att-rtitle';
-    tt.appendChild(document.createTextNode(rd.n + '회차'));
-    if (roundHasDate(title)) {
-      var dt = document.createElement('span');
-      dt.className = 'att-rdate';
-      dt.textContent = roundDate(rd.n);
-      tt.appendChild(dt);
-    }
-    head.appendChild(tt);
-
-    var chip = document.createElement('span');
-    chip.className = 'att-rstatus';
-    if (info.waiting) { chip.className += ' st-idea'; chip.textContent = '불러오는 중…'; }
-    else if (editing) {
-      if (info.dirty) { chip.className += ' st-dirty'; chip.textContent = '저장 안 됨'; }
-      else if (info.saved) { chip.className += ' st-edit'; chip.textContent = '수정 중'; }
-      else { chip.className += ' st-idea'; chip.textContent = '아직 저장 전'; }
-    } else { chip.className += ' st-saved'; chip.textContent = '저장됨'; }
-    head.appendChild(chip);
-
-    var acts = document.createElement('div');
-    acts.className = 'att-racts';
-    if (!info.waiting) {
-      if (editing) {
-        var saveB = document.createElement('button');
-        saveB.type = 'button';
-        saveB.className = 'att-rbtn gold';
-        saveB.textContent = info.busy ? '저장 중…' : '저장';
-        saveB.disabled = info.busy || !info.dirty || !marked;
-        saveB.setAttribute('aria-label', rd.n + '회차 출석 저장');
-        saveB.onclick = function () { saveRound(title, rd.n, rows); };
-        acts.appendChild(saveB);
-        var cancelB = document.createElement('button');
-        cancelB.type = 'button';
-        cancelB.className = 'att-rbtn';
-        cancelB.textContent = '취소';
-        cancelB.disabled = info.busy;
-        cancelB.setAttribute('aria-label', rd.n + '회차 출석 취소');
-        cancelB.onclick = function () {
-          if (info.dirty && !window.confirm(rd.n + '회차에 저장하지 않은 변경을 취소할까요?')) return;
-          writeDraft(title, rd.n, rows, info.base);
-          delete attEdit[info.key];
-          delete attErr[info.key];
-          drawAtt();
-        };
-        acts.appendChild(cancelB);
-      } else {
-        var editB = document.createElement('button');
-        editB.type = 'button';
-        editB.className = 'att-rbtn';
-        editB.textContent = '수정';
-        editB.setAttribute('aria-label', rd.n + '회차 출석 수정');
-        editB.onclick = function () {
-          attEdit[info.key] = true;
-          delete attErr[info.key];
-          drawAtt();
-        };
-        acts.appendChild(editB);
-      }
-    }
-    head.appendChild(acts);
-    sec.appendChild(head);
-
-    var meta = document.createElement('div');
-    meta.className = 'att-rmeta';
-    meta.innerHTML =
-      '<span class="c-att">출석 ' + counts['출석'] + '</span> · ' +
-      '<span class="c-late">지각 ' + counts['지각'] + '</span> · ' +
-      '<span class="c-abs">결석 ' + counts['결석'] + '</span>' +
-      '<span class="c-tot">/ ' + rows.length + '명 (' + pct + '%)</span>';
-    if (editing && !info.busy) {
-      var quick = document.createElement('span');
-      quick.className = 'att-rquick';
-      var allB = document.createElement('button');
-      allB.type = 'button'; allB.className = 'att-qbtn'; allB.textContent = '전체 출석';
-      allB.disabled = counts['출석'] === rows.length;
-      allB.onclick = function () { rows.forEach(function (r) { setAtt(title, rd.n, r.no, '출석'); }); drawAtt(); };
-      var noneB = document.createElement('button');
-      noneB.type = 'button'; noneB.className = 'att-qbtn'; noneB.textContent = '전체 해제';
-      noneB.disabled = !marked;
-      noneB.onclick = function () {
-        if (!marked) return;
-        if (!window.confirm(rd.n + '회차 출석 표시를 모두 지울까요?')) return;
-        rows.forEach(function (r) { setAtt(title, rd.n, r.no, ''); });
-        drawAtt();
-      };
-      quick.appendChild(allB); quick.appendChild(noneB);
-      meta.appendChild(quick);
-    }
-    sec.appendChild(meta);
-
-    if (info.err) {
-      var er = document.createElement('div');
-      er.className = 'att-rerr';
-      er.setAttribute('role', 'alert');
-      er.textContent = info.err;
-      sec.appendChild(er);
-    }
-
-    var box = document.createElement('div');
-    box.className = 'att-list';
-    rows.forEach(function (r, idx) {
-      var st = info.draft[String(r.no)] || '';
-      var row = document.createElement('div');
-      row.className = 'att-row';
-      row.setAttribute('data-state', st || 'none');
-      row.setAttribute('data-no', String(r.no));
-      row.setAttribute('role', 'group');
-      row.setAttribute('aria-label', (r.name || '') + ' 출석 상태');
-
-      /* 작은 사진(36px) — 있으면 사진, 없으면 이름 첫 글자. 표시 전용 */
-      var av = document.createElement('span');
-      av.className = 'att-av';
-      av.setAttribute('aria-hidden', 'true');
-      var pdata = photoCacheGet(r.photoId);
-      if (pdata) {
-        var avImg = document.createElement('img');
-        avImg.src = pdata;
-        avImg.alt = '';
-        avImg.loading = 'lazy';
-        avImg.decoding = 'async';
-        av.appendChild(avImg);
-      } else {
-        av.textContent = (r.name || '?').trim().slice(0, 1);
-      }
-
-      var idc = document.createElement('span');
-      idc.className = 'att-id';
-      var nm = document.createElement('span');
-      nm.className = 'att-nm';
-      var noEl = document.createElement('span');
-      noEl.className = 'att-no';
-      noEl.setAttribute('aria-hidden', 'true');
-      noEl.textContent = String(idx + 1);
-      nm.appendChild(noEl);
-      nm.appendChild(document.createTextNode(r.name || '(이름 없음)'));
-      idc.appendChild(nm);
-      if (r.aff) {
-        var af = document.createElement('span');
-        af.className = 'att-aff';
-        af.textContent = r.aff;
-        idc.appendChild(af);
-      }
-
-      var seg = document.createElement('div');
-      seg.className = 'att-seg';
-      ATT_STATES.forEach(function (label) {
-        var opt = document.createElement('button');
-        opt.type = 'button';
-        opt.className = 'att-opt ' + (label === '출석' ? 's-att' : (label === '지각' ? 's-late' : 's-abs'));
-        opt.setAttribute('aria-pressed', String(st === label));
-        opt.disabled = !editing || info.busy;
-        opt.textContent = label;
-        opt.addEventListener('click', function () {
-          if (!(info.editing && !info.busy)) return;
-          var next = attState(title, rd.n, r.no) === label ? '' : label;
-          setAtt(title, rd.n, r.no, next);
-          drawAtt();
-          var again = null;
-          try {
-            again = document.querySelector('#attRounds .att-round[data-round="' + rd.n + '"] .att-row[data-no="' + String(r.no).replace(/"/g, '') + '"]');
-          } catch (e) {}
-          if (again && again.classList) {
-            again.classList.add('is-tap');
-            setTimeout(function () { if (again && again.classList) again.classList.remove('is-tap'); }, 240);
-          }
-          if (navigator.vibrate) { try { navigator.vibrate(10); } catch (e) {} }
-        });
-        seg.appendChild(opt);
-      });
-
-      row.appendChild(av);
-      row.appendChild(idc);
-      row.appendChild(seg);
-      box.appendChild(row);
+  /* [저장] — 서버에 없는 변경이 있는 회차만 한 차례로 저장 */
+  function saveAllDirty() {
+    if (attSaving) return;
+    var lec = current();
+    var rows = lec.rows || [];
+    if (!rows.length) return;
+    var title = lec.title || '강의 명부';
+    var waiting = attSrv.loading && !attSrv.loaded && !attSrv.error;
+    if (waiting) return;
+    var targets = [];
+    ROUNDS.forEach(function (rd) {
+      var info = roundInfo(lec, rows, rd.n);
+      if (info.dirty && !info.waiting) targets.push(rd.n);
     });
-    sec.appendChild(box);
-    return sec;
+    if (!targets.length) return;
+    attSaving = true;
+    targets.forEach(function (n) { delete attErr[attRKey(title, n)]; });
+    drawAtt();
+    var i = 0, failed = 0;
+    var total = { '출석': 0, '지각': 0, '결석': 0 };
+    function next() {
+      if (i >= targets.length) {
+        attSaving = false;
+        drawAtt();
+        if (failed) showToast('일부 회차를 저장하지 못했습니다.');
+        else showToast('출석부를 저장했습니다. (출석 ' + total['출석'] + ' · 지각 ' + total['지각'] + ' · 결석 ' + total['결석'] + ')');
+        return;
+      }
+      var rn = targets[i++];
+      saveOneRound(title, rn, rows).then(function (c) {
+        total['출석'] += c['출석']; total['지각'] += c['지각']; total['결석'] += c['결석'];
+        next();
+      }).catch(function (err) {
+        failed++;
+        attErr[attRKey(title, rn)] = (err && err.code === 'auth')
+          ? '관리자 세션이 끝나 저장하지 못했습니다. 앱을 새로 열어 다시 들어와 주세요.'
+          : ((err && err.message) || '저장하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.');
+        next();
+      });
+    }
+    next();
   }
 
   function drawAtt() {
@@ -2009,7 +1783,23 @@
     if (sub) {
       if (attSrv.loading && !attSrv.loaded) sub.textContent = '서버에서 출석 기록을 불러오는 중입니다.';
       else if (attSrv.error) sub.textContent = '서버에 연결하지 못해 이 기기에 있던 기록을 보여 줍니다. [저장]은 연결된 뒤에 됩니다.';
-      else sub.textContent = '회차별로 [출석][지각][결석]을 체크한 뒤 [저장]을 누르면 모든 기기에 보입니다.';
+      else sub.textContent = ATT_SUB_TIP;
+    }
+
+    var errBox = document.getElementById('attSaveErr');
+    if (errBox) {
+      errBox.innerHTML = '';
+      var errLines = [];
+      ROUNDS.forEach(function (rd) {
+        var msg = attErr[attRKey(title, rd.n)];
+        if (msg) errLines.push(rd.n + '회차 · ' + msg);
+      });
+      errBox.hidden = !errLines.length;
+      errLines.forEach(function (line) {
+        var d = document.createElement('div');
+        d.textContent = line;
+        errBox.appendChild(d);
+      });
     }
 
     var box = document.getElementById('attRounds');
@@ -2019,7 +1809,144 @@
       box.innerHTML = '<div class="empty">등록된 학생이 없습니다.</div>';
       return;
     }
-    ROUNDS.forEach(function (rd) { box.appendChild(buildRound(lec, rows, rd)); });
+
+    var waiting = attSrv.loading && !attSrv.loaded && !attSrv.error;
+    var infos = {};
+    ROUNDS.forEach(function (rd) { infos[rd.n] = roundInfo(lec, rows, rd.n); });
+
+    var wrap = document.createElement('div');
+    wrap.className = 'sh-wrap';
+    var sheet = document.createElement('div');
+    sheet.className = 'sh-sheet';
+    sheet.style.setProperty('--n', String(ROUNDS.length));
+    var cols = '112px repeat(' + ROUNDS.length + ', minmax(0,1fr))';
+
+    var hd = document.createElement('div');
+    hd.className = 'sh-hd';
+    hd.style.gridTemplateColumns = cols;
+    var hnm = document.createElement('div');
+    hnm.className = 'sh-hname';
+    hnm.textContent = '이름';
+    hd.appendChild(hnm);
+    var withDate = roundHasDate(title);
+    ROUNDS.forEach(function (rd) {
+      var hc = document.createElement('div');
+      hc.className = 'sh-hcol';
+      var b = document.createElement('b');
+      b.textContent = rd.n + '회차';
+      hc.appendChild(b);
+      if (withDate) {
+        var sm = document.createElement('small');
+        sm.textContent = roundDate(rd.n);
+        hc.appendChild(sm);
+      }
+      hd.appendChild(hc);
+    });
+    sheet.appendChild(hd);
+
+    rows.forEach(function (r) {
+      var row = document.createElement('div');
+      row.className = 'sh-row';
+      row.style.gridTemplateColumns = cols;
+      row.setAttribute('data-no', String(r.no));
+
+      /* 작은 사진(32px) 또는 첫 글자 아바타 + 이름 */
+      var nmc = document.createElement('div');
+      nmc.className = 'sh-nm';
+      var av = document.createElement('span');
+      av.className = 'sh-av';
+      av.setAttribute('aria-hidden', 'true');
+      var pdata = photoCacheGet(r.photoId);
+      if (pdata) {
+        var avImg = document.createElement('img');
+        avImg.src = pdata;
+        avImg.alt = '';
+        avImg.loading = 'lazy';
+        avImg.decoding = 'async';
+        av.appendChild(avImg);
+      } else {
+        av.textContent = (r.name || '?').trim().slice(0, 1);
+      }
+      nmc.appendChild(av);
+      var nmt = document.createElement('span');
+      nmt.className = 'sh-nmt';
+      nmt.textContent = r.name || '(이름 없음)';
+      nmc.appendChild(nmt);
+      row.appendChild(nmc);
+
+      ROUNDS.forEach(function (rd) {
+        var info = infos[rd.n];
+        var st = info.draft[String(r.no)] || '';
+        var cell = document.createElement('div');
+        cell.className = 'sh-cell';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sh-dot' + (st === '출석' ? ' att' : (st === '지각' ? ' late' : (st === '결석' ? ' abs' : '')));
+        btn.textContent = st === '출석' ? '출' : (st === '지각' ? '지' : (st === '결석' ? '결' : ''));
+        btn.setAttribute('data-no', String(r.no));
+        btn.setAttribute('data-round', String(rd.n));
+        btn.setAttribute('data-state', st || 'none');
+        btn.setAttribute('aria-label', rd.n + '회차 ' + (r.name || '학생') + ' — ' + (st || '안 누름') + ', 누르면 ' + (nextAttState(st) || '지우기'));
+        btn.disabled = waiting || attSaving;
+        btn.addEventListener('click', function () {
+          if (attSaving || waiting) return;
+          var cur = attState(title, rd.n, r.no);
+          setAtt(title, rd.n, r.no, nextAttState(cur));
+          delete attErr[attRKey(title, rd.n)];
+          drawAtt();
+          if (navigator.vibrate) { try { navigator.vibrate(10); } catch (e) {} }
+        });
+        cell.appendChild(btn);
+        row.appendChild(cell);
+      });
+      sheet.appendChild(row);
+    });
+    wrap.appendChild(sheet);
+    box.appendChild(wrap);
+
+    /* 시트 아래: 회차별 간단한 집계 — 저장 안 된 회차에는 점 */
+    var foot = document.createElement('div');
+    foot.className = 'sh-foot';
+    var cnts = document.createElement('div');
+    cnts.className = 'sh-cnts';
+    cnts.id = 'attCnts';
+    var anyDirty = false;
+    ROUNDS.forEach(function (rd) {
+      var info = infos[rd.n];
+      var c = attCounts(info.draft, rows);
+      var sp = document.createElement('span');
+      sp.className = 'sh-cnt';
+      sp.setAttribute('data-round', String(rd.n));
+      var b = document.createElement('b');
+      b.textContent = rd.n + '회차';
+      sp.appendChild(b);
+      sp.appendChild(document.createTextNode(' '));
+      var ca = document.createElement('span'); ca.className = 'a'; ca.textContent = '출 ' + c['출석']; sp.appendChild(ca);
+      sp.appendChild(document.createTextNode(' · '));
+      var cl = document.createElement('span'); cl.className = 'l'; cl.textContent = '지 ' + c['지각']; sp.appendChild(cl);
+      sp.appendChild(document.createTextNode(' · '));
+      var cx = document.createElement('span'); cx.className = 'x'; cx.textContent = '결 ' + c['결석']; sp.appendChild(cx);
+      if (info.dirty && !info.waiting) {
+        anyDirty = true;
+        var ud = document.createElement('i');
+        ud.className = 'sh-unsaved';
+        ud.setAttribute('title', '저장 안 됨');
+        ud.setAttribute('aria-label', '저장 안 됨');
+        sp.appendChild(ud);
+      }
+      cnts.appendChild(sp);
+    });
+    foot.appendChild(cnts);
+
+    var saveBtn = document.createElement('button');
+    saveBtn.type = 'button';
+    saveBtn.className = 'sh-save';
+    saveBtn.id = 'attSaveBtn';
+    saveBtn.textContent = attSaving ? '저장 중…' : '저장';
+    saveBtn.disabled = attSaving || waiting || !anyDirty;
+    saveBtn.addEventListener('click', saveAllDirty);
+    foot.appendChild(saveBtn);
+    box.appendChild(foot);
   }
 
   function draw() {
