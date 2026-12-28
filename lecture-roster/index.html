@@ -381,7 +381,6 @@
   }
 
   /* ── 출석부: 한 줄에 [작은 사진][번호·이름·소속][출석][지각][결석] ── */
-  #roundTabs{padding-top:14px}
   .att-list{padding:10px 12px 0; display:flex; flex-direction:column; gap:6px}
   .att-row{
     width:100%; min-height:54px; padding:6px 8px; border-radius:12px;
@@ -470,6 +469,37 @@
     .att-row{padding:7px 10px; gap:10px}
     .att-opt{min-width:52px; font-size:13px}
   }
+
+  /* ── 출석부 한 화면 (2026-12-28): 1~5회차를 세로로 이어 보여 주고, 회차별로 [저장]·[수정] ── */
+  .att-head{margin:0; font-family:Hahmlet,Pretendard,serif; font-size:21px; line-height:1.3; font-weight:700; color:#fff; letter-spacing:-.01em}
+  .att-sub{margin:6px 0 0; font-size:12px; line-height:1.5; font-weight:600; color:rgba(248,244,236,.74)}
+  #attRounds{padding:2px 12px 0}
+  .att-round{margin-top:12px; padding:10px 8px 9px; border-radius:16px; border:1px solid var(--line); background:var(--paper-2)}
+  .att-rhead{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:0 3px 7px}
+  .att-rtitle{font-family:Hahmlet,Pretendard,serif; font-size:16px; font-weight:700; letter-spacing:-.01em; color:var(--ink)}
+  .att-rdate{margin-left:4px; font-family:Pretendard,sans-serif; font-size:12px; font-weight:600; color:var(--ink-2)}
+  .att-rstatus{display:inline-flex; align-items:center; min-height:24px; padding:0 9px; border-radius:999px; font-size:11.5px; font-weight:800; white-space:nowrap; border:1px solid transparent}
+  .att-rstatus.st-saved{background:var(--ok-soft); color:var(--ok); border-color:rgba(25,111,72,.28)}
+  .att-rstatus.st-dirty{background:var(--warn-soft); color:var(--warn); border-color:rgba(168,85,23,.38)}
+  .att-rstatus.st-edit{background:var(--mint-soft); color:var(--mint-ink); border-color:rgba(95,199,170,.42)}
+  .att-rstatus.st-idea{background:var(--paper); color:var(--ink-2); border-color:var(--line)}
+  .att-racts{margin-left:auto; display:flex; gap:6px}
+  .att-rbtn{min-height:38px; padding:0 13px; border-radius:10px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; -webkit-tap-highlight-color:transparent; white-space:nowrap}
+  .att-rbtn.gold{background:linear-gradient(180deg,#bdf4e0,#5ec8aa); border-color:transparent; color:#082a28; box-shadow:0 3px 9px rgba(14,48,50,.18)}
+  .att-rbtn:active{transform:scale(.97)}
+  .att-rbtn:disabled{opacity:.45; cursor:default}
+  .att-rmeta{display:flex; align-items:center; gap:4px; padding:0 4px 7px; font-size:12px; font-weight:700; color:var(--ink-2)}
+  .att-rmeta .c-att{color:var(--ok)}
+  .att-rmeta .c-late{color:var(--warn)}
+  .att-rmeta .c-abs{color:var(--ink-2)}
+  .att-rmeta .c-tot{font-weight:600}
+  .att-rquick{margin-left:auto; display:flex; gap:5px}
+  .att-qbtn{min-height:30px; padding:0 9px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink-2); font-family:inherit; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap}
+  .att-qbtn:disabled{opacity:.45; cursor:default}
+  .att-rerr{margin:0 3px 7px; padding:7px 10px; border-radius:9px; background:var(--warn-soft); color:var(--warn); font-size:12px; font-weight:700; line-height:1.45}
+  .att-round .att-list{padding:0; gap:5px}
+  .att-opt:disabled{opacity:.5; cursor:default}
+  .att-opt:disabled[aria-pressed="true"]{opacity:1}
 
   /* ── 잠금 화면 (처음 한 번) ─────────────────────── */
   .lock{
@@ -590,15 +620,8 @@
 
     <div id="heroAttend" hidden>
       <div class="att-summary">
-        <div class="att-top">
-          <b class="att-count" id="attCount">출석 0 · 지각 0 · 결석 0 / 0명</b>
-          <span class="att-pct" id="attPct">0%</span>
-        </div>
-        <div class="prog-bar"><div class="prog-fill" id="attFill" style="width:0%"></div></div>
-        <div class="att-btns">
-          <button class="att-btn gold" id="attAll" type="button">전체 출석</button>
-          <button class="att-btn" id="attNone" type="button">전체 해제</button>
-        </div>
+        <h2 class="att-head" id="attTitle">출석부</h2>
+        <p class="att-sub" id="attSub">회차별로 [출석][지각][결석]을 체크한 뒤 [저장]을 누르면 모든 기기에 보입니다.</p>
       </div>
     </div>
 
@@ -642,8 +665,7 @@
 
   <div id="viewAttend" hidden>
     <div class="tabs" id="attLecTabs" role="tablist" hidden></div>
-    <div class="tabs" id="roundTabs" role="tablist" aria-label="회차 선택"></div>
-    <div class="att-list" id="attList"></div>
+    <div id="attRounds"></div>
   </div>
 </div>
 
@@ -1132,7 +1154,12 @@
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', String(i === sel));
       b.textContent = lec.title + ' · ' + lec.count + '명';
-      b.onclick = function () { sel = i; draw(); };
+      b.onclick = function () {
+        if (i !== sel && hasUnsavedAtt() && !window.confirm('저장하지 않은 출석 변경이 있습니다. 강의를 바꿀까요?')) return;
+        sel = i;
+        draw();
+        if (view === 'attend') loadAtt(true);
+      };
       box.appendChild(b);
     });
     box.scrollLeft = sl;
@@ -1567,10 +1594,19 @@
     toastTimer = setTimeout(function () { el.hidden = true; }, 2400);
   }
 
-  /* ── 출석부 (이 기기 localStorage) ──
-     키: att|<강의>|<회차>|<접수번호> = "출석" | "지각" | "결석"
-     예전 값 "1"은 출석으로 읽는다. */
+  /* ── 출석부 (서버 저장 + 회차별 편집/저장, 2026-12-28) ──
+     · 기기 임시값(localStorage): att|<강의>|<회차>회차|<접수번호> = "출석"|"지각"|"결석"
+       — 12-21에 눌러 둔 옛 키도 그대로 읽는다.
+     · 서버 기준값: lectureAttGet 으로 받은 회차별 출석. 서버에 저장값이 있는 회차는
+       읽기 전용(「수정」을 눌러야 편집), 없으면 처음부터 편집 가능 + 「저장」.
+     · 「저장」(lectureAttSave) 성공 시 서버값이 갱신되고 다시 읽기 전용으로 돌아간다. */
   var ATT_STATES = ['출석', '지각', '결석'];
+  var ATT_SRV_KEY = 'lecture_att_server_v1';
+  var attSrv = { loaded: false, loading: false, error: '', lectures: {} };
+  var attEdit = {};      /* key: 강의|회차 → true (수정 중) */
+  var attErr = {};       /* key: 강의|회차 → 저장 실패 문구 */
+  var attBusy = {};      /* key: 강의|회차 → 저장 중 */
+
   function attKey(title, roundNo, no) { return 'att|' + title + '|' + roundNo + '회차|' + no; }
   function attState(title, roundNo, no) {
     var v = lsGet(attKey(title, roundNo, no));
@@ -1586,68 +1622,309 @@
     for (var i = 0; i < ROUNDS.length; i++) if (ROUNDS[i].n === n) return ROUNDS[i].date;
     return '';
   }
+  function attRKey(title, roundNo) { return title + '|' + roundNo; }
 
-  function drawRoundTabs() {
-    var box = document.getElementById('roundTabs');
-    var title = current().title || '';
-    var withDate = roundHasDate(title);
-    var sl = box.scrollLeft;
-    box.innerHTML = '';
-    ROUNDS.forEach(function (rd) {
-      var b = document.createElement('button');
-      b.className = 'tab';
-      b.type = 'button';
-      b.setAttribute('role', 'tab');
-      b.setAttribute('aria-selected', String(rd.n === round));
-      b.appendChild(document.createTextNode(rd.n + '회차'));
-      if (withDate) {
-        var sp = document.createElement('span');
-        sp.className = 'tab-date';
-        sp.textContent = ' · ' + roundDate(rd.n);
-        b.appendChild(sp);
-      }
-      b.onclick = function () { round = rd.n; drawAtt(); };
-      box.appendChild(b);
-    });
-    box.scrollLeft = sl;
+  /* 서버 기준값 (회차별) — 없으면 null */
+  function srvRound(title, roundNo) {
+    var lec = attSrv.lectures[title];
+    if (!lec) return null;
+    return lec[String(roundNo)] || null;
   }
-
-  function drawAtt() {
-    drawRoundTabs();
+  function draftMap(title, roundNo, rows) {
+    var m = {};
+    rows.forEach(function (r) { var st = attState(title, roundNo, r.no); if (st) m[String(r.no)] = st; });
+    return m;
+  }
+  function sameMap(a, b) {
+    a = a || {}; b = b || {};
+    var k;
+    for (k in a) { if (a[k] && a[k] !== (b[k] || '')) return false; }
+    for (k in b) { if (b[k] && b[k] !== (a[k] || '')) return false; }
+    return true;
+  }
+  function writeDraft(title, roundNo, rows, map) {
+    rows.forEach(function (r) { setAtt(title, roundNo, r.no, (map && map[String(r.no)]) || ''); });
+  }
+  function roundInfo(lec, rows, roundNo) {
+    var title = lec.title || '강의 명부';
+    var key = attRKey(title, roundNo);
+    var srv = srvRound(title, roundNo);
+    var saved = !!srv;
+    var draft = draftMap(title, roundNo, rows);
+    var base = srv ? (srv.rows || {}) : {};
+    var dirty = !sameMap(draft, base);
+    var editing = !saved || !!attEdit[key];
+    return { key: key, title: title, srv: srv, saved: saved, draft: draft, base: base, dirty: dirty, editing: editing,
+             busy: !!attBusy[key], err: attErr[key] || '',
+             waiting: attSrv.loading && !attSrv.loaded && !attSrv.error };
+  }
+  function attCounts(map, rows) {
+    var c = { '출석': 0, '지각': 0, '결석': 0 };
+    rows.forEach(function (r) { var st = map[String(r.no)]; if (st && c[st] !== undefined) c[st]++; });
+    return c;
+  }
+  function hasUnsavedAtt() {
+    if (view !== 'attend') return false;
     var lec = current();
     var rows = lec.rows || [];
-    var title = lec.title || '강의 명부';
+    if (!rows.length) return false;
+    for (var i = 0; i < ROUNDS.length; i++) {
+      var info = roundInfo(lec, rows, ROUNDS[i].n);
+      if (info.editing && info.dirty && !info.waiting) return true;
+    }
+    return false;
+  }
 
-    var counts = { '출석': 0, '지각': 0, '결석': 0 };
-    var marked = 0;
-    rows.forEach(function (r) {
-      var st = attState(title, round, r.no);
-      if (st) { counts[st]++; marked++; }
+  /* 서버 캐시 (오프라인 보조) */
+  function readAttCache() {
+    try {
+      var raw = lsGet(ATT_SRV_KEY);
+      if (!raw) return {};
+      var o = JSON.parse(raw);
+      return (o && o.lectures) ? o.lectures : {};
+    } catch (e) { return {}; }
+  }
+  function saveAttCache() {
+    try { lsSet(ATT_SRV_KEY, JSON.stringify({ at: Date.now(), lectures: attSrv.lectures })); } catch (e) {}
+  }
+
+  /* 서버에서 출석 전체 불러오기.
+     · 서버값이 있는 회차: 수정 중이거나 기기에 저장 안 된 변경이 있으면 그대로 두고, 아니면 서버값으로 맞춘다.
+     · 서버에 없는 회차: 기기에 있던 옛 임시값(12-21 등)을 그대로 둔다 → "저장 안 됨"으로 표시, 자동 저장 안 함. */
+  function loadAtt(silent) {
+    if (attSrv.loading) return;
+    attSrv.loading = true;
+    if (view === 'attend') drawAtt();
+    api({ action: 'lectureAttGet' }).then(function (d) {
+      if (!d || !d.ok) {
+        var err = new Error((d && d.message) || '출석 기록을 불러오지 못했습니다.');
+        err.code = (d && d.code) || '';
+        throw err;
+      }
+      var snap = {};
+      (d.rows || []).forEach(function (r) {
+        var lecT = String(r.lecture || '').trim();
+        var rd = String(r.round || '');
+        if (!lecT || !rd) return;
+        if (!snap[lecT]) snap[lecT] = {};
+        if (!snap[lecT][rd]) snap[lecT][rd] = { rows: {}, at: String(r.at || '') };
+        if (r.state && ATT_STATES.indexOf(r.state) > -1) snap[lecT][rd].rows[String(r.no)] = r.state;
+      });
+      /* 덮어쓰면 안 되는 회차(수정 중·저장 안 됨)를 먼저 표시 */
+      var keepKeys = {};
+      state.lectures.forEach(function (lec) {
+        var title = lec.title || '강의 명부';
+        var rows = lec.rows || [];
+        ROUNDS.forEach(function (rd) {
+          var k = attRKey(title, rd.n);
+          if (attEdit[k]) { keepKeys[k] = true; return; }
+          var old = srvRound(title, rd.n);
+          var draft = draftMap(title, rd.n, rows);
+          if (!sameMap(draft, old ? (old.rows || {}) : {})) keepKeys[k] = true;
+        });
+      });
+      attSrv.lectures = snap;
+      attSrv.loaded = true;
+      attSrv.loading = false;
+      attSrv.error = '';
+      saveAttCache();
+      state.lectures.forEach(function (lec) {
+        var title = lec.title || '강의 명부';
+        var rows = lec.rows || [];
+        ROUNDS.forEach(function (rd) {
+          var k = attRKey(title, rd.n);
+          if (keepKeys[k]) return;
+          var srv = srvRound(title, rd.n);
+          writeDraft(title, rd.n, rows, srv ? (srv.rows || {}) : {});
+        });
+      });
+      if (view === 'attend') drawAtt();
+    }).catch(function (err) {
+      attSrv.loading = false;
+      attSrv.loaded = true;
+      attSrv.error = (err && err.message) || '서버에 연결하지 못했습니다.';
+      if (err && err.code === 'auth' && readKey()) {
+        lsDel(KEY_STORE);
+        showLock('관리자 비밀번호를 넣어 주세요.');
+        return;
+      }
+      if (view === 'attend') drawAtt();
+      if (!silent) showToast('출석 기록을 불러오지 못했습니다.');
     });
-    var pct = rows.length ? Math.round((counts['출석'] / rows.length) * 100) : 0;
+  }
 
-    document.getElementById('attCount').innerHTML =
+  /* 회차 저장 → 성공하면 서버값 갱신·읽기 전용으로, 실패하면 임시값 그대로 두고 재시도 가능 */
+  function saveRound(title, roundNo, rows) {
+    var key = attRKey(title, roundNo);
+    if (attBusy[key]) return;
+    var map = draftMap(title, roundNo, rows);
+    var items = [];
+    rows.forEach(function (r) { var st = map[String(r.no)]; if (st) items.push({ no: r.no, name: r.name || '', state: st }); });
+    if (!items.length) {
+      attErr[key] = '출석 표시가 없습니다. 한 명 이상 [출석]·[지각]·[결석]을 눌러 주세요.';
+      drawAtt();
+      return;
+    }
+    attBusy[key] = true;
+    attErr[key] = '';
+    drawAtt();
+    api({ action: 'lectureAttSave', lecture: title, round: roundNo, items: items }).then(function (d) {
+      if (!d || !d.ok) {
+        var err = new Error((d && d.message) || '저장하지 못했습니다.');
+        err.code = (d && d.code) || '';
+        throw err;
+      }
+      delete attBusy[key];
+      delete attEdit[key];
+      attErr[key] = '';
+      if (!attSrv.lectures[title]) attSrv.lectures[title] = {};
+      var snapRows = {};
+      items.forEach(function (it) { snapRows[String(it.no)] = it.state; });
+      attSrv.lectures[title][String(roundNo)] = { rows: snapRows, at: String(d.at || '') };
+      attSrv.loaded = true;
+      attSrv.error = '';
+      saveAttCache();
+      writeDraft(title, roundNo, rows, snapRows);
+      drawAtt();
+      var c = attCounts(snapRows, rows);
+      showToast(roundNo + '회차 출석을 저장했습니다. (출석 ' + c['출석'] + ' · 지각 ' + c['지각'] + ' · 결석 ' + c['결석'] + ')');
+    }).catch(function (err) {
+      delete attBusy[key];
+      attErr[key] = (err && err.code === 'auth')
+        ? '관리자 세션이 끝나 저장하지 못했습니다. 앱을 새로 열어 다시 들어와 주세요.'
+        : ((err && err.message) || '저장하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.');
+      drawAtt();
+      showToast(roundNo + '회차 출석을 저장하지 못했습니다.');
+    });
+  }
+
+  function buildRound(lec, rows, rd) {
+    var info = roundInfo(lec, rows, rd.n);
+    var title = info.title;
+    var counts = attCounts(info.draft, rows);
+    var marked = counts['출석'] + counts['지각'] + counts['결석'];
+    var pct = rows.length ? Math.round((counts['출석'] / rows.length) * 100) : 0;
+    var editing = info.editing && !info.waiting;
+
+    var sec = document.createElement('section');
+    sec.className = 'att-round';
+    sec.setAttribute('data-round', String(rd.n));
+    sec.setAttribute('data-mode', info.editing ? 'edit' : 'view');
+    sec.setAttribute('data-dirty', info.dirty ? '1' : '0');
+    sec.setAttribute('data-saved', info.saved ? '1' : '0');
+    sec.setAttribute('aria-label', rd.n + '회차 출석');
+
+    var head = document.createElement('div');
+    head.className = 'att-rhead';
+
+    var tt = document.createElement('b');
+    tt.className = 'att-rtitle';
+    tt.appendChild(document.createTextNode(rd.n + '회차'));
+    if (roundHasDate(title)) {
+      var dt = document.createElement('span');
+      dt.className = 'att-rdate';
+      dt.textContent = roundDate(rd.n);
+      tt.appendChild(dt);
+    }
+    head.appendChild(tt);
+
+    var chip = document.createElement('span');
+    chip.className = 'att-rstatus';
+    if (info.waiting) { chip.className += ' st-idea'; chip.textContent = '불러오는 중…'; }
+    else if (editing) {
+      if (info.dirty) { chip.className += ' st-dirty'; chip.textContent = '저장 안 됨'; }
+      else if (info.saved) { chip.className += ' st-edit'; chip.textContent = '수정 중'; }
+      else { chip.className += ' st-idea'; chip.textContent = '아직 저장 전'; }
+    } else { chip.className += ' st-saved'; chip.textContent = '저장됨'; }
+    head.appendChild(chip);
+
+    var acts = document.createElement('div');
+    acts.className = 'att-racts';
+    if (!info.waiting) {
+      if (editing) {
+        var saveB = document.createElement('button');
+        saveB.type = 'button';
+        saveB.className = 'att-rbtn gold';
+        saveB.textContent = info.busy ? '저장 중…' : '저장';
+        saveB.disabled = info.busy || !info.dirty || !marked;
+        saveB.setAttribute('aria-label', rd.n + '회차 출석 저장');
+        saveB.onclick = function () { saveRound(title, rd.n, rows); };
+        acts.appendChild(saveB);
+        var cancelB = document.createElement('button');
+        cancelB.type = 'button';
+        cancelB.className = 'att-rbtn';
+        cancelB.textContent = '취소';
+        cancelB.disabled = info.busy;
+        cancelB.setAttribute('aria-label', rd.n + '회차 출석 취소');
+        cancelB.onclick = function () {
+          if (info.dirty && !window.confirm(rd.n + '회차에 저장하지 않은 변경을 취소할까요?')) return;
+          writeDraft(title, rd.n, rows, info.base);
+          delete attEdit[info.key];
+          delete attErr[info.key];
+          drawAtt();
+        };
+        acts.appendChild(cancelB);
+      } else {
+        var editB = document.createElement('button');
+        editB.type = 'button';
+        editB.className = 'att-rbtn';
+        editB.textContent = '수정';
+        editB.setAttribute('aria-label', rd.n + '회차 출석 수정');
+        editB.onclick = function () {
+          attEdit[info.key] = true;
+          delete attErr[info.key];
+          drawAtt();
+        };
+        acts.appendChild(editB);
+      }
+    }
+    head.appendChild(acts);
+    sec.appendChild(head);
+
+    var meta = document.createElement('div');
+    meta.className = 'att-rmeta';
+    meta.innerHTML =
       '<span class="c-att">출석 ' + counts['출석'] + '</span> · ' +
       '<span class="c-late">지각 ' + counts['지각'] + '</span> · ' +
       '<span class="c-abs">결석 ' + counts['결석'] + '</span>' +
-      '<span class="c-tot"> / ' + rows.length + '명</span>';
-    document.getElementById('attPct').textContent = pct + '%';
-    document.getElementById('attFill').style.width = pct + '%';
-    document.getElementById('attAll').disabled = !rows.length || counts['출석'] === rows.length;
-    document.getElementById('attNone').disabled = !marked;
+      '<span class="c-tot">/ ' + rows.length + '명 (' + pct + '%)</span>';
+    if (editing && !info.busy) {
+      var quick = document.createElement('span');
+      quick.className = 'att-rquick';
+      var allB = document.createElement('button');
+      allB.type = 'button'; allB.className = 'att-qbtn'; allB.textContent = '전체 출석';
+      allB.disabled = counts['출석'] === rows.length;
+      allB.onclick = function () { rows.forEach(function (r) { setAtt(title, rd.n, r.no, '출석'); }); drawAtt(); };
+      var noneB = document.createElement('button');
+      noneB.type = 'button'; noneB.className = 'att-qbtn'; noneB.textContent = '전체 해제';
+      noneB.disabled = !marked;
+      noneB.onclick = function () {
+        if (!marked) return;
+        if (!window.confirm(rd.n + '회차 출석 표시를 모두 지울까요?')) return;
+        rows.forEach(function (r) { setAtt(title, rd.n, r.no, ''); });
+        drawAtt();
+      };
+      quick.appendChild(allB); quick.appendChild(noneB);
+      meta.appendChild(quick);
+    }
+    sec.appendChild(meta);
 
-    var box = document.getElementById('attList');
-    box.innerHTML = '';
-    if (!rows.length) {
-      box.innerHTML = '<div class="empty">등록된 학생이 없습니다.</div>';
-      return;
+    if (info.err) {
+      var er = document.createElement('div');
+      er.className = 'att-rerr';
+      er.setAttribute('role', 'alert');
+      er.textContent = info.err;
+      sec.appendChild(er);
     }
 
+    var box = document.createElement('div');
+    box.className = 'att-list';
     rows.forEach(function (r, idx) {
-      var st = attState(title, round, r.no);
+      var st = info.draft[String(r.no)] || '';
       var row = document.createElement('div');
       row.className = 'att-row';
       row.setAttribute('data-state', st || 'none');
+      row.setAttribute('data-no', String(r.no));
       row.setAttribute('role', 'group');
       row.setAttribute('aria-label', (r.name || '') + ' 출석 상태');
 
@@ -1692,12 +1969,17 @@
         opt.type = 'button';
         opt.className = 'att-opt ' + (label === '출석' ? 's-att' : (label === '지각' ? 's-late' : 's-abs'));
         opt.setAttribute('aria-pressed', String(st === label));
+        opt.disabled = !editing || info.busy;
         opt.textContent = label;
         opt.addEventListener('click', function () {
-          var next = attState(title, round, r.no) === label ? '' : label;
-          setAtt(title, round, r.no, next);
+          if (!(info.editing && !info.busy)) return;
+          var next = attState(title, rd.n, r.no) === label ? '' : label;
+          setAtt(title, rd.n, r.no, next);
           drawAtt();
-          var again = box.children[idx];
+          var again = null;
+          try {
+            again = document.querySelector('#attRounds .att-round[data-round="' + rd.n + '"] .att-row[data-no="' + String(r.no).replace(/"/g, '') + '"]');
+          } catch (e) {}
           if (again && again.classList) {
             again.classList.add('is-tap');
             setTimeout(function () { if (again && again.classList) again.classList.remove('is-tap'); }, 240);
@@ -1712,6 +1994,32 @@
       row.appendChild(seg);
       box.appendChild(row);
     });
+    sec.appendChild(box);
+    return sec;
+  }
+
+  function drawAtt() {
+    var lec = current();
+    var rows = lec.rows || [];
+    var title = lec.title || '강의 명부';
+
+    var headEl = document.getElementById('attTitle');
+    if (headEl) headEl.textContent = title + ' 출석부';
+    var sub = document.getElementById('attSub');
+    if (sub) {
+      if (attSrv.loading && !attSrv.loaded) sub.textContent = '서버에서 출석 기록을 불러오는 중입니다.';
+      else if (attSrv.error) sub.textContent = '서버에 연결하지 못해 이 기기에 있던 기록을 보여 줍니다. [저장]은 연결된 뒤에 됩니다.';
+      else sub.textContent = '회차별로 [출석][지각][결석]을 체크한 뒤 [저장]을 누르면 모든 기기에 보입니다.';
+    }
+
+    var box = document.getElementById('attRounds');
+    if (!box) return;
+    box.innerHTML = '';
+    if (!rows.length) {
+      box.innerHTML = '<div class="empty">등록된 학생이 없습니다.</div>';
+      return;
+    }
+    ROUNDS.forEach(function (rd) { box.appendChild(buildRound(lec, rows, rd)); });
   }
 
   function draw() {
@@ -1749,6 +2057,7 @@
     return load().then(function () {
       if (sel >= state.lectures.length) sel = 0;
       draw();
+      loadAtt(true);
     }).catch(function () {}).then(function () { btn.disabled = false; });
   }
 
@@ -1775,7 +2084,11 @@
 
   /* ── 보기 전환: 명부 / 출석 ── */
   function setView(v) {
-    view = v === 'attend' ? 'attend' : 'roster';
+    var nv = v === 'attend' ? 'attend' : 'roster';
+    if (view === 'attend' && nv !== 'attend' && hasUnsavedAtt()) {
+      if (!window.confirm('저장하지 않은 출석 변경이 있습니다. 명부로 넘어갈까요?\n(변경은 이 기기에 남아 있습니다)')) return;
+    }
+    view = nv;
     var r = view === 'roster';
     document.getElementById('vsRoster').setAttribute('aria-selected', String(r));
     document.getElementById('vsAttend').setAttribute('aria-selected', String(!r));
@@ -1784,6 +2097,7 @@
     document.getElementById('viewRoster').hidden = !r;
     document.getElementById('viewAttend').hidden = r;
     draw();
+    if (view === 'attend') loadAtt(true);
     try { window.scrollTo(0, 0); } catch (e) {}
   }
 
@@ -1803,6 +2117,7 @@
   }
 
   function startApp() {
+    attSrv.lectures = readAttCache();
     showApp();
     draw();
     refresh();
@@ -1849,6 +2164,7 @@
       sel = 0;
       showApp();
       draw();
+      loadAtt(true);
     }).catch(function () {
       backToKeyForm();
     });
@@ -1891,6 +2207,7 @@
       sel = 0;
       showApp();
       draw();
+      loadAtt(true);
     }).catch(function (ex) {
       btn.disabled = false;
       btn.textContent = '확인하고 열기';
@@ -1938,23 +2255,9 @@
   document.getElementById('vsRoster').addEventListener('click', function () { setView('roster'); });
   document.getElementById('vsAttend').addEventListener('click', function () { setView('attend'); });
 
-  document.getElementById('attAll').addEventListener('click', function () {
-    var lec = current();
-    var rows = lec.rows || [];
-    var title = lec.title || '강의 명부';
-    rows.forEach(function (r) { setAtt(title, round, r.no, '출석'); });
-    drawAtt();
-  });
-  document.getElementById('attNone').addEventListener('click', function () {
-    var lec = current();
-    var rows = lec.rows || [];
-    var title = lec.title || '강의 명부';
-    var n = 0;
-    rows.forEach(function (r) { if (attState(title, round, r.no)) n++; });
-    if (!n) return;
-    if (!window.confirm(round + '회차 출석 기록을 모두 지울까요?')) return;
-    rows.forEach(function (r) { setAtt(title, round, r.no, ''); });
-    drawAtt();
+  /* 앱을 닫으려 할 때 저장 안 된 출석 변경이 있으면 한 번 알린다 */
+  window.addEventListener('beforeunload', function (e) {
+    if (hasUnsavedAtt()) { e.preventDefault(); e.returnValue = ''; return ''; }
   });
 
   document.addEventListener('visibilitychange', function () {
@@ -1964,5 +2267,115 @@
   boot();
 })();
 </script>
+
+<!-- 2026-12-22 — 스토어에서 결제·무료 코드로 넘어오면(?install=1) 앱이 열리자마자 설치 창을 띄운다.
+     · 이미 홈 화면 앱으로 열었거나 전에 설치한 기기는 아무것도 하지 않는다.
+     · 브라우저 규칙상 설치 창(prompt)은 사용자가 한 번 눌러야 열린다 — 자동으로 한 번 시도하고,
+       막히면 아래 설치 줄에서 한 번 누르면 설치 창이 뜬다.
+       안내: 안드로이드 크롬 화면 위 ⋮ 메뉴 「앱 설치」 · 아이폰 사파리 공유 → 「홈 화면에 추가」 · PC 크롬 주소창 오른쪽 설치 아이콘 -->
+<script>
+(function () {
+  var want = false;
+  try { want = new URLSearchParams(location.search).get('install') === '1'; } catch (e) {}
+  if (!want) { try { want = sessionStorage.getItem('__storeInstallWant') === '1'; } catch (e) {} }
+  if (!want) return;
+  try { sessionStorage.setItem('__storeInstallWant', '1'); } catch (e) {}
+  try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+  var standalone = false;
+  try { standalone = (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true); } catch (e) {}
+  if (standalone) { try { localStorage.setItem('__storeInstalled', '1'); } catch (e) {} }
+  var was = false;
+  try { was = localStorage.getItem('__storeInstalled') === '1'; } catch (e) {}
+  if (standalone || was) return;      /* 이미 설치한 기기 — 창 없이 앱 화면만 연다 */
+
+  var NAME = String(document.title || '앱').split(/[—·|]/)[0].replace(/\s+$/, '') || '앱';
+  var deferred = null, panel = null, autoTried = false, closed = false;
+
+  function guideText() {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+    var pc = !/Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+    if (ios) return '아이폰 사파리는 아래 <b>공유</b> → <b>홈 화면에 추가</b>를 누르면 설치됩니다.';
+    if (pc) return 'PC 크롬은 주소창 오른쪽의 <b>설치</b> 아이콘을 누르면 설치됩니다.';
+    return '안드로이드 크롬은 화면 위 <b>⋮ 메뉴 → 앱 설치</b>를 누르면 설치됩니다.';
+  }
+
+  function clearWant() { try { sessionStorage.removeItem('__storeInstallWant'); } catch (e) {} }
+
+  function done() {
+    closed = true;
+    clearWant();
+    try { localStorage.setItem('__storeInstalled', '1'); } catch (e) {}
+    if (panel && panel.parentNode) panel.parentNode.removeChild(panel);
+    panel = null;
+  }
+
+  function showPanel(canPrompt) {
+    if (closed) return;
+    if (panel && panel.parentNode) panel.parentNode.removeChild(panel);
+    panel = document.createElement('div');
+    panel.id = 'storeInstall';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', '홈 화면에 설치');
+    panel.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483000;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#14110C;color:#F3EEE2;border-top:1px solid rgba(201,169,109,.6);box-shadow:0 -18px 40px -20px #000;font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;text-align:left';
+    panel.innerHTML =
+      '<div style="max-width:520px;margin:0 auto">' +
+        '<p style="margin:0;font-size:14px;font-weight:800;color:#FBF4E2">「' + NAME + '」를 홈 화면에 설치합니다</p>' +
+        '<p id="storeInstallGuide" style="margin:6px 0 0;font-size:12.5px;line-height:1.6;color:rgba(243,238,226,.82)">' + guideText() + '</p>' +
+        '<div style="display:flex;gap:8px;margin-top:10px">' +
+          (canPrompt ? '<button type="button" id="storeInstallBtn" style="flex:1;min-height:44px;border:0;border-radius:10px;background:linear-gradient(172deg,#F1DDB0,#CDA96C);color:#1A1408;font-size:14px;font-weight:800;cursor:pointer">앱 설치</button>' : '') +
+          '<button type="button" id="storeInstallNo" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(243,238,226,.3);background:transparent;color:rgba(243,238,226,.8);font-size:13px;cursor:pointer">나중에</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(panel);
+    var yes = document.getElementById('storeInstallBtn');
+    if (yes) yes.addEventListener('click', tryPrompt);
+    var no = document.getElementById('storeInstallNo');
+    if (no) no.addEventListener('click', function () {
+      closed = true;
+      clearWant();
+      if (panel && panel.parentNode) panel.parentNode.removeChild(panel);
+      panel = null;
+    });
+  }
+
+  function afterChoice(r) {
+    deferred = null;
+    if (r && r.outcome === 'accepted') done();
+    else showPanel(false);      /* 설치 창을 닫았으면 손으로 설치하는 길만 남긴다 */
+  }
+
+  function tryPrompt() {
+    if (!deferred) { showPanel(false); return; }
+    var ev = deferred;
+    var p = null;
+    try { p = ev.prompt(); } catch (e) { showPanel(false); return; }
+    var pr = (p && p.then) ? p : (ev.userChoice && ev.userChoice.then ? ev.userChoice : null);
+    if (pr) pr.then(afterChoice, function () { showPanel(false); });
+    else showPanel(false);
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (!autoTried) {
+      autoTried = true;
+      try {
+        var p = e.prompt();                        /* 사용자 손짓 없이 한 번 시도한다 */
+        var pr = (p && p.then) ? p : (e.userChoice && e.userChoice.then ? e.userChoice : null);
+        if (pr) pr.then(afterChoice, function () { showPanel(true); });
+        else showPanel(true);
+      } catch (err) { showPanel(true); }         /* 막히면(제스처 필요) 설치 줄을 띄운다 */
+      return;
+    }
+    showPanel(true);
+  });
+  window.addEventListener('appinstalled', done);
+
+  /* beforeinstallprompt가 오지 않는 브라우저(아이폰 사파리 등) — 안내 줄만 띄운다 */
+  setTimeout(function () { if (!deferred && !closed && !panel) showPanel(false); }, 2200);
+})();
+</script>
+
 </body>
 </html>
