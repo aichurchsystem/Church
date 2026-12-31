@@ -80,7 +80,7 @@ window.MOKOE_BOOKS = [
     id: 'big-picture',
     title: '하나님의 빅 픽처',
     subtitle: '단숨에 꿰뚫는 스토리 성경 내비게이션',
-    cover: 'assets/books/big-picture.jpg?v=20261209',
+    cover: 'assets/books/big-picture.jpg?v=20261231',
     coverW: 800, coverH: 1134,
     status: '판매 중', statusKind: 'on',
     pages: '185쪽', format: 'A5 148×210', price: '가격 미정',
@@ -97,7 +97,7 @@ window.MOKOE_BOOKS = [
     id: 'boy-who-swallowed-light',
     title: '빛을 삼킨 소년',
     subtitle: 'The Boy Who Swallowed the Light — 장편 판타지 소설',
-    cover: 'assets/books/boy-who-swallowed-light.jpg',
+    cover: 'assets/books/boy-who-swallowed-light.jpg?v=20261231',
     coverW: 800, coverH: 1134,
     status: '판매 중', statusKind: 'on',
     pages: '386쪽', format: 'A5 148×210', price: '가격 미정',
@@ -122,5 +122,44 @@ window.MOKOE_BOOKS = [
     status: '시리즈 확인 중', statusKind: 'prep',
     pages: '미정', format: '미정', price: '가격 미정',
     blurb: '프롬프트에서 에이전트까지, AI 시대에 무엇을 맡기고 무엇을 지킬 것인가를 다루는 책입니다. 표지에 적은 대로 ‘AI에게는 입을 막고, 설교자는 소명을 쥐다’가 이 책의 자리입니다. 판형·쪽수·정가는 출간과 함께 확정됩니다.'
+  },
+  {
+    id: 'youth-report-2027',
+    title: '2027 청소년 리포트',
+    subtitle: '청소년이 사라지고 있다 — 16개 분야로 읽는 2027 청소년',
+    cover: 'assets/books/youth-report-2027.jpg?v=20261231',
+    coverW: 704, coverH: 1000,
+    status: '출간 예정', statusKind: 'soon',
+    pages: '320쪽', format: '152×225', price: '가격 미정',
+    blurb: '2026년 결산, 2027 청소년 리포트입니다. 인구·지역, 학교·진로, 화면·소통, AI, 영상·OTT, 음악, 책·웹툰, 게임·앱, 패션, 먹거리, 돈·일, 여가, 마음·몸, 관계, 위기·안전, 교회 — 16개 분야의 통계와 사례로 청소년의 지금을 읽습니다. 1,780명 청소년 AI 활용 설문과 부록 「2026년 청소년 핵심 뉴스」를 담았고, 2027년 1월 4일 목회지원센터 엔학고레에서 펴냅니다.',
+    tocTitle: '차례 · 5부 16장',
+    toc: [
+      { k: '제1부', t: '청소년은 누구인가 (1~2장)' },
+      { k: '제2부', t: '청소년이 보는 것 (3~7장)' },
+      { k: '제3부', t: '청소년이 사는 것 (8~11장)' },
+      { k: '제4부', t: '청소년이 견디는 것 (12~14장)' },
+      { k: '제5부', t: '지피지기 — 청소년 복음화 (15~16장)' }
+    ],
+    tocNote: '부록 A 은어·욕설 사전 · B 2026년 바뀐 법과 제도 · C 통계 원본 · D 2026년 청소년 핵심 뉴스.'
+  },
+  {
+    id: 'youth-sexhealth-2027',
+    title: '청소년 성(性)건강 백서 2027',
+    subtitle: '몸·관계·동의, 학교에서 말하는 법',
+    cover: 'assets/books/youth-sexhealth-2027.jpg?v=20261231',
+    coverW: 704, coverH: 1000,
+    status: '판매 중', statusKind: 'on',
+    pages: '176쪽', format: 'A5 148×210', price: '14,500원',
+    blurb: '학교에서 실제로 쓰는 성교육·성건강 안내서입니다. 청소년의 몸과 관계, 동의를 다룹니다.'
+  },
+  {
+    id: 'youth-vape-2027',
+    title: '청소년 전자담배 2027',
+    subtitle: '달콤한 연기 뒤의 진실',
+    cover: 'assets/books/youth-vape-2027.jpg?v=20261231',
+    coverW: 704, coverH: 1000,
+    status: '출간 준비', statusKind: 'prep',
+    pages: '156쪽', format: 'A5 148×210', price: '14,600원',
+    blurb: '정책·유해성·마약 유통, 그리고 학교와 가정의 대응을 다룬 청소년 예방교육 자료입니다.'
   }
 ];
