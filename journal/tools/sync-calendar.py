@@ -16,7 +16,7 @@ OUT = os.path.join(WD, 'calendar.json')
 
 
 def run_gog(frm, to):
-    cmd = ['gog', '--readonly', 'calendar', 'events', 'primary',
+    cmd = ['gog', '--readonly', '--account', 'pjy53283683@gmail.com', 'calendar', 'events', 'primary',
            '--from', frm + 'T00:00:00+09:00', '--to', to + 'T00:00:00+09:00',
            '--all-pages', '--max', '2500', '--results-only',
            '--select', 'id,summary,start,end,location,description,status,colorId']
