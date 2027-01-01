@@ -2,33 +2,13 @@
 "app": "박재용 목사 목회 일지",
 "source": "google-calendar",
 "calendar": "pjy53283683@gmail.com",
-"generated": "2027-01-01T08:14:46+09:00",
+"generated": "2027-01-02T08:11:24+09:00",
 "range": {
-"from": "2026-11-17",
-"to": "2027-09-28"
+"from": "2026-11-18",
+"to": "2027-09-29"
 },
-"count": 1028,
+"count": 1030,
 "events": [
-{
-"uid": "v1mlsqcu9droggkvdlts8itj1s",
-"start": "2026-11-17T20:30:00",
-"end": "2026-11-17T21:45:00",
-"summary": "Flight to 김포 (KE 5158)",
-"location": "제주 CJU",
-"desc": "이처럼 자동으로 생성된 일정의 세부정보를 확인하려면 공식 Google Calendar 앱을 사용하세요. https://g.co/calendar\n\nGmail에서 수신한 이메일에서 생성된 일정입니다. https://mail.google.com/mail?extsrc=cal&plid=ACUX6DNnbGazJRD01NIEhXJmR0nmBXlSstBAcfc",
-"allDay": false,
-"color": ""
-},
-{
-"uid": "nbfhatgndht12qdb77r7rk18ng",
-"start": "2026-11-17T20:30:00",
-"end": "2026-11-17T21:45:00",
-"summary": "Flight to 김포 (LJ 6452)",
-"location": "제주 CJU",
-"desc": "이처럼 자동으로 생성된 일정의 세부정보를 확인하려면 공식 Google Calendar 앱을 사용하세요. https://g.co/calendar\n\nGmail에서 수신한 이메일에서 생성된 일정입니다. https://mail.google.com/mail?extsrc=cal&plid=ACUX6DNnbGazJRD01NIEhXJmR0nmBXlSstBAcfc",
-"allDay": false,
-"color": ""
-},
 {
 "uid": "bdl4uvbmtc9r3mqedh0cf8cem0",
 "start": "2026-11-20T11:00:00",
@@ -10286,6 +10266,46 @@
 "summary": "운동(피트니스)",
 "location": "",
 "desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "hudsfu4hbeclj6jn17k9nft12o_20270927T203000Z",
+"start": "2027-09-28T05:30:00",
+"end": "2027-09-28T06:30:00",
+"summary": "새벽예배",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "jjt141ogh4ueeek7d0530n0ddg_20270927T220000Z",
+"start": "2027-09-28T07:00:00",
+"end": "2027-09-28T07:30:00",
+"summary": "새벽예배 설교 영상 유튜브 업로드",
+"location": "",
+"desc": "새벽예배 본편·쇼츠 유튜브 업로드 및 점검",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "nse4n9m7in836t4dhkfciakbs0_20270927T230000Z",
+"start": "2027-09-28T08:00:00",
+"end": "2027-09-28T10:00:00",
+"summary": "운동(피트니스)",
+"location": "",
+"desc": "",
+"allDay": false,
+"color": ""
+},
+{
+"uid": "h5tqeau1uu5ilic6pagspirvgc_20270928T100000Z",
+"start": "2027-09-28T19:00:00",
+"end": "2027-09-28T21:00:00",
+"summary": "GV청소년선교회 사역 예배",
+"location": "",
+"desc": "매주 화요일 저녁 7시 GV청소년선교회 사역 예배",
 "allDay": false,
 "color": ""
 }
